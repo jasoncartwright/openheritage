@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "pagoda",
+  "geometry": {"type": "Point", "coordinates": [-0.29571413, 51.47127047]},
+  "properties": {
+    "name": "Pagoda",
+    "group": "Buildings",
+    "osm": "w4806085",
+    "listing": ["NHLE 1262593"],
+    "wikidata": "Q4091854",
+    "building": "pagoda",
+    "historic": "folly",
+    "start_date": "1761/1762",
+    "architect": "William Chambers",
+    "description": "Ten storeys in the Chinese style, 50 metres high, built for Princess Augusta. Dragons look out from every corner of its roofs, and 253 steps lead to the top.",
+    "events": [{"date": "2018", "what": "restored", "sources": ["wikipedia"]}],
+    "how": "Chambers printed the sizes of every storey in 1763, and the laser survey finds each roof within half a metre of them. The [dragons](commons-68944489), [railings and eaves](commons-171140051) and colours are from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "recorded", "sources": ["chambers-1763", "environment-agency-lidar"], "note": "The eaves and railings are from photographs"},
+      "heights": {"basis": "recorded", "sources": ["chambers-1763", "environment-agency-lidar"], "note": "The laser survey agrees to half a metre"},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The dragons are simplified and all alike. The pattern of the railings is simplified too"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-126959490", "commons-171140057", "commons-68944489", "commons-171140051", "commons-169184430", "commons-175203179"],
+    "ele": 7.2,
+    "view": {"center": [-0.295743, 51.471338], "zoom": 18.3, "pitch": 68, "bearing": 135}
+  },
+  "model": {"file": "pagoda.scad", "turn": -5.75}
+}

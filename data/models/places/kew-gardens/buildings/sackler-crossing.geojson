@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "sackler-crossing",
+  "geometry": {"type": "Point", "coordinates": [-0.2996499, 51.47701473]},
+  "properties": {
+    "name": "Lake Crossing",
+    "group": "Buildings",
+    "osm": "w4766643",
+    "alt_name": "Sackler Crossing",
+    "start_date": "2006",
+    "architect": "John Pawson;Buro Happold",
+    "description": "A low bridge that curves across the lake, with a dark granite deck between rows of bronze uprights. It opened as the Sackler Crossing.",
+    "how": "The curve is from [OpenStreetMap](openstreetmap), moved to where the laser survey saw the uprights. The survey also gives the height of the deck, and the [uprights](commons-155837785) are from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The uprights are drawn 16 cm apart, a little wider than they are. What holds the deck up is a guess"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-172698762", "commons-134117857", "commons-71587854", "commons-155837785", "commons-195984883"],
+    "ele": 4.1,
+    "view": {"center": [-0.29965, 51.477015], "zoom": 18.1, "pitch": 62, "bearing": 30}
+  },
+  "model": {"file": "sackler-crossing.scad"}
+}

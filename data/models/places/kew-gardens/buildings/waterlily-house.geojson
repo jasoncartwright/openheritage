@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "waterlily-house",
+  "geometry": {"type": "Point", "coordinates": [-0.29327188, 51.48000922]},
+  "properties": {
+    "name": "Waterlily House",
+    "group": "Buildings",
+    "osm": "w4805675",
+    "wikidata": "Q27082364",
+    "listing": ["NHLE 1251633"],
+    "building": "greenhouse",
+    "historic": "building",
+    "start_date": "1852",
+    "architect": "Richard Turner",
+    "description": "A square glasshouse of white iron, built around one round pool. Giant waterlilies spread their pads over the water, and climbing plants hang from iron arches filled with rings.",
+    "how": "The roofs, eaves and stone foot are fitted to the laser survey. The ironwork, the doors and the inside are drawn from photographs of [the entrance front and east side](commons-4196948), [the doors](commons-71647771) and [the pool](commons-71647765).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The height of the pool above the floor is judged from photographs."},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The entrance front and the east side follow photographs. The north and west sides are a guess, drawn to match. The pads, the plants and the number of iron arches are simplified."
+      },
+      "start_date": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "A sign on [the door](commons-71647771) gives this date."},
+      "architect": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "A sign on [the door](commons-71647771) names him as the designer."},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "ele": 6.1,
+    "photos": ["commons-4196948", "commons-21397338", "commons-71647771", "commons-71647760", "commons-71647765", "commons-71647764", "commons-26428439"]
+  },
+  "model": {"file": "waterlily-house.scad", "turn": 20.16}
+}

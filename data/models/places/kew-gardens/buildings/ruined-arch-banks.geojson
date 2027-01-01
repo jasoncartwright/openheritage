@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ruined-arch-banks",
+  "geometry": {"type": "Point", "coordinates": [-0.29294826, 51.47386661]},
+  "properties": {
+    "name": "Banks of the Ruined Arch",
+    "ele": 6.55,
+    "how": "The heights of the banks are from the laser survey. They are drawn because the map keeps its own ground low round the arch. [Ivy and bushes](commons-175195892) cover them, and the rockwork is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The shape of the rockwork, and what grows on the banks"}
+    }
+  },
+  "model": {"file": "ruined-arch-banks.scad", "turn": -9.5}
+}

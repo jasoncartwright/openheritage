@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "palm-house",
+  "geometry": {"type": "Point", "coordinates": [-0.29274362, 51.47905767]},
+  "properties": {
+    "name": "Palm House",
+    "group": "Buildings",
+    "osm": "w4803632;w1583378365;w1583378366;w1583378369;w1583378370;w1583378371;w1583378372;w1583378373;w1583380269;w1583380271",
+    "listing": ["NHLE 1262670"],
+    "wikidata": "Q17528039",
+    "building": "greenhouse",
+    "start_date": "1844/1848",
+    "architect": "Decimus Burton;Richard Turner",
+    "description": "A glasshouse for tropical trees, with curved ribs of wrought iron that had never been used on this scale before. It is due to close in 2027 for about five years, so check before you go.",
+    "how": "Every curve, wall and height is fitted to the laser survey. The doors, [the gallery and the glazing](commons-175203446) are from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Four glazing bars are drawn in each bay, where there are really about sixteen. The plants inside are not drawn"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "londonist"]}
+    },
+    "photos": ["commons-7392055", "commons-142200451", "commons-175203399", "commons-175203414", "commons-175203446", "commons-204717321"],
+    "ele": 6.5,
+    "view": {"center": [-0.292733, 51.479073], "zoom": 18.2, "pitch": 62, "bearing": 300}
+  },
+  "model": {"file": "palm-house.scad", "turn": 20.25}
+}

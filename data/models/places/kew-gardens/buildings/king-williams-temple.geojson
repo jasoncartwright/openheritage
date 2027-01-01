@@ -1,0 +1,36 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "king-williams-temple",
+  "geometry": {"type": "Point", "coordinates": [-0.29469142, 51.47676871]},
+  "properties": {
+    "name": "King William's Temple",
+    "osm": "w4804994",
+    "wikidata": "Q27082381",
+    "listing": ["NHLE 1251785"],
+    "group": "Buildings",
+    "building": "yes",
+    "historic": "monument",
+    "start_date": "1837",
+    "architect": "Jeffry Wyatville",
+    "description": "A stone temple with a porch of columns at each end, designed by Jeffry Wyatville for King William IV. The king's initials and the date, 1837, are cut above the western porch, which looks down over the Mediterranean Garden.",
+    "ele": 9.2,
+    "how": "The roof, the floors and the steps to the garden are from laser points. The columns, the windows and the doors were scaled from photographs against them.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Both ends and the northern side follow photographs. The southern side is drawn like the northern one, and the number of small windows and how far the garden wall goes are estimates. The initials and date are left out, because the map can't draw letters."
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikimedia-commons"], "note": "Cut into the western gable"},
+      "architect": {"basis": "recorded", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-131672517", "commons-151671159", "commons-32243210", "commons-158422053"],
+    "view": {"center": [-0.294691, 51.476772], "zoom": 19.7, "pitch": 66, "bearing": 85}
+  },
+  "model": {"file": "king-williams-temple.scad", "turn": -96.67}
+}

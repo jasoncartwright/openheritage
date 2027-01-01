@@ -1,0 +1,124 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 2,
+  "name": "kew-gardens",
+  "title": "Kew Gardens",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "sources": [
+    {"name": "openstreetmap", "used_for": "Outlines and names of buildings", "accessed": "2027-01-01"},
+    {"name": "sentinel-2", "used_for": "Ground colour, and how it changes over the year", "accessed": "2027-01-01"},
+    {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2027-01-01"},
+    {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2027-01-01"},
+    {"name": "environment-agency-lidar", "used_for": "Shape of the ground, and heights of trees and buildings", "accessed": "2027-01-01"},
+    {"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2027-01-01"},
+    {"name": "national-forest-inventory", "used_for": "Which woods are broadleaved, conifer or mixed", "accessed": "2027-01-01"},
+    {"name": "os-openmap-local", "used_for": "Outlines of buildings that aren't on OpenStreetMap", "accessed": "2027-01-01"},
+    {
+      "name": "wikimedia-commons",
+      "path": "https://commons.wikimedia.org/wiki/Category:Royal_Botanic_Gardens,_Kew",
+      "used_for": "Photos of the places in the guide, and the shapes and colours of buildings",
+      "accessed": "2027-01-01"
+    },
+    {
+      "name": "wikipedia",
+      "title": "Wikipedia: Kew Gardens",
+      "path": "https://en.wikipedia.org/wiki/Kew_Gardens",
+      "used_for": "Dates and architects",
+      "accessed": "2027-01-01"
+    },
+    {
+      "name": "environment-agency-aerial-photo",
+      "title": "Vertical Aerial Photography, 2008, 40 cm",
+      "path": "https://www.data.gov.uk/dataset/vertical-aerial-photography",
+      "publisher": "Environment Agency",
+      "license": "OGL-UK-3.0",
+      "credit": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used_for": "The plan of the parterre",
+      "accessed": "2027-01-01"
+    },
+    {
+      "name": "chambers-1763",
+      "title": "Plans, Elevations, Sections, and Perspective Views of the Gardens and Buildings at Kew, by William Chambers, 1763",
+      "path": "https://archive.org/details/planselevationss0000cham",
+      "publisher": "William Chambers",
+      "license": "LicenseRef-public-domain",
+      "used_for": "Sizes of the Pagoda",
+      "accessed": "2027-01-01"
+    },
+    {
+      "name": "apollo",
+      "title": "The contradictory career of Decimus Burton",
+      "path": "https://apollo-magazine.com/decimus-burton-at-kew-gardens/",
+      "publisher": "Apollo",
+      "license": "facts-only",
+      "used_for": "Dates of the Temperate House",
+      "accessed": "2027-01-01"
+    },
+    {
+      "name": "prospect",
+      "title": "The curious case of the King and the statue",
+      "path": "https://www.prospectmagazine.co.uk/world/monarchy/71444/curious-case-of-king-charles-and-the-statue",
+      "publisher": "Prospect",
+      "license": "facts-only",
+      "used_for": "When the statue of Hercules left, and its history",
+      "accessed": "2027-01-01"
+    },
+    {
+      "name": "historic-england-image",
+      "title": "Hercules and serpent fountain, IC089/008",
+      "path": "https://historicengland.org.uk/images-books/photos/item/IC089/008",
+      "publisher": "Historic England",
+      "license": "facts-only",
+      "used_for": "The sculptor of Hercules, and when it came to Kew",
+      "accessed": "2027-01-01"
+    },
+    {
+      "name": "londonist",
+      "title": "Kew Gardens Needs To Raise £1 Million To Save Its Famous Palm House",
+      "path": "https://londonist.com/london/latest-news/kew-gardens-palm-house-fundraising-appeal",
+      "publisher": "Londonist",
+      "license": "facts-only",
+      "used_for": "The closing of the Palm House",
+      "accessed": "2027-01-01"
+    },
+    {
+      "name": "getty-cona",
+      "title": "Campanile, Kew",
+      "path": "https://www.getty.edu/cona/CONAFullSubject.aspx?subid=700085856",
+      "publisher": "Getty Research Institute",
+      "license": "facts-only",
+      "used_for": "The date of the Campanile",
+      "accessed": "2027-01-01"
+    }
+  ],
+  "resources": [
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    }
+  ]
+}

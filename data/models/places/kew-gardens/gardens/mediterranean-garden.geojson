@@ -1,0 +1,164 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "mediterranean-garden",
+  "drawn_as_in": "2024",
+  "keeps_trees": true,
+  "how": "The flagstones, the beds and the tall cypresses are placed by eye from [a photograph of 2024](commons-158422053) and [one of 2023](commons-131672517), on the axis of King William's Temple. Which plants grow where is a guess.",
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How far the beds reach on both sides is a guess"},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "heights": {"basis": "typical"},
+    "plants": {"basis": "guess", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29511903, 51.47693299], [-0.29517515, 51.47668372], [-0.29481589, 51.47665217], [-0.29475977, 51.47690145], [-0.29511903, 51.47693299]]]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "front-lawn",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29511718, 51.47692829], [-0.2951713, 51.47668792], [-0.29511998, 51.47668341], [-0.29506586, 51.47692378], [-0.29511718, 51.47692829]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "flagstones",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.29494937, 51.47680189], [-0.29507198, 51.47681265], [-0.29506857, 51.47682779], [-0.29507546, 51.4768271], [-0.29508225, 51.47682396],
+            [-0.29508827, 51.47681866], [-0.29509293, 51.47681173], [-0.29509577, 51.47680385], [-0.29509652, 51.47679578], [-0.2950951, 51.47678831],
+            [-0.29509166, 51.47678218], [-0.29508652, 51.47677799], [-0.2950802, 51.47677615], [-0.29507679, 51.47679129], [-0.29495418, 51.47678052],
+            [-0.29494937, 51.47680189]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "terrace",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29490253, 51.47679687], [-0.29490694, 51.47677728], [-0.29486559, 51.47677365], [-0.29486119, 51.47679324], [-0.29490253, 51.47679687]]]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "south-lower",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.29492815, 51.47690261], [-0.29505931, 51.47691413], [-0.29508143, 51.47683527], [-0.29506349, 51.47683097], [-0.29505855, 51.4768142],
+            [-0.2949502, 51.47680468], [-0.29492815, 51.47690261]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "lavender", "share": 3},
+          {"plant": "rough-grass", "share": 2},
+          {"plant": "santolina", "share": 2},
+          {"plant": "catmint", "share": 2},
+          {"plant": "sage", "share": 2},
+          {"plant": "evergreen-shrub", "share": 1, "height": 1.3}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 1.0}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "south-upper",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29490692, 51.47688713], [-0.29492496, 51.47680701], [-0.29481519, 51.47679737], [-0.29479715, 51.47687749], [-0.29490692, 51.47688713]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "agave", "share": 2},
+          {"plant": "evergreen-shrub", "share": 2, "height": 1.3},
+          {"plant": "agapanthus", "share": 2},
+          {"plant": "lavender", "share": 1}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 1.25}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "north-lower",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.29495621, 51.47677797], [-0.29506456, 51.47678749], [-0.29507672, 51.47677221], [-0.29509586, 51.47677117],
+            [-0.29510942, 51.47669156], [-0.29497826, 51.47668005], [-0.29495621, 51.47677797]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "lavender", "share": 3},
+          {"plant": "rough-grass", "share": 2},
+          {"plant": "santolina", "share": 2},
+          {"plant": "catmint", "share": 2},
+          {"plant": "sage", "share": 2},
+          {"plant": "evergreen-shrub", "share": 1, "height": 1.3}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 1.0}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "north-upper",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29493298, 51.4767714], [-0.29495102, 51.47669127], [-0.29484124, 51.47668163], [-0.2948232, 51.47676176], [-0.29493298, 51.4767714]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "agave", "share": 2},
+          {"plant": "evergreen-shrub", "share": 2, "height": 1.3},
+          {"plant": "agapanthus", "share": 2},
+          {"plant": "lavender", "share": 1}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 1.25}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cypress-south",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.29489315, 51.47685142]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "cypress", "height": 8.5, "spread": 1.7}]}
+    },
+    {
+      "type": "Feature",
+      "id": "cypress-north",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.29493173, 51.47670592]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "cypress", "height": 8.5, "spread": 1.7}]}
+    },
+    {
+      "type": "Feature",
+      "id": "palm-south",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.29498958, 51.47682993]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "cabbage-palm", "height": 5.5, "spread": 2.6}]}
+    }
+  ]
+}
