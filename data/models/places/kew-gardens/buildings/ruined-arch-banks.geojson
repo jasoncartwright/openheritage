@@ -12,7 +12,8 @@
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The shape of the rockwork, and what grows on the banks"}
-    }
+    },
+    "view": {"center": [-0.292956, 51.47386], "zoom": 20, "pitch": 50, "bearing": 30}
   },
   "model": {"file": "ruined-arch-banks.scad", "turn": -9.5}
 }

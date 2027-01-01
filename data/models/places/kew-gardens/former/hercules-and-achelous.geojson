@@ -26,7 +26,7 @@
       "description": {"basis": "recorded", "sources": ["prospect", "historic-england-image"]},
       "today": {"basis": "recorded", "sources": ["prospect", "wikimedia-commons"]}
     },
-    "photos": ["commons-51283210", "commons-166010459"],
+    "photos": ["commons-51283210", "commons-175194279", "commons-166010459"],
     "ele": 4.4
   },
   "model": {"file": "hercules-and-achelous.glb", "turn": -159.75}

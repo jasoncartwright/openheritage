@@ -45,10 +45,8 @@ These are in [guide.geojson](guide.geojson).
 
 These are in [guide.geojson](guide.geojson).
 
-- Down the Pagoda Vista (`down-the-pagoda-vista`)
 - The Palm House across its pond (`the-palm-house-across-its-pond`)
 - The bridge from the lake shore (`the-bridge-from-the-lake-shore`)
-- Under the Treetop Walkway (`under-the-treetop-walkway`)
 
 ## Laid out in detail
 

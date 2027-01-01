@@ -81,23 +81,6 @@
     },
     {
       "type": "Feature",
-      "id": "down-the-pagoda-vista",
-      "geometry": {"type": "Point", "coordinates": [-0.293322, 51.477948]},
-      "properties": {
-        "name": "Down the Pagoda Vista",
-        "group": "Viewpoints",
-        "photos": ["commons-172688901"],
-        "description": "The long grass walk from the Palm House, with the Pagoda at the far end.",
-        "how": "[A photograph](commons-172688901) was taken a few metres from here.",
-        "evidence": {
-          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
-          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
-        },
-        "view": {"from": [-0.293322, 51.477948], "to": [-0.295714, 51.47127]}
-      }
-    },
-    {
-      "type": "Feature",
       "id": "the-palm-house-across-its-pond",
       "geometry": {"type": "Point", "coordinates": [-0.290278, 51.479511]},
       "properties": {
@@ -128,23 +111,6 @@
           "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
         },
         "view": {"from": [-0.299783, 51.477378], "to": [-0.29965, 51.47701]}
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "under-the-treetop-walkway",
-      "geometry": {"type": "Point", "coordinates": [-0.298319, 51.476015]},
-      "properties": {
-        "name": "Under the Treetop Walkway",
-        "group": "Viewpoints",
-        "photos": ["commons-172698021"],
-        "description": "Rust-red pylons rise like tree trunks to the walkway overhead.",
-        "how": "[A photograph](commons-172698021) was taken a few metres from here.",
-        "evidence": {
-          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
-          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
-        },
-        "view": {"from": [-0.298319, 51.476015], "to": [-0.295121, 51.474881]}
       }
     }
   ]
