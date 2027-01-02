@@ -1,6 +1,6 @@
 # Kew Gardens
 
-Royal Botanic Gardens beside the Thames, with great Victorian glasshouses and plants from all over the world.
+Royal Botanic Gardens beside the Thames, with huge Victorian glasshouses and plants from all over the world.
 
 This page is written by `python3 -m pipeline tidy`. Edit the files it lists instead.
 
