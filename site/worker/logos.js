@@ -245,6 +245,7 @@ export const LOGOS = new Set([
   'welsh-government',
   'wentworth-woodhouse-preservation-trust',
   'west-suffolk-council',
+  'westminster-city-council',
   'whittington-castle-preservation-trust',
   'wirral-council',
   'wordsworth-trust',
