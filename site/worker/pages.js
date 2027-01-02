@@ -7,7 +7,7 @@ import { versioned } from './files.js';
 import { IN, PAGE, SHOWN, belongs, byName, countyOf, findGroup, groupsOf, idFrom, listed, near, otherNames, pathOf, slugOf, written } from './list.js';
 import { LOGOS } from './logos.js';
 import { OPENCOMMONS, inHead, listPage, photosPage, placePage, wikipedia } from './schema-org.js';
-import { nearest, search } from './search.js';
+import { nearest, partsOf, search } from './search.js';
 import { cropped } from './small-map.js';
 import { SITE, about, breadcrumb, escaped, githubLink, jsonLink, layout, link, photoOf, position, searchBox, shared, videoOf } from './layout.js';
 
@@ -722,27 +722,33 @@ export const onMap = (all, place) => ({
   facts: `<dl>${factList(known(all, place).filter(([name]) => ON_MAP.has(name)))}</dl>`,
 });
 
-// The places closest to one, for the panel of the map. There are none if nothing is near. `shown` is as for `thumbnail`.
+// The places that are part of one, and the places closest to it, each under its heading. Most places have only the second.
+const around = (all, place, listOf) =>
+  [
+    ['Also here', partsOf(all, place).map((one) => ({ one }))],
+    ['Nearby', nearest(all, place)],
+  ]
+    .filter(([, some]) => some.length)
+    .map(([heading, some]) => `<h2>${heading}</h2>\n${listOf(some)}`)
+    .join('\n');
+
+// Both for the panel of the map. `shown` is as for `thumbnail`.
 export const nearbyOnMap = (all, place, shown) => {
-  const some = nearest(all, place);
-  if (!some.length) return '';
   const line = ({ one, miles }) => {
     const [src, credit] = pictureOf(one, shown);
     const picture = src ? `<img src="${src}" alt=""${credit} width="64" height="48" loading="lazy" />` : '<span class="no"></span>';
-    const said = [closeBy(miles), one.operator.join(', ')].filter(Boolean).join(' · ');
+    const said = [miles != null && closeBy(miles), one.operator.join(', ')].filter(Boolean).join(' · ');
     return `<li><a class="row" href="${placeUrl(one)}"${one.modelled ? ` data-place="${one.id}" data-no-prefetch` : ''}>${picture}<span><b>${escaped(one.name)}</b><small>${escaped(said)}</small></span></a></li>`;
   };
-  return `<h2>Nearby</h2>\n<ul>\n${some.map(line).join('\n')}\n</ul>`;
+  return around(all, place, (some) => `<ul>\n${some.map(line).join('\n')}\n</ul>`);
 };
 // The same on the page of a place with no model.
-const nearby = (all, place, shown) => {
-  const some = nearest(all, place);
-  if (!some.length) return '';
-  const list = withPictures(some, some.map(({ one }) => thumbnail(one, shown)), ({ one, miles }, picture) =>
-    row(one, picture, [], null, closeBy(miles)),
+const nearby = (all, place, shown) =>
+  around(all, place, (some) =>
+    withPictures(some, some.map(({ one }) => thumbnail(one, shown)), ({ one, miles }, picture) =>
+      row(one, picture, [], null, miles == null ? undefined : closeBy(miles)),
+    ),
   );
-  return `<h2>Nearby</h2>\n${list}`;
-};
 
 // The pages that a place is under: the list of nations, its nation and its county.
 const above = (place) => [

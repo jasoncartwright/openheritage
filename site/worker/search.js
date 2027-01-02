@@ -257,18 +257,27 @@ async function postcode(asked) {
 const NEARBY = 5; // how many places a place's own page names, and how many miles away they can be
 // The places closest to one, as { one, miles }. Those that we only know roughly are left out, because the distance would be wrong.
 // `near` has the answer already if this comes from the place's own file.
-export function nearest({ places, near }, place) {
+export function nearest({ places, byId, near }, place) {
   if (near) return near.of === place.id ? near.places : [];
   const known = (one) => one.location_accuracy !== 'approximate';
   if (!known(place)) return [];
   return places
-    .filter((one) => one !== place && known(one))
+    .filter((one) => one !== place && known(one) && !standsIn(byId, one, place) && !standsIn(byId, place, one))
     .map((one) => ({ one, miles: distance(place.at, one.at) }))
     .filter(({ miles }) => miles <= NEARBY)
     .sort((a, b) => a.miles - b.miles)
     .slice(0, NEARBY)
     .map(({ one, miles }) => ({ one, miles: Math.round(miles * 10000) / 10000 }));
 }
+
+// Whether a place is part of another, or of something that is, as the Old Light is part of Lundy.
+function standsIn(byId, one, whole) {
+  for (let above = byId.get(one.part_of); above; above = byId.get(above.part_of)) if (above === whole) return true;
+  return false;
+}
+
+// The places that are part of one and aren't drawn on its map, which lists those that are.
+export const partsOf = ({ places }, place) => places.filter((one) => one.part_of === place.id && one.model_in?.place !== place.id);
 
 const RADIUS = 3958.8; // of the Earth, in miles
 function distance([west, south], [east, north]) {

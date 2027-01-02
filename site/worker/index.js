@@ -18,7 +18,7 @@ import { listsOf } from './place-file.js';
 import { DATA, current, placeFacts, read } from './published.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
 import { withCreators, withPlace } from './schema-org.js';
-import { nearest } from './search.js';
+import { nearest, partsOf } from './search.js';
 import { cropped, smallMap } from './small-map.js';
 import { listSources, listSourcesData, sources } from './sources.js';
 import { upload } from './upload.js';
@@ -99,7 +99,7 @@ async function respond(request, env) {
       const answer = await page(request, env, both, home, there, thing, both?.byId.get(slug) || place);
       if (answer) return answer;
     }
-    return words(pages.facts(all, await bar(), place, await thumbnails(env, url, all, nearest(all, place))));
+    return words(pages.facts(all, await bar(), place, await thumbnails(env, url, all, around(all, place))));
   }
   if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
   // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
@@ -259,6 +259,8 @@ const thumbnails = async (env, url, all, some) => ({
   files: env.FILES,
 });
 
+const around = (all, place) => [...partsOf(all, place).map((one) => ({ one })), ...nearest(all, place)];
+
 // A few places at random, in a random order. The front page is kept for five minutes, so that is how often they change.
 function pick(places, most = PICKED) {
   const left = [...places];
@@ -352,10 +354,10 @@ async function page(request, env, all, slug, latest, id, own) {
     answer.on('#tags', { element: (e) => void e.removeAttribute('hidden').setInnerContent(pages.tagsOnMap(tags), { html: true }) });
   const here = own || (!thing && !id && all?.byId.get(slug)); // its videos and the places around it are only on a place's own page
   if (here) {
-    const around = pages.nearbyOnMap(all, here, await thumbnails(env, request.url, all, nearest(all, here)));
+    const close = pages.nearbyOnMap(all, here, await thumbnails(env, request.url, all, around(all, here)));
     for (const [box, says] of [
       ['#videos', pages.videosOnMap(here, env.FILES)],
-      ['#nearby', around],
+      ['#nearby', close],
     ])
       answer.on(box, {
         element: (e) => {
