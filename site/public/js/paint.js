@@ -1554,6 +1554,51 @@ const P = {
       }
     },
   ],
+  // Septaria, a brown stone in small rough lumps, with broken courses of thin Roman bricks through it, as in Colchester Castle
+  septaria: [
+    4,
+    4,
+    (g, n) => {
+      const cols = ['#dab27f', '#e8c08d', '#c69e73', '#eac896', '#b39270', '#d0ae82', '#e4ae76', '#bba583', '#ecd3a6'],
+        reds = ['#d4704c', '#de8055', '#c26349', '#e2946a', '#b2604a'],
+        rows = 34,
+        high = n / rows;
+      courses(g, n, cols, '#84694c', rows, 22);
+      // Most runs of brick are one course high, and some are two. They stop and start again.
+      for (let run = 0; run < 42; run++) {
+        const from = run * 0.382 * n + rnd() * n * 0.25, // spread out, or they would gather in places that are seen to repeat
+          deep = run % 6 ? 1 : 2,
+          top = (run % rows) * high;
+        for (let k = 0; k < deep; k++) {
+          let x = from + rnd() * high * 2;
+          const end = x + n * (0.1 + rnd() * 0.3),
+            y = top + k * high * 0.62;
+          while (x < end) {
+            const wide = high * (1.3 + rnd() * 1.5),
+              lift = (rnd() - 0.5) * high * 0.16,
+              thick = high * (0.34 + rnd() * 0.12);
+            for (const a of [x % n, (x % n) - n])
+              for (const b of [y, y - n]) {
+                g.fillStyle = '#937a5c';
+                g.fillRect(a - 1, b + lift - 1, wide + 1, thick + 2.4);
+              }
+            const red = shade(reds[(rnd() * reds.length) | 0], 0.86 + rnd() * 0.26);
+            for (const a of [x % n, (x % n) - n])
+              for (const b of [y, y - n]) {
+                g.fillStyle = red;
+                g.beginPath();
+                g.roundRect(a, b + lift, wide - 1.4, thick, 1.5);
+                g.fill();
+              }
+            x += wide;
+          }
+        }
+      }
+      stains(g, n, ['#f2d3a4', '#dd9162', '#a98a6c'], 60, 0.07, 0.16); // one part of the wall is paler or redder than the next
+      stains(g, n, ['#372a20', '#45362a'], 150, 0.008, 0.6); // holes where stones have gone
+      speckle(g, n, 1, 0.2);
+    },
+  ],
   oldredbrick: [
     1.5,
     1.5,
