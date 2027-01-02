@@ -20,7 +20,7 @@ You don't need this to add or correct a building. It is for starting a place, or
 | `laser` | Turns the survey into heights, and the brightness of the ground |
 | `trees` | Finds each tree, measures it and gives it a kind |
 | `ground` | Paints the ground from the satellite, or from the air where there is a photograph, with roads, paths and railways, light and shadow |
-| `tiles` | Cuts the ground into tiles for the map, and writes the streets as shapes in `roads.json`, which the map draws over it close up |
+| `tiles` | Cuts the ground into tiles for the map, and writes the streets and railways as shapes in `roads.json`, which the map draws over it close up |
 | `rocks` | Finds the height and colour of every stone, and of the cliffs, where a place has rocks |
 | `features` | Writes the plants, water, paths, walks and listings, and the rivers beyond the edge |
 | `photos` | Downloads the photographs and makes small copies |
@@ -164,6 +164,8 @@ Close up, the map draws each street of asphalt or setts with a clear edge, over 
 
 - **A pavement and a kerb** run along both sides wherever there are buildings beside a street. `sidewalk` on OpenStreetMap decides it for certain.
 - **A dashed white line** runs down the middle of roads from `tertiary` up that are two lanes wide. `lane_markings=no` leaves it out.
+- **Railways** have ballast, sleepers and rails, from every `railway=rail`, `light_rail`, `preserved` or `narrow_gauge` that isn't in a tunnel. Draw each track on OpenStreetMap as a line of its own. `gauge` sets the rails apart. A road that crosses the track is laid between the rails, as at a level crossing. Platforms that are drawn as areas are paved.
+- **On a railway bridge** the track is drawn only where the laser survey found solid ground under it, such as the banks at both ends of a viaduct. Draw the bridge itself, with its track, as a building.
 
 Gardens in `gardens/` have paths of their own, so no streets are drawn in them. Nor are they where a photograph from the air shows the real ones, on the coast of Northern Ireland.
 

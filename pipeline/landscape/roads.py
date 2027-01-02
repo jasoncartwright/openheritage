@@ -1,4 +1,4 @@
-"""Streets as shapes, which the map draws over the ground close up. The painted ground has a point every metre at best, so
+"""Streets and railways as shapes, which the map draws over the ground close up. The painted ground has a point every metre at best, so
 in it a road has no edges, and there is no room for a kerb.
 """
 
@@ -7,11 +7,11 @@ import json
 import numpy as np
 from scipy import ndimage
 from shapely import STRtree
-from shapely.geometry import LineString
+from shapely.geometry import LineString, Polygon
 from shapely.geometry import box as rectangle
 from shapely.ops import substring, unary_union
 
-from . import gardens
+from . import gardens, tracks
 from .ground import ROADS, WIDTHS, _made_of, straightened, surfaces
 
 HARD = "sett", "asphalt"  # what has clear edges. Gravel and earth run into the grass, as in the painted ground
@@ -26,14 +26,14 @@ SQUARE = 150  # metres. Streets are cut into squares of this size, so that each 
 LAP = 0.2  # metres that the pieces lie over each other, so that no gap shows
 
 
-def streets(osm, moved, box, without=(), infer_pavements=True):
+def streets(osm, moved, box, without=(), infer_pavements=True, railways=None):
     """The shapes of each hard surface and of the pavements, and the lines down the middle, all on the grid.
 
     OpenStreetMap seldom says whether a street has a pavement or a line, so both are guesses: a pavement where there are
     buildings beside a street of asphalt, and a line on the wider roads.
     """
     here = rectangle(*box)
-    laid = surfaces(osm, moved)
+    laid = surfaces(osm, moved, railways)
     shapes = {kind: unary_union([s for s in laid[kind] if s.intersects(here)]) for kind in HARD}
     rounded = shapes["asphalt"].buffer(ROUND).buffer(-ROUND)  # fills the corners between streets
     buildings = list(osm.buildings().values())
@@ -64,6 +64,31 @@ def streets(osm, moved, box, without=(), infer_pavements=True):
     return {kind: shape.intersection(kept) for kind, shape in shapes.items()}, [
         part for line in lines for part in _lines(line.intersection(kept))
     ]
+
+
+def railways(osm, found, shapes, lines, kept):
+    """The ballast of the tracks that `tracks.laid` found, and the lines of their rails and of their sleepers.
+
+    It changes `shapes` and `lines` where they meet. At a level crossing the road is laid between the rails, and hides the
+    ballast and the sleepers. Where a road goes under a bank that is carried over it, the tracks hide the road. Platforms are paved.
+    """
+    over = tracks.bed([track for track in found if track[2]])
+    for kind in HARD:
+        shapes[kind] = shapes[kind].difference(over)
+    lines = [part for line in lines for part in _lines(line.difference(over))]
+    hard = unary_union([shapes[kind] for kind in HARD])
+    platforms = tracks.platforms(osm).intersection(kept).difference(hard)
+    ballast = tracks.bed(found).intersection(kept).difference(unary_union([hard, platforms]))
+    shapes["pavement"] = unary_union([shapes["pavement"].difference(ballast), platforms])
+    rails, sleepers = (
+        [
+            (round(tracks.gauge(tags) * 1000), part)
+            for line, tags, _ in found
+            for part in _lines(line.intersection(kept).difference(hidden))
+        ]
+        for hidden in (Polygon(), hard)
+    )
+    return shapes | {"ballast": ballast}, lines, rails, sleepers
 
 
 def _pavements(tags, line, wide, buildings, tree):
@@ -128,15 +153,20 @@ def write(job, osm):
     path.unlink(missing_ok=True)
     if (job.downloads / "aerial" / "whole.tif").exists():
         return False
-    moved = straightened(osm, np.load(job.work / "laser.npz")["brightness"], job.extent)
+    with np.load(job.work / "laser.npz") as survey:
+        moved, found = straightened(osm, survey["brightness"], job.extent), tracks.laid(osm, survey, job.extent)
     laid_out = [garden.outline(osm) for garden in gardens.of(job.place)]  # which has paths of its own
-    shapes, lines = streets(osm, moved, job.extent, laid_out, job.settings.get("infer_pavements", True))
-    found = {kind: _squares(shape, job.extent, job.origin) for kind, shape in shapes.items()}
-    if not any(found.values()):
+    shapes, lines = streets(osm, moved, job.extent, laid_out, job.settings.get("infer_pavements", True), found)
+    kept = rectangle(*job.extent).difference(unary_union(laid_out))
+    shapes, lines, rails, sleepers = railways(osm, found, shapes, lines, kept)
+    drawn = {kind: _squares(shape, job.extent, job.origin) for kind, shape in shapes.items()}
+    if not any(drawn.values()):
         return False
-    found["lines"] = [_packed(line.simplify(0.05).coords, job.origin) for line in lines]
-    path.write_text(json.dumps(found, separators=(",", ":")), encoding="utf-8")
-    print(f"  {sum(len(found[kind]) for kind in shapes)} pieces of street and {len(lines)} white lines")
+    drawn["lines"] = [_packed(line.simplify(0.05).coords, job.origin) for line in lines]
+    for kind, each in (("rails", rails), ("sleepers", sleepers)):  # the gauge in millimetres, and then the line
+        drawn[kind] = [[wide, _packed(line.simplify(0.02).coords, job.origin)] for wide, line in each]
+    path.write_text(json.dumps(drawn, separators=(",", ":")), encoding="utf-8")
+    print(f"  {sum(len(drawn[kind]) for kind in shapes)} pieces of street, {len(lines)} white lines and {len(rails)} tracks")
     return True
 
 

@@ -6,12 +6,13 @@ import math
 
 import numpy as np
 import rasterio
+import shapely
 from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString, box as rectangle
 
-from . import cliffs, gardens
+from . import cliffs, gardens, tracks
 from .grids import as_bytes, burn, colour, filled, noise, sample
 from .osm import Osm
 
@@ -39,7 +40,6 @@ USUAL = {"cycleway": "gravel", "footway": "gravel", "track": "gravel", "path": "
 WATER, UNDER_BUILDINGS, EARTH = "#26382f", "#6d655a", "#a18c69"
 TOWN = 0.05, 0.1  # how much of the land is under buildings where a town begins, and how much more there is well inside it
 LITTER, MOSS = "#5d5236", "#56642f"
-RAILWAYS = {"rail": 3.6, "light_rail": 3.4, "preserved": 3.4, "narrow_gauge": 2.4}  # how wide the ballast of one track is
 ROADS = [road for road, width in WIDTHS.items() if width >= 5]
 ASTRAY = 9  # metres that a road on OpenStreetMap can be from the real one
 VIVID = 1.5  # how much stronger colours are close to the ground than in a photograph taken through a kilometre of air
@@ -60,7 +60,9 @@ def run(job):
         np.load(job.work / "trees.npz"),
     )
     satellite = seasons["spring"] * 0.5 + seasons["summer"] * 0.5
-    laid = surfaces(osm, straightened(osm, np.load(job.work / "laser.npz")["brightness"], job.extent))
+    with np.load(job.work / "laser.npz") as survey:
+        railways = tracks.laid(osm, survey, job.extent)
+        laid = surfaces(osm, straightened(osm, survey["brightness"], job.extent), railways)
     for name, box, size, laser in (("whole", job.extent, 1, "laser.npz"), ("core", job.core, 0.5, "laser-core.npz")):
         survey = dict(np.load(job.work / laser))
         painted, wood, water = _painted(job, osm, laid, satellite, survey, box, size)
@@ -321,8 +323,11 @@ def straightened(osm, brightness, box):
     return found
 
 
-def surfaces(osm, moved):
-    """Roads, paths and car parks as shapes, by what they are made of. `moved` has better lines for some roads."""
+def surfaces(osm, moved, railways=None):
+    """Roads, paths, car parks and railways as shapes, by what they are made of.
+
+    `moved` has better lines for some roads, and `railways` is what tracks.laid() found, if it was given the survey.
+    """
     found = {surface: [] for surface in SURFACES}
     for square in (name for name, tags in osm.tags.items() if name[0] == "r" and tags.get("highway") in WIDTHS):
         found.get(_made_of(osm.tags[square], "gravel"), []).append(osm.area(square))
@@ -337,8 +342,6 @@ def surfaces(osm, moved):
         elif osm.closed(way) and (tags.get("landuse") == "grass" or tags.get("leisure") in ("park", "garden")):
             if osm.area(way).area < SMALL:
                 found["lawn"].append(osm.area(way))
-        elif tags.get("railway") in RAILWAYS and not tags.get("bridge") and not tags.get("tunnel"):
-            found["ballast"].append(LineString(osm.line(way)).buffer(RAILWAYS[tags["railway"]] / 2))
         elif road in WIDTHS and not tags.get("bridge") and tags.get("tunnel") != "yes":
             surface = _made_of(tags, USUAL.get(road, "asphalt"))
             if surface in found:
@@ -346,6 +349,15 @@ def surfaces(osm, moved):
                 # A lane that met the road where it was drawn is taken on to where it is.
                 ends = [line] + [[drawn, now] for drawn, now in _joints(osm, way, moved) if way not in moved]
                 found[surface] += [LineString(part).buffer(_width(tags) / 2, cap_style="round") for part in ends]
+    railways = tracks.laid(osm) if railways is None else railways
+    if railways:
+        found["ballast"].append(tracks.bed(railways))
+        # A road under a railway bridge doesn't show where the survey has the bank going on over it
+        over = tracks.bed([track for track in railways if track[2]])
+        if not over.is_empty:
+            shapely.prepare(over)
+            for surface in set(found) - {"ballast"}:
+                found[surface] = [s.difference(over) if over.intersects(s) else s for s in found[surface]]
     return found
 
 
