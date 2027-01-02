@@ -578,6 +578,15 @@ figure img {
 #large button:hover {
   background: var(--color-accent-bg);
 }
+#large .about-photo {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#large .about-photo:hover {
+  background: none;
+  color: var(--color-link-hover);
+}
 /* Opened with a mouse or a finger, the button has the focus but needn't show it. */
 #large.pointed button {
   outline: none;

@@ -1484,27 +1484,53 @@ function lists() {
   const box = $('lists'),
     on = box.contains(document.activeElement) && document.activeElement.getAttribute('href'); // a link that the page came with
   const picture = (t) => first(t) || el('span', { className: 'no' }, isViewpoint(t) ? rays() : '3D');
-  const tile = (p) => {
-      const i = pic(p.id);
-      i.alt = p.title;
-      i.loading = 'lazy';
-      return el('button', { type: 'button', title: p.title, onclick: () => open({ photo: p.id }) }, i);
-    };
+  // Each opens over the page, where left and right go through them all. What else is known of it is in a page of its own.
   const grid = (photos, n = 24) => {
-    const all = inOrder(photos),
-      g = el('div', { className: 'grid' }, ...all.slice(0, n).map(tile));
+    const all = inOrder(photos);
+    const more = (p) =>
+      el('button', {
+        type: 'button',
+        className: 'about-photo',
+        textContent: 'More about this photo',
+        onclick: () => {
+          $('large').close();
+          open({ photo: p.id });
+        },
+      });
+    const large = all.map((p) => forLarge(p, () => more(p)));
+    // The focus goes to the one that was showing last, which can be one that the list doesn't have yet
+    const after = (i) => {
+      if (!g.checkVisibility()) return;
+      if (!g.children[i]) rest();
+      g.children[i].focus();
+    };
+    const tile = (p, i) => {
+      const img = pic(p.id);
+      img.alt = p.title;
+      img.loading = 'lazy';
+      return el('button', { type: 'button', title: p.title, onclick: (e) => enlarge(large, i, e.detail > 0, after) }, img);
+    };
+    const tiles = all.map((p, i) => [p, i]),
+      g = el('div', { className: 'grid' }, ...tiles.slice(0, n).map((t) => tile(...t)));
     if (all.length <= n) return [g];
-    const more = el('button', {
-      type: 'button',
-      className: 'btn two',
-      textContent: `Show all ${all.length}`,
-      onclick: (e) => {
-        g.append(...all.slice(n).map(tile));
-        e.target.parentNode.remove();
-        g.children[n].focus();
-      },
-    });
-    return [g, el('div', { className: 'acts' }, more)];
+    const acts = el(
+      'div',
+      { className: 'acts' },
+      el('button', {
+        type: 'button',
+        className: 'btn two',
+        textContent: `Show all ${all.length}`,
+        onclick: () => {
+          rest();
+          g.children[n].focus();
+        },
+      }),
+    );
+    const rest = () => {
+      g.append(...tiles.slice(n).map((t) => tile(...t)));
+      acts.remove();
+    };
+    return [g, acts];
   };
   const inPart = (p) => {
     if (p.things) return [el('ul', {}, ...p.things.map((t) => row(picture(t), t.name, inShort(t), { place: t.id })))];
@@ -1592,12 +1618,24 @@ function credit(p) {
   );
 }
 const whole = (p) => el('img', { src: file(`photo/${p.id}.webp`), alt: p.title, width: p.width, height: p.height });
+// The same for over the page. `more` makes something to go after its credit.
+const forLarge = (p, more) => ({
+  src: file(`photo/${p.id}.webp`),
+  alt: p.title,
+  width: p.width,
+  height: p.height,
+  credit: () => {
+    const says = credit(p);
+    if (more) says.append(' ', more());
+    return says;
+  },
+});
 function shots(ids) {
   const P = ids.map((i) => D.photos[i]).filter((p) => p?.width);
   if (!P.length) return [];
   const f = el('figure'),
     bar = el('div', { className: 'shots' }),
-    large = P.map((p) => ({ src: file(`photo/${p.id}.webp`), alt: p.title, width: p.width, height: p.height, credit: () => credit(p) })),
+    large = P.map((p) => forLarge(p)),
     // The one that was showing over the page is the one left here
     after = (i) => {
       if (!f.isConnected || bar.children[i]?.getAttribute('aria-pressed') !== 'false') return;
