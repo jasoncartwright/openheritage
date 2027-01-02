@@ -8,7 +8,7 @@
     "ele": 6.34,
     "group": "Buildings",
     "description": "A long black beam spans two stone walls. Below it, iron stays run from the spindle to the timber arms of the capstan. On the right as you look uphill, the wall runs further down the slipway.",
-    "how": "The two laser surveys put the beam about 31 degrees north of east. The [view from the slipway](commons-97351969) shows how the masonry steps down. The [view from behind](commons-97351971) shows the spindle and arms. An [earlier photograph](commons-130640381) helps with the stays, and a [view from across the cove](commons-134556980) shows the shape of the platform.",
+    "how": "The two laser surveys put the beam about 31 degrees north of east. The [view from the slipway](commons-97351969) shows how the masonry steps down. The [view from behind](commons-97351971) shows the spindle and arms. An [earlier photograph](commons-130640381) helps with the stays, and a [view from across the cove](commons-134556980) shows the shape of the platform. The [eastern wall](https://www.openstreetmap.org/way/841979557) and [western wall](https://www.openstreetmap.org/way/841979558) flank the mapped capstan point. The model puts all three together at the surveyed position.",
     "evidence": {
       "position": {
         "basis": "measured",
@@ -27,14 +27,14 @@
       },
       "details": {
         "basis": "guess",
-        "sources": ["wikimedia-commons"],
-        "note": "The arm count, iron stays, axle, roller, small plate, wall courses and cobbles are estimated. The plate is blank. The loose chain, fishing gear and boats are omitted."
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The arm count, iron stays, axle, roller, small plate, wall courses and cobbles are estimated. The plate is blank. The loose chain, fishing gear and boats are omitted. The individual courses and extent of the cobbled apron are estimated. The fall follows the surveyed approach."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
     "photos": ["commons-97351969", "commons-97351971", "commons-130640381", "commons-134556980"],
     "view": {"center": [-5.62963337, 50.04762892], "zoom": 21, "pitch": 64, "bearing": -31},
-    "osm": "n2959904369",
+    "osm": "n2959904369;w841979557;w841979558",
     "listing": ["NHLE 1138278"]
   },
   "model": {"file": "penberth-windlass.scad", "turn": 31.4}
