@@ -11,6 +11,7 @@ const NAMES = {
   TRACERY: 'tracery',
   WATER: 'still-water',
   POND: 'pale-water',
+  METAL: 'polishedmetal',
 };
 
 // The number goes in brackets, because a shader can't read `vMat--1.`, and then nothing at all is drawn.
