@@ -50,6 +50,23 @@ module crest(x,y,z,tall) {
     material(D) translate([0,.13,top+.4]) sphere(.135,$fn=10);
   }
 }
+// Small recumbent lions with their paws out in front. Their carving is simplified.
+module lion(x) {
+  translate([x,-56.91,1.215]) {
+    block(-.34,-.53,-.34,.68,1.13,.509,D);
+    material(C) {
+      translate([0,.09,.35]) scale([.316,.505,.262]) sphere(1,$fn=12);
+      translate([0,-.224,.497]) scale([.282,.25,.365]) sphere(1,$fn=12);
+      translate([0,-.371,.668]) scale([.2,.193,.231]) sphere(1,$fn=12);
+      translate([0,-.497,.602]) scale([.135,.121,.092]) sphere(1,$fn=10);
+      for(side=[-1,1]) {
+        translate([side*.192,-.321,.205]) scale([.101,.252,.088]) sphere(1,$fn=10);
+        translate([side*.14,-.348,.816]) sphere(.071,$fn=8);
+        for(k=[0:2]) translate([side*.195,-.352,.442+.097*k]) sphere(.084,$fn=8);
+      }
+    }
+  }
+}
 module bay(x,y,entry=false) {
   house([x-2.03,y+.15],[x+2.03,-26.44],6.17,8.92,W,R,along="y",overhang=.05,base=-1.42);
   block(x-2.05,y-.013,-1.42,4.1,.42,8.85);
@@ -109,6 +126,8 @@ translate([0,24.95,0]) {
   for (x=[.59,7.03]) translate([x,-36.09,-.18]) {
     material("yew-hedge") rotate_extrude($fn=18) polygon([[0,0],[.68,0],[.93,.48],[1.08,1.26],[1.07,2.85],[.99,3.37],[.85,3.48],[0,3.48]]);
   }
+  lion(.89);
+  lion(5.87);
   // Rear courtyard. Five dormers and the projecting stair turret.
   for(x=[-4.42,-.97,2.37,7.42,12.58]) {
     translate([x,-19.35,6.19]) rotate([0,0,180]) {
@@ -137,9 +156,19 @@ translate([0,24.95,0]) {
     for(l=[-.241,.241]) for(v=[.647,1.065])
       block(l-.183,-1.883,v,.355,.072,.336,G);
     for(l=[-.243,.243]) block(l-.18,-1.872,-.49,.353,.054,.89,"dark-green-paint");
-    for(j=[0:3]) block(-.86,-2.03-j*.31,-.8-j*.162,1.72,.462,.197,D);
+    for(j=[0:4]) block(-.86,-2.03-j*.31,-2.42,1.72,.462,1.817-j*.162,D);
     for(x=[-10.24,-6.17,-3.11,3.68])for(z=[-.33,3.1])translate([x,-.26,z])
       sash_window(1.17,z<1?1.79:2.31,[3,3],frame="white-paint",glass="window-glass");
+  }
+  // At the inner angle the passage opens immediately beside the stair turret.
+  translate([-7.182,-14.018,0]) rotate([0,0,90]) {
+    translate([0,0,-.46]) door(1.59,2.4);
+    for(x=[-.94,.88]) pane(x,0,2.98,1.331,1.43,2);
+  }
+  // Low wall between the court and the drive. The gap faces the rear doorway.
+  for(q=[[-6.58,9.23],[4.92,10.05]]) {
+    block(q[0],-6.57,-1.41,q[1],.57,2.021);
+    for(k=[0:floor(q[1]/.47)-1]) block(q[0]+k*.47,-6.606,.57,.465,.636,.13+.017*(k%3),k%3==0?C:D);
   }
   translate([-7.47,-11.26,0]) rotate([0,0,90]) {
     for(x=[.63,3.01,5.37,8.39])pane(x,0,1.71,1.57,1.17,3);

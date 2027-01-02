@@ -4,7 +4,7 @@
   "id": "barn-yard",
   "drawn_as_in": "2023",
   "keeps_trees": true,
-  "how": "The [court](commons-133425677) slopes down from the [cart door](commons-175372057). The darker strip across the entrance is drawn as a drive. The division between cobbles and gravel is approximate. The low walls and steps are not drawn.",
+  "how": "The [yard](commons-175372057) slopes down from the cart door. The darker strip across the entrance is drawn as a drive. The division between cobbles and gravel is approximate. The height of the retaining wall is estimated.",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

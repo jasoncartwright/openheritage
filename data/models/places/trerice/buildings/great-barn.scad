@@ -6,7 +6,7 @@ W="granite-rubble";
 J="warm-granite";
 C="pale-granite";
 S="slate";
-P="dark-olive-paint";
+P="sage-paint";
 module mass(x,y,z,a,b,h,m=W) {
   material(m) translate([x,y,z]) cube([a,b,h]);
 }
@@ -27,9 +27,9 @@ module pier(x,y) {
 translate([0,-28.55,0]) {
   // The lower lean-to uses the long plane of the west half of the roof.
   house([-12.03,24.38],[19.39,32.51],5.03,8.52,W,S,base=-3.71,overhang=.087);
-  material(W) translate([-11.85,0,0]) rotate([90,0,90]) linear_extrude(15.43)
+  material(W) translate([-11.85,0,0]) rotate([90,0,90]) linear_extrude(13.45)
     polygon([[20.16,-3.04],[24.57,-3.04],[24.57,5.08],[20.16,2.77]]);
-  material(S) translate([-12.04,0,0]) rotate([90,0,90]) linear_extrude(15.85)
+  material(S) translate([-12.04,0,0]) rotate([90,0,90]) linear_extrude(13.64)
     polygon([[20.01,2.736],[25.73,5.918],[25.73,6.055],[20.01,2.876]]);
   mass(-12.13,28.343,8.602,31.63,.196,.075,"lead");
   // Opposite ranges of the court.
@@ -47,6 +47,16 @@ translate([0,-28.55,0]) {
   opening(4.14,20.55,5.27,1.09,.929,8);
   for(side=[-1,1])translate([4.1,20.466,7.391])rotate([0,side*39.12,0])
     mass(side<0?-3.501:0,-.055,0,3.501,.19,.082,"lead");
+  // The left pier stands at the head of the raised cobbled approach.
+  // Capping falls from 38.1 m to 37.2 m as the wall runs downhill.
+  translate([1.98,5.92,-.23]) rotate([4.14,0,0]) {
+    mass(-.263,0,-1.98,.526,14.58,1.87);
+    for(j=[0:29]) mass(-.29+(j%3)*.008,j*.486,-.144,.566,.478,.181+.018*(j%3),j%4==0?J:"grey-sandstone");
+  }
+  // The painted panels are deliberately blank.
+  mass(4.06,20.33,1.03,1.47,.07,1.13,"dark-timber");
+  mass(4.127,20.288,1.102,1.343,.05,.99,"red-paint");
+  mass(8.35,20.813,1.43,.897,.127,1.23,"white-paint");
   // Small ventilated room and the sliding doors on the lower side.
   house([6.46,20.99],[9.64,24.49],3.16,4.59,W,S,hip=1.56,overhang=.17,base=-.53);
   mass(6.57,20.946,.045,2.83,.083,2.97,P);

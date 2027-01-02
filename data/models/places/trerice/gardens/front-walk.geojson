@@ -4,7 +4,7 @@
   "id": "front-walk",
   "drawn_as_in": "2023",
   "keeps_trees": false,
-  "how": "A dark strip in the [laser survey](environment-agency-lidar) leads from the garden gate towards the porch. The [view across the lawn](commons-155192656) shows pale gravel between two clipped shrubs. The shapes of the borders and the garden wall are left out.",
+  "how": "A dark strip in the [laser survey](environment-agency-lidar) leads from the garden gate towards the porch. The [view across the lawn](commons-155192656) shows pale gravel between two clipped shrubs. The stone lions are estimated from the same view. The shapes of the borders and the garden wall are left out.",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

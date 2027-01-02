@@ -29,7 +29,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons", "environment-agency-lidar"],
-        "note": "The scrolls, mullions, chimney caps and window depths and the shape and species of the clipped shrubs are estimated from photographs. The doors are closed. The glass, stone colours and hidden sides of the wings are approximate."
+        "note": "The scrolls, mullions, chimney caps and window depths are estimated from photographs. So are the stone lions, low court wall and shape of the clipped shrubs. The choice of yew is a guess. The doors are closed. The glass, stone colours and hidden sides of the wings are approximate."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
@@ -45,7 +45,9 @@
       "commons-144640354",
       "commons-56743682",
       "commons-132668187",
-      "commons-155577571"
+      "commons-155577571",
+      "commons-131208202",
+      "commons-133425677"
     ],
     "view": {"center": [-5.03824006, 50.38653154], "zoom": 18.84, "pitch": 63, "bearing": -52},
     "listing": ["NHLE 1328731"]
