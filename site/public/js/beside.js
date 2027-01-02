@@ -74,8 +74,8 @@ export async function loadBeside(places, place, built, phone, show) {
       if (water) near.group.add(water);
       if (gone()) return near.drop();
       // Its streets and lawns. Where two places overlap, the ground is that of the one whose buildings show.
-      const ground = { frame: J.frame, extent: J.extent, folder: file('landscape/*'), around: [...areas], credits: file('credits.json') };
-      show({ ...near, id: it.id, extent: J.extent, ground, name: J.name, view: J.view, ...top(near.boxes, it.at) });
+      const ground = { frame: J.frame, extent: J.extent, folder: file('landscape/*'), around: [...areas] };
+      show({ ...near, id: it.id, extent: J.extent, ground, page: file('page.json'), name: J.name, view: J.view, ...top(near.boxes, it.at) });
     } catch (e) {
       console.log(e);
     }
