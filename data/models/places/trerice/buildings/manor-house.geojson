@@ -1,0 +1,56 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "manor-house",
+  "geometry": {"type": "Point", "coordinates": [-5.03824006, 50.38653154]},
+  "properties": {
+    "name": "Trerice House",
+    "osm": "w184352835",
+    "ele": 36.8,
+    "group": "Buildings",
+    "description": "Five shaped gables face the lawn. The tall window to the left of the porch lights the Great Hall. A round bay looks out over the garden at the other end.",
+    "how": "The [lawn front](commons-175372163) shows the tall hall window and three projecting bays. The two lower gables have rounded heads. The [gable detail](commons-125910122) shows the stone scrolls. Five dormers face the [rear court](commons-175371976). The other side has a [round bay](commons-131208076) with a conical roof.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "Located the centre of the main ridge using both laser flights. The map outline is offset from the roof and serves only to identify the building."
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The flights show a long range, a cross-wing, three projecting bays and a narrower return. The curved bay, turret, dormers and changes of wall thickness are approximate."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The two main ridges are about 47.5 m above sea level. The highest stack reaches almost 50 m. The floor is estimated at 36.8 m. The ground falls towards the garden."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The scrolls, mullions, chimney caps and window depths are estimated from photographs. So are the stone lions, low court wall and shape of the clipped shrubs. The choice of yew is a guess. The doors are closed. The glass, stone colours and hidden sides of the wings are approximate."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": [
+      "commons-175372163",
+      "commons-175371976",
+      "commons-131208076",
+      "commons-125910122",
+      "commons-155192656",
+      "commons-136444972",
+      "commons-180923256",
+      "commons-132668061",
+      "commons-144640354",
+      "commons-56743682",
+      "commons-132668187",
+      "commons-155577571",
+      "commons-131208202",
+      "commons-133425677"
+    ],
+    "view": {"center": [-5.03824006, 50.38653154], "zoom": 18.84, "pitch": 63, "bearing": -52},
+    "listing": ["NHLE 1328731"]
+  },
+  "model": {"file": "manor-house.scad", "turn": 57.1}
+}

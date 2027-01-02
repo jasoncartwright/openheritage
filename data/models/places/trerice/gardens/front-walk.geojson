@@ -1,0 +1,62 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "front-walk",
+  "drawn_as_in": "2023",
+  "keeps_trees": false,
+  "how": "A dark strip in the [laser survey](environment-agency-lidar) leads from the garden gate towards the porch. The [view across the lawn](commons-155192656) shows pale gravel between two clipped shrubs. The stone lions are estimated from the same view. The shapes of the borders and the garden wall are left out.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {
+      "basis": "measured",
+      "sources": ["environment-agency-lidar", "wikimedia-commons"],
+      "note": "The light and dark edges in the return intensities of the two flights locate the main surfaces. Widths at doorways and beneath vegetation are approximate."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "properties": {"kind": "outline"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-5.03781705, 50.38630421], [-5.03768514, 50.38646401], [-5.03808567, 50.38662889], [-5.03823756, 50.38646442], [-5.03781705, 50.38630421]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lawn",
+      "properties": {"kind": "lawn"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-5.03783692, 50.3863184], [-5.03772118, 50.38646582], [-5.03803471, 50.38659232], [-5.03816949, 50.38644885], [-5.03783692, 50.3863184]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "approach",
+      "properties": {"kind": "path", "surface": "gravel"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-5.03776054, 50.38637442], [-5.03774811, 50.38638894], [-5.03811784, 50.38653571], [-5.03813285, 50.38651946], [-5.03776054, 50.38637442]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "doorstep",
+      "properties": {"kind": "path", "surface": "gravel"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.03817617, 50.38644197], [-5.03802276, 50.38660367], [-5.03804421, 50.38661209], [-5.03805945, 50.38659488],
+            [-5.03810038, 50.38660907], [-5.03814648, 50.38655915], [-5.03811053, 50.38654381], [-5.03814057, 50.38651058],
+            [-5.03817884, 50.38652482], [-5.03822237, 50.38647768], [-5.03818595, 50.38646373], [-5.03819861, 50.38645003],
+            [-5.03817617, 50.38644197]
+          ]
+        ]
+      }
+    }
+  ]
+}
