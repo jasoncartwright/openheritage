@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "national-memorial",
+  "geometry": {"type": "Point", "coordinates": [-4.64327045, 56.15332178]},
+  "properties": {
+    "name": "National Memorial",
+    "group": "Landscape",
+    "osm": "n3790836490",
+    "wikidata": "Q114169624",
+    "historic": "memorial",
+    "artist_name": "Doug Cocker",
+    "start_date": "1997",
+    "description": "A ring of granite with a small mountain inside it, by the sculptor Doug Cocker. The land around Ben Lomond became a war memorial in 1995, for everybody who has died in conflict. Donald Dewar opened it on Armistice Day in 1997. Stand in front of the ring and you look through it, up the loch.",
+    "how": "Drawn from photographs of [the front](commons-157088909), [the view through it](commons-157088949) and [the ring from further back](commons-107373226). The ring is 3 metres high, and everything else is measured against it. The words round the stone in the path aren't drawn.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "recorded", "sources": ["national-trust-for-scotland"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "It faces the way the far shore shows in the photographs, and its back is a guess"
+      },
+      "artist_name": {"basis": "recorded", "sources": ["national-trust-for-scotland"]},
+      "start_date": {"basis": "recorded", "sources": ["national-trust-for-scotland"]},
+      "description": {"basis": "recorded", "sources": ["national-trust-for-scotland"]}
+    },
+    "photos": ["commons-157088909", "commons-157088949", "commons-107373226", "commons-157088903"],
+    "ele": 6.4,
+    "view": {"center": [-4.64327, 56.153322], "zoom": 20.3, "pitch": 66, "bearing": -25}
+  },
+  "model": {"file": "national-memorial.scad", "turn": 29}
+}

@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "rowardennan-lodge",
+  "geometry": {"type": "Point", "coordinates": [-4.64380618, 56.15781334]},
+  "properties": {
+    "name": "Rowardennan Lodge",
+    "group": "Buildings",
+    "osm": "w115606188",
+    "wikidata": "Q111114344",
+    "building": "hotel",
+    "start_date": "1850~",
+    "listing": ["HES LB50463"],
+    "description": "A shooting lodge of the middle of the nineteenth century, sold in 1860 and then made larger twice. Look for the trefoils cut in the red boards of its gables, and the twisted posts under them. The round tower came last, later that century. It is a youth hostel today.",
+    "how": "The plan is from OpenStreetMap. Heights are read off [a photograph square to the front](commons-115941416), and the other sides are from photographs of [the west](commons-126136993), [the south-east corner](commons-126137017) and [the drive](commons-128932201). Which part is which age, and what each is built of, is from Historic Environment Scotland. The north side and the east side of the wing are partly guesses.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Measured against the length of the front"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "No photograph shows the back"},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "events": [{"date": "1860/1863", "what": "extended", "sources": ["historic-environment-scotland-list"]}],
+    "photos": ["commons-115941416", "commons-126136993", "commons-126137017", "commons-128932201", "commons-125413670"],
+    "ele": 10,
+    "view": {"center": [-4.643806, 56.157813], "zoom": 18.9, "pitch": 64, "bearing": 10}
+  },
+  "model": {"file": "rowardennan-lodge.scad", "turn": -6.9}
+}

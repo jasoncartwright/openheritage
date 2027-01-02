@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "rowardennan-pier",
+  "geometry": {"type": "Point", "coordinates": [-4.64382516, 56.15230144]},
+  "properties": {
+    "name": "Rowardennan Pier",
+    "group": "Buildings",
+    "osm": "w435136375",
+    "man_made": "pier",
+    "description": "An old timber pier at the end of a stone causeway. A sign here once told people to get off for the Ben Lomond footpaths. A gate now shuts it off, and the boats call at the jetty by the hostel instead.",
+    "how": "The line is from OpenStreetMap. The head, the gangway and the landing stages are from photographs taken [beside it](commons-157086261), [from the causeway](commons-163443070), [at the gate](commons-137158076) and [from the loch](commons-186513257), and their sizes are judged against the gate and the people in them.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Lengths and widths are judged by eye"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Judged by eye"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"]}
+    },
+    "photos": ["commons-157086261", "commons-163443070", "commons-186513257", "commons-137158076", "commons-117476281"],
+    "ele": 6.1,
+    "view": {"center": [-4.643825, 56.152301], "zoom": 18.7, "pitch": 64, "bearing": -60}
+  },
+  "model": {"file": "rowardennan-pier.scad", "turn": 191.7}
+}

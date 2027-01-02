@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "rowardennan-toilets",
+  "geometry": {"type": "Point", "coordinates": [-4.64174934, 56.15232339]},
+  "properties": {
+    "name": "Rowardennan car park building",
+    "group": "Buildings",
+    "osm": "w278508100",
+    "building": "civic",
+    "amenity": "toilets",
+    "description": "Toilets at the start of the main path, under a slate roof that sweeps up to one end.",
+    "how": "The plan is from OpenStreetMap, and the rest from photographs of [the front](commons-157088129) and [the car park](commons-114373113). Heights are judged against a person in the doorway. The back is a guess.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Judged against a person in a photograph"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "No photograph shows the back"},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"]}
+    },
+    "photos": ["commons-157088129", "commons-114373113"],
+    "ele": 12.5,
+    "view": {"center": [-4.641749, 56.152323], "zoom": 19.4, "pitch": 62, "bearing": 70}
+  },
+  "model": {"file": "rowardennan-toilets.scad", "turn": -115.2}
+}
