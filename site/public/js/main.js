@@ -30,7 +30,7 @@ import { licence, listing, referred } from './credits.js';
 import { enlarge } from './lightbox.js';
 import { sayView, readView } from './camera-link.js';
 import { lookUp, STEEPEST } from './look-up.js';
-import { addGrades, addresses, chosen, ending, howFar, inShort, isViewpoint, links, onMapOf, parts, tabbed } from './guide.js';
+import { addGrades, addresses, chosen, ending, hasContents, howFar, inShort, isViewpoint, onMapOf, parts, size } from './guide.js';
 
 const $ = (id) => document.getElementById(id),
   el = (tag, props = {}, ...kids) => {
@@ -601,7 +601,7 @@ $('nearby').onclick = (e) => {
 // The Worker puts them in the page of the place that it is asked for.
 function tagsOf(place) {
   const tags = (place?.tags || []).map((tag) => el('a', { href: `/tag/${tagId(tag)}`, textContent: tagName(tag) }));
-  $('tags').replaceChildren(...(tags.length ? [many(tags)] : []));
+  $('tags').replaceChildren(el('h2', { textContent: 'More places like this' }), el('p', {}, many(tags)));
   $('tags').hidden = !tags.length;
 }
 // Opens a place that has a model or is in one. `address` is whether it needs a step in the browser's history, or has one already.
@@ -647,6 +647,7 @@ function enter(id, address = true) {
   tagsOf(it);
   under(id);
   $('lists').replaceChildren();
+  $('model').hidden = true;
   $('name').textContent = it?.name || '';
   $('lead').textContent = it?.description || '';
   document.title = it ? `${it.name} - OpenHeritage` : 'OpenHeritage';
@@ -1270,13 +1271,12 @@ const OPTIONS = {
       if (picked) S.pastHere = false; // it stays when the page is closed
     },
   },
-  // Which part of the place its panel shows.
+  // Which list of the place its panel shows. Without one it shows the contents.
   list: {
     say: (path) => {
       if (path !== HOME) return null;
       if (!D) return asked('list');
-      const now = chosen(D.parts, S.list);
-      return tabbed(D.parts) && now !== D.parts[0] ? now.id : null;
+      return chosen(D.parts, S.list)?.id;
     },
     take: (value) => {
       if (location.pathname === HOME) showList(value); // the page of one thing leaves it as it was
@@ -1406,62 +1406,92 @@ function withList(id) {
   S.list = was;
   return address;
 }
-// The tabs, and the switch between the kinds of thing under them. They are links, so each part can be opened in a new tab or shared.
-function partLinks() {
-  const { tabs, kinds } = links(D.parts, chosen(D.parts, S.list), S.kind);
-  const nav = (label, className, all) =>
-    el(
-      'nav',
-      { className, ariaLabel: label, hidden: !all.length },
-      ...all.map(({ name, to, on }) =>
-        el('a', {
-          href: withList(to.id),
-          'data-list': to.id,
-          'aria-current': on ? 'true' : null,
-          textContent: name,
-          onclick: (e) => {
-            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-            e.preventDefault();
-            showList(to.id);
-            chose();
-            $('lists').querySelector(`.${className} [aria-current]`).focus({ preventScroll: true });
-          },
-        }),
-      ),
-    );
-  return [nav('Parts of this page', 'tabs', tabs), nav('Kinds of thing', 'kinds', kinds)];
+// A link to one part of the panel, or back to the contents. It can also be opened in a new tab or shared.
+function partLink(id, props, ...kids) {
+  return el(
+    'a',
+    {
+      ...props,
+      href: withList(id),
+      'data-list': id ?? '',
+      onclick: (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        const from = S.list;
+        showList(id);
+        chose();
+        const next = id ? 'h1' : `.tiles [data-list="${from}"]`;
+        $('lists').querySelector(next).focus({ preventScroll: true });
+      },
+    },
+    ...kids,
+  );
 }
-// Shows one part of the panel, or the first if there is no such part.
+const first = (p) => p.photos.map((i) => pic(i)).find(Boolean);
+// The contents: a picture for each part, which opens its list. No two have the same picture if there are others.
+function contents() {
+  const used = new Set();
+  const fresh = (photos) => {
+    const all = photos.filter((i) => D.photos[i]?.width),
+      id = all.find((i) => !used.has(i)) ?? all[0];
+    used.add(id);
+    return id && pic(id);
+  };
+  const cover = (p) => {
+    if (p.things) return fresh(p.things.flatMap((t) => t.photos)) || el('span', { className: 'no' }, p.things.every(isViewpoint) ? rays() : '3D');
+    return p.walks ? routeShape(p.walks[0]) : fresh(inOrder(p.photos).map((photo) => photo.id));
+  };
+  const covers = new Map(D.parts.toSorted((a, b) => !!a.photos - !!b.photos).map((p) => [p, cover(p)])); // photos have the most to choose from
+  return el(
+    'nav',
+    { className: 'tiles', ariaLabel: 'What is here' },
+    ...D.parts.map((p) =>
+      partLink(p.id, {}, covers.get(p), el('span', {}, el('b', { textContent: p.name }), ' ', el('small', { textContent: size(p) }))),
+    ),
+  );
+}
+// Shows one list, or the contents if there is none with that id. A small place has neither, because everything in it shows at once.
 function showList(id) {
-  S.list = id;
-  if (!D) return; // it is looked at again once there is something to show
+  if (!D) return void (S.list = id); // it is looked at again once there is something to show
   const box = $('lists'),
-    now = chosen(D.parts, id);
-  if (now.things) S.kind = now.id;
-  if (!box.querySelector('section[data-part]') || !tabbed(D.parts)) return; // not drawn yet, or everything shows at once
-  for (const s of box.querySelectorAll('section')) s.hidden = s.dataset.part !== now.id;
-  box.querySelectorAll('nav').forEach((n) => n.remove());
-  box.prepend(...partLinks());
-  const scroll = $('main-content');
-  scroll.scrollTop = Math.min(scroll.scrollTop, box.offsetTop); // a long list can have been scrolled further than the new one goes
+    now = chosen(D.parts, id),
+    scroll = $('main-content');
+  S.list = now?.id;
+  if (!box.querySelector('section[data-part]') || !hasContents(D.parts)) return; // not drawn yet, or everything shows at once
+  const was = box.dataset.shown;
+  if (was === '') S.contentsTop = scroll.scrollTop;
+  for (const s of box.querySelectorAll('section')) {
+    const on = s.dataset.part === now?.id;
+    s.hidden = !on;
+    const title = s.querySelector('h1, h2');
+    title.replaceWith(el(on ? 'h1' : 'h2', { textContent: title.textContent, tabIndex: on ? -1 : null }));
+  }
+  box.querySelectorAll(':scope > :is(nav, .back)').forEach((n) => n.remove());
+  box.prepend(now ? partLink(null, { className: 'back', textContent: `Back to ${D.name}` }) : contents());
+  box.dataset.shown = S.list ?? '';
+  if (was !== undefined && was !== box.dataset.shown) scroll.scrollTop = now ? 0 : S.contentsTop || 0;
+}
+// Photographs with those of the guide first.
+function inOrder(photos) {
+  const order = [...new Set(D.guide.flatMap((p) => p.photos))],
+    rank = ({ id }) => {
+      const n = order.indexOf(id);
+      return n < 0 ? 1e6 : n;
+    };
+  return photos.toSorted((a, b) => rank(a) - rank(b));
 }
 function lists() {
   const box = $('lists'),
     on = box.contains(document.activeElement) && document.activeElement.getAttribute('href'); // a link that the page came with
-  const first = (p) => p.photos.map((i) => pic(i)).find(Boolean) || el('span', { className: 'no' }, isViewpoint(p) ? rays() : '3D');
-  const order = [...new Set(D.guide.flatMap((p) => p.photos))],
-    rank = (i) => {
-      const n = order.indexOf(i);
-      return n < 0 ? 1e6 : n;
-    },
-    tile = (p) => {
+  const picture = (t) => first(t) || el('span', { className: 'no' }, isViewpoint(t) ? rays() : '3D');
+  const tile = (p) => {
       const i = pic(p.id);
       i.alt = p.title;
       i.loading = 'lazy';
       return el('button', { type: 'button', title: p.title, onclick: () => open({ photo: p.id }) }, i);
     };
   const grid = (photos, n = 24) => {
-    const all = photos.toSorted((a, b) => rank(a.id) - rank(b.id)),
+    const all = inOrder(photos),
       g = el('div', { className: 'grid' }, ...all.slice(0, n).map(tile));
     if (all.length <= n) return [g];
     const more = el('button', {
@@ -1477,26 +1507,30 @@ function lists() {
     return [g, el('div', { className: 'acts' }, more)];
   };
   const inPart = (p) => {
-    if (p.things) return [el('ul', {}, ...p.things.map((t) => row(first(t), t.name, inShort(t), { place: t.id })))];
+    if (p.things) return [el('ul', {}, ...p.things.map((t) => row(picture(t), t.name, inShort(t), { place: t.id })))];
     if (p.walks) return [el('ul', {}, ...p.walks.map((w) => row(routeShape(w), w.name, howFar(w), { walk: w.id })))];
-    if (p.photos) return grid(p.photos);
-    return [
-      el('p', {
-        textContent:
-          'The model and its data are free to use under the Open Database Licence. Photos keep their own licences and are credited one by one.',
-      }),
-      el(
-        'ul',
-        { className: 'plist' },
-        el('li', {}, link(`${HOME}/sources`, 'Sources, credits and licence')),
-        hasHistory() ? el('li', {}, link(`${HOME}/history`, 'How this model has changed')) : null,
-        REPOSITORY
-          ? el('li', {}, link(`${REPOSITORY}/tree/main/data/models/places/${PLACE}`, 'The files of this model, on GitHub'))
-          : null,
-      ),
-      dataLink(HOME),
-    ];
+    return grid(p.photos);
   };
+  $('model').replaceChildren(
+    el('h2', { textContent: 'About this model' }),
+    el('p', {
+      textContent:
+        'The model and its data are free to use under the Open Database Licence. Photos keep their own licences and are credited one by one.',
+    }),
+    el(
+      'ul',
+      { className: 'plist' },
+      el('li', {}, link(`${HOME}/sources`, 'Sources, credits and licence')),
+      hasHistory() ? el('li', {}, link(`${HOME}/history`, 'How this model has changed')) : null,
+      REPOSITORY
+        ? el('li', {}, link(`${REPOSITORY}/tree/main/data/models/places/${PLACE}`, 'The files of this model, on GitHub'))
+        : null,
+    ),
+    dataLink(HOME),
+  );
+  $('model').hidden = false;
+  delete box.dataset.shown;
+  S.contentsTop = 0;
   box.replaceChildren(
     ...D.parts.map((p) =>
       el(
@@ -1674,7 +1708,7 @@ function open(q, move = true, replace = false) {
         className: 'back',
         href: withOptions(HOME),
         'data-path': HOME,
-        textContent: `Back to ${D.name}`,
+        textContent: `Back to ${chosen(D.parts, S.list)?.title || D.name}`,
         onclick: closes,
       }),
     ];

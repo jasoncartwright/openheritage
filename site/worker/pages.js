@@ -23,6 +23,8 @@ const placeLink = (place) =>
   `<a href="${placeUrl(place)}"${place.modelled ? ' data-no-prefetch' : ''}>${escaped(place.name)}</a>`;
 const capital = (text) => text.replace(/^./, (c) => c.toUpperCase());
 export const tagLinks = (tags) => tags.map((tag) => link(`/tag/${tagId(tag)}`, tagName(tag))).join(', ');
+// The same under the lists of a place with a model, which main.js makes again.
+export const tagsOnMap = (tags) => `<h2>More places like this</h2><p>${tagLinks(tags)}</p>`;
 const icon = (id) =>
   LOGOS.has(id) ? `<img class="site-icon" src="/img/logos/${id}.svg" alt="" width="20" height="20" loading="lazy" />` : '';
 const FEW = 5; // places that an organisation needs before the nations' pages name it
