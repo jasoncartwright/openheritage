@@ -6,7 +6,8 @@
 use <openheritage-1.scad>
 
 STONE = "golden-rubble";
-RENDER = "stained-concrete";
+RENDER = "brown-render";
+LICHEN = "orange-lichen";
 DRESSED = "weathered-stone";
 BOARDS = "silvered-timber";
 
@@ -66,6 +67,7 @@ module tower() {
   material("weathered-stone") for (az = RENDERED) hull() for (z = [-0.6, TOP - 0.05])
     on_wall(az, z, COAT) translate([-0.025, -0.012, 0]) cube([0.05, 0.08, 0.02]);
   uneven();
+  lichen();
   door();
   low_window();
   for (o = UPPER) on_wall(o[0], o[1]) {
@@ -105,6 +107,23 @@ module uneven() {
         polygon([[-wide / 2, high * 0.2], [-wide * 0.3, 0], [wide * 0.36, high * 0.05], [wide / 2, high * 0.35],
                  [wide * 0.42, high * 0.9], [wide * (0.3 - 0.4 * r[6]), high], [-wide * 0.45, high * 0.85]]);
     }
+}
+
+// Orange lichen on the render: a broad patch below the cap and a smaller one below the south-west window. Where the
+// patches are comes from photographs, and each spot in them is made up.
+module lichen() material(LICHEN) {
+  spots(226, 8.2, 15, 0.9, 170, 31);
+  spots(215, 8.75, 11, 0.25, 60, 32);
+  spots(253, 5.7, 5, 0.55, 60, 33);
+  spots(128, 5.3, 7, 0.8, 16, 34);
+}
+
+// `count` spots round a compass direction and a height, thinning out towards `wide` degrees and `high` metres away
+module spots(az, z, wide, high, count, seed) {
+  n = rands(0, 1, count * 5, seed);
+  for (i = [0 : count - 1]) let(r = [for (j = [0 : 4]) n[i * 5 + j]], far = pow(r[0], 0.7), a = 360 * r[1], size = 0.03 + 0.14 * r[2] * r[2] * (1.2 - far))
+    on_wall(az + wide * far * cos(a), z + high * far * sin(a), COAT) rotate([90, 0, 0]) rotate(360 * r[3])
+      translate([0, 0, -0.01]) linear_extrude(0.018, scale = 0.7) scale([1, 0.5 + 0.5 * r[4]]) circle(size, $fn = 7);
 }
 
 module door() on_wall(DOOR[0], DOOR[1]) {

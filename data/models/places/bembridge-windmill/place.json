@@ -6,7 +6,7 @@
   "core": [463860, 87360, 464100, 87600],
   "sentinel": {
     "spring": "S2A_30UXB_20260527_1_L2A",
-    "summer": "S2B_30UXB_20260729_0_L2A",
+    "summer": "S2A_30UXB_20210720_0_L2A",
     "autumn": "S2B_30UXB_20261017_0_L2A",
     "winter": "S2C_30UXB_20260105_0_L2A"
   },
@@ -14,5 +14,5 @@
   "materials": {"walls": "stone", "roof": "roof_tiles"},
   "view": {"center": [-1.09567188, 50.68347358], "zoom": 17.9, "bearing": 20, "pitch": 51},
   "laser": {"survey": 2022, "flights": [2021]},
-  "guide": ["windmill", "across-the-field"]
+  "guide": ["windmill", "ticket-hut", "across-the-field"]
 }

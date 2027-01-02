@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "windmill-fence",
+  "geometry": {"type": "Point", "coordinates": [-1.09571582, 50.68339969]},
+  "properties": {
+    "name": "Fence round the windmill",
+    "osm": "w542929911",
+    "barrier": "fence",
+    "ele": 36.55,
+    "how": "The laser survey gives the line of the fence on the field's side, and its height. So does the aerial photograph of 2015. [The fence](commons-160912435), [the field gate](commons-161168266) and [the gate by the hut, with its sign](commons-144303235) are drawn from photographs. The hedge beside the track takes the place of a line on OpenStreetMap that ran through the hut.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "ea-aerial"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Trees hide the fence between the hut and the hedge to the south, so its line there is partly a guess. The sign is drawn without its words."
+      }
+    },
+    "photos": ["commons-160912435", "commons-161168266", "commons-144303235"]
+  },
+  "model": {"file": "windmill-fence.scad"}
+}
