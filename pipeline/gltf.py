@@ -8,6 +8,7 @@ import struct
 
 import numpy as np
 
+from .movements import pose, quaternion, steps, zero
 from .shapes import Problem
 
 JSON_CHUNK, BINARY_CHUNK = 0x4E4F534A, 0x004E4942
@@ -194,18 +195,22 @@ def kind_of(picture):
 def write_glb(path, scene, names, extras=None, notice=""):
     """Write the named features of a scene. `extras` maps a name to facts stored on its node.
 
-    The zero point of a clock's hand is the middle of its dial, so that it can be turned.
+    The zero point of a clock's hand is the middle of its dial, so that it can be turned. That of a part that moves is what it
+    turns about, and each movement is an animation.
     """
+    moves = {move["feature"]: move for movement in scene.mesh.movements for move in movement["moves"]}
     hands = {clock[hand]: (hand, clock) for clock in scene.mesh.clocks for hand in ("hour", "minute")}
     points, uvs, materials, _ = scene.mesh.arrays()
     curves = scene.mesh.normals
     binary, views, accessors, meshes, nodes = bytearray(), [], [], [], []
 
-    def add(values, bounds=False):
+    def add(values, bounds=False, corners=True):
         values = np.ascontiguousarray(values, "<f4")
-        views.append({"buffer": 0, "byteOffset": len(binary), "byteLength": values.nbytes, "target": ARRAY_BUFFER})
+        views.append({"buffer": 0, "byteOffset": len(binary), "byteLength": values.nbytes})
+        if corners:
+            views[-1]["target"] = ARRAY_BUFFER
         binary.extend(values.tobytes())
-        kind = {2: "VEC2", 3: "VEC3"}[values.shape[1]]
+        kind = {1: "SCALAR", 2: "VEC2", 3: "VEC3", 4: "VEC4"}[values.shape[1]]
         accessor = {"bufferView": len(views) - 1, "componentType": FLOAT, "count": len(values), "type": kind}
         if bounds:
             accessor.update(min=values.min(0).tolist(), max=values.max(0).tolist())
@@ -227,6 +232,8 @@ def write_glb(path, scene, names, extras=None, notice=""):
             hand, clock = hands[name]
             middle, (east, north) = np.array(clock["at"]).round(2), clock["three"]
             about = {"clock": {"hand": hand, "shows": clock["shows"], "axis": [north, 0, east]}}  # out of the dial
+        elif name in moves and (at := zero(moves[name])) is not None:
+            middle = at.round(2)
         primitives = []
         for material in np.unique(materials[mine]):
             same = materials[mine] == material
@@ -248,6 +255,7 @@ def write_glb(path, scene, names, extras=None, notice=""):
         node = {"name": name, "mesh": len(meshes) - 1, "translation": [middle[0], middle[2], -middle[1]]}
         nodes.append({**node, "extras": about} if about else node)
 
+    animations = [_animation(movement, nodes, add) for movement in scene.mesh.movements]
     looks, wrapped = [scene.place.library.materials[name] for name in scene.materials], {}
     drawn = np.concatenate([found for name in names for found in triangles[name]] or [np.array([], int)])
     if (materials[drawn] >= len(looks)).any():  # a file with none of the scans doesn't carry their photographs
@@ -273,6 +281,7 @@ def write_glb(path, scene, names, extras=None, notice=""):
         "meshes": meshes,
         "materials": looks,
         **wrapped,
+        **({"animations": animations} if (animations := [each for each in animations if each]) else {}),
         "accessors": accessors,
         "bufferViews": views,
         "buffers": [{"byteLength": len(binary)}],
@@ -284,3 +293,26 @@ def write_glb(path, scene, names, extras=None, notice=""):
         file.write(struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(binary)))
         file.write(struct.pack("<II", len(text), JSON_CHUNK) + text)
         file.write(struct.pack("<II", len(binary), BINARY_CHUNK) + bytes(binary))
+
+
+def _animation(movement, nodes, add):
+    """A movement from rest to its other end, for programs that play them, or None if its parts aren't among the nodes."""
+    upright = lambda points: np.asarray(points)[..., [0, 2, 1]] * [1, 1, -1]
+    numbers, samplers, channels = {node["name"]: i for i, node in enumerate(nodes)}, [], []
+    for move in movement["moves"]:
+        if (number := numbers.get(move["feature"])) is None:
+            continue
+        x, up, south = nodes[number]["translation"]
+        done, rest = steps(move), np.array([x, -south, up])
+        times = add(done[:, None] * movement["seconds"], True, False)
+        poses = [pose(move, share) for share in done]
+        values = {"translation": upright([turn @ rest + shift for turn, shift in poses])}
+        if "turn" in move:
+            axis, degrees = upright(move["turn"]["axis"]), move.get("itself", move["turn"])["degrees"]
+            values["rotation"] = np.array([quaternion(axis, degrees * share) for share in done])
+        for path, each in values.items():
+            samplers.append({"input": times, "output": add(each, False, False), "interpolation": "LINEAR"})
+            channels.append({"sampler": len(samplers) - 1, "target": {"node": number, "path": path}})
+    about = {key: movement[key] for key in ("button", "back", "kind", "real_seconds") if key in movement}
+    name = f"{movement['building']}/{movement['id']}"
+    return {"name": name, "samplers": samplers, "channels": channels, "extras": about} if channels else None

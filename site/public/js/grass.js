@@ -188,7 +188,7 @@ export function loadGrass(built, season) {
     },
     group = new THREE.Group(),
     rings = RINGS.map((r) => ring(r, shared)),
-    floor = floorPicture([built.solid, built.former, built.since, ...built.scans]);
+    floor = floorPicture([built.solid, built.former, built.since, ...built.scans, ...built.moving]);
   group.add(...rings);
   group.visible = false;
   let has = '', // the patch that is drawn

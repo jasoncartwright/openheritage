@@ -28,6 +28,8 @@ import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './
 import { EVERY, addPlaces, allHere, everyPlace, follow as openPlace, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, closePopup, country } from './places.js';
 import { licence, listing, referred } from './credits.js';
 import { enlarge } from './lightbox.js';
+import { control, pace as paceOf } from './movements.js';
+import { newShadows } from './built.js';
 import { sayView, readView } from './camera-link.js';
 import { lookUp, STEEPEST } from './look-up.js';
 import { addGrades, addresses, chosen, ending, hasContents, howFar, inShort, isViewpoint, onMapOf, parts, size } from './guide.js';
@@ -365,6 +367,7 @@ async function bring(slug) {
   layGround();
   FE = fe;
   prepare(FE, tags, D, W.built);
+  layButtons();
   W.plants.visible = $('t-trees').checked;
   seasonFrom(S.season, S.season); // it can be in the address, or chosen while this was loading
   seasonFade(1);
@@ -506,6 +509,7 @@ function clear(keep) {
     map.getSource('former').setData(BLANK);
   }
   for (const l of L.splice(0)) l.n.remove();
+  takeButtons();
   pin.uv = null;
   unloadScene(keep);
   if (map && !keep) liftBeside();
@@ -1028,7 +1032,7 @@ function pace() {
     lvl = 0;
   map.on('render', () => {
     const t = performance.now();
-    if (map.isMoving() && t - t0 < 400) a.push(t - t0);
+    if ((map.isMoving() || movers.some(({ it }) => it.moving)) && t - t0 < 400) a.push(t - t0);
     t0 = t;
     if (a.length < 45) return;
     a.sort((x, y) => x - y);
@@ -1048,6 +1052,58 @@ function pace() {
       far();
     } else map.setPixelRatio(0.75);
   });
+}
+
+// ---------- buttons that move something in the model, such as a bridge. Each shows while what it moves can be seen
+let movers = [];
+function layButtons() {
+  let shaded = 0;
+  const draw = (last) => {
+    const now = performance.now();
+    if (last || now - shaded > 120) {
+      newShadows(); // they take as long to draw as the buildings do, so they come a little behind
+      shaded = now;
+    }
+    map.triggerRepaint();
+  };
+  movers = W.built.movements.map((movement) => {
+    const button = el('button', { type: 'button', className: 'btn', onclick: () => it.press() }),
+      speed = el('p', { role: 'status' }),
+      changed = () => {
+        button.textContent = it.words;
+        speed.textContent = it.moving ? paceOf(movement) : '';
+      },
+      it = control(movement, { draw, changed, jumps: () => still.matches });
+    changed();
+    return { it, n: el('div', { hidden: true }, button, speed) };
+  });
+  $('actions').replaceChildren(...movers.map(({ n }) => n));
+}
+function takeButtons() {
+  for (const { it } of movers) it.halt();
+  movers = [];
+  $('actions').replaceChildren();
+  $('actions').hidden = true;
+}
+function showButtons() {
+  if (!movers.length) return;
+  const { left, bottom } = pad(),
+    [right, low] = [$('stage').clientWidth, $('stage').clientHeight - bottom];
+  const seen = ({ it: { movement } }) => {
+    if (S.all || S.inside || S.walking || (still.matches && !movement.shows)) return false;
+    const q = movement.space(),
+      at = [0, 1, 2].map((k) => (q[k] + q[k + 3]) / 2),
+      middle = screenOf(...at);
+    if (!middle || middle[0] < left || middle[0] > right || middle[1] < 0 || middle[1] > low) return false;
+    const end = screenOf(at[0], at[1], at[2] + Math.hypot(q[3] - q[0], q[4] - q[1], q[5] - q[2])); // as long as the whole, upwards
+    return !end || Math.hypot(end[0] - middle[0], end[1] - middle[1]) > 60;
+  };
+  for (const one of movers) {
+    const is = seen(one);
+    if (one.n.hidden === is) one.n.hidden = !is;
+  }
+  const none = movers.every(({ n }) => n.hidden);
+  if ($('actions').hidden !== none) $('actions').hidden = none;
 }
 
 // ---------- names on the map
@@ -1122,12 +1178,13 @@ function controls() {
     S.past,
     S.season,
     $('hint').hidden,
+    $('actions').hidden || $('actions').innerText,
   ].join();
   if (controls.key !== key || controls.until > performance.now()) {
     if (controls.key !== key) controls.until = performance.now() + 500; // the panel slides
     controls.key = key;
     const { left, top } = $('stage').getBoundingClientRect();
-    controls.boxes = [$('past'), $('hint'), ...$('tools').children, ...document.querySelectorAll('.maplibregl-ctrl-group')]
+    controls.boxes = [$('past'), $('hint'), $('actions'), ...$('tools').children, ...document.querySelectorAll('.maplibregl-ctrl-group')]
       .map((n) => n.getBoundingClientRect())
       .filter((r) => r.width)
       .map((r) => [r.left - left, r.top - top, r.right - left, r.bottom - top]);
@@ -1135,6 +1192,7 @@ function controls() {
   return [...controls.boxes];
 }
 function place() {
+  showButtons();
   const z = map.getZoom(),
     used = controls(),
     w = $('stage').clientWidth,
