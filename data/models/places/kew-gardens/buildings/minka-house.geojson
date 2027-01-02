@@ -8,7 +8,7 @@
     "group": "Buildings",
     "osm": "w119082921",
     "building": "house",
-    "description": "A Japanese farmhouse of about 1900, taken apart near Okazaki and put together again here among the bamboo in 2001.",
+    "description": "A Japanese farmhouse of about 1900, taken apart near Okazaki and put together again at Kew in 2001.",
     "how": "Every roof is fitted to the laser survey. The entrance side is drawn from [one photograph](commons-134118148), whose viewpoint was worked out from the measured roofs.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},

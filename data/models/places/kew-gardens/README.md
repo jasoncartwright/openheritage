@@ -10,6 +10,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | --- | --- | --- |
 | Banks of the Ruined Arch | [ruined-arch-banks](buildings/ruined-arch-banks.geojson) |  |
 | Campanile | [campanile](buildings/campanile.geojson) | [w118583562](https://www.openstreetmap.org/way/118583562), [NHLE 1251642](https://historicengland.org.uk/listing/the-list/list-entry/1251642), [Q27082366](https://www.wikidata.org/wiki/Q27082366) |
+| Evolution House | [evolution-house](buildings/evolution-house.geojson) | [w4804967](https://www.openstreetmap.org/way/4804967), [NHLE 1401475](https://historicengland.org.uk/listing/the-list/list-entry/1401475), [Q27087532](https://www.wikidata.org/wiki/Q27087532) |
 | Japanese Gateway (Chokushi-Mon) | [japanese-gateway](buildings/japanese-gateway.geojson) | [w118650969](https://www.openstreetmap.org/way/118650969), [NHLE 1251790](https://historicengland.org.uk/listing/the-list/list-entry/1251790), [Q27082382](https://www.wikidata.org/wiki/Q27082382) |
 | King William's Temple | [king-williams-temple](buildings/king-williams-temple.geojson) | [w4804994](https://www.openstreetmap.org/way/4804994), [NHLE 1251785](https://historicengland.org.uk/listing/the-list/list-entry/1251785), [Q27082381](https://www.wikidata.org/wiki/Q27082381) |
 | Lake Crossing | [sackler-crossing](buildings/sackler-crossing.geojson) | [w4766643](https://www.openstreetmap.org/way/4766643) |
@@ -38,6 +39,7 @@ These are in [guide.geojson](guide.geojson).
 
 - Palm House Parterre (`palm-house-parterre`)
 - Mediterranean Garden (`mediterranean-garden`)
+- Lawn of Queen Charlotte's Cottage (`queen-charlottes-cottage-path`)
 - Pagoda Vista (`pagoda-vista`)
 - The Lake (`lake`)
 
@@ -54,5 +56,6 @@ Every bed, path and plant in these gardens has been drawn by hand.
 
 - Mediterranean Garden ([mediterranean-garden](gardens/mediterranean-garden.geojson))
 - Palm House Parterre ([palm-house-parterre](gardens/palm-house-parterre.geojson))
+- Lawn of Queen Charlotte's Cottage ([queen-charlottes-cottage-path](gardens/queen-charlottes-cottage-path.geojson))
 
-Another 731 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Another 730 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

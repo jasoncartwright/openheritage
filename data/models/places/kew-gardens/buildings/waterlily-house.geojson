@@ -13,7 +13,7 @@
     "historic": "building",
     "start_date": "1852",
     "architect": "Richard Turner",
-    "description": "A square glasshouse of white iron, built around one round pool. Giant waterlilies spread their pads over the water, and climbing plants hang from iron arches filled with rings.",
+    "description": "A square glasshouse of white iron, built around one round pool for giant waterlilies. It closed for repairs in 2025, so check before you go.",
     "how": "The roofs, eaves and stone foot are fitted to the laser survey. The ironwork, the doors and the inside are drawn from photographs of [the entrance front and east side](commons-4196948), [the doors](commons-71647771) and [the pool](commons-71647765).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -26,7 +26,7 @@
       },
       "start_date": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "A sign on [the door](commons-71647771) gives this date."},
       "architect": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "A sign on [the door](commons-71647771) names him as the designer."},
-      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
     },
     "ele": 6.1,
     "photos": ["commons-4196948", "commons-21397338", "commons-71647771", "commons-71647760", "commons-71647765", "commons-71647764", "commons-26428439"]

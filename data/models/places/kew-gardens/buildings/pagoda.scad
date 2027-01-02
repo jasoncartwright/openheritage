@@ -135,7 +135,7 @@ module roof(n) {
     }
   }
   if (n == 10) {
-    material("carriage-maroon") { prism(1.52, 42.42, 43.1, 0.95); prism(0.95, 43.09, 43.9, 0.58); prism(0.58, 43.89, 44.5, 0.42); }
+    material("lead") { prism(1.52, 42.42, 43.1, 0.95); prism(0.95, 43.09, 43.9, 0.58); prism(0.58, 43.89, 44.5, 0.42); }
   }
   // a purple strip down each hip of the lowest roof
   if (n == 1) faces() rotate(22.5) material("carriage-maroon") {

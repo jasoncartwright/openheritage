@@ -10,7 +10,7 @@
     "alt_name": "Sackler Crossing",
     "start_date": "2006",
     "architect": "John Pawson;Buro Happold",
-    "description": "A low bridge that curves across the lake, with a dark granite deck between rows of bronze uprights. It opened as the Sackler Crossing.",
+    "description": "A low bridge that curves across the lake, with a granite deck between rows of bronze uprights. It opened as the Sackler Crossing.",
     "how": "The curve is from [OpenStreetMap](openstreetmap), moved to where the laser survey saw the uprights. The survey also gives the height of the deck, and the [uprights](commons-155837785) are from photographs.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},

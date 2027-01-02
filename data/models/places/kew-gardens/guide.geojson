@@ -42,6 +42,24 @@
     },
     {
       "type": "Feature",
+      "id": "queen-charlottes-cottage-path",
+      "geometry": {"type": "Point", "coordinates": [-0.303353, 51.47292]},
+      "properties": {
+        "name": "Lawn of Queen Charlotte's Cottage",
+        "group": "Gardens",
+        "description": "A clearing in the woods in front of the cottage, with a gravel path to its doors.",
+        "how": "The path is placed by eye from [a photograph of 2019](commons-82325803).",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"center": [-0.3033, 51.47292], "zoom": 19.0, "pitch": 64, "bearing": 262},
+        "photos": ["commons-82325803"]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "pagoda-vista",
       "geometry": {"type": "Point", "coordinates": [-0.29465, 51.4743]},
       "properties": {

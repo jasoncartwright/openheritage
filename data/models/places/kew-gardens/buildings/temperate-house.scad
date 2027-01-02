@@ -277,3 +277,17 @@ passage(0.3, 32.8, 35.6);
 passage(0.4, 50.8, 53.5);
 passage(-0.5, -34.9, -31.8);
 passage(-0.5, -53.4, -50.1);
+
+// Steps down the grass bank from both ends. Where the bank is and how high are from the laser, and the steps from a photograph
+module flight(from, to, down, wide = 4.2) {
+  n = 8;
+  material("weathered-concrete") {
+    for (i = [0 : n - 1]) let (d = (to - from) / n) translate([-wide / 2, from + i * d, -down - 0.6]) cube([wide, d + 0.02, down + 0.63 - (i + 1) * down / n]);
+    for (s = [-1, 1]) hull() {
+      translate([s * (wide / 2 + 0.25) - 0.25, from - 0.3, -down - 0.6]) cube([0.5, 0.2, down + 0.75]);
+      translate([s * (wide / 2 + 0.25) - 0.25, to + 0.1, -down - 0.6]) cube([0.5, 0.2, 0.9]);
+    }
+  }
+}
+translate([NORTH[0], 0, 0]) flight(97.9, 102.9, 1.38);
+translate([SOUTH[0], 0, 0]) rotate(180) flight(97.9, 102.9, 1.38);
