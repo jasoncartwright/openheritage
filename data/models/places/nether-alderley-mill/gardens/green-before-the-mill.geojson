@@ -1,0 +1,62 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "green-before-the-mill",
+  "keeps_trees": true,
+  "how": "The mown grass between the road and the mill, as [photographs](commons-142079382) show it. Satellite pictures are too coarse to tell it from the road and the trees.",
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "heights": {"basis": "typical"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.23628271, 53.28274795], [-2.23618858, 53.28275009], [-2.236186, 53.28281489], [-2.23628421, 53.2828562], [-2.23632212, 53.28282383],
+            [-2.23640929, 53.28286049], [-2.23639365, 53.28287697], [-2.2364575, 53.28290382], [-2.23639115, 53.28296047], [-2.23647096, 53.28299403],
+            [-2.23653902, 53.28293591], [-2.23650434, 53.28288728], [-2.23646855, 53.28284587], [-2.23643176, 53.28280844],
+            [-2.23628271, 53.28274795]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "grass",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.23628271, 53.28274795], [-2.23618858, 53.28275009], [-2.236186, 53.28281489], [-2.23628421, 53.2828562], [-2.23632212, 53.28282383],
+            [-2.23640929, 53.28286049], [-2.23639365, 53.28287697], [-2.2364575, 53.28290382], [-2.23639115, 53.28296047], [-2.23647096, 53.28299403],
+            [-2.23653902, 53.28293591], [-2.23650434, 53.28288728], [-2.23646855, 53.28284587], [-2.23643176, 53.28280844],
+            [-2.23628271, 53.28274795]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-to-the-door",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.23645721, 53.28289484], [-2.23648081, 53.28290812], [-2.23651197, 53.28291373], [-2.23654227, 53.28291136],
+            [-2.23653982, 53.28290067], [-2.23651334, 53.28290297], [-2.23648996, 53.28289883], [-2.23646962, 53.28288703],
+            [-2.23645721, 53.28289484]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    }
+  ]
+}
