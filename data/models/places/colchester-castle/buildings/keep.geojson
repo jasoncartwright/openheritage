@@ -1,0 +1,112 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "keep",
+  "geometry": {"type": "Point", "coordinates": [0.9028398, 51.89037382]},
+  "properties": {
+    "name": "The Keep",
+    "group": "Buildings",
+    "osm": "w28621900",
+    "listing": ["NHLE 1123674", "NHLE 1002217"],
+    "wikidata": "Q198287",
+    "building": "yes",
+    "historic": "castle",
+    "start_date": "1076~",
+    "ele": 25.51,
+    "building:material": "stone",
+    "description": "The great tower of the Norman castle, about 46 m long and 34 m wide, the largest Norman keep in Europe. It stands on the stone base of the Roman Temple of Claudius. Its walls are of septaria, a local stone, with Roman bricks taken from the ruins of the town. It once had three storeys or more, but in 1683 an ironmonger began pulling it down for its stone, and gave up when it no longer paid. Charles Gray added the domed top of the south-west turret in the 18th century, and the keep was roofed over in the 1930s for the museum inside.",
+    "how": "The plan and heights are from the [laser survey](environment-agency-lidar) of 2022, read off in the keep's own axes, and the bridge is where the laser points of 2018 and 2022 put it. How many bays and windows each side has, and what the walls are made of, follow [the Royal Commission's inventory](rchme-essex-3). The [south front and doorway](commons-163502150), the [chapel end with its apse](commons-906072), the [north and east sides](commons-150405523) and the [south-west turret](commons-178892878) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "rchme-essex-3"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "rchme-essex-3"],
+        "note": "The windows on the north and west sides are placed by the numbers in the inventory, not measured from photographs, and the positions of the pilaster buttresses there are a guess. The broken tops of the north-west turret are simplified"
+      },
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["wikipedia"],
+        "note": "The *Colchester Chronicle* of the late 13th century gives 1076, and the inventory says late in the 11th century"
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia", "rchme-essex-3"]},
+      "listing": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "events": [
+      {"date": "1683", "what": "ruined", "sources": ["wikipedia"], "note": "An ironmonger pulled down the upper storeys for their stone"},
+      {"date": "193X", "what": "restored", "sources": ["wikipedia"], "note": "Roofed over for the museum"},
+      {"date": "2014", "what": "restored", "sources": ["wikipedia"]}
+    ],
+    "view": {"center": [0.90307, 51.89058], "zoom": 18.7, "pitch": 66, "bearing": -10},
+    "photos": [
+      "commons-163502150",
+      "commons-906072",
+      "commons-150405523",
+      "commons-178892878",
+      "commons-178892915",
+      "commons-31876377",
+      "commons-88873884",
+      "commons-28352432",
+      "commons-171640350",
+      "commons-187573182"
+    ]
+  },
+  "model": {
+    "file": "keep.scad",
+    "turn": 4.17,
+    "parts": [
+      {"id": "keep", "name": "Keep"},
+      {
+        "id": "cupola",
+        "name": "Domed top of the south-west turret",
+        "start_date": "1760~",
+        "evidence": {
+          "start_date": {
+            "basis": "recorded",
+            "sources": ["wikipedia"],
+            "note": "Added by Charles Gray with his library, finished in 1760. Wikipedia puts the cupola on the south-east tower, but the inventory and every photograph have it on the south-west"
+          }
+        }
+      },
+      {
+        "id": "turret-room",
+        "name": "Room on the north-east turret",
+        "start_date": "17XX",
+        "evidence": {
+          "start_date": {"basis": "recorded", "sources": ["rchme-essex-3"], "note": "About the middle of the 18th century"},
+          "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Only seen from far away, so its windows are left out"}
+        }
+      },
+      {
+        "id": "roof",
+        "name": "Roof and glass lantern over the halls",
+        "start_date": "193X",
+        "evidence": {
+          "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+          "details": {
+            "basis": "guess",
+            "note": "The shape of the glass roof is from the survey's heights and one photograph from the south-east. No photograph shows the flat roof"
+          }
+        }
+      },
+      {
+        "id": "bridge",
+        "name": "Bridge to the doorway",
+        "evidence": {"details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Its supports are a guess"}}
+      },
+      {
+        "id": "foundations",
+        "name": "Foundations in front of the keep",
+        "evidence": {
+          "outline": {
+            "basis": "measured",
+            "sources": ["environment-agency-lidar"],
+            "note": "Only the walls that stand out in the laser points are drawn. Photographs show more, lower ones"
+          },
+          "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        }
+      }
+    ]
+  }
+}
