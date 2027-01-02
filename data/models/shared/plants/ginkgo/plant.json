@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Ginkgo, or maidenhair tree",
+  "scientificName": "Ginkgo biloba",
+  "identifiers": [{"scheme": "col", "id": "3G3B3"}, {"scheme": "wikidata", "id": "Q43284"}],
+  "group": "tree",
+  "form": "conical",
+  "leaf": "broad",
+  "colours": {"spring": "#a0b558", "summer": "#7b9646", "autumn": "#e0bd38", "winter": null},
+  "bark": "#766c5e"
+}

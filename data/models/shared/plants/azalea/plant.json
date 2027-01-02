@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "vernacularName": "Azalea",
+  "scientificName": "Rhododendron luteum / molle",
+  "identifiers": [{"scheme": "col", "id": "4SGB2", "name": "Rhododendron luteum"}, {"scheme": "col", "id": "6X6D8", "name": "Rhododendron molle"}],
+  "group": "tree",
+  "form": "shrub",
+  "height": 1.8,
+  "leaf": "broad",
+  "colours": {"spring": "#94a654", "summer": "#6d8a42", "autumn": "#b0592f", "winter": null},
+  "bark": "#77624e",
+  "flower": {"colour": "#e8852e", "also": ["#f0c04a", "#e9a3a8", "#d6492f"], "season": "spring", "amount": 0.9}
+}

@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "vernacularName": "Pagoda tree",
+  "scientificName": "Styphnolobium japonicum",
+  "identifiers": [{"scheme": "col", "id": "53BWG"}, {"scheme": "wikidata", "id": "Q288558"}],
+  "group": "tree",
+  "form": "spreading",
+  "leaf": "fine",
+  "colours": {"spring": "#8fa653", "summer": "#5f7f3d", "autumn": "#b5a445", "winter": null},
+  "bark": "#675c4e",
+  "flower": {"colour": "#cfd0a0", "season": "summer", "amount": 0.35}
+}

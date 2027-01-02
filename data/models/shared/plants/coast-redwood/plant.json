@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Coast redwood",
+  "scientificName": "Sequoia sempervirens",
+  "identifiers": [{"scheme": "col", "id": "4WSQG"}, {"scheme": "wikidata", "id": "Q150129"}],
+  "group": "tree",
+  "form": "coast-redwood",
+  "leaf": "fine",
+  "colours": {"spring": "#55703f", "summer": "#486438", "autumn": "#455f36", "winter": "#405a33"},
+  "bark": "#7d5440"
+}

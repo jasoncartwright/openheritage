@@ -21,11 +21,12 @@ export const LOOKS = [
 ];
 const [oak, beech, ash, lime, grey, small, inWood] = LOOKS.keys(),
   SQUARE = 8, // metres, for counting neighbours
-  PATCH = 45, // metres. Trees of a kind stand together
-  part = (a, b, c) => {
-    const v = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453;
-    return v - Math.floor(v);
-  };
+  PATCH = 45; // metres. Trees of a kind stand together
+// A number from 0 to 1 that is always the same for the same place.
+export const part = (a, b, c) => {
+  const v = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453;
+  return v - Math.floor(v);
+};
 // Gives each such tree a look in each.look, from `first` on, and splits the runs of plants so that each still has one form.
 export function varied(J, each, runs, first) {
   const { kind, h, r, x, y, look } = each,
