@@ -62,6 +62,6 @@ The `description` is one sentence about the place, shown on its page and in list
 
 Check each of these on the website of whoever runs the place, not from memory:
 
-- who runs it now, for `organisations`. If they aren't in `data/organisations.json`, add them with a `description`: one or two short sentences on what they are and do, in your own words
+- who runs it now, for `organisations`. If they aren't in `data/organisations.json`, add them with a `description`: one or two short sentences on what they are and do, in your own words. Add `founded`, the year that they began, if a source that can be checked says so
 - that visitors can go, and that it hasn't closed, unless it is a lighthouse
 - that nobody has it as their home
