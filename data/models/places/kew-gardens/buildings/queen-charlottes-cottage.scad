@@ -5,9 +5,9 @@
 
 use <openheritage-1.scad>
 
-BRICK = "worn-brick";
+BRICK = "old-red-brick";
 OAK = "black-boards";
-THATCH = "dark-thatch";
+THATCH = "thatch";
 CAP = "thatch";
 FRAME = "dark-timber";
 
