@@ -111,7 +111,7 @@ To replace one, somebody has to delete it from the bucket first.
 
 `openheritage.uk/contributors` ranks people by the places they added, then by their changes, and the same address with `.json` after it has the data. Nobody keeps it by hand. [pipeline/contributors.py](../pipeline/contributors.py) works it out from the start whenever the lists are sent, which is after each merge that publishes something and once a day:
 
-- **A place** counts for whoever sent the pull request that added its `place.json`.
+- **A place** counts for whoever sent the pull request that added its `place.json`. The place's own page names them too, as "3D model by". Everybody who changed it later is in [its history](#the-history-of-each-place).
 - **A change** is any pull request that was merged into `main`, also one that is only about the site. Commits without one don't count.
 - **The models, the agents and the tokens** are what the pull requests say under "Built using", as for [the history of a place](#the-history-of-each-place), or what `data/history.json` says instead. Those that say nothing aren't guessed at, so both pages say how many changes a number is from if it isn't from all of them. For pull requests from before they began to say it, `people` in `data/history.json` can have one total for somebody. It is used in place of what those pull requests say about tokens. A change that two agents made counts for both, each with its own models, and its tokens are only in the person's total. Someone's most used model is the one in most of their changes. `openheritage.uk/contributors/agents` is made from the same file.
 - **Bots** are left out, and so are the accounts in `AGENTS`, which GitHub counts as people.
