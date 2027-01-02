@@ -20,11 +20,7 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {
-        "basis": "photographs",
-        "sources": ["wikimedia-commons"],
-        "note": "Most of the walls are hidden by other buildings, and their windows are a guess."
-      },
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Most of the walls are hidden by other buildings, and their windows are a guess."},
       "description": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
       "architect": {"basis": "recorded", "sources": ["wikipedia"]}

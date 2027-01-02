@@ -16,11 +16,7 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {
-        "basis": "photographs",
-        "sources": ["wikimedia-commons"],
-        "note": "We haven't found out who designed it or when it was built. The back is a guess."
-      },
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "We haven't found out who designed it or when it was built. The back is a guess."},
       "description": {"basis": "recorded", "sources": ["hansard-kirkland", "government-property-agency"]}
     },
     "view": {"center": [-0.127227, 51.506268], "zoom": 18.1, "pitch": 58, "bearing": -50}

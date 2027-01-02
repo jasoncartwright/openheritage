@@ -20,7 +20,7 @@
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "Windows are spaced evenly along each wall, so their number can be wrong. The side to the Mall is drawn like the side to the parade, and the courts are a guess."
       },

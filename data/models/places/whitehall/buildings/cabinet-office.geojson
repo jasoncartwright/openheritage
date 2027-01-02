@@ -20,7 +20,7 @@
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "Windows are spaced evenly along each wall, so their number can be wrong. The carving between the capitals is simplified. The walls to the inner courts and to Downing Street are a guess."
       },

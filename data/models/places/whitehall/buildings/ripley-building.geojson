@@ -20,7 +20,7 @@
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "Windows are spaced evenly along each wall, so their number can be wrong. The sea horses are plain shapes, and the ships carved at the two ends, by Michael Spang, are left out. The back is a guess."
       },

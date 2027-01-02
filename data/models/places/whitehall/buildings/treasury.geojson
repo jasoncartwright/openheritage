@@ -20,7 +20,7 @@
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "Windows are spaced evenly along each wall, so their number can be wrong. The carving in the pediment to Parliament Street is by Bertram Mackennal, and here it is three plain shapes. We found different years for when it was finished, so none is given. The north side and the courts are a guess."
       },

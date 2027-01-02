@@ -18,7 +18,7 @@
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "The sides and backs are a guess. The baked clay of number 53 is by Leach, and the rest of the carving here is left out or plain."
       },

@@ -21,7 +21,7 @@
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "Trees hide most of the front in the photographs, so how the windows are spaced is a guess. The carved frieze is a row of plain scrolls, and the back is a guess."
       },

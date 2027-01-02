@@ -20,7 +20,7 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The back is a guess, and so are the walls to the small court."},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back is a guess, and so are the walls to the small court."},
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
       "architect": {"basis": "recorded", "sources": ["historic-england-list"]}

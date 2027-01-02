@@ -21,7 +21,7 @@
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "Windows are spaced evenly along each wall, so their number can be wrong. The carved figures, which are by [Alfred Drury](https://www.victorianweb.org/sculpture/drury/6.html), are plain shapes. The walls to the inner courts are a guess."
       },

@@ -18,7 +18,7 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sign and the back are left out, and the side wall is a guess."},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The sign and the back are left out, and the side wall is a guess."},
       "description": {"basis": "recorded", "sources": ["camra-clarence"]},
       "start_date": {"basis": "recorded", "sources": ["camra-clarence"]}
     },

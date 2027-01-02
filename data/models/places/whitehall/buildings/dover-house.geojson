@@ -20,7 +20,7 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sides, which other buildings hide, are a guess."},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The sides, which other buildings hide, are a guess."},
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
       "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
