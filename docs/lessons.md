@@ -154,7 +154,7 @@ Give a reader only pictures that were made after your last change. After about t
 - **Name only the newest year in `flights` if it covers the whole place.** `basic` names every year, and reading three took several times as long.
 - **If Wikimedia's API refuses you, read the category's page.** It lists every file by name, and `from_commons` in `pipeline/landscape/photos.py` needs only the names.
 - **Delete an empty `build/<place>/landscape` folder before you open the map.** `compare` and `landscape` can leave one behind, so don't run them while pictures are being taken. At Lundy the map then used it instead of the ground on the public site, and every picture waited for ever.
-- **Give a place its OpenStreetMap id in `data/places.geojson` if it's drawn inside another place.** Its own page opens in 3D only when it shares an id with a building on the larger map. Fourteen cottages on Lundy had none.
+- **Give a place its OpenStreetMap id in `data/places.geojson` if it's drawn inside another place.** Its own page opens in 3D only when it shares an id with a building on the larger map. Fourteen cottages on Lundy had none. Give only one, even if it is mapped as several buildings.
 
 ## Websites
 
