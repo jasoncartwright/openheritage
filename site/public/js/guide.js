@@ -1,15 +1,11 @@
 // What the lists of a place are, and what they say about each thing and walk in it. The Worker sends them with the page, and main.js draws them
 // again with pictures, so both use this.
-const EXPLORE = 'Explore';
 const TITLES = { Buildings: 'Buildings and gates', Former: 'Former buildings' };
 
-// The parts of the list, in the order that the guide first comes to each, but what has gone is always last.
+// The kinds of thing, in the order that the guide first comes to each.
 function sections(guide) {
-  const groups = new Set(guide.map((p) => p.group));
-  if (groups.delete('Former')) groups.add('Former');
-  return [...groups].map((g) => ({
+  return [...new Set(guide.map((p) => p.group))].map((g) => ({
     id: g.toLowerCase(),
-    tab: EXPLORE,
     name: g,
     title: TITLES[g] || g,
     things: guide.filter((p) => p.group === g),
@@ -32,39 +28,31 @@ export function addresses(walks, known = []) {
 }
 export const howFar = (w) => `${w.distance || w.km} km${w.laps ? `, ${w.laps} laps` : ''}`;
 
-// Everything in the panel of a place, in order. Each part has an id, which is in the address (?list=walks), and a tab. The kinds of
-// thing share the first tab, which has a switch between them.
+// Everything in the panel of a place, in order. Each part has an id, which is in the address of its list (?list=walks).
 export function parts({ guide = [], photos = {} }, walks) {
-  const shown = Object.values(photos).filter((p) => p.width);
+  const shown = Object.values(photos).filter((p) => p.width),
+    kinds = sections(guide),
+    former = kinds.filter((p) => p.name === 'Former');
   return [
-    ...sections(guide),
-    { id: 'walks', tab: 'Walks', title: 'Walks', under: 'Routes from OpenStreetMap', walks },
-    { id: 'photos', tab: 'Photos', title: 'Photos', photos: shown.filter((p) => !p.species) },
+    ...kinds.filter((p) => p.name !== 'Former'),
+    { id: 'walks', name: 'Walks', title: 'Walks', under: 'Routes from OpenStreetMap', walks },
+    { id: 'photos', name: 'Photos', title: 'Photos', photos: shown.filter((p) => !p.species) },
     {
       id: 'wildlife',
-      tab: 'Wildlife',
+      name: 'Wildlife',
       title: 'Wildlife seen here',
       under: 'Photographed here by visitors and recorded on iNaturalist.',
       photos: shown.filter((p) => p.species),
     },
-    { id: 'about', tab: 'About', title: 'About this model' },
-  ].filter((p) => p.id === 'about' || (p.things || p.walks || p.photos).length);
+    ...former,
+  ].filter((p) => size(p));
 }
-// A place with only a few things in it shows everything at once, without tabs.
-export const tabbed = (all) => all.reduce((n, p) => n + (p.things || p.walks || []).length, 0) > 5;
-// The part that `id` asks for, which can be nothing or something that doesn't exist.
-export const chosen = (all, id) => all.find((p) => p.id === id) || all[0];
-// The two rows of links above the parts: the tabs, and the kinds of thing if there is more than one and `now` is one of them. The tab
-// that they share goes to `kind`, the one that was open last.
-export function links(all, now, kind) {
-  const kinds = all.filter((p) => p.things),
-    tabs = [...new Set(all.map((p) => p.tab))].map((tab) => ({
-      name: tab,
-      to: (tab === EXPLORE && kinds.find((p) => p.id === kind)) || all.find((p) => p.tab === tab),
-      on: tab === now.tab,
-    }));
-  return { tabs, kinds: now.things && kinds.length > 1 ? kinds.map((p) => ({ name: p.name, to: p, on: p === now })) : [] };
-}
+// How many there are in a part.
+export const size = (p) => (p.things || p.walks || p.photos).length;
+// A place with a lot in it starts with its contents, a picture for each part that opens a list. Any other shows everything at once.
+export const hasContents = (all) => all.reduce((n, p) => n + (p.photos ? 0 : size(p)), 0) > 5;
+// The part whose list `id` asks for. There is none at the contents, or if it asks for something that doesn't exist.
+export const chosen = (all, id) => (hasContents(all) && all.find((p) => p.id === id)) || null;
 
 // What is said of a place that is drawn in the model of another, which it needn't be part of: "On the Conwy Castle map", in three
 // pieces, because the name in the middle is a link to that one.

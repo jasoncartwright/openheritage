@@ -605,7 +605,7 @@ test('every tag is in the cloud, and has a page of the places with it', async ()
 test('the tags of a place with a model are on its map, from the list', async () => {
   const files = { ...listed, 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
   const text = await (await ask('/place/a-place', files)).text();
-  assert.match(text, /^#tags <a href="\/tag\/church">church<\/a>, <a href="\/tag\/hadrians-wall">Hadrian's Wall<\/a>$/m);
+  assert.match(text, /^#tags <h2>More places like this<\/h2><p><a href="\/tag\/church">church<\/a>, <a href="\/tag\/hadrians-wall">Hadrian's Wall<\/a><\/p>$/m);
 });
 
 test('long lists are in pages', async () => {
@@ -1168,19 +1168,20 @@ test('a place lists what is in it before the map starts', async () => {
     ],
   };
   const list = async (path = '') => (await (await ask(`/place/a-place${path}`, files)).text()).match(/^#lists .*$/m)?.[0];
-  const text = await list();
+  const text = await list(),
+    model = (await (await ask('/place/a-place', files)).text()).match(/^#model <h2.*$/m)[0];
   assert.match(text, /Buildings and gates.*href="\/place\/a-place\/the-barn".*Barn &#60;1&#62;<\/b><small>1772, Grade II\*</);
   assert.match(text, /the-barn.*Former buildings.*old-hall.*<small>Demolished in 1938</); // what has gone is last
   assert.match(text, /href="\/place\/a-place\/walk\/the-lake".*3\.2 km<.*href="\/place\/a-place\/r2".*1 km, 2 laps</);
-  for (const path of ['.json', '/sources', '/history']) assert.ok(text.includes(`href="/place/a-place${path}"`), path);
-  assert.doesNotMatch(text, /undefined|\[object/);
-  assert.doesNotMatch(text, /class="tabs"| hidden/); // it has too little in it for tabs
+  for (const path of ['.json', '/sources', '/history']) assert.ok(model.includes(`href="/place/a-place${path}"`), path);
+  assert.doesNotMatch(text + model, /undefined|\[object/);
+  assert.doesNotMatch(text, /class="tiles"|class="back"| hidden/); // it has too little in it for contents
   assert.equal(await list('/the-barn'), undefined); // it is hidden there
   delete files['place/a-place/landscape/walks.json'];
   assert.doesNotMatch(await list(), /Walks/);
 });
 
-test('a place with a lot in it has tabs, and its address says which is open', async () => {
+test('a place with a lot in it starts with its contents, and its address says which list is open', async () => {
   const thing = (group, n) => ({ id: `${group}-${n}`, name: `${group} ${n}`, group });
   const files = {
     'place/a-place/latest.json': all,
@@ -1192,16 +1193,17 @@ test('a place with a lot in it has tabs, and its address says which is open', as
     'place/a-place/landscape/walks.json': [{ id: 'r1', name: 'The Lake', km: 3.2 }],
   };
   const list = async (query) => (await (await ask(`/place/a-place${query}`, files)).text()).match(/^#lists .*$/m)[0];
-  const seen = (text) => [...text.matchAll(/<section><h2>(.*?)</g)].map((m) => m[1]);
-  const on = (text) => [...text.matchAll(/aria-current="true">(.*?)</g)].map((m) => m[1]);
+  const seen = (text) => [...text.matchAll(/<section><h1>(.*?)</g)].map((m) => m[1]);
+  const tiles = (text) => [...text.matchAll(/href="\/place\/a-place\?list=(.*?)".*?<b>(.*?)<\/b> <small>(\d+)</g)].map((m) => m.slice(1).join(' '));
   const first = await list('');
-  assert.deepEqual([seen(first), on(first)], [['Gardens'], ['Explore', 'Gardens']]);
+  assert.deepEqual(seen(first), []);
+  assert.deepEqual(tiles(first), ['gardens Gardens 4', 'buildings Buildings 4', 'walks Walks 1', 'photos Photos 1', 'wildlife Wildlife 1']);
   assert.match(first, /<section hidden><h2>Walks<.*The Lake/); // still in the page, for search engines
-  for (const id of ['buildings', 'walks', 'photos', 'wildlife', 'about'])
-    assert.ok(first.includes(`href="/place/a-place?list=${id}"`), id);
-  assert.deepEqual(on(await list('?list=buildings')), ['Explore', 'Buildings']);
+  assert.deepEqual(seen(await list('?list=buildings')), ['Buildings and gates']);
   const walks = await list('?list=walks');
-  assert.deepEqual([seen(walks), on(walks)], [['Walks'], ['Walks']]);
+  assert.deepEqual([seen(walks), tiles(walks)], [['Walks'], []]);
+  assert.match(walks, /<a class="back" href="\/place\/a-place">Back to /);
+  assert.equal(await list('?list=about'), first); // it was a tab until January 2027
   assert.equal(await list('?list=nothing'), first);
 });
 

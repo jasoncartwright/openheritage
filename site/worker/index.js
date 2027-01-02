@@ -8,7 +8,7 @@ import { NEEDS, chosen, dataPage } from './data-page.js';
 import { keptFile, siteFile, versioned } from './files.js';
 import { history } from './history.js';
 import { REPOSITORY, SITE, about, escaped, inScript, photoOf, position, schema, shared, videoOf } from './layout.js';
-import { alone, inside, itself } from './inside.js';
+import { aboutModel, alone, inside, itself } from './inside.js';
 import { addGrades } from '../public/js/guide.js';
 import { SHOWN, hasOwn, lists, within } from './list.js';
 import { mcp } from './mcp/index.js';
@@ -345,7 +345,7 @@ async function page(request, env, all, slug, latest, id, own) {
     answer.on('#names', { element: (e) => void e.removeAttribute('hidden').setInnerContent(lines, { html: true }) });
   }
   if (tags)
-    answer.on('#tags', { element: (e) => void e.removeAttribute('hidden').setInnerContent(pages.tagLinks(tags), { html: true }) });
+    answer.on('#tags', { element: (e) => void e.removeAttribute('hidden').setInnerContent(pages.tagsOnMap(tags), { html: true }) });
   const here = own || (!thing && !id && all?.byId.get(slug)); // its videos and the places around it are only on a place's own page
   if (here) {
     const around = pages.nearbyOnMap(all, here, await thumbnails(env, request.url, all, nearest(all, here)));
@@ -376,8 +376,11 @@ async function page(request, env, all, slug, latest, id, own) {
     if (about?.guide) {
       addGrades(about.guide, listed || []);
       const to = (id) => `/place/${all?.elsewhere.get(`${slug}/${id}`)?.id || `${slug}/${id}`}`;
-      const list = inside(`/place/${slug}`, about, walks || [], !!latest.history, new URL(request.url).searchParams.get('list'), to);
-      answer.on('#lists', { element: (e) => void e.setInnerContent(list, { html: true }) });
+      const list = inside(`/place/${slug}`, place.name, about, walks || [], new URL(request.url).searchParams.get('list'), to);
+      const model = aboutModel(`/place/${slug}`, !!latest.history);
+      answer
+        .on('#lists', { element: (e) => void e.setInnerContent(list, { html: true }) })
+        .on('#model', { element: (e) => void e.removeAttribute('hidden').setInnerContent(model, { html: true }) });
     }
   }
   return drawn(request, env, answer, headers);
