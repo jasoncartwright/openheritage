@@ -28,8 +28,8 @@
       },
       "details": {
         "basis": "guess",
-        "sources": ["wikimedia-commons"],
-        "note": "The heights and directions of the windows, dormers and porch, the ridge ornaments, masonry and weather vane are estimated from photographs. The interior is omitted."
+        "sources": ["wikimedia-commons", "environment-agency-lidar", "openstreetmap"],
+        "note": "The heights and directions of the windows, dormers and porch, the ridge ornaments, masonry and weather vane are estimated from photographs. The interior is omitted. The arc of clipped hedge and the garden wall follow the two views and bands of low survey returns. The ends, widths, gate position and coping are approximate. The gate angle, paving, the colour of the slit windows and the precise height of the clipped hedge are estimates. The driveway follows the line of w1533826154, with estimated width and paving."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
