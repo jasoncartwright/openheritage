@@ -994,6 +994,16 @@ def test_the_pictures_of_a_place_take_in_its_edges_and_its_coast(coast):
     assert "coast from the sea" not in views(place, ground, space, extent)
 
 
+def test_a_flat_place_has_no_pictures_of_its_steepest_ground(coast):
+    from pipeline.around import views
+
+    _, ground, space = coast
+    place, extent = Place(PLACES / "clumber-park"), (460000, 373000, 461000, 374000)
+    assert views(place, ground, space, extent)["steepest"]
+    ground[:] = space[:] = 2
+    assert list(views(place, ground, space, extent)) == ["above", "edges", "outwards"], "an empty sheet can't be made"
+
+
 def test_dark_woods_and_water_are_not_taken_for_the_edge_of_a_satellite_scene():
     from pipeline.landscape.tiles import covered
 
