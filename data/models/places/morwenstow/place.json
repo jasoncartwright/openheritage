@@ -15,5 +15,5 @@
   "sun": {"azimuth": 243, "altitude": 34},
   "materials": {"walls": "stone", "roof": "slate"},
   "sea": 5.0,
-  "view": {"center": [-4.563258, 50.9069908], "zoom": 22.17, "pitch": 69, "bearing": 106}
+  "view": {"center": [-4.5634, 50.91], "zoom": 16.5, "pitch": 68, "bearing": 15}
 }
