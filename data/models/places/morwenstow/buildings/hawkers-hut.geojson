@@ -1,0 +1,38 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "hawkers-hut",
+  "geometry": {"type": "Point", "coordinates": [-4.56326, 50.90699053]},
+  "properties": {
+    "name": "Hawker’s Hut",
+    "osm": "n1298693794",
+    "ele": 105.68,
+    "group": "Buildings",
+    "description": "A low timber doorway faces the Atlantic. A bank of turf comes down to the roof and each half of the door has its own latch.",
+    "how": "The [closed door](commons-90401985) shows four iron straps and a crooked lintel. The [open door](commons-169213698) shows the split between the leaves. The turf and the depth of the stone cheeks follow the [view along the coast](commons-178845545). The bank hides most of the hut from the laser. Only the entrance is drawn.",
+    "evidence": {
+      "position": {
+        "basis": "recorded",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The entrance is set across a near-level contour just below the mapped point."
+      },
+      "outline": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The depth of the entrance and the angle at which it meets the slope are estimates."
+      },
+      "heights": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The survey gives the slope. The door and ridge heights are scaled from photographs."
+      },
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Board widths, fastenings, stones and the extent of the turf are estimates."},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-90401985", "commons-178845545", "commons-169213698", "commons-6021829", "commons-56279484", "commons-16439291", "commons-145014491"],
+    "view": {"center": [-4.56326, 50.90699053], "zoom": 21.8, "pitch": 64, "bearing": 90},
+    "wikidata": "Q12059684",
+    "listing": ["NHLE 1328568"]
+  },
+  "model": {"file": "hawkers-hut.scad", "turn": -110}
+}
