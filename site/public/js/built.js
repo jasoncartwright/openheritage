@@ -317,7 +317,14 @@ export async function loadNear(J, url, leaveOut, size) {
     one.renderOrder = glass ? 6 : 1;
     group.add(one);
   }
-  const drawn = J.ids.flatMap((_, f) => (seen[f] && box[f][0] < box[f][3] ? [box[f]] : []));
+  const drawn = [],
+    has = new Map();
+  for (const [f, q] of box.entries()) {
+    if (!seen[f] || q[0] >= q[3]) continue;
+    drawn.push(q);
+    const id = J.ids[f].split('/')[0];
+    has.set(id, Math.max(has.get(id) ?? 0, q[3] - q[0], q[4] - q[1]));
+  }
   return {
     group,
     boxes: drawn,
@@ -329,9 +336,11 @@ export async function loadNear(J, url, leaveOut, size) {
         one.material.dispose();
       }
     },
-    // How far along a ray its nearest building is, or infinity
+    has, // the buildings that show, and how many metres the widest part of each is across
+    // How far along a ray its nearest building is, or infinity, and which one that is
     pick(o, d, max) {
-      let best = Infinity;
+      let best = Infinity,
+        id = null;
       for (const [f, q] of box.entries()) {
         if (!seen[f]) continue;
         const t = crosses(q, o, d, Math.min(best, max));
@@ -339,10 +348,10 @@ export async function loadNear(J, url, leaveOut, size) {
         for (let k = made.first[f]; k < made.last[f]; k++) {
           if (feature[index[k * 3]] !== f) continue;
           const T = Math.abs(strikes(pos, index, k, o, d));
-          if (T < Math.min(best, max)) best = T;
+          if (T < Math.min(best, max)) [best, id] = [T, J.ids[f].split('/')[0]];
         }
       }
-      return best;
+      return { t: best, id };
     },
   };
 }
