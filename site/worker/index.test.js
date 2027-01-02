@@ -813,6 +813,33 @@ test('the map of every place has its menus filled in, and there is a small pictu
   assert.equal(await drawn('organisation=nobody'), whole);
 });
 
+test('the map of every place offers kinds and periods, and gets its pictures with their credits', async () => {
+  const text = await (await ask('/places?tag=church&period=medieval', listed)).text();
+  assert.match(text, /<select name="tag"[^>]*>.*<option value="church" selected>Church<\/option>/);
+  assert.match(text, /<select name="period"[^>]*>.*<option value="medieval" selected>Medieval<\/option>/);
+  forget();
+  const photo = { id: 'commons-1', creator: 'A "B" C', license: 'CC-BY-4.0' };
+  const pictures = await (await ask('/places/pictures.json', { ...listed, 'photos.json': { 'b-place': [photo] } })).json();
+  assert.deepEqual(pictures['b-place'], [
+    'https://files.openheritage.uk/place/b-place/photo/commons-1-small.webp',
+    'Photo: A "B" C, CC BY 4.0',
+  ]);
+  assert.deepEqual(pictures['a-place'], ['/img/places/small/a-place.webp']); // of its model
+  assert.ok(!('c-place' in pictures));
+  forget();
+});
+
+test('search boxes suggest places by their names, in any language, and nothing else', async () => {
+  const names = async (q) => (await (await ask(`/suggestions.json?q=${encodeURIComponent(q)}`, listed)).json()).map(({ id }) => id);
+  assert.deepEqual(await names('mill'), ['c-place']);
+  assert.deepEqual(await names('bry'), ['b-place']);
+  assert.deepEqual(await names('wales'), []); // where a place is isn't its name
+  assert.deepEqual(await names(''), []);
+  const [one] = await (await ask('/suggestions.json?q=mill', listed)).json();
+  assert.deepEqual(Object.keys(one), ['id', 'name', 'where', 'has_model']);
+  for (const path of ['/', '/contribute']) assert.match(await (await ask(path, listed)).text(), /js\/suggest\.js/, path);
+});
+
 test('the dots of places with a model never overlap on the small picture', () => {
   const spots = [
     [-0.076, 51.508],
@@ -1096,6 +1123,22 @@ test('the page of a place names the places closest to it', async () => {
   assert.deepEqual(await near('here'), ['BESIDE', 'Under 0.1 miles', 'MORE-0', '1.1 miles', 'MORE-1', '1.2 miles', 'TWO', '2.0 miles', 'FOUR', '4.2 miles']);
   assert.deepEqual((await near('two')).filter((_, i) => i % 2 === 0), ['MORE-1', 'MORE-0', 'BESIDE', 'HERE', 'FOUR']); // on the map
   assert.deepEqual([await near('rough'), await near('alone')], [null, null]);
+
+  // what is part of a place isn't near it, and neither is what it is part of. Two parts can be near each other
+  const places = Object.fromEntries(files['places.geojson'].features.map((f) => [f.id, f.properties]));
+  Object.assign(places.beside, { part_of: 'here' });
+  Object.assign(places['more-0'], { part_of: 'beside' });
+  forget();
+  const names = async (id) => (await near(id)).filter((_, i) => i % 2 === 0);
+  assert.deepEqual(await names('here'), ['MORE-1', 'TWO', 'FOUR', 'MORE-2']);
+  assert.deepEqual(await names('more-0'), ['MORE-1', 'TWO', 'FOUR', 'MORE-2', 'SIX']);
+  const also = async (id) => (await (await ask(`/place/${id}`, files)).text()).split('<h2>Also here</h2>')[1]?.split('</ul>')[0];
+  assert.match(await also('here'), /BESIDE/);
+  assert.doesNotMatch(await also('here'), /miles|MORE-0/);
+  assert.equal(await also('two'), undefined);
+  places.beside.part_of = 'two'; // one with a map
+  forget();
+  assert.match(await also('two'), /BESIDE<\/b><small>A Trust</);
 
   // a page of something inside a place has none
   assert.doesNotMatch(await (await ask('/place/two/the-barn', files)).text(), /Nearby/);

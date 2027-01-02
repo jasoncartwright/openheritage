@@ -1,0 +1,51 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "trelissick-house",
+  "geometry": {"type": "Point", "coordinates": [-5.03253562, 50.2160338]},
+  "properties": {
+    "name": "Trelissick House",
+    "osm": "w51748134",
+    "ele": 39.24,
+    "group": "Buildings",
+    "description": "Six fluted columns stand across the south front. Follow the line of windows to the lower glass roof of the conservatory, with its own pair of columns.",
+    "how": "The [south front](commons-149015913) faces the grass slope. The [steps and six columns](commons-133598111) lead to the central bays. Four dormers rise above the [west entrance](commons-133597992). At the other end the [smaller porch](commons-133462230) stands beside a [rounded bay](commons-142938661).",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The junction of the two long roof ridges and the line of the south parapet set the position. The map identifies the house."
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "Measured the long ranges and the low returns from the flights. The glass, entrance porches, roof valleys and north additions have approximate outlines. The mapped outline extends to the rounded east end."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The long south ridge reaches about 51.7 m above sea level and the parapet about 48.4 m. The terrace is about 39.2 m above sea level. The glass roof and chimney pots have estimated heights."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The columns, window divisions, stonework, steps, dormers and conservatory are estimated from photographs. The rear and inner roofs have only survey evidence. Unseen doors and windows are approximate. The finish of the walls represents weathered render. Terrace walls, urns, seats and climbing foliage are estimates. The interior is omitted."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": [
+      "commons-149015913",
+      "commons-133598111",
+      "commons-133597992",
+      "commons-133462230",
+      "commons-142938661",
+      "commons-187140234",
+      "commons-131464045",
+      "commons-163996883",
+      "commons-172817009"
+    ],
+    "view": {"center": [-5.03253562, 50.2160338], "zoom": 18.42, "pitch": 63, "bearing": 19},
+    "listing": ["NHLE 1159398"]
+  },
+  "model": {"file": "trelissick-house.scad", "turn": -2.3}
+}

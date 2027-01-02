@@ -1,12 +1,13 @@
 // The pages of words: the front page, search, a nation, a county, an organisation, the tags, a place with no 3D model yet, and the map of them all.
 import { licence, referred } from '../public/js/credits.js';
 import { onMapOf } from '../public/js/guide.js';
+import { COLOURS, OFFERED } from '../public/js/kinds.js';
 import { tagId, tagName } from '../public/js/tags.js';
 import { versioned } from './files.js';
 import { IN, PAGE, SHOWN, belongs, byName, countyOf, findGroup, groupsOf, idFrom, listed, near, otherNames, pathOf, slugOf, written } from './list.js';
 import { LOGOS } from './logos.js';
 import { OPENCOMMONS, inHead, listPage, photosPage, placePage, wikipedia } from './schema-org.js';
-import { nearest, search } from './search.js';
+import { nearest, partsOf, search } from './search.js';
 import { cropped } from './small-map.js';
 import { SITE, about, breadcrumb, escaped, githubLink, jsonLink, layout, link, photoOf, position, searchBox, shared, videoOf } from './layout.js';
 
@@ -45,15 +46,23 @@ const inOthers = (place) =>
 
 // The picture of a place's model, small enough for a list. small-pictures.mjs makes them.
 const smallPicture = (place) => `/img/places/small/${place.id}.webp`;
+const creditOf = (photo) => `Photo: ${photo.creator}, ${licence(photo.license, (_, name) => name)[0]}`;
 // A small picture of a place in a list: its model, or its first photo, whose credit is also on the place's own page. Some have neither.
 // `shown` says which places have a picture of their model, in `pictures`, and where the photos come from, in `files`.
 const pictureOf = (place, { pictures, files = '' }) => {
   if (pictures.has(place.id)) return [smallPicture(place), ''];
   const [photo] = place.photos;
   if (!photo) return [];
-  const credit = `Photo: ${photo.creator}, ${licence(photo.license, (_, name) => name)[0]}`;
-  return [files + photoOf(place.id, `${photo.id}-small`), ` title="${escaped(credit)}"`];
+  return [files + photoOf(place.id, `${photo.id}-small`), ` title="${escaped(creditOf(photo))}"`];
 };
+// The same for every place that has one, as [address, credit], for the list and the pop-ups of the map.
+export const picturesOf = (all, shown) =>
+  Object.fromEntries(
+    all.places.flatMap((place) => {
+      const [src] = pictureOf(place, shown);
+      return src ? [[place.id, shown.pictures.has(place.id) ? [src] : [src, creditOf(place.photos[0])]]] : [];
+    }),
+  );
 const thumbnail = (place, shown) => {
   const [src, credit] = pictureOf(place, shown);
   if (!src) return '';
@@ -196,6 +205,7 @@ export function home(all, bar, picked, pictures) {
 <div>
   <p class="lede">The UK's castles, historic houses, gardens and coast, modelled publicly and reusably in 3D.</p>
   ${searchBox(FIND)}
+  <script type="module" src="${versioned('/js/suggest.js')}"></script>
   ${headed('Nations', '/nations', nations.length, 'nations and islands')}
   ${nationList(nations.filter(inUK))}
   ${headed('Organisations', '/organisations', organisations.length, 'organisations')}
@@ -712,27 +722,33 @@ export const onMap = (all, place) => ({
   facts: `<dl>${factList(known(all, place).filter(([name]) => ON_MAP.has(name)))}</dl>`,
 });
 
-// The places closest to one, for the panel of the map. There are none if nothing is near. `shown` is as for `thumbnail`.
+// The places that are part of one, and the places closest to it, each under its heading. Most places have only the second.
+const around = (all, place, listOf) =>
+  [
+    ['Also here', partsOf(all, place).map((one) => ({ one }))],
+    ['Nearby', nearest(all, place)],
+  ]
+    .filter(([, some]) => some.length)
+    .map(([heading, some]) => `<h2>${heading}</h2>\n${listOf(some)}`)
+    .join('\n');
+
+// Both for the panel of the map. `shown` is as for `thumbnail`.
 export const nearbyOnMap = (all, place, shown) => {
-  const some = nearest(all, place);
-  if (!some.length) return '';
   const line = ({ one, miles }) => {
     const [src, credit] = pictureOf(one, shown);
     const picture = src ? `<img src="${src}" alt=""${credit} width="64" height="48" loading="lazy" />` : '<span class="no"></span>';
-    const said = [closeBy(miles), one.operator.join(', ')].filter(Boolean).join(' · ');
+    const said = [miles != null && closeBy(miles), one.operator.join(', ')].filter(Boolean).join(' · ');
     return `<li><a class="row" href="${placeUrl(one)}"${one.modelled ? ` data-place="${one.id}" data-no-prefetch` : ''}>${picture}<span><b>${escaped(one.name)}</b><small>${escaped(said)}</small></span></a></li>`;
   };
-  return `<h2>Nearby</h2>\n<ul>\n${some.map(line).join('\n')}\n</ul>`;
+  return around(all, place, (some) => `<ul>\n${some.map(line).join('\n')}\n</ul>`);
 };
 // The same on the page of a place with no model.
-const nearby = (all, place, shown) => {
-  const some = nearest(all, place);
-  if (!some.length) return '';
-  const list = withPictures(some, some.map(({ one }) => thumbnail(one, shown)), ({ one, miles }, picture) =>
-    row(one, picture, [], null, closeBy(miles)),
+const nearby = (all, place, shown) =>
+  around(all, place, (some) =>
+    withPictures(some, some.map(({ one }) => thumbnail(one, shown)), ({ one, miles }, picture) =>
+      row(one, picture, [], null, miles == null ? undefined : closeBy(miles)),
+    ),
   );
-  return `<h2>Nearby</h2>\n${list}`;
-};
 
 // The pages that a place is under: the list of nations, its nation and its county.
 const above = (place) => [
@@ -797,7 +813,10 @@ export function map(all, url, pictures) {
     const options = groups.map((g) => `<option value="${g.id}"${g.id === chosen ? ' selected' : ''}>${escaped(g.name)}</option>`);
     return `<select name="${name}" aria-label="${every.replace('All ', '').replace(/^./, (c) => c.toUpperCase())}" autocomplete="off"><option value="">${every}</option>${options.join('')}</select>`;
   };
+  const kinds = OFFERED.map((tag) => ({ id: tagId(tag), name: capital(tagName(tag)) })).filter(({ id }) => all.tags.some((t) => t.id === id));
+  const periods = AGES.map((name) => ({ id: slugOf(name), name }));
   const modelled = all.places.filter((p) => p.modelled);
+  const dot = (colour, words) => `<span><i class="dot" style="background:${colour}"></i>${words}</span>`;
   const thumbnail = (p) =>
     pictures.has(p.id)
       ? `<img src="${smallPicture(p)}" alt="" width="320" height="180" loading="lazy" />`
@@ -809,15 +828,23 @@ export function map(all, url, pictures) {
 ${searchBox('Search places')}
 </div>
 <form id="filters">
+${menu('tag', 'All kinds', kinds)}
+${menu('period', 'All periods', periods)}
 ${menu('nation', 'All nations', all.nations)}
 ${menu('organisation', 'All organisations', [...all.organisations].sort((a, b) => byName(a.name, b.name)))}
-<p class="key"><span id="shown" role="status">${many(all.places.length)}</span><span><i class="dot modelled-dot"></i>3D model</span><span><i class="dot pale-dot"></i>No model yet</span></p>
+<button id="near-me" type="button" aria-pressed="false" hidden>Near me</button>
+<p id="shown" role="status">${many(all.places.length)}</p>
+<details class="key">
+<summary>What the dots mean</summary>
+<p><span><i class="dot modelled-dot"></i>Has a 3D model</span>${COLOURS.map(([colour, words]) => dot(colour, words)).join('')}</p>
+</details>
 </form>
-<section id="in3d"${modelled.length ? '' : ' hidden'}>
-<h2>Places in 3D</h2>
+<section id="in-view">
+<h2>Places in view</h2>
 <ul>
 ${modelled.map((p) => `<li><a class="row" href="${placeUrl(p)}" data-place="${p.id}">${thumbnail(p)}<span><b>${escaped(p.name)}</b><small>${escaped([p.council, p.country].filter(Boolean).join(', '))}</small></span></a>${inWhole(p)}</li>`).join('\n')}
 </ul>
+<button id="more-places" class="btn" type="button" hidden>Show more</button>
 </section>
 <noscript><p>The map needs JavaScript. The <a href="/">front page</a> has the same places as lists.</p></noscript>`;
   return {

@@ -226,6 +226,7 @@ h1 .site-icon {
 }
 /* The front page */
 .index-layout .search {
+  position: relative;
   max-width: none;
 }
 .index-layout h2 {

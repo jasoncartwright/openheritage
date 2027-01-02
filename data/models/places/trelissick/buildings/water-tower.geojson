@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "water-tower",
+  "geometry": {"type": "Point", "coordinates": [-5.03378687, 50.21714674]},
+  "properties": {
+    "name": "Water tower",
+    "osm": "w1533590759;w1533590761",
+    "ele": 41.7,
+    "group": "Buildings",
+    "description": "A round stone tower rises above the hedge. Look for the little gables in the slate roof. A narrower tower on the east side has a row of slit windows.",
+    "how": "The [view from the lawn](commons-59730522) shows the arched windows and the little porch. The [view from the lane](commons-133449160) shows how the two roofs meet. The [smaller tower](commons-95990120) has windows one above another.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The laser returns locate the centre of the main roof. The map identifies the building."
+      },
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "Two overlapping circles fit the edges of the roofs in the survey. The wall thickness, porch footprint and join between the roofs are estimates."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The ground is about 41.7 m above sea level. The main eaves reach 52.2 m and the highest laser return near the finial is 60.6 m. The tip of the weather vane is estimated."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "environment-agency-lidar", "openstreetmap"],
+        "note": "The heights and directions of the windows, dormers and porch, the ridge ornaments, masonry and weather vane are estimated from photographs. The interior is omitted. The arc of clipped hedge and the garden wall follow the two views and bands of low survey returns. The ends, widths, gate position and coping are approximate. The gate angle, the colour of the slit windows and the precise height of the clipped hedge are estimates. Roof courses and the mix of grey and green slates are illustrative. The standard map supplies the driveway. The hedge beside the lane follows the mapped line. Its size is estimated from the lane photograph."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-59730522", "commons-95990120", "commons-133449160", "commons-160783241", "commons-144757672"],
+    "view": {"center": [-5.03378687, 50.21714674], "zoom": 18.97, "pitch": 59, "bearing": -13}
+  },
+  "model": {"file": "water-tower.scad", "turn": 0}
+}

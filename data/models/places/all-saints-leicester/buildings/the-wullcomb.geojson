@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "the-wullcomb",
+  "geometry": {"type": "Point", "coordinates": [-1.1395606, 52.63730447]},
+  "properties": {
+    "name": "The Wullcomb",
+    "osm": "r10740489",
+    "building": "apartments",
+    "ele": 60.0,
+    "how": "The outline is the one on OpenStreetMap. It was finished after the laser survey flew, so the heights come from photographs of [its tall corner](commons-88754828) and of [the church with the flats behind](commons-159582268).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {
+        "basis": "guess",
+        "sources": ["openstreetmap", "wikimedia-commons"],
+        "note": "Three metres for each storey that the photographs show. Where the tall corner ends is judged by eye."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The sides by the churchyard and in the courtyard are drawn like the ones in the photographs."
+      }
+    },
+    "photos": ["commons-88754828", "commons-144595184"]
+  },
+  "model": {"file": "the-wullcomb.scad", "turn": 0, "parts": [{"id": "main", "name": "Flats"}]}
+}

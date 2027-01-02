@@ -1,0 +1,392 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "churchyard",
+  "drawn_as_in": "2017",
+  "keeps_trees": true,
+  "how": "The outline and the paths are on OpenStreetMap. Photographs show mown grass and paths of grey flagstones. The bushes at the foot of the walls and among the stones are placed by eye from [one photograph](commons-39898984) and [another](commons-136094695). The two trees by the steps are in [a photograph of the west front](commons-57855763) and in the laser survey, which splits their crowns, so they are placed by hand.",
+  "evidence": {
+    "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "recorded", "sources": ["openstreetmap"]},
+    "heights": {"basis": "typical"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.140317, 52.6379527], [-1.1402808, 52.6379677], [-1.13915061, 52.6383146], [-1.1390898, 52.6383264], [-1.1392648, 52.6386171],
+            [-1.13992269, 52.6384764], [-1.14014009, 52.6384235], [-1.1401564, 52.6384195], [-1.14052121, 52.6383153], [-1.14048461, 52.63825],
+            [-1.1404122, 52.6380968], [-1.140317, 52.6379527]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "grass-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.1401564, 52.6384195], [-1.13992269, 52.6384764], [-1.1392648, 52.6386171], [-1.1390898, 52.6383264], [-1.13915061, 52.6383146],
+            [-1.1402808, 52.6379677], [-1.140317, 52.6379527], [-1.14032703, 52.63796789], [-1.14036694, 52.638063], [-1.14023808, 52.638083],
+            [-1.14024429, 52.63809781], [-1.14009669, 52.63812094], [-1.14009505, 52.63812376], [-1.1401188, 52.63818038], [-1.13992838, 52.63820994],
+            [-1.13992517, 52.63821191], [-1.13994966, 52.63827158], [-1.1399529, 52.63827353], [-1.14014405, 52.63824419], [-1.14019083, 52.63835568],
+            [-1.14019406, 52.63835763], [-1.14030867, 52.6383397], [-1.14030966, 52.63833723], [-1.14028701, 52.63828322], [-1.14031994, 52.63827811],
+            [-1.14035541, 52.63836266], [-1.1401564, 52.6384195]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.14034799, 52.63800032], [-1.14032105, 52.63800917], [-1.14027885, 52.63802227], [-1.14023779, 52.63803327], [-1.1401995, 52.6380456],
+            [-1.14016172, 52.63805972], [-1.1401237, 52.63807493], [-1.14008515, 52.63808833], [-1.14004915, 52.63810309], [-1.14001151, 52.63811918],
+            [-1.13997441, 52.63813336], [-1.13993628, 52.6381476], [-1.13989861, 52.63816268], [-1.13986217, 52.63817762], [-1.1398243, 52.63819277],
+            [-1.13978772, 52.63820777], [-1.13974978, 52.63822193], [-1.13971473, 52.63823831], [-1.13968202, 52.63825496], [-1.13965661, 52.6382763],
+            [-1.13964218, 52.63830075], [-1.13963048, 52.6383261], [-1.13962365, 52.63835277], [-1.13961667, 52.63837993], [-1.13960829, 52.6384072],
+            [-1.13960136, 52.6384342], [-1.13959403, 52.63846043], [-1.13957218, 52.63845818], [-1.13957948, 52.63843204], [-1.13958644, 52.63840492],
+            [-1.13959483, 52.63837764], [-1.13960175, 52.63835069], [-1.13960882, 52.63832324], [-1.13962107, 52.63829663],
+            [-1.13963704, 52.63826997], [-1.13966575, 52.6382458], [-1.13970085, 52.6382278], [-1.13973721, 52.63821083], [-1.13977573, 52.63819643],
+            [-1.13981202, 52.63818155], [-1.13984989, 52.63816639], [-1.13988632, 52.63815146], [-1.13992439, 52.63813622], [-1.13996272, 52.6381219],
+            [-1.13999923, 52.63810795], [-1.14003659, 52.63809198], [-1.14007346, 52.63807687], [-1.1401121, 52.63806344], [-1.14014982, 52.63804834],
+            [-1.14018851, 52.63803389], [-1.14022814, 52.63802113], [-1.14026933, 52.63801009], [-1.14031079, 52.63799721],
+            [-1.14033746, 52.63798846], [-1.14034799, 52.63800032]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.14051561, 52.63830616], [-1.14033762, 52.63834306], [-1.140223, 52.63837057], [-1.140167, 52.63838494], [-1.14012206, 52.63838942],
+            [-1.14007804, 52.63839542], [-1.14003216, 52.63839524], [-1.1399862, 52.63839322], [-1.1399424, 52.63838489], [-1.13990094, 52.6383764],
+            [-1.13985835, 52.63837129], [-1.13981553, 52.63836717], [-1.13977197, 52.63836652], [-1.13972727, 52.63836549],
+            [-1.13968288, 52.63836271], [-1.13963897, 52.63836022], [-1.13959479, 52.63835835], [-1.13955041, 52.63835586],
+            [-1.13950663, 52.63835261], [-1.13946294, 52.63835119], [-1.13941887, 52.63835067], [-1.13937421, 52.63835021],
+            [-1.13932974, 52.63834784], [-1.13928564, 52.63834552], [-1.1392416, 52.63834324], [-1.13919762, 52.63834138], [-1.13915354, 52.63834042],
+            [-1.13915434, 52.63832694], [-1.13919879, 52.63832792], [-1.1392433, 52.6383298], [-1.13928753, 52.63833208], [-1.13933167, 52.63833441],
+            [-1.13937537, 52.63833675], [-1.13941927, 52.63833719], [-1.13946375, 52.63833772], [-1.13950856, 52.63833918],
+            [-1.13955276, 52.63834246], [-1.13959657, 52.63834491], [-1.13964077, 52.63834678], [-1.13968504, 52.6383493], [-1.13972883, 52.63835203],
+            [-1.13977267, 52.63835305], [-1.13981753, 52.63835374], [-1.13986223, 52.63835802], [-1.13990663, 52.63836336],
+            [-1.13994926, 52.63837206], [-1.13999033, 52.63837997], [-1.14003303, 52.63838177], [-1.14007567, 52.63838201],
+            [-1.14011785, 52.63837618], [-1.14016049, 52.63837205], [-1.1402147, 52.63835806], [-1.14033008, 52.63833038], [-1.14050846, 52.6382934],
+            [-1.14051561, 52.63830616]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-1",
+      "geometry": {"type": "Point", "coordinates": [-1.1400983, 52.6381715]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.9, "spread": 2.2}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-2",
+      "geometry": {"type": "Point", "coordinates": [-1.14007326, 52.63817724]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.6, "spread": 1.8}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-3",
+      "geometry": {"type": "Point", "coordinates": [-1.14004213, 52.63818301]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.5, "spread": 1.7}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-4",
+      "geometry": {"type": "Point", "coordinates": [-1.14000813, 52.63818921]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.3, "spread": 1.5}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-5",
+      "geometry": {"type": "Point", "coordinates": [-1.1399709, 52.63819499]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.2, "spread": 1.4}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-6",
+      "geometry": {"type": "Point", "coordinates": [-1.13991682, 52.63822506]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.0, "spread": 1.1}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-7",
+      "geometry": {"type": "Point", "coordinates": [-1.13993851, 52.63826682]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.3, "spread": 1.5}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-8",
+      "geometry": {"type": "Point", "coordinates": [-1.14013488, 52.63826231]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.0, "spread": 1.1}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-9",
+      "geometry": {"type": "Point", "coordinates": [-1.14014666, 52.6383013]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.1, "spread": 1.3}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-10",
+      "geometry": {"type": "Point", "coordinates": [-1.14015287, 52.63831611]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 0.9, "spread": 1.0}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-11",
+      "geometry": {"type": "Point", "coordinates": [-1.14016125, 52.63833244]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.1, "spread": 1.3}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-12",
+      "geometry": {"type": "Point", "coordinates": [-1.14016926, 52.63834789]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 0.9, "spread": 1.0}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-13",
+      "geometry": {"type": "Point", "coordinates": [-1.13978007, 52.63826358]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.3, "spread": 1.5}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-14",
+      "geometry": {"type": "Point", "coordinates": [-1.13978342, 52.63827884]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.5, "spread": 1.7}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-15",
+      "geometry": {"type": "Point", "coordinates": [-1.1398721, 52.63829754]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.0, "spread": 1.1}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-16",
+      "geometry": {"type": "Point", "coordinates": [-1.13976504, 52.63827304]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.2, "spread": 1.4}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-17",
+      "geometry": {"type": "Point", "coordinates": [-1.13981791, 52.63824472]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 0.8, "spread": 0.9}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-18",
+      "geometry": {"type": "Point", "coordinates": [-1.14004884, 52.6381263]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.4, "spread": 1.6}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-19",
+      "geometry": {"type": "Point", "coordinates": [-1.14018373, 52.63809886]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.0, "spread": 1.1}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-20",
+      "geometry": {"type": "Point", "coordinates": [-1.14012359, 52.6381082]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "evergreen-shrub", "height": 1.1, "spread": 1.3}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Placed by eye from photographs of 2015 and 2017"}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tree-by-the-south-path",
+      "geometry": {"type": "Point", "coordinates": [-1.1402403, 52.6380084]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "broadleaf", "height": 13, "spread": 6.8}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]},
+          "layout": {
+            "basis": "guess",
+            "sources": ["environment-agency-lidar", "wikimedia-commons"],
+            "note": "The trunk stands under the middle of the crown that the laser survey has"
+          }
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tree-by-the-steps",
+      "geometry": {"type": "Point", "coordinates": [-1.1403167, 52.6379687]},
+      "properties": {
+        "kind": "plants",
+        "plants": [{"plant": "broadleaf", "height": 14, "spread": 6}],
+        "evidence": {
+          "plants": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]},
+          "layout": {
+            "basis": "guess",
+            "sources": ["environment-agency-lidar", "wikimedia-commons"],
+            "note": "The trunk stands under the middle of the crown that the laser survey has"
+          }
+        }
+      }
+    }
+  ]
+}
