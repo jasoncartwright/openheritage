@@ -112,3 +112,21 @@ module base() {
 base();
 for (s = [-1, 1]) abutment(s);
 winch();
+
+// The 2020 view from the water shows rounded cobbles meeting the retaining
+// wall. Set each one on the slope, lower towards the front of the slipway.
+for (row=[0:3], j=[-5:5]) {
+  x=0.51*j+0.136*(row%2);
+  y=-4.18+0.077*x*x-0.401*row;
+  h=-0.781+0.038*x-0.077*row;
+  material(FACINGS[(j+5+3*row)%len(FACINGS)])
+    translate([x,y,h])
+      rotate([3,-2,11*sin(j*47+row*21)])
+        scale([0.253+0.02*sin(j*55),0.213,0.119+0.017*cos(row*70+j*38)]) sphere(r=1,$fn=8);
+}
+// The roller is held between raised cheek stones on a short axle.
+material(IRON) translate([0,-3.79,0.24]) rotate([0,90,0])
+  cylinder(r=0.057,h=0.825,center=true,$fn=12);
+for (side=[-1,1])
+  translate([0.213*side,-3.79,0.24]) rotate([0,90,0])
+    material("iron") cylinder(r=0.154,h=0.028,center=true,$fn=16);
