@@ -145,9 +145,9 @@ translate([5, 22, 0]) {    // zero is in the middle of the cloister
   difference() {
     union() {
       material(STONE) translate([-0.5, -33.9, -1.6]) cube([9.4, 5.2, 5.9]);
-      for (i = [0 : 9]) let (r = rands(-0.16, 0.16, 12, 200 + i * 7))                               // its broken top, highest in the middle
+      for (i = [0 : 9]) let (r = rands(-0.14, 0.14, 12, 200 + i * 7))                               // its broken top, a little higher in the middle
         material(CORE) translate([-0.45 + i * 0.95, -28.72, 0]) rotate([90, 0, -90]) mirror([0, 0, 1]) linear_extrude(0.96)
-          polygon(concat([[5.1, 4.1], [0, 4.1]], [for (k = [0 : 11]) [k * 5.1 / 11, 4.75 + 0.75 * sin(k * 180 / 11) + r[k]]]));
+          polygon(concat([[5.1, 4.1], [0, 4.1]], [for (k = [0 : 11]) [k * 5.1 / 11, 4.75 + 0.35 * sin(k * 180 / 11) + r[k]]]));
       // Its east face has lost its cut stones, so the rough middle shows, above a foot of worn blocks
       material(CORE) {
         translate([8.8, -33.8, -1.2]) cube([0.35, 5, 5.9]);
