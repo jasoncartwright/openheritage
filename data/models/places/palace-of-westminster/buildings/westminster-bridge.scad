@@ -82,8 +82,13 @@ module corner(i, s) {
       translate([at(d), top(d) - r + 0.03]) ring(r + 0.03, 0.07, 4, d == big ? 45 : 0);
     translate([at(1.9), foot(1.9) + 0.42]) ring(0.33, 0.08, 3, 90);
   }
-  // The plate behind them, which the smooth ring hides the lower edge of
-  sheet([FACE - 0.42, FACE - 0.3]) polygon(concat([for (d = [1.3, 2.4, 4.6, 9.1]) [at(d), min(over(i, at(d)), road(at(d)) - 0.85) - 0.12]],
+}
+// The plate behind a corner, in a darker green because it lies in shadow. The smooth ring hides its lower edge
+module plate(i, s) {
+  edge = s > 0 ? PIERS[i] : PIERS[i + 1];
+  function at(d) = edge + s * d;
+  function top(d) = road(at(d)) - 0.86;
+  material("grey-green-bronze") sheet([FACE - 0.42, FACE - 0.3]) polygon(concat([for (d = [1.3, 2.4, 4.6, 9.1]) [at(d), min(over(i, at(d)), road(at(d)) - 0.85) - 0.12]],
     [[at(9.1), top(9.1) + 0.1], [at(1.3), top(1.3) + 0.1]]));
 }
 // The dark hole in the middle of a ring
@@ -120,7 +125,7 @@ module span(i) {
   }
   both() {
     parapet(a + 0.95, b - 0.95);
-    for (s = [1, -1]) let (x = (s > 0 ? a : b) + s * 2.35) { shield(x, road(x) - 1.55); hole(i, s); }
+    for (s = [1, -1]) let (x = (s > 0 ? a : b) + s * 2.35) { shield(x, road(x) - 1.55); hole(i, s); plate(i, s); }
   }
   // Ribs under the road, and the smooth plates that they rise from
   material("grey-paint") for (y = RIBS) sheet([y - 0.1, y + 0.1])
