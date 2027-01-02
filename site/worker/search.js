@@ -7,6 +7,7 @@ const NEAR = /^(.*?)\b(?:near|around|close to) +(.+)$/i;
 const FAR = 50; // miles. Anything further away isn't near
 const SMALL = new Set('a an at by for in near of on the to with'.split(' ')); // these say nothing about what is wanted
 const IN_3D = '3d';
+const IN_FACTS = 3; // the rank from which the words aren't all in the name
 const GROUPS = 5; // the most nations, counties, organisations and tags to offer
 
 // What somebody asked for:
@@ -67,6 +68,12 @@ const placed = (one) => one.at || one.place.at; // we don't say where a walk is
 // Only places, by their words. The page about contributing asks for these.
 export const searchPlaces = (all, query) => look(all.places, query).map(({ one }) => one);
 
+// For suggestions while somebody types: only places with the words in one of their names, the best first.
+export const named = (all, query) =>
+  look(all.places, query)
+    .filter(({ rank }) => rank < IN_FACTS)
+    .map(({ one }) => one);
+
 // Looks for the words as they are and, if nothing has them all, for the most similar ones that we know, which are in any of `known`.
 function words(all, query, known = all) {
   const found = (text) => ({ places: look(all.places, text), things: look(all.things, text) });
@@ -107,7 +114,7 @@ function look(some, query) {
           : names.some(has)
             ? 2 + Math.min(...names.filter(has).map(whole))
             : has(facts)
-              ? 3 + whole(facts)
+              ? IN_FACTS + whole(facts)
               : has(everything)
                 ? 4 + whole(everything)
                 : null;
@@ -229,7 +236,7 @@ async function whereIs(all, where) {
 
 const best = (all, where) => {
   const [found] = look(all.places, where);
-  return found?.rank < 3 ? found.one : null;
+  return found?.rank < IN_FACTS ? found.one : null;
 };
 
 async function postcode(asked) {

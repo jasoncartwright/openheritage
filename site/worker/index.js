@@ -30,7 +30,7 @@ const HOUR = 'public, max-age=3600';
 const PICKED = 4; // places with a model on the front page
 const MINUTES = 'public, max-age=300'; // pages made from the lists
 const PAGES = new Set(
-  '/ /search /search.json /places /places.svg /places.csv /places/3d /data /contribute /contributors /contributors/agents /sources /sources.json /tags /tags.json /organisations /nations'.split(
+  '/ /search /search.json /suggestions.json /places /places/pictures.json /places.svg /places.csv /places/3d /data /contribute /contributors /contributors/agents /sources /sources.json /tags /tags.json /organisations /nations'.split(
     ' ',
   ),
 );
@@ -43,7 +43,7 @@ const SAFETY = {
   'content-security-policy': "frame-ancestors 'self'", // only our own pages can show ours in a frame
   'x-frame-options': 'SAMEORIGIN', // the same, for old browsers
   'x-content-type-options': 'nosniff',
-  'permissions-policy': 'camera=(), microphone=(), geolocation=()', // the site uses none of them
+  'permissions-policy': 'camera=(), microphone=(), geolocation=(self)', // only the map asks where somebody is, and only when they press Near me
   'cross-origin-opener-policy': 'same-origin',
 };
 
@@ -189,6 +189,10 @@ async function listed(request, env, url) {
       },
     });
   if (path === '/search.json') return json(await data.results(all, url));
+  // These two are for our own pages, so they have no schema
+  if (path === '/suggestions.json') return Response.json(data.suggestions(all, url), { headers: { 'cache-control': MINUTES } });
+  if (path === '/places/pictures.json')
+    return Response.json(pages.picturesOf(all, await thumbnails(env, url, all)), { headers: { 'cache-control': MINUTES } });
   if (path === '/sources.json') return json(listSourcesData(all));
   if (path === '/tags.json') return json(data.everyTag(all));
   if (ending) {
