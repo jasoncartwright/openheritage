@@ -175,6 +175,15 @@ for (i=[0:2])
 // The last half-metre of the doorway is easily lost on the 2 m
 // terrain grid. The sill spans a small earth shelf on this slope.
 // Each row of levels runs from left to right, starting downhill.
+// Taper only the outer edges of the turf and landing. The doorway
+// and the surveyed part of the bank keep their measured coordinates.
+function fringe(p,bank=true) =
+  let(u=p.x/(bank?2.86:1.4),v=(p.y+(bank?.666:1.956))/(bank?2.464:1.125),
+      edge=min(1,max(0,(max(abs(u),abs(v))-.71)/.29)),
+      end=pow(abs(v),4),side=pow(abs(u),4),
+      dx=-p.x*.119*end*side+.071*cos(p.y*318+91*u)+.033*sin(p.y*542),
+      dy=-(p.y+(bank?.666:1.956))*.112*end*side+.064*sin(203*p.x+241*v)+.048*sin(421*p.x-77*v))
+  p+edge*[dx,dy,.066*sin(236*p.x+201*p.y)];
 module hillside(levels, start, spacing, bottom) {
   nx = len(levels[0]);
   ny = len(levels);
@@ -182,7 +191,7 @@ module hillside(levels, start, spacing, bottom) {
   rim = concat([for (i=[0:nx-2]) i], [for (j=[0:ny-2]) j*nx+nx-1],
                [for (i=[nx-1:-1:1]) (ny-1)*nx+i], [for (j=[ny-1:-1:1]) j*nx]);
   points = [for (j=[0:ny-1], i=[0:nx-1])
-              [start[0]+i*spacing[0],start[1]+j*spacing[1],levels[j][i]]];
+              fringe([start[0]+i*spacing[0],start[1]+j*spacing[1],levels[j][i]],nx>25)];
   triangles = [for (j=[0:ny-2], i=[0:nx-2]) let(k=j*nx+i)
                  each [[k,k+nx,k+nx+1],[k,k+nx+1,k+1]]];
   skirt = [for (i=[0:len(rim)-1]) let(next=(i+1)%len(rim))
@@ -605,10 +614,77 @@ module tussock(seed) {
   }
 }
 for (j=[0:len(PATCHES)-1])
-  translate(PATCHES[j]) rotate([16*sin(31*j),-12+21*cos(55*j),11*j])
+  translate(fringe(PATCHES[j])) rotate([16*sin(31*j),-12+21*cos(55*j),11*j])
     tussock(j);
 // Trailing grass round the edges of the worn earth and stonework.
 for (side=[-1,1], i=[0:9]) {
   translate([side*(.924+.063*cos(137*i)),-1.318+.04*sin(83*i),-.602+.133*i])
     rotate([52,-side*21,57*i]) scale([1.37,1.47,1.25]) tussock(63*i+7);
 }
+
+// Rough grass breaks up the margin below the posts.
+MARGIN = [
+  [-2.6812, -2.954, -1.211],
+  [-2.5025, -2.954, -1.261],
+  [-2.3237, -2.954, -1.288],
+  [-2.145, -2.954, -1.431],
+  [-1.9663, -2.954, -1.591],
+  [-1.7875, -2.954, -1.62],
+  [-1.6087, -2.954, -1.615],
+  [-1.43, -2.954, -1.741],
+  [-1.2512, -2.954, -1.893],
+  [-1.0725, -2.954, -1.921],
+  [-0.8938, -2.954, -1.931],
+  [0.8937, -2.954, -2.196],
+  [1.0725, -2.954, -2.125],
+  [1.2513, -2.954, -2.057],
+  [1.43, -2.954, -2.063],
+  [1.6088, -2.954, -2.043],
+  [1.7875, -2.954, -1.902],
+  [1.9663, -2.954, -1.761],
+  [2.145, -2.954, -1.74],
+  [2.3237, -2.954, -1.713],
+  [2.5025, -2.954, -1.568],
+  [2.6812, -2.954, -1.455],
+  [-2.6812, -2.778, -1.023],
+  [2.6812, -2.778, -1.476],
+  [-2.6812, -2.602, -0.916],
+  [2.6812, -2.602, -1.471],
+  [-2.6812, -2.426, -0.917],
+  [2.6812, -2.426, -1.322],
+  [-2.6812, -2.25, -0.782],
+  [2.6812, -2.25, -1.282],
+  [-2.6812, -2.074, -0.614],
+  [2.6812, -2.074, -1.33],
+  [-2.6812, -1.898, -0.599],
+  [2.6812, -1.898, -1.233],
+  [-2.6812, -1.722, -0.53],
+  [2.6812, -1.722, -1.142],
+  [-2.6812, -1.546, -0.335],
+  [2.6812, -1.546, -1.214],
+  [-2.6812, -1.37, -0.275],
+  [2.6812, -1.37, -1.208],
+  [-2.6812, -1.194, -0.294],
+  [2.6812, -1.194, -1.087],
+  [-2.6812, -1.018, -0.161],
+  [2.6812, -1.018, -1.096],
+  [-2.6812, -0.842, -0.061],
+  [2.6812, -0.842, -1.118],
+  [-2.6812, -0.666, -0.097],
+  [2.6812, -0.666, -0.958],
+  [-2.6812, -0.49, -0.026],
+  [2.6812, -0.49, -0.843],
+  [-2.6812, -0.314, 0.131],
+  [2.6812, -0.314, -0.855],
+  [-2.6812, -0.138, 0.14],
+  [2.6812, -0.138, -0.75],
+  [-2.6812, 0.038, 0.151],
+  [2.6812, 0.038, -0.59],
+  [-2.6812, 0.214, 0.307],
+  [2.6812, 0.214, -0.586],
+  [-2.6812, 0.39, 0.376],
+  [2.6812, 0.39, -0.561]
+];
+for (i=[0:len(MARGIN)-1])
+  translate(fringe(MARGIN[i])) rotate([36+19*sin(46*i),21*cos(154*i),107*i])
+    scale([1.54,1.36,1.17]) tussock(103*i+53);
