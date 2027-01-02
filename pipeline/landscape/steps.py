@@ -75,7 +75,7 @@ STEPS = {
         settings=("water", "planting", "no_tree"),
         files=("gardens/*", "woods.geojson", "trees.csv", *DRAWN),
         shared=("plants", "parts", "materials"),
-        code=("gardens", "ground", "woods", "../scene", "../mesh", "../shapes"),
+        code=("gardens", "ground", "tracks", "woods", "../scene", "../mesh", "../shapes"),
     ),
     "ground": Step(
         "paint the ground",
@@ -83,14 +83,14 @@ STEPS = {
         settings=("sun", "water", "ground_photo"),
         files=("gardens/*", "barriers.geojson", "rocks.geojson", "ground.webp"),
         shared=("plants",),
-        code=("gardens", "cliffs"),
+        code=("gardens", "tracks", "cliffs"),
     ),
     "tiles": Step(
         "cut the ground into tiles for the map",
         after=("fetch", "satellite", "country", "laser", "ground"),
         settings=("water", "sea", "jumps", "ground_photo", "extend_ways", "infer_pavements"),
         files=("gardens/*", "rocks.geojson", "buildings/*"),
-        code=("gardens", "ground", "rocks", "cliffs", "jumps", "roads", "../outline"),
+        code=("gardens", "ground", "rocks", "cliffs", "jumps", "roads", "tracks", "../outline"),
     ),
     "rocks": Step(
         "find the height and colour of every stone, and of the cliffs",

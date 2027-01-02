@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "vernacularName": "Magnolia",
+  "scientificName": "Magnolia",
+  "identifiers": [{"scheme": "col", "id": "5K5W"}, {"scheme": "wikidata", "id": "Q157017"}],
+  "group": "tree",
+  "form": "magnolia",
+  "height": 7,
+  "leaf": "broad",
+  "colours": {"spring": null, "summer": "#6a8742", "autumn": "#a98f4a", "winter": null},
+  "bark": "#857c70",
+  "flower": {"colour": "#f6efe8", "also": ["#e3a3bd", "#f1dde0"], "season": "spring", "amount": 0.9}
+}

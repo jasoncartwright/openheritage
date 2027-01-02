@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "vernacularName": "Bamboo",
+  "scientificName": "Bambusoideae",
+  "identifiers": [{"scheme": "wikidata", "id": "Q670887"}],
+  "group": "tree",
+  "form": "bamboo",
+  "height": 4.5,
+  "leaf": "bamboo",
+  "colours": {"spring": "#74893f", "summer": "#5f7c38", "autumn": "#627d3a", "winter": "#6c7f3f"},
+  "bark": "#8c9150"
+}

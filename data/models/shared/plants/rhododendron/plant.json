@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "vernacularName": "Rhododendron",
+  "scientificName": "Rhododendron",
+  "identifiers": [{"scheme": "col", "id": "63QC9"}],
+  "group": "tree",
+  "form": "shrub",
+  "height": 3,
+  "leaf": "broad",
+  "colours": {"spring": "#4d6a38", "summer": "#466233", "autumn": "#445f31", "winter": "#3f582e"},
+  "bark": "#6a5647",
+  "flower": {"colour": "#b8609c", "also": ["#d98bb4", "#f0e6ea", "#c03468"], "season": "spring", "amount": 0.5}
+}

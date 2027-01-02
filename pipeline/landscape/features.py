@@ -33,7 +33,7 @@ CELL = 64  # metres along the squares that the map draws plants in
 FORMS = ("round", "spreading", "birch", "pine", "spruce", "cedar", "yew", "lime", "shrub", "goblet", "mound", "spike", "daisy",
          "grass", "rosette", "bigleaf", "upright", "climber", "fan", "cordon", "mat", "reed", "weeping", "column", "open",
          "willow", "pollard", "dome", "candles", "airy", "evergreen", "evergreen-dome", "conical", "fastigiate", "redwood", "monkey-puzzle",
-         "pleached", "palm")  # fmt: skip
+         "pleached", "palm", "bamboo", "magnolia", "coast-redwood", "swamp-cypress")  # fmt: skip
 VARIATIONS = 3  # of each shape
 TIDE = 5  # metres above the sea in the survey that a high tide can reach
 GUESSED = 4  # as in KNOWN in pipeline/downloads.py

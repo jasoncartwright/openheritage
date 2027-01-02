@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Dawn redwood",
+  "scientificName": "Metasequoia glyptostroboides",
+  "identifiers": [{"scheme": "col", "id": "42D4S"}, {"scheme": "wikidata", "id": "Q156800"}],
+  "group": "tree",
+  "form": "conical",
+  "leaf": "fine",
+  "colours": {"spring": "#8fae5a", "summer": "#658a48", "autumn": "#b0663a", "winter": null},
+  "bark": "#80583f"
+}

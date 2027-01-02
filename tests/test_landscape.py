@@ -292,7 +292,7 @@ def test_a_listed_tree_gets_its_plant_and_two_never_share_one():
     names = list(plants)
     spots = [[515000.0, 168000.0], [515020.0, 168000.0], [515040.0, 168000.0], [515060.0, 168000.0]]
     # The first two are both nearest to the first trunk, nothing in the library looks like the third, and the last is too far away.
-    written = [("Quercus robur", 1.0), ("Tilia europaea", 2.0), ("Ginkgo biloba", 20.0), ("Cedrus atlantica", 41.0)]
+    written = [("Quercus robur", 1.0), ("Tilia europaea", 2.0), ("Juglans nigra", 20.0), ("Cedrus atlantica", 41.0)]
     written.append(("Fagus sylvatica", 67.0))
     places = grid.to_lonlat([[515000.0 + across, 168000.0] for _, across in written])
     listed = [{"species": name, "longitude": str(at[0]), "latitude": str(at[1])} for (name, _), at in zip(written, places)]
@@ -315,9 +315,11 @@ def test_names_that_are_not_written_as_ours_are_known():
 
     latin = _latin(Place(PLACES / "clumber-park").library.plants)
     written = ["Betula pendula", "Cedrus libani", "Pinus nigra", "Fraxinus excelsior 'Jaspidea'", "Betula jacquemontii",
-               "Fraxinus", "Fraxinus ornus", "Prunus"]  # fmt: skip
+               "Fraxinus", "Fraxinus ornus", "Prunus", "Magnolia × soulangeana", "Magnolia grandiflora 'Exmouth'",
+               "Sophora japonica", "Rhododendron ponticum", "Rhododendron luteum"]  # fmt: skip
     assert [_plant_of(name, latin) for name in written] == [
-        "silver-birch", "cedar", "corsican-pine", "ash", "himalayan-birch", "ash", None, None]  # fmt: skip
+        "silver-birch", "cedar", "corsican-pine", "ash", "himalayan-birch", "ash", None, None, "magnolia", None,
+        "pagoda-tree", "rhododendron", "azalea"]  # fmt: skip
 
 
 def test_every_plant_has_a_form_that_the_landscape_knows():

@@ -2,7 +2,7 @@
   "format": 1,
   "crs": "EPSG:27700",
   "origin": [313600, 679300],
-  "extent": [312100, 677800, 315100, 680800],
+  "extent": [312100, 677800, 315100, 681100],
   "core": [312800, 678500, 314400, 680100],
   "sun": {"azimuth": 218, "altitude": 40},
   "materials": {"walls": "stone", "roof": "slate"},

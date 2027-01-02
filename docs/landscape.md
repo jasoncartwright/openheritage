@@ -20,7 +20,7 @@ You don't need this to add or correct a building. It is for starting a place, or
 | `laser` | Turns the survey into heights, and the brightness of the ground |
 | `trees` | Finds each tree, measures it and gives it a kind |
 | `ground` | Paints the ground from the satellite, or from the air where there is a photograph, with roads, paths and railways, light and shadow |
-| `tiles` | Cuts the ground into tiles for the map, and writes the streets as shapes in `roads.json`, which the map draws over it close up |
+| `tiles` | Cuts the ground into tiles for the map, and writes the streets and railways as shapes in `roads.json`, which the map draws over it close up |
 | `rocks` | Finds the height and colour of every stone, and of the cliffs, where a place has rocks |
 | `features` | Writes the plants, water, paths, walks and listings, and the rivers beyond the edge |
 | `photos` | Downloads the photographs and makes small copies |
@@ -56,7 +56,7 @@ Clumber Park takes about 11 minutes on a computer with four processors, and up t
 - **`dry`** is for land that is lower than the sea, but that a bank or a wall keeps dry, such as the way down into a road tunnel. The map draws the sea wherever the ground is lower than it, so such a place would be full of water. Give the longitude and latitude of one point in each hollow, such as `[[-3.82055, 53.28579]]`.
 - **`walks`** are routes that are on OpenStreetMap, each with an id for its address. A long one, such as a national trail, is cut at the edge of the place. Where OpenStreetMap has no route, `osm` can be the paths that the walk takes instead, such as `w123;w456`.
 - **`without_reeds`** lists water that has no reeds, if photographs show it, such as a moat between walls. They are otherwise drawn wherever the laser survey found something low at the water's edge.
-- **`planting`** says what grows where, if you know better than the survey does. For example, that the trees along an avenue are limes. Give it OpenStreetMap ways with `osm`, or the longitude and latitude of single trees with `at`, when a photograph shows what they are. It leaves out trees that look wrong from space: a lime where the tree is green in winter. Ivy, or grass under bare trees, can cause that. If a source or photographs show that the pictures are wrong, add `"every": true`. `taller_than` and `shorter_than` pick out old trees, or young ones planted among them. A line that says only `broadleaf` or `conifer` leaves alone the trees whose kind is already recorded, in `trees.csv` or on OpenStreetMap.
+- **`planting`** says what grows where, if you know better than the survey does. For example, that the trees along an avenue are limes. Give it OpenStreetMap ways with `osm`, or the corners of an area with `inside` where OpenStreetMap has none, such as a dell full of rhododendrons (a tree there whose own kind is recorded keeps it), or the longitude and latitude of single trees with `at`, when a photograph shows what they are. It leaves out trees that look wrong from space: a lime where the tree is green in winter. Ivy, or grass under bare trees, can cause that. If a source or photographs show that the pictures are wrong, add `"every": true`. `taller_than` and `shorter_than` pick out old trees, or young ones planted among them. A line that says only `broadleaf` or `conifer` leaves alone the trees whose kind is already recorded, in `trees.csv` or on OpenStreetMap.
 - **`no_tree`** is the longitude and latitude of trees to leave out, where a photograph shows that none stands. A branch of a great oak that hangs over a road can pass for a tree of its own.
 - **`felled`** is for a wood that a storm blew down, or that was felled, after the laser survey. Give the longitude and latitude of the corners of each part that has gone. No tree is drawn there, and the ground looks like open land instead of a dark woodland floor. Choose pictures from after it fell in `sentinel` too.
 
@@ -164,6 +164,8 @@ Close up, the map draws each street of asphalt or setts with a clear edge, over 
 
 - **A pavement and a kerb** run along both sides wherever there are buildings beside a street. `sidewalk` on OpenStreetMap decides it for certain.
 - **A dashed white line** runs down the middle of roads from `tertiary` up that are two lanes wide. `lane_markings=no` leaves it out.
+- **Railways** have ballast, sleepers and rails, from every `railway=rail`, `light_rail`, `preserved` or `narrow_gauge` that isn't in a tunnel. Draw each track on OpenStreetMap as a line of its own. `gauge` sets the rails apart. A road that crosses the track is laid between the rails, as at a level crossing. Platforms that are drawn as areas are paved.
+- **On a railway bridge** the track is drawn only where the laser survey found solid ground under it, such as the banks at both ends of a viaduct. Draw the bridge itself, with its track, as a building.
 
 Gardens in `gardens/` have paths of their own, so no streets are drawn in them. Nor are they where a photograph from the air shows the real ones, on the coast of Northern Ireland.
 

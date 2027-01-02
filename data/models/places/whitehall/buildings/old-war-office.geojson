@@ -1,0 +1,44 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "old-war-office",
+  "geometry": {"type": "Point", "coordinates": [-0.12621352, 51.50496307]},
+  "properties": {
+    "name": "Old War Office",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "r78616;w547455512;w547455539;w547455540;w547455541;w1457455332",
+    "wikidata": "Q58454576",
+    "listing": ["NHLE 1224143"],
+    "start_date": "1907",
+    "architect": "William Young",
+    "description": "The Army was run from here for most of the 20th century. William Young designed the building, and after he died in 1901 his son Clyde Young and John Taylor finished it. Its site has no square corners, and a domed tower stands at each one. It was sold in 2016 and is now a hotel and flats.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the heights are from the [laser survey](environment-agency-lidar). The towers, columns and windows are read from photographs of [the front to Whitehall](commons-62765244), [the corner of Horse Guards Avenue](commons-139349136) and [the whole of it from the south-west](commons-194297473).",
+    "photos": ["commons-194297473", "commons-62765244", "commons-139349136", "commons-136447697", "commons-14458830"],
+    "ele": 4.5,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Windows are spaced evenly along each wall, so their number can be wrong. The carved figures, which are by [Alfred Drury](https://www.victorianweb.org/sculpture/drury/6.html), are plain shapes. The walls to the inner courts are a guess."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "war-office-history"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "view": {"center": [-0.126114, 51.505306], "zoom": 17.6, "pitch": 58, "bearing": 75}
+  },
+  "model": {
+    "file": "old-war-office.scad",
+    "turn": 16.2,
+    "parts": [
+      {"id": "walls", "name": "Walls"},
+      {"id": "fronts", "name": "Columns and windows"},
+      {"id": "roofs", "name": "Roofs"},
+      {"id": "towers", "name": "Corner towers"}
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Swamp cypress",
+  "scientificName": "Taxodium distichum",
+  "identifiers": [{"scheme": "col", "id": "5526G"}, {"scheme": "wikidata", "id": "Q148950"}],
+  "group": "tree",
+  "form": "swamp-cypress",
+  "leaf": "fine",
+  "colours": {"spring": "#93ab58", "summer": "#68874a", "autumn": "#a8602f", "winter": null},
+  "bark": "#7c6351"
+}

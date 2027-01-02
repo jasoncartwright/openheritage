@@ -32,6 +32,96 @@
       "publisher": "UK government",
       "license": "facts-only"
     },
+    {
+      "name": "war-office-history",
+      "title": "The Old War Office Building, a history",
+      "path": "https://assets.publishing.service.gov.uk/media/5a795d2540f0b63d72fc52d9/old_war_office_build.pdf",
+      "used_for": "Facts about the Old War Office",
+      "accessed": "2027-01-02",
+      "publisher": "Ministry of Defence",
+      "license": "facts-only"
+    },
+    {
+      "name": "archiseek-board-of-trade",
+      "title": "Board of Trade, Treasury Buildings, Whitehall",
+      "path": "https://www.archiseek.com/1845-board-of-trade-treasury-buildings-whitehall-london/",
+      "used_for": "Facts about the Cabinet Office",
+      "accessed": "2027-01-02",
+      "publisher": "Archiseek",
+      "license": "facts-only"
+    },
+    {
+      "name": "government-art-collection-great-george-street",
+      "title": "New Government Offices",
+      "path": "https://artcollection.culture.gov.uk/?p=10658",
+      "used_for": "Facts about the Treasury",
+      "accessed": "2027-01-02",
+      "publisher": "Government Art Collection",
+      "license": "facts-only"
+    },
+    {
+      "name": "treasury-history",
+      "title": "The Treasury building: a surprising history",
+      "path": "https://social.shorthand.com/hmtreasury/32EEikq966/the-treasury-building-a-surprising-history",
+      "used_for": "Facts about the Treasury and the Cabinet Office",
+      "accessed": "2027-01-02",
+      "publisher": "HM Treasury",
+      "license": "facts-only"
+    },
+    {
+      "name": "government-old-admiralty",
+      "title": "Old Admiralty Building: past, present and future workplace",
+      "path": "https://digitaltrade.blog.gov.uk/2022/02/15/old-admiralty-building-past-present-and-future-workplace/",
+      "used_for": "Facts about the Old Admiralty Building",
+      "accessed": "2027-01-02",
+      "publisher": "UK government",
+      "license": "facts-only"
+    },
+    {
+      "name": "historic-england-archive-55-whitehall",
+      "title": "Exterior view of 55 Whitehall from the south-west",
+      "path": "https://historicengland.org.uk/images-books/photos/item/BL20844",
+      "used_for": "Facts about 55 Whitehall",
+      "accessed": "2027-01-02",
+      "publisher": "Historic England",
+      "license": "facts-only"
+    },
+    {
+      "name": "camra-clarence",
+      "title": "Clarence, London",
+      "path": "https://camra.org.uk/pubs/clarence-london-128892",
+      "used_for": "Facts about the Clarence",
+      "accessed": "2027-01-02",
+      "publisher": "Campaign for Real Ale",
+      "license": "facts-only"
+    },
+    {
+      "name": "hansard-kirkland",
+      "title": "Hansard, Ministry of Defence London offices, 13 December 1967",
+      "path": "https://api.parliament.uk/historic-hansard/written-answers/1967/dec/13/ministry-of-defence-london-offices",
+      "used_for": "Facts about Kirkland House",
+      "accessed": "2027-01-02",
+      "publisher": "UK Parliament",
+      "license": "facts-only"
+    },
+    {
+      "name": "government-property-agency",
+      "title": "22-26 Whitehall: Protecting heritage, boosting productivity",
+      "path": "https://gpa.gov.uk/?p=6534",
+      "used_for": "Facts about Kirkland House",
+      "accessed": "2027-01-02",
+      "publisher": "Government Property Agency",
+      "license": "facts-only"
+    },
+    {
+      "name": "twentieth-century-society-richmond-house",
+      "title": "Richmond House, Whitehall, London",
+      "path": "https://c20society.org.uk/buildings-at-risk/richmond-house-whitehall-london",
+      "used_for": "Facts about Richmond House",
+      "accessed": "2027-01-02",
+      "publisher": "Twentieth Century Society",
+      "license": "facts-only"
+    },
     {"name": "os-openmap-local", "used_for": "Outlines of buildings that aren't on OpenStreetMap", "accessed": "2027-01-01"}
   ],
   "resources": [

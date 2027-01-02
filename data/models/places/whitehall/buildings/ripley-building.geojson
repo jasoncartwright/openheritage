@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ripley-building",
+  "geometry": {"type": "Point", "coordinates": [-0.12749119, 51.50579543]},
+  "properties": {
+    "name": "Ripley Building and Admiralty Screen",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w140469334;w1392376991;w1392376992;w1392376993;w1392376994;w1392376995;w1392376996;w1392376997;w1392377002;w1490483480;w1490483489;w1490483490;w1490483491;w1392377001",
+    "listing": ["NHLE 1066099"],
+    "start_date": "1726",
+    "architect": "Thomas Ripley",
+    "description": "Thomas Ripley built these offices for the Admiralty in the 1720s, with four tall columns at the back of a narrow court. Robert Adam designed the stone screen along the street in about 1760. The winged sea horses over its gateway are a clue to who worked behind it.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the heights are from the [laser survey](environment-agency-lidar). The columns and the screen are read from photographs of [the whole front](commons-94434041), [the screen](commons-58129862) and [its carving](commons-62765539).",
+    "photos": ["commons-94434041", "commons-58129862", "commons-136449253", "commons-136449261", "commons-62765539", "commons-28095870"],
+    "ele": 4.9,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Windows are spaced evenly along each wall, so their number can be wrong. The sea horses are plain shapes, and the ships carved at the two ends, by Michael Spang, are left out. The back is a guess."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "view": {"center": [-0.127245, 51.505818], "zoom": 18, "pitch": 58, "bearing": -65}
+  },
+  "model": {"file": "ripley-building.scad", "turn": 16, "parts": [{"id": "building", "name": "Ripley Building"}, {"id": "screen", "name": "Admiralty Screen"}]}
+}

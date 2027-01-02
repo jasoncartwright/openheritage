@@ -1,0 +1,43 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "old-admiralty-building",
+  "geometry": {"type": "Point", "coordinates": [-0.12850497, 51.50558499]},
+  "properties": {
+    "name": "Old Admiralty Building",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "r20350084;w846145099;w1490483468;w1490483470;w1490483473;w1490483474;w1490483475;w1490483476;w1490483477;w1490483478;w1490483479;w1490483481;w1490483482;w1490483483;w1490483484;w1490483485;w1490483486;w1490483487;w1490483488",
+    "listing": ["NHLE 1231303"],
+    "start_date": "1905",
+    "architect": "Leeming and Leeming",
+    "description": "The Navy's offices grew too small, and this red brick block on Horse Guards Parade was added to them. Leeming and Leeming of Halifax designed it. It was finished in 1905, and had already proved too small by then. Its copper domes have since turned green, and people complained at the time that brick and copper weren't right for a government office.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the heights are from the [laser survey](environment-agency-lidar). The gables, the domes and the bands of stone are read from photographs of [the side to Horse Guards Parade](commons-144867947), [the corner by the park](commons-127376740) and [the same side from further off](commons-107827785).",
+    "photos": ["commons-144867947", "commons-80911606", "commons-127376740", "commons-127376748", "commons-107827785", "commons-122881403"],
+    "ele": 3.4,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Windows are spaced evenly along each wall, so their number can be wrong. The side to the Mall is drawn like the side to the parade, and the courts are a guess."
+      },
+      "description": {"basis": "recorded", "sources": ["government-old-admiralty", "historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["government-old-admiralty"]},
+      "architect": {"basis": "recorded", "sources": ["government-old-admiralty"]}
+    },
+    "view": {"center": [-0.128471, 51.505793], "zoom": 17.3, "pitch": 58, "bearing": 50}
+  },
+  "model": {
+    "file": "old-admiralty-building.scad",
+    "turn": 16,
+    "parts": [
+      {"id": "walls", "name": "Walls"},
+      {"id": "towers", "name": "Domed towers"},
+      {"id": "centre", "name": "Middle of the front"},
+      {"id": "roofs", "name": "Roofs"}
+    ]
+  }
+}

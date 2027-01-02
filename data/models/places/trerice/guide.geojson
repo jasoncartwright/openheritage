@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "front-walk",
+      "geometry": {"type": "Point", "coordinates": [-5.03795677, 50.38646176]},
+      "properties": {
+        "name": "The front walk",
+        "group": "Gardens",
+        "description": "The straight path across the lawn lines up with the porch. A pair of stone lions faces down the walk. Two clipped shrubs flank the entrance.",
+        "how": "A dark strip in the [laser survey](environment-agency-lidar) leads from the garden gate towards the porch. The [view across the lawn](commons-155192656) shows pale gravel between two clipped shrubs. The stone lions are estimated from the same view. The shapes of the borders and the garden wall are left out.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "photos": ["commons-155192656", "commons-133427687"],
+        "view": {"center": [-5.03795677, 50.38646176], "zoom": 18.97, "pitch": 56, "bearing": -33}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "barn-yard",
+      "geometry": {"type": "Point", "coordinates": [-5.0387023, 50.38674997]},
+      "properties": {
+        "name": "The barnyard",
+        "group": "Buildings",
+        "description": "The yard falls away from the wide cart entrance to a smaller door on the left.",
+        "how": "The [yard](commons-175372057) slopes down from the cart door. The darker strip across the entrance is drawn as a drive. The division between cobbles and gravel is approximate. The height of the retaining wall is estimated.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "photos": ["commons-175372057"],
+        "view": {"center": [-5.0387023, 50.38674997], "zoom": 18.97, "pitch": 56, "bearing": -60}
+      }
+    }
+  ]
+}

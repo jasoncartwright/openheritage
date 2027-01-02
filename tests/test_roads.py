@@ -8,8 +8,9 @@ pytest.importorskip("scipy")
 pytest.importorskip("rasterio")
 
 from shapely.geometry import LineString, Point
+from shapely.geometry import box as rectangle
 
-from pipeline.landscape import roads
+from pipeline.landscape import roads, tracks
 from pipeline.landscape.osm import Osm
 
 BOX = 0, 0, 400, 400
@@ -79,3 +80,55 @@ def test_grass_verges_beside_isolated_buildings(tmp_path):
     assert shapes["pavement"].is_empty and not shapes["asphalt"].is_empty
     shapes, _ = town(tmp_path, street | {"sidewalk": "both"}, infer_pavements=False)
     assert not shapes["pavement"].is_empty
+
+
+def railway(tmp_path, *ways, survey=None):
+    """Tracks from west to east at 200 metres north, and a road across them at 100 metres east."""
+    nodes = {1: (0, 200), 2: (200, 200), 3: (400, 200), 4: (100, 0), 5: (100, 400)}
+    nodes |= {6: (20, 201.5), 7: (80, 201.5), 8: (80, 205), 9: (20, 205)}
+    elements = [{"type": "node", "id": i, "lon": x, "lat": y} for i, (x, y) in nodes.items()]
+    elements += [{"type": "way", "id": i, "nodes": n, "tags": t} for i, (n, t) in enumerate(ways, 1)]
+    path = tmp_path / "osm.json"
+    path.write_text(json.dumps({"elements": elements}), encoding="utf-8")
+    osm = Osm(path, Flat())
+    found = tracks.laid(osm, survey, BOX)
+    shapes, lines = roads.streets(osm, {}, BOX, railways=found)
+    return roads.railways(osm, found, shapes, lines, rectangle(*BOX))
+
+
+ROAD = [4, 5], {"highway": "tertiary", "width": "6"}
+
+
+def test_a_road_is_laid_between_the_rails_at_a_level_crossing(tmp_path):
+    shapes, _, rails, sleepers = railway(tmp_path, ([1, 2], {"railway": "rail", "gauge": "1435"}), ROAD)
+    assert [(wide, line.length) for wide, line in rails] == [(1435, 200)]
+    assert sum(line.length for _, line in sleepers) == pytest.approx(194)
+    assert shapes["asphalt"].contains(Point(100, 200)) and not shapes["ballast"].contains(Point(100, 200))
+    assert shapes["ballast"].contains(Point(50, 201.7)) and not shapes["ballast"].contains(Point(50, 201.9))
+
+
+def test_a_narrow_gauge_has_its_rails_closer(tmp_path):
+    _, _, rails, _ = railway(tmp_path, ([1, 2], {"railway": "narrow_gauge"}), ([2, 3], {"railway": "narrow_gauge", "gauge": "914"}))
+    assert [wide for wide, _ in rails] == [762, 914]
+
+
+def test_the_bank_at_the_end_of_a_bridge_has_its_track(tmp_path):
+    import numpy as np
+
+    bridge = [1, 3], {"railway": "rail", "bridge": "yes"}
+    ground, canopy = np.full((400, 400), 20.0), np.full((400, 400), 0.05)
+    ground[:, 250:], canopy[:, 250:] = 2, 18  # a viaduct over a valley
+    canopy[:, 50:53] = 9  # a branch over the track
+    shapes, _, rails, _ = railway(tmp_path, bridge, ROAD, survey={"ground": ground, "canopy": canopy})
+    [(_, line)] = rails
+    assert line.bounds[0] == 0 and line.bounds[2] == pytest.approx(250, abs=2)
+    assert shapes["ballast"].contains(Point(100, 200)) and not shapes["asphalt"].contains(Point(100, 200))  # it goes under
+    unmeasured = {"ground": np.full((400, 400), 20.0), "canopy": np.zeros((400, 400))}
+    assert not railway(tmp_path, bridge, survey=unmeasured)[2]  # a river could be there
+
+
+def test_a_platform_is_paved_up_to_the_ballast(tmp_path):
+    track, platform = ([1, 2], {"railway": "rail"}), [6, 7, 8, 9, 6]
+    shapes, *_ = railway(tmp_path, track, (platform, {"railway": "platform"}))
+    assert shapes["pavement"].area == pytest.approx(210) and not shapes["ballast"].contains(Point(50, 201.6))
+    assert railway(tmp_path, track, (platform, {"railway": "platform", "layer": "-1"}))[0]["pavement"].is_empty

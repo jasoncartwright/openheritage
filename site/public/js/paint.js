@@ -3155,6 +3155,18 @@ const LEAVES = [
       g.fill();
     }
   },
+  (g, n) => {
+    // bamboo: long thin leaves that hang outwards from their twigs in fans, dark inside and below, and light on top
+    for (let i = 0; i < 62; i++) {
+      const [x, y, , far] = disc(n, n * 0.36),
+        light = 88 + 62 * far + 74 * (1 - y / n),
+        out = Math.atan2(x - n / 2, n / 2 - y); // 0 is up, as in `leaf`
+      for (let k = -2; k <= 2; k++) {
+        const a = out * 0.6 + Math.sign(out || 1) * 0.75 + k * 0.34 + (rnd() - 0.5) * 0.3;
+        leaf(g, x, y, n * (0.13 + rnd() * 0.07), n * 0.021, a, Math.min(250, light + rnd() * 50) | 0);
+      }
+    }
+  },
 ];
 export const leaves = (n) => {
   reseed(5);

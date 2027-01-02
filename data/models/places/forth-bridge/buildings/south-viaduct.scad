@@ -59,6 +59,26 @@ module archway(extra = 0) {
     arch("segmental", CLEAR+2*extra, CROWN-BASE+1+extra, RISE+extra, $fn=32);
 }
 
+// Two tracks on ballast that bend from the straight line of the viaduct to where the
+// map draws them on the bank, and sink to the level of the ground there.
+// `ends` are the middles of the two tracks at the far end, and `drop` how far they sink.
+module run_on(from, to, ends, drop) {
+  STEPS = 12;
+  step = (to-from)/STEPS;
+  function ease(t) = t*t*(3-2*t);
+  function at(i,k) = let (t = ease(i/STEPS)) [from+i*step,(k*4-2)*(1-t)+ends[k]*t,RAIL-drop*t];
+  for (i = [0:STEPS-1]) {
+    a = [at(i,0),at(i,1)];
+    b = [at(i+1,0),at(i+1,1)];
+    material("ballast") hull() for (p = [a,b])
+      translate([p[0].x,p[0].y-1.72,p[0].z-0.65]) cube([0.01,p[1].y-p[0].y+3.44,0.65]);
+    material("dark-timber") for (k = [0,1], s = [0.35:0.65:step-0.25])
+      translate(a[k]+(b[k]-a[k])*s/step) cube([0.24,2.65,0.12],center=true);
+    material("iron") for (k = [0,1], y = [-0.72,0.72]) hull() for (p = [a[k],b[k]])
+      translate([p.x,p.y+y-0.09,p.z]) cube([0.01,0.18,0.2]);
+  }
+}
+
 module granite_approach() {
   material("granite-courses") rotate([90,0,0])
     linear_extrude(height=WIDTH,center=true) difference() {
@@ -87,11 +107,13 @@ module granite_approach() {
   // into it beyond the masonry, with the same gauge as the steel spans.
   material("granite-rubble") translate([MASONRY,-WIDTH/2,46])
     cube([LAND-MASONRY,WIDTH,RAIL-0.65-46]);
-  material("ballast") translate([0,-3.72,RAIL-0.65]) cube([LAND,7.44,0.65]);
-  material("dark-timber") for (x = [0.35:0.65:LAND-0.25], y = [-2,2])
+  STRAIGHT = MASONRY-14;
+  material("ballast") translate([0,-3.72,RAIL-0.65]) cube([STRAIGHT,7.44,0.65]);
+  material("dark-timber") for (x = [0.35:0.65:STRAIGHT-0.25], y = [-2,2])
     translate([x,y,RAIL]) cube([0.24,2.65,0.12],center=true);
   material("iron") for (y = [-2.72,-1.28,1.28,2.72])
-    translate([0,y,RAIL]) cube([LAND,0.18,0.2]);
+    translate([0,y,RAIL]) cube([STRAIGHT,0.18,0.2]);
+  run_on(STRAIGHT,LAND,[-2.04,2.48],0.1);
 }
 
 translate([-HALF,0,0]) mirror([1,0,0]) granite_approach();

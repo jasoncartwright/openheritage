@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "kirkland-house",
+  "geometry": {"type": "Point", "coordinates": [-0.1273847, 51.50627701]},
+  "properties": {
+    "name": "22–24 Whitehall",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w31142588",
+    "description": "This brick block stands between the old Admiralty and the top of Whitehall. It was government offices by 1967, and is joined to the Ripley Building next door as 22 to 26 Whitehall.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the heights are from the [laser survey](environment-agency-lidar). The rows of windows are read from photographs along the street.",
+    "photos": ["commons-136449261"],
+    "ele": 4.9,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "We haven't found out who designed it or when it was built. The back is a guess."},
+      "description": {"basis": "recorded", "sources": ["hansard-kirkland", "government-property-agency"]}
+    },
+    "view": {"center": [-0.127227, 51.506268], "zoom": 18.1, "pitch": 58, "bearing": -50}
+  },
+  "model": {"file": "kirkland-house.scad", "turn": 16, "parts": [{"id": "building", "name": "The building"}]}
+}
