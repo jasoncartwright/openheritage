@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "jetties",
+  "geometry": {"type": "Point", "coordinates": [-3.84167861, 56.00034812]},
+  "properties": {
+    "name": "Basin and jetties",
+    "group": "Buildings",
+    "osm": "w32466481;w514303543;w514303544;w514303545;w514303546;w514303547;w514303548;w514303549",
+    "building": "yes",
+    "description": "Boats wait in this round basin for their turn on the wheel. It is joined to the Forth and Clyde Canal, 24 metres below the Union Canal.",
+    "how": "The jetties are where the laser survey of 2021 has them, and so are the three boats that it caught at their moorings. [A photograph from above](commons-192167914) shows the boards and the colours.",
+    "photos": ["commons-192167914", "commons-192167913", "commons-192167911"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The boats come and go. Their colours are like those in the photographs, but not of the same boats"
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-3.8422, 56.0005], "zoom": 17.9, "pitch": 60, "bearing": 100},
+    "ele": 42.3
+  },
+  "model": {
+    "file": "jetties.scad",
+    "turn": 0,
+    "parts": [{"id": "jetty", "name": "Main jetty"}, {"id": "fingers", "name": "Moorings"}, {"id": "boats", "name": "Boats"}]
+  }
+}
