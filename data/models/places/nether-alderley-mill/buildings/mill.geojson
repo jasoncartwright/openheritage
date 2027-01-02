@@ -1,0 +1,36 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "mill",
+  "geometry": {"type": "Point", "coordinates": [-2.23619461, 53.28280753]},
+  "properties": {
+    "name": "Nether Alderley Mill",
+    "osm": "w361545230",
+    "wikidata": "Q6998956",
+    "building": "industrial",
+    "historic": "watermill",
+    "man_made": "watermill",
+    "ele": 96.16,
+    "how": "The roof, its edges and its four openings are fitted to points of the [laser survey](environment-agency-lidar). The doors on the front were measured in [one photograph](commons-142895469) and [another](commons-142079382), which agree to about 10 cm. The timber frame and doorway at the yard end follow [this photograph](commons-117538660), and the far end [this one](commons-105538016). The doors and windows there, and the small window to the dam, follow [a building report of 2012](matrix-archaeology-2012).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "matrix-archaeology-2012"],
+        "note": "The front and the yard end are from photographs. At the far end the report gives the width of the cart door and the kind of each window, but their heights and exact places are a guess. So is the exact place of the window to the dam. A wide blocked window there is not drawn"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "british-listed-buildings"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "british-listed-buildings"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1139592"],
+    "start_date": "1595~",
+    "operator": "National Trust",
+    "description": "A watermill of the 1590s, built into the dam of its own pond. Its roof of heavy stone slates sweeps down almost to the grass. Inside, one waterwheel stands below the other, so the same water turned both. It worked until about 1939, and the National Trust restored it in 1967 to 1970.",
+    "view": {"center": [-2.23628, 53.28289], "zoom": 19.6, "pitch": 66, "bearing": 28},
+    "photos": ["commons-142079382", "commons-142895469", "commons-105538016", "commons-117538660", "commons-148340771", "commons-130062258"]
+  },
+  "model": {"file": "mill.scad", "turn": 54.75, "holds_ground": true}
+}

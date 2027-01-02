@@ -1,0 +1,67 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 2,
+  "name": "nether-alderley-mill",
+  "title": "Nether Alderley Mill",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "sources": [
+    {"name": "openstreetmap", "used_for": "Outlines and names of buildings", "accessed": "2027-01-02"},
+    {"name": "sentinel-2", "used_for": "Ground colour, and how it changes over the year", "accessed": "2027-01-02"},
+    {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2027-01-02"},
+    {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2027-01-02"},
+    {"name": "environment-agency-lidar", "used_for": "Shape of the ground, and heights of trees and buildings", "accessed": "2027-01-02"},
+    {"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2027-01-02"},
+    {"name": "national-forest-inventory", "used_for": "Which woods are broadleaved, conifer or mixed", "accessed": "2027-01-02"},
+    {"name": "os-openmap-local", "used_for": "Outlines of buildings that aren't on OpenStreetMap", "accessed": "2027-01-02"},
+    {"name": "wikimedia-commons", "used_for": "Photographs, and what buildings look like", "accessed": "2027-01-02"},
+    {"name": "wikipedia", "used_for": "History of the mill", "accessed": "2027-01-02"},
+    {
+      "name": "british-listed-buildings",
+      "used_for": "What the official list says about the mill",
+      "accessed": "2027-01-02",
+      "title": "Nether Alderley Mill",
+      "path": "https://britishlistedbuildings.co.uk/101139592-nether-alderley-mill-nether-alderley",
+      "publisher": "British Listed Buildings",
+      "license": "facts-only"
+    },
+    {
+      "name": "matrix-archaeology-2012",
+      "title": "Nether Alderley Mill, Cheshire: Historic Building Recording, volume 1",
+      "path": "https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-909-1/dissemination/pdf/matrixar1-340335_1.pdf",
+      "publisher": "Matrix Archaeology",
+      "license": "facts-only",
+      "used_for": "Sizes and kinds of doors and windows at the far end and on the dam, and the old kiln",
+      "accessed": "2027-01-02"
+    }
+  ],
+  "resources": [
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    }
+  ]
+}
