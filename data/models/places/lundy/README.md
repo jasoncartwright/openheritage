@@ -8,6 +8,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 
 | Name | File | Ids |
 | --- | --- | --- |
+| Black shed | [black-shed](buildings/black-shed.geojson) | [w34178205](https://www.openstreetmap.org/way/34178205) |
 | Bramble Villa East | [bramble-villa-east](buildings/bramble-villa-east.geojson) | [w34179540](https://www.openstreetmap.org/way/34179540) |
 | Bramble Villa West | [bramble-villa-west](buildings/bramble-villa-west.geojson) | [w296308456](https://www.openstreetmap.org/way/296308456) |
 | Castle and Keep Cottages | [castle](buildings/castle.geojson) | [w165491426](https://www.openstreetmap.org/way/165491426), [w296332065](https://www.openstreetmap.org/way/296332065), [w296332653](https://www.openstreetmap.org/way/296332653), [w296332654](https://www.openstreetmap.org/way/296332654), [w296332656](https://www.openstreetmap.org/way/296332656), [NHLE 1104957](https://historicengland.org.uk/listing/the-list/list-entry/1104957), [NHLE 1016034](https://historicengland.org.uk/listing/the-list/list-entry/1016034) |
@@ -43,4 +44,4 @@ These are in [guide.geojson](guide.geojson).
 
 Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): granite-cliffs.
 
-Another 32 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Another 31 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
