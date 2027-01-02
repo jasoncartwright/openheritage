@@ -19,7 +19,8 @@ export function addGrades(guide, listed) {
   const grades = new Map(listed.map((l) => [l.listing, l.grade]));
   for (const p of guide) p.grade = p.listing?.map((n) => grades.get(n)).find(Boolean);
 }
-export const ending = (p) => `${p.former.end[0].toUpperCase() + p.former.end.slice(1)} in ${p.former.ended}`;
+// Such as "Demolished in 1938", or "Moved on 22 October 2025" where the day is known.
+export const ending = ({ former: { end, ended } }) => `${end[0].toUpperCase() + end.slice(1)} ${/^\d+ [A-Z][a-z]/.test(ended) ? 'on' : 'in'} ${ended}`;
 export const inShort = (p) => (p.former ? ending(p) : [p.date, p.grade && 'Grade ' + p.grade].filter(Boolean).join(', '));
 // Walks with what we say about them, such as their own addresses. `known` is that, and `walks` is every route on the map.
 export function addresses(walks, known = []) {

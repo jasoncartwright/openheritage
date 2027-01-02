@@ -75,5 +75,29 @@ ROCKS = [
   [1.19, -24.64, 0.96, [0.81, 0.48, 0.52], 65],
   [2.26, -23.44, 1.05, [0.86, 0.50, 0.55], 20],
 ];
-for (i = [0 : len(ROCKS) - 1]) let (r = ROCKS[i])
-  material("basalt") translate([r[0], r[1], r[2] - 0.08]) rotate(r[4]) rough_stone(r[3], seed = i + 3, taper = 0.45, slope = r[3][2] * 0.35, sunk = 0.5);
+// The bigger rocks are two or three pieces grown together, upright and rugged, as in the photograph from the south
+module rock(size, seed) {
+  rough_stone([size[0], size[1], size[2]], seed = seed, taper = 0.45, slope = size[2] * 0.3, sunk = 0.5);
+  if (size[0] > 1.3) {
+    translate([size[0] * 0.2, size[1] * 0.16, 0]) rotate(35) rough_stone([size[0] * 0.58, size[1] * 0.7, size[2] * 1.3], seed = seed + 80, taper = 0.5, slope = size[2] * 0.5, sunk = 0.5);
+    translate([-size[0] * 0.28, -size[1] * 0.18, 0]) rotate(-25) rough_stone([size[0] * 0.6, size[1] * 0.75, size[2] * 0.72], seed = seed + 160, taper = 0.3, slope = size[2] * 0.25, sunk = 0.5);
+  }
+}
+for (i = [0 : len(ROCKS) - 1]) let (r = ROCKS[i], big = r[3][0] > 1.3 ? 1.2 : 1.05)
+  material("basalt") translate([r[0], r[1], r[2] - 0.08]) rotate(r[4]) rock(r[3] * big, i + 3);
+
+// Shrubs clipped into low domes among the rocks on the slope: [east, north, height of the ground, radius]. Where each stands is a guess
+DOMES = [
+  [-16.2, -18.1, 0.11, 0.45],
+  [-12.35, -18.43, 0.48, 0.58],
+  [-13.7, -21.4, 0.1, 0.71],
+  [-9.23, -20.26, 0.6, 0.84],
+  [-13.1, -14.6, 1.13, 0.45],
+  [-10.01, -13.94, 1.31, 0.58],
+  [-4.98, -20.8, 0.9, 0.71],
+  [-0.4, -17.1, 1.59, 0.84],
+  [-3.02, -18.32, 1.42, 0.45],
+  [-7.84, -12.17, 1.91, 0.58],
+  [-0.1, -22.6, 1.11, 0.71],
+];
+for (d = DOMES) translate([d[0], d[1], d[2] - 0.15]) clipped_dome(d[3], d[3] * 1.35 + 0.15, plant = "box-hedge", sides = 16);

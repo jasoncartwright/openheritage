@@ -9,8 +9,8 @@ RAIL = 1.25;              // above the deck
 WIDE = 1.9;
 PLATFORM = 2.35;          // from the middle of a round platform to its rail
 FORK = 12.2;              // where a pylon parts into three arms
-PYLON = "rail";
-RUST = "rail";            // weathering steel in the shade. The broad faces of the pylons are a brighter orange
+PYLON = "weathering-steel";
+RUST = "weathering-steel";
 // The corners. Ten of them are round platforms, joined by twelve lengths of walkway, as the architects say. The fourth is a joint
 // in a straight run with a pylon under it and no platform, and the first and last are the landing at the stairs and lift
 RING = [[-27.8, -9.1], [-19.84, 5.94], [-9.62, 15.62], [4.6, 20.9], [18.84, 26.15], [33.94, 28.37], [38.65, 14.14], [32.65, 0.46],

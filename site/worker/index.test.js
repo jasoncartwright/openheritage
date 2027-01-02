@@ -1233,6 +1233,7 @@ test('a place that is drawn in the model of another opens there, at its own addr
 test('a place lists what is in it before the map starts', async () => {
   const guide = [
     { id: 'old-hall', name: 'Old Hall', group: 'Former', former: { end: 'demolished', ended: '1938' } },
+    { id: 'statue', name: 'Statue', group: 'Former', former: { end: 'moved', ended: '22 October 2025' } },
     { id: 'the-barn', name: 'Barn <1>', group: 'Buildings', date: '1772', listing: ['NHLE 1'] },
   ];
   const files = {
@@ -1250,6 +1251,7 @@ test('a place lists what is in it before the map starts', async () => {
     model = (await (await ask('/place/a-place', files)).text()).match(/^#model <h2.*$/m)[0];
   assert.match(text, /Buildings and gates.*href="\/place\/a-place\/the-barn".*Barn &#60;1&#62;<\/b><small>1772, Grade II\*</);
   assert.match(text, /the-barn.*Former buildings.*old-hall.*<small>Demolished in 1938</); // what has gone is last
+  assert.match(text, /<small>Moved on 22 October 2025</);
   assert.match(text, /href="\/place\/a-place\/walk\/the-lake".*3\.2 km<.*href="\/place\/a-place\/r2".*1 km, 2 laps</);
   for (const path of ['.json', '/sources', '/history']) assert.ok(model.includes(`href="/place/a-place${path}"`), path);
   assert.doesNotMatch(text + model, /undefined|\[object/);

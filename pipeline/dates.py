@@ -23,6 +23,12 @@ def in_words(date):
     return words[:1].upper() + words[1:]
 
 
+def when(date):
+    """`1938` becomes "in 1938", and `2025-10-22` becomes "on 22 October 2025"."""
+    words = in_words(date)
+    return f"{'on' if re.match(r'[0-9]+ [A-Z][a-z]', words) else 'in'} {words}"
+
+
 def _one(date):
     if date.startswith("["):
         first, last = date[1:-1].split("..")

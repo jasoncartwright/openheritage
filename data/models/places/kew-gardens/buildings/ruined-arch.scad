@@ -6,6 +6,7 @@ use <openheritage-1.scad>
 
 BRICK = "worn-brick";
 CORNICE = "lichened-stone";
+TOP = "sooty-rubble";       // the broken brick on top, which soot and moss have turned grey and brown
 STONES = ["rock-faced-stone", "lichened-sandstone", "rock-faced-stone", "pale-granite", "rock-faced-stone", "lichened-sandstone"];
 
 HALF = 3.4;                // half the width between the banks, laser
@@ -134,10 +135,10 @@ on_north() for (piece = [[-1.22, 4.5, 0.96, 24], [-0.02, 5.02, 1, -24]]) transla
     box([0.02, -0.2, 0.05], [piece[2] - 0.02, 0.75, 0.14]);
     for (i = [0 : 5]) box([0.05 + i * piece[2] / 6, -0.15, -0.03], [0.14 + i * piece[2] / 6, 0.7, 0.06]);
   }
-material(BRICK) on_north() slab(1) polygon([[-1.15, 4.4], [1, 4.4], [0.92, 4.62], [0.05, 5.05], [-0.35, 4.85], [-1.1, 4.52]]);
+material(TOP) on_north() slab(1) polygon([[-1.15, 4.4], [1, 4.4], [0.92, 4.62], [0.05, 5.05], [-0.35, 4.85], [-1.1, 4.52]]);
 
 // The broken walls on top, and the earth between them
-material(BRICK) {
+material(TOP) {
   on_north() translate([0, 0.9, 0]) slab(1.15) broken(NORTH_TOP, 1, 4.3);
   on_south() translate([0, 0.9, 0]) slab(0.8) broken(SOUTH_TOP, 2, 4.3);
 }
@@ -183,14 +184,27 @@ module court_wall(top, seed, flip) {  // in stand(), which goes along the wall w
 stand([-HALF, COURT], [-HALF, SOUTH + 0.02]) court_wall(WEST_TOP, 5, true);
 stand([HALF, SOUTH + 0.02], [HALF, COURT]) court_wall(EAST_TOP, 6, false);
 
-// The path, a little above the ground of the map. It goes on in ruined-arch-banks.scad
-material("pale-tarmac") hull() {
-  box([-HALF, COURT, -0.3], [HALF, COURT + 0.1, -0.02]);
-  box([-HALF, NORTH + 0.2, -0.3], [HALF, NORTH + 0.3, 0.05]);
+// The path, as wide as the cutting, a little above the ground of the map. South of the court it goes on in ruined-arch-banks.scad
+material("pale-tarmac") {
+  hull() {
+    box([-HALF, COURT, -0.3], [HALF, COURT + 0.1, -0.02]);
+    box([-HALF, NORTH + 0.2, -0.3], [HALF, NORTH + 0.3, 0.05]);
+  }
+  hull() {
+    box([-HALF, NORTH + 0.25, -0.3], [HALF, NORTH + 0.35, 0.05]);
+    box([-2.9, 9, -0.3], [2.9, 9.1, 0.09]);
+  }
+  hull() {
+    box([-2.9, 9, -0.3], [2.9, 9.1, 0.09]);
+    box([-2.2, 13.4, -0.5], [2.2, 13.5, -0.1]);
+  }
 }
 
+// Buried under the banks, so that the ground of the map keeps clear of the whole width of the cutting
+material("shadow") box([-7.5, -3, -1.2], [7.5, 8.6, -0.7]);
+
 // Brick that steps down beyond the western end of the north side
-material("dark-red-brick") translate([-HALF + 0.05, NORTH - 0.02, 0]) rotate(180) slab(0.5) polygon([[0, 2.5], [1.5, 2.5], [1.5, 3.7], [1.2, 3.7], [1.2, 3.95], [0.8, 3.95], [0.8, 4.15],
+material("worn-brick") translate([-HALF + 0.05, NORTH - 0.02, 0]) rotate(180) slab(0.5) polygon([[0, 2.5], [1.5, 2.5], [1.5, 3.7], [1.2, 3.7], [1.2, 3.95], [0.8, 3.95], [0.8, 4.15],
   [0.4, 4.15], [0.4, 4.3], [0, 4.3]]);
 
 // Iron railings at the ends, above the cutting

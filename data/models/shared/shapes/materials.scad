@@ -231,6 +231,7 @@ MATERIALS = [
   ["weathered-sandstone", [0.733, 0.627, 0.506]],
   ["weathered-slate", [0.6, 0.569, 0.498]],
   ["weathered-stone", [0.766, 0.727, 0.625]],
+  ["weathering-steel", [0.439, 0.227, 0.172]],
   ["wet-rock", [0.339, 0.31, 0.238]],
   ["whinstone", [0.527, 0.485, 0.437]],
   ["white-door", [0.886, 0.881, 0.865]],
