@@ -42,7 +42,7 @@ for (j = [0:3], i = [0:4]) {
         (i+j)%3 == 1 ? "pale-granite" : "granite-rubble");
 }
 for (i = [0:5])
-  stone(1.81,-1.01+i*0.64,1.641,0.56,0.617,0.126+(i%2)*0.042,1,
+  stone(1.81,-1.01+i*0.64,1.641,0.56,0.617,0.133+(i%2)*0.042,1,
         i%2 ? "warm-granite" : STONE);
 
 // A few large blocks interrupt the courses around the cross.
@@ -77,3 +77,17 @@ translate([0.564,-4.768,1.261]) rotate([-26,0,12])
   stone(0,0,-0.34,0.69,0.167,0.58,0,"pale-granite");
 stone(-1.772,-4.492,0.52,0.94,0.68,0.812,-8);
 stone(-1.441,-4.492,0.684,0.44,0.583,0.62,8,"warm-granite");
+
+// A broken line of stones catches the light at the far gable and side.
+// The profile under the stones follows the laser survey.
+for (i=[-4:4]) {
+  h=2.986-0.228*abs(i);
+  stone(0.411*i,2.914,h-0.084,0.457,0.599,0.161+0.017*(i%3),-i*5,
+        i%2 ? "granite-rubble" : STONE);
+}
+for (k=[0:9]) {
+  y=-2.42+k*0.541;
+  stone(-1.737,y,1.817,0.586,0.531,0.122+0.028*(k%3),k%3-1);
+}
+for (k=[0:3])
+  stone(1.982,-1.194,0.302+k*0.35,0.256,0.413,0.337,2-k,"lichened-sarsen");

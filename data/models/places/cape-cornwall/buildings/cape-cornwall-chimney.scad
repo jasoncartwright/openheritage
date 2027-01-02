@@ -7,7 +7,7 @@ SHOULDER = 5.67;
 RIM = 11.11;
 APOTHEM = 1.19;  // estimated from the width of the corbelled courses
 BRICK = "old-red-brick";
-TRIM = "old-brick";
+TRIM = "worn-brick";
 
 module octagon(bottom, top, half_width) {
   translate([0, 0, bottom]) rotate(22.5)
@@ -15,7 +15,7 @@ module octagon(bottom, top, half_width) {
 }
 
 module opening_in_foot() {
-  translate([-0.286, -1.55, -0.5]) cube([0.572, 1.47, 1.526]);
+  translate([-0.286, -1.55, -0.5]) cube([0.572, 1.57, 1.62]);
 }
 
 material("old-rubble") difference() {
@@ -24,13 +24,13 @@ material("old-rubble") difference() {
 }
 material("granite") {
   octagon(FOOT - 0.082, FOOT, APOTHEM + 0.083);
-  translate([-0.427, -1.235, 1.025]) cube([0.854, 0.29, 0.149]);
+  translate([-0.427, -1.235, 1.119]) cube([0.854, 0.29, 0.097]);
 }
 
 // Cut each panel into the drum. The stone backing lies behind the brick edge.
 module panel() {
   translate([0, -APOTHEM, FOOT - 0.005])
-    slab(0.175, 0.19) arch("round", 0.515, 3.844);
+    slab(0.175, 0.19) arch("round", 0.546, 3.844);
 }
 material(BRICK) difference() {
   octagon(FOOT - 0.02, SHOULDER - 0.36, APOTHEM);
@@ -38,8 +38,8 @@ material(BRICK) difference() {
 }
 for (i = [0 : 7]) rotate(45*i) {
   translate([0, -APOTHEM, FOOT]) {
-    material("weathered-slate") translate([0, 0.116, -0.01])
-      slab(0.109) arch("round", 0.533, 3.868);
+    material("stained-grey-stone") translate([0, 0.146, -0.01])
+      slab(0.109) arch("round", 0.561, 3.868);
     for (j = [0 : 10]) material(j % 3 == 2 ? BRICK : TRIM)
       translate([0, 0, 3.5865]) rotate([0, -j*180/11, 0])
         slab(0.062, 0.022) polygon([[0.256,0],[0.382,0],[0.367,0.105],[0.248,0.071]]);
@@ -66,3 +66,17 @@ material("dark-brick") translate([0,0,RIM - 0.346]) difference() {
   cylinder(h = 0.087, r = 0.582, $fn = 32);
   cylinder(h = 0.1, r = 0.52, $fn = 32);
 }
+
+// The deep recess at the foot is dark even in the sunlit view.
+material("shadow") translate([-0.284, -0.096, -0.4]) cube([0.568, 0.123, 1.51]);
+for (sign=[-1,1], j=[0:3])
+  material(j%2 ? "dark-rubble" : "granite-rubble")
+    translate([sign * 0.39, -1.226, 0.198+j*0.232])
+      rotate([0,sign*(j-1),0]) translate([-0.106,0,0]) cube([0.211,0.25,0.22]);
+
+// Low outcrop visible against the plinth on the right of the opening.
+for (p=[[1.22,-0.45,0.34,0.76,0.54,0.44],[1.49,-0.047,0.262,0.73,0.67,0.44],
+        [1.82,-0.41,0.164,0.471,0.654,0.349],[1.91,0.29,0.184,0.63,0.739,0.256],
+        [1.2,-0.92,0.238,0.41,0.39,0.244]])
+  material("lichened-sarsen") translate([p.x,p.y,p.z])
+    rotate([11,-14,21]) scale([p[3],p[4],p[5]]) sphere(r=1,$fn=9);
