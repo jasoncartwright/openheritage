@@ -1,0 +1,38 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "mill-pond",
+      "geometry": {"type": "Point", "coordinates": [-2.23528997, 53.2834566]},
+      "properties": {
+        "name": "Mill pond",
+        "group": "Landscape",
+        "osm": "w143398472",
+        "description": "The water that drove the mill. The mill's back wall is part of the dam that holds it, and the same water is the moat of Alderley Old Hall, a private house.",
+        "how": "Its outline is from [OpenStreetMap](openstreetmap) and its level from the [laser survey](environment-agency-lidar). The trees round it are measured by the survey.",
+        "photos": ["commons-13814671", "commons-107538050"],
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "view": {"center": [-2.23528997, 53.2834566], "zoom": 17.8, "pitch": 55, "bearing": 20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "green-before-the-mill",
+      "geometry": {"type": "Point", "coordinates": [-2.23636908, 53.28281502]},
+      "properties": {
+        "name": "Green before the mill",
+        "group": "Landscape",
+        "description": "Mown grass between the road and the mill, with two old millstones by the doorway.",
+        "how": "Drawn from [a photograph](commons-142079382).",
+        "photos": ["commons-142079382"],
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"center": [-2.23636908, 53.28281502], "zoom": 19.4, "pitch": 60, "bearing": 45}
+      }
+    }
+  ]
+}
