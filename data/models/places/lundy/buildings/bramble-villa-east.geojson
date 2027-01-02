@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "bramble-villa-east",
+  "geometry": {"type": "Point", "coordinates": [-4.66220115, 51.16476595]},
+  "properties": {
+    "name": "Bramble Villa East",
+    "group": "Buildings",
+    "osm": "w34179540",
+    "start_date": "1971",
+    "architect": "Philip Jebb",
+    "description": "The other half of the wooden bungalow of 1971. The porch between the two wings faces east, as the one on the older bungalow here did.",
+    "how": "The [laser survey](environment-agency-lidar) gives the two wings and the link between them. The [view from the hill above](commons-21920989) shows the end of this wing and its window on the porch.",
+    "photos": ["commons-21920989", "commons-21920997", "commons-124933844"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The far side has no open photograph. Its windows are copied from the western half."
+      },
+      "description": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "start_date": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "architect": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]}
+    },
+    "ele": 79.65,
+    "view": {"center": [-4.66220115, 51.16476595], "zoom": 19.3, "pitch": 60, "bearing": -110}
+  },
+  "model": {"file": "bramble-villa-east.scad", "turn": -32}
+}

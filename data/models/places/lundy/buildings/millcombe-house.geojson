@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "millcombe-house",
+  "geometry": {"type": "Point", "coordinates": [-4.66291767, 51.16563196]},
+  "properties": {
+    "name": "Millcombe House",
+    "group": "Buildings",
+    "osm": "w34179325",
+    "listing": ["NHLE 1326626"],
+    "wikidata": "Q26612099",
+    "start_date": "1838",
+    "description": "William Hudson Heaven built this stuccoed granite villa after buying Lundy in 1836, and it was finished in 1838. He bought the island with compensation paid when 638 people enslaved on his plantations in Jamaica were freed. Its roof slopes inwards behind the parapet.",
+    "how": "The plan, the parapet and the roof that falls inwards follow the [laser survey](environment-agency-lidar). The [front](commons-157800959) shows the windows, the blank panels, the door and the screen walls with their gates. The [back](commons-170504959) shows the chimneys and the skylight, and an [older view](commons-153135610) shows a third chimney that the laser survey also catches.",
+    "photos": ["commons-157800959", "commons-170504959", "commons-128849076", "commons-124933584", "commons-153135610", "commons-21921043"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The ground floor windows at the back and on the north-eastern side, the door at the back, the ironwork of the gates, the sundial and the exact line of the screen walls are estimates."
+      },
+      "description": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "start_date": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]}
+    },
+    "ele": 75.56,
+    "view": {"center": [-4.66291767, 51.16563196], "zoom": 18.9, "pitch": 62, "bearing": -45}
+  },
+  "model": {"file": "millcombe-house.scad", "turn": 44.4}
+}

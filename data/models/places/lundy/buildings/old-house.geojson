@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "old-house",
+  "geometry": {"type": "Point", "coordinates": [-4.66515629, 51.16519466]},
+  "properties": {
+    "name": "The Old House",
+    "group": "Buildings",
+    "osm": "w34179010",
+    "listing": ["NHLE 1104915"],
+    "wikidata": "Q26398874",
+    "start_date": "1775/1781",
+    "description": "Sir John Borlase Warren, who owned Lundy from 1775 to 1781, almost certainly built this granite farmhouse. Two towers stood at its ends until William Hudson Heaven raised the middle after 1838. It was later a hotel, and was repaired in 1982 and 1983.",
+    "how": "The walls and the roof follow the [laser survey](environment-agency-lidar). They stand about a metre west of the outline in [OpenStreetMap](openstreetmap). The [courtyard side](commons-157801096), the [side towards the sea](commons-170504970) and the [south gable](commons-168421154) show every window and door.",
+    "photos": ["commons-168421154", "commons-157801096", "commons-170504970", "commons-128782496", "commons-153145172"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The sizes of the windows and the line of the low curved wall are estimates from photographs and scattered laser points. The north gable, which the tavern hides, is plain."
+      },
+      "description": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "start_date": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]}
+    },
+    "ele": 110.41,
+    "view": {"center": [-4.66515629, 51.16519466], "zoom": 19, "pitch": 62, "bearing": 20}
+  },
+  "model": {"file": "old-house.scad", "turn": 20.5}
+}

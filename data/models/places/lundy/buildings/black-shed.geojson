@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "black-shed",
+  "geometry": {"type": "Point", "coordinates": [-4.66555113, 51.16504939]},
+  "properties": {
+    "name": "Black shed",
+    "osm": "w34178205",
+    "description": "A long shed of black corrugated iron beside the track.",
+    "how": "The [laser survey](environment-agency-lidar) gives its size. A [view from the air](commons-124883255) shows the black iron, and the skylights and doors on the side towards the track.",
+    "photos": ["commons-124883255", "commons-168683696"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The sizes and places of the doors and skylights are estimates. No photograph shows the side away from the track."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "ele": 114.28
+  },
+  "model": {"file": "black-shed.scad", "turn": 19.5}
+}

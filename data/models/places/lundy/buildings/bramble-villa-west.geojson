@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "bramble-villa-west",
+  "geometry": {"type": "Point", "coordinates": [-4.66220115, 51.16476595]},
+  "properties": {
+    "name": "Bramble Villa West",
+    "group": "Buildings",
+    "osm": "w296308456",
+    "start_date": "1971",
+    "architect": "Philip Jebb",
+    "description": "Half of a wooden bungalow that came in parts by ship in January 1971. It replaced one of corrugated iron built in 1893, and was divided into two cottages after 1982.",
+    "how": "The [laser survey](environment-agency-lidar) gives the two wings and the link between them. Two photographs from the hill above, [one close](commons-21920989) and [one further off](commons-21920997), show the boards, the roofs with a small gable at each end, and the windows on this side.",
+    "photos": ["commons-21920989", "commons-21920997", "commons-124933844"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The side towards the hill has no open photograph, and its window is a guess."},
+      "description": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "start_date": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "architect": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]}
+    },
+    "ele": 79.65,
+    "view": {"center": [-4.66220115, 51.16476595], "zoom": 19.3, "pitch": 60, "bearing": 25}
+  },
+  "model": {"file": "bramble-villa-west.scad", "turn": -32}
+}

@@ -11,7 +11,16 @@
     {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2027-01-01"},
     {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2027-01-01"},
     {"name": "environment-agency-lidar", "used_for": "Shape of the ground, and heights of trees and buildings", "accessed": "2027-01-01"},
-    {"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2027-01-01"}
+    {"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2027-01-01"},
+    {
+      "name": "landmark-trust-lundy-album",
+      "title": "Lundy History Album",
+      "path": "https://cms.landmarktrust.org.uk/globalassets/lundy_history_album20141125-final_with_dnr_msg.pdf",
+      "publisher": "Landmark Trust",
+      "used_for": "Dates, architects and uses of the buildings",
+      "license": "facts-only",
+      "accessed": "2027-01-02"
+    }
   ],
   "resources": [
     {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},

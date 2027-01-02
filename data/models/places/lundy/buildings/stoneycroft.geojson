@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "stoneycroft",
+  "geometry": {"type": "Point", "coordinates": [-4.67202782, 51.16722298]},
+  "properties": {
+    "name": "Stoneycroft",
+    "group": "Buildings",
+    "osm": "w34185270",
+    "start_date": "1821",
+    "description": "Built in 1821 for the agent of Trinity House and visitors to the lighthouse nearby. The writer Richard Perry lived here in 1939 while he studied the island’s birds.",
+    "how": "The [laser survey](environment-agency-lidar) gives the two ranges, the valley between their roofs and the low addition on the east. The [front](commons-171254955) shows the door, the windows and the chimneys. The [view from the north](commons-13158691) shows the back.",
+    "photos": ["commons-171254955", "commons-13158691", "commons-13155860", "commons-171255015"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The low addition on the east is drawn without openings, because no open photograph shows it."
+      },
+      "description": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "start_date": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]}
+    },
+    "ele": 139.96,
+    "view": {"center": [-4.67202782, 51.16722298], "zoom": 19.3, "pitch": 62, "bearing": 20}
+  },
+  "model": {"file": "stoneycroft.scad", "turn": 13.6}
+}

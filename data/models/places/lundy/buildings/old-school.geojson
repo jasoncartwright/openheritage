@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "old-school",
+  "geometry": {"type": "Point", "coordinates": [-4.66342921, 51.16485221]},
+  "properties": {
+    "name": "The Old School",
+    "group": "Buildings",
+    "osm": "w232348589",
+    "start_date": "1886",
+    "description": "The Reverend Hudson Heaven put up this hut of timber and corrugated iron in 1886, mainly as a Sunday school for the island’s children. The kitchen was added later. Once painted red, it is now known as the Blue Bung.",
+    "how": "The [laser survey](environment-agency-lidar) gives the gabled room, the lean-to kitchen and the small projection on the east. The [south side](commons-21921151) shows the ribs of the iron, the two windows and the strip of brick at its foot.",
+    "photos": ["commons-21921151"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "No open photograph shows the east and north sides. The door and the window there are guesses."
+      },
+      "description": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "start_date": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]}
+    },
+    "ele": 102.36,
+    "view": {"center": [-4.66342921, 51.16485221], "zoom": 19.6, "pitch": 64, "bearing": 25}
+  },
+  "model": {"file": "old-school.scad", "turn": 16.4}
+}

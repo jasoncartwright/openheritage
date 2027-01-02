@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "government-house",
+  "geometry": {"type": "Point", "coordinates": [-4.66433698, 51.16521378]},
+  "properties": {
+    "name": "Government House",
+    "group": "Buildings",
+    "osm": "w34179082",
+    "start_date": "1982",
+    "architect": "Philip Jebb",
+    "description": "Philip Jebb designed this house for the island’s agent. It was built in 1982 with granite from the parts of the old hotel that had been pulled down, and has only one storey so that it is sheltered and doesn’t overlook Millcombe House.",
+    "how": "The walls, the hipped roof and the chimneys follow the [laser survey](environment-agency-lidar). The [east front](commons-153135529) shows eight windows, the door and the two courses of pale stone under the eaves.",
+    "photos": ["commons-153135529", "commons-171254776"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The sizes of the windows are estimates. No open photograph shows the back, which is drawn plain."
+      },
+      "description": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "start_date": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "architect": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]}
+    },
+    "ele": 103.0,
+    "view": {"center": [-4.66433698, 51.16521378], "zoom": 18.9, "pitch": 62, "bearing": -75}
+  },
+  "model": {"file": "government-house.scad", "turn": 15.6}
+}

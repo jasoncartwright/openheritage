@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tavern",
+  "geometry": {"type": "Point", "coordinates": [-4.66536434, 51.16531718]},
+  "properties": {
+    "name": "Marisco Tavern",
+    "group": "Buildings",
+    "osm": "w34178990",
+    "wikidata": "Q80476841",
+    "start_date": "1863~",
+    "description": "The Lundy Granite Company built a store and a cottage for its storekeeper here after 1863. The cottage became the main room of the tavern when the village was repaired in 1982 and 1983.",
+    "how": "The [laser survey](environment-agency-lidar) gives the long roof, the wing and the flat roof behind the wall of the courtyard. The [front](commons-157801141) and the [side towards the sea](commons-170504970) show the doors and windows.",
+    "photos": ["commons-157801141", "commons-170504970", "commons-153135824", "commons-81033192", "commons-170505756", "commons-124880922"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The sizes of the windows are estimates. The flat roof behind the courtyard wall is known only from the survey."
+      },
+      "description": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "start_date": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]}
+    },
+    "ele": 111.16,
+    "view": {"center": [-4.66536434, 51.16531718], "zoom": 18.9, "pitch": 62, "bearing": 200}
+  },
+  "model": {"file": "tavern.scad", "turn": 18}
+}

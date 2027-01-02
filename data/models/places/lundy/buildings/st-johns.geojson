@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-johns",
+  "geometry": {"type": "Point", "coordinates": [-4.66338443, 51.16449706]},
+  "properties": {
+    "name": "St John’s",
+    "group": "Buildings",
+    "osm": "w232348076;w232348077",
+    "start_date": "1964",
+    "description": "Two cottages, Big and Little St John’s, were made from a farm shed in 1964 by adding a wing on each side. Half the roof blew off in January 1965.",
+    "how": "The [laser survey](environment-agency-lidar) gives the outline and the flat roof. The [view across the valley](commons-170505023) shows the pale wall and its windows from far off. The [island’s history](landmark-trust-lundy-album) says that the walls were rendered and painted grey in 2005, and that the roof is felt.",
+    "photos": ["commons-170505023", "commons-171254776"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "There is no close open photograph. The number, places and shapes of the windows and doors are guesses."
+      },
+      "description": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "start_date": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]}
+    },
+    "ele": 102.79,
+    "view": {"center": [-4.66338443, 51.16449706], "zoom": 19, "pitch": 62, "bearing": -75}
+  },
+  "model": {"file": "st-johns.scad", "turn": -9.6}
+}
