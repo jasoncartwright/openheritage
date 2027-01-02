@@ -977,6 +977,17 @@ test('the contributors are listed with their places and changes', async () => {
   assert.equal((await ask('/contributors', listed)).status, 404); // until it has been published
 });
 
+test('a place on the map says who made its model, if that is known', async () => {
+  const files = { ...listed, 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
+  const madeBy = { contributors: [person(1, 'other', ['b-place'], 1), person(2, 'some<one', ['a-place'], 1, { picture: 'https://files.example/someone.webp' })] };
+  const text = await (await ask('/place/a-place', { ...files, 'contributors.json': madeBy })).text();
+  assert.match(text, /#maker data-of a-place\n#maker without hidden\n#maker <img src="https:\/\/files\.example\/someone\.webp"[^>]*>3D model by <a href="https:\/\/github\.com\/some&#60;one">some&#60;one<\/a>/);
+  for (const more of [{}, { 'contributors.json': people }])
+    assert.doesNotMatch(await (await ask('/place/a-place', { ...files, ...more })).text(), /3D model by/);
+  // Nor on the page of a building, which is about that
+  assert.doesNotMatch(await (await ask('/place/a-place/the-barn', { ...files, 'contributors.json': madeBy })).text(), /3D model by/);
+});
+
 test('the agents are listed with their models, and changes made by hand', async () => {
   const text = await (await ask('/contributors/agents', { ...listed, 'contributors.json': people })).text();
   assert.match(text, /claude-code\.svg[^]*<h2>Claude Code<\/h2><p class="muted">5 changes · 1 person · 29\.7 million tokens in 1 change<\/p>/);

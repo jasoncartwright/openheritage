@@ -11,7 +11,7 @@
         "group": "Landscape",
         "osm": "w143398472",
         "description": "The water that drove the mill. The mill's back wall is part of the dam that holds it, and the same water is the moat of Alderley Old Hall, a private house.",
-        "how": "Its outline is from [OpenStreetMap](openstreetmap) and its level from the [laser survey](environment-agency-lidar). The trees round it are measured by the survey.",
+        "how": "Its outline is from [OpenStreetMap](openstreetmap) and its level from the [laser survey](environment-agency-lidar). The trees round it are measured by the survey. The willow behind the mill is the tree that stands there in [two](commons-142079382) [photographs](commons-148340771).",
         "photos": ["commons-13814671", "commons-107538050"],
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
         "view": {"center": [-2.23528997, 53.2834566], "zoom": 17.8, "pitch": 55, "bearing": 20}
@@ -24,9 +24,9 @@
       "properties": {
         "name": "Green before the mill",
         "group": "Landscape",
-        "description": "Mown grass between the road and the mill, with two old millstones by the doorway.",
-        "how": "Drawn from [a photograph](commons-142079382).",
-        "photos": ["commons-142079382"],
+        "description": "Mown grass between the lay-by and the mill, with two old millstones by the doorway.",
+        "how": "Drawn from [a photograph](commons-148340771), [another](commons-142079382) and the brightness of the ground in the [laser survey](environment-agency-lidar).",
+        "photos": ["commons-148340771", "commons-142079382", "commons-117538743"],
         "evidence": {
           "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
           "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}

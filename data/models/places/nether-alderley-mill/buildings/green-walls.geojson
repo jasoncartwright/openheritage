@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "green-walls",
+  "geometry": {"type": "Point", "coordinates": [-2.23619461, 53.28280753]},
+  "properties": {
+    "name": "Walls beside the green",
+    "barrier": "retaining_wall",
+    "ele": 96.16,
+    "description": "Stone walls that hold back the banks on both sides of the green.",
+    "how": "Worked out from where the [laser survey](environment-agency-lidar) has a step in the ground and where the walls stand in [one photograph](commons-142079382) and [another](commons-148340771), which agree to about half a metre.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "outline": {"basis": "guess", "note": "Shrubs and trees hide both far ends, so how far the walls go on is a guess"},
+      "heights": {"basis": "photographs", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-142079382", "commons-148340771"]
+  },
+  "model": {"file": "green-walls.scad", "turn": 54.75, "holds_ground": true}
+}

@@ -52,7 +52,7 @@ def problems(value, name):
 
 def where(value, path):
     """A readable address, such as: feature 3, evidence, heights."""
-    names = {"features": "feature", "parts": "part", "stops": "stop"}
+    names = {"features": "feature", "parts": "part", "stops": "stop", "movements": "movement", "moves": "move"}
     names |= {"sources": "source", "materials": "material"}
     steps, kind = [], None
     for step in path:

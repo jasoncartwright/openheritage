@@ -5,6 +5,7 @@ import { numbered } from './numbers.js';
 import { surfaces, stacked, repeats } from './paint.js';
 import { holds } from './mesh.js';
 import { clocksOf } from './clocks.js';
+import { movementsOf } from './movements.js';
 import { elevFlat } from './terrain.js';
 import { U, GLSL } from './light.js';
 import { AGE, WEATHER, ageUniforms } from './weather.js';
@@ -13,16 +14,18 @@ export let built;
 export const SHADE = `
 uniform highp sampler2DShadow uSh; uniform float uShOn; in vec3 vS;
 float shade(){ if(uShOn<.5) return 1.; vec3 q=vS; vec2 e=abs(q.xy-.5); float k=smoothstep(.5,.44,max(e.x,e.y)); if(k<=0.) return 1.; float s=0.,t=1./float(textureSize(uSh,0).x); for(int i=0;i<4;i++){ vec2 d=vec2(float(i&1)-.5,float(i>>1)-.5)*1.3*t; s+=texture(uSh,vec3(q.xy+d,q.z-.0006)); } return mix(1.,s*.25,k); }`;
-const VS = (mats, far) => `${AGE(mats)}
+// Patterns that don't repeat go by where a point is. In a part that `moves` they go by where it was at rest, or they would slide over it.
+const VS = (mats, { far, moves } = {}) => `${AGE(mats)}
+${moves ? 'uniform mat4 uRest; out vec3 vR;' : ''}
 in vec2 aUv; out vec3 vP; out vec2 vUv; flat out float vMat; out vec3 vN; in vec4 aN; out vec3 vS; // aN has which way it faces and its material
 uniform float uLift; uniform mat4 uShM;
-void main(){ vP=position; vUv=aUv; vMat=aN.w; age(int(aN.w),position); ${far ? 'vUp=9.;' : ''} vN=aN.xyz/32767.; vS=(uShM*vec4(position+vN*.09,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position.z-=uLift*gl_Position.w; }`;
-// Words in capitals such as GLASS are materials, listed in numbers.js.
+void main(){ vP=position; vUv=aUv; vMat=aN.w; ${moves ? 'vR=(uRest*vec4(position,1.)).xyz;' : ''} age(int(aN.w),${moves ? 'vR' : 'position'}); ${far ? 'vUp=9.;' : ''} vN=aN.xyz/32767.; vS=(uShM*vec4(position+vN*.09,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position.z-=uLift*gl_Position.w; }`;
+// `vR` is where a point was at rest. Words in capitals such as GLASS are materials, listed in numbers.js.
 const FS = `precision highp float; precision highp sampler2DArray;
 ${GLSL}
 ${SHADE}
 ${WEATHER}
-uniform sampler2DArray uMap; uniform float uHot,uInside,uS0,uS1,uMix; in vec3 vP; in vec2 vUv; flat in float vMat; in vec3 vN; out vec4 o;
+uniform sampler2DArray uMap; uniform float uHot,uInside,uS0,uS1,uMix; in vec3 vP,vR; in vec2 vUv; flat in float vMat; in vec3 vN; out vec4 o;
 float roads(float s){ return s<.5?1.02:s<1.5?1.:s<2.5?.95:.72; } // how light they are in each season
 float h1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float n1(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
@@ -36,12 +39,12 @@ void main(){
   float d=max(dot(n,uSun),0.); float s=.5+.5*n.z, sh=shade();
   bool tuft=abs(vMat-LONG)<.5||abs(vMat-DRY)<.5; if(tuft) sh=.35+.65*sh;
   vec3 c=pow(t.rgb,vec3(1.05)); if(tuft) c*=mix(.5,1.12,smoothstep(0.,.7,vUv.y));   // dark down among the stems
-  if(!pane&&isG<.5){ float w=n1(vec2(vP.x+vP.y,vP.z)*.55)*.6+n1(vec2(vP.x-vP.y,vP.z*.35)*2.3)*.4; c*=.88+.22*mix(w,n1(vP.xy*.55)*.6+n1(vP.xy*2.3)*.4,step(.8,n.z)); }   // weathering, without streaks on what is flat
-  if(vAge.x>0.&&uInside<.5) c=weather(c,normalize(vN),vP,l,dist);
-  if(abs(vMat-GRASS)<.5){ float w=n1(vP.xy*.09)*.5+n1(vP.xy*.4+7.)*.3+n1(vP.xy*1.9+3.)*.2; c*=mix(vec3(.80,.92,.70),vec3(1.12,1.04,.88),w); }   // no lawn is one green
+  if(!pane&&isG<.5){ float w=n1(vec2(vR.x+vR.y,vR.z)*.55)*.6+n1(vec2(vR.x-vR.y,vR.z*.35)*2.3)*.4; c*=.88+.22*mix(w,n1(vR.xy*.55)*.6+n1(vR.xy*2.3)*.4,step(.8,n.z)); }   // weathering, without streaks on what is flat
+  if(vAge.x>0.&&uInside<.5) c=weather(c,normalize(vN),vR,l,dist);
+  if(abs(vMat-GRASS)<.5){ float w=n1(vR.xy*.09)*.5+n1(vR.xy*.4+7.)*.3+n1(vR.xy*1.9+3.)*.2; c*=mix(vec3(.80,.92,.70),vec3(1.12,1.04,.88),w); }   // no lawn is one green
   vec3 L=uSunCol*d*.86*sh+uSky*(.42+.38*s)+uSunCol*.24*l*l*(1.-abs(n.z)); c*=L; float a=1.;
   if((abs(vMat-TARMAC)<.5||abs(vMat-WORNTAR)<.5)&&n.z>.8&&uInside<.5){                         // a bridge is as light as the roads that are painted on the ground
-    float w=n1(vP.xy*.13)*.5+n1(vP.xy*.45+3.)*.3+n1(vP.xy*1.7)*.2, usual=dot(textureLod(uMap,vec3(.5,.5,vMat),12.).rgb,vec3(.333));
+    float w=n1(vR.xy*.13)*.5+n1(vR.xy*.45+3.)*.3+n1(vR.xy*1.7)*.2, usual=dot(textureLod(uMap,vec3(.5,.5,vMat),12.).rgb,vec3(.333));
     c=vec3(.457,.462,.466)*(.86+.28*w)*mix(1.,l/max(.05,usual),.6)*mix(.54,1.,sh)*mix(roads(uS0),roads(uS1),uMix); }
   if(abs(vMat-METAL)<.5){                                                                     // a mirror of the sky, a little dull, with a line of trees low down
     vec3 r=reflect(-v,normalize(normalize(vN)*(gl_FrontFacing?1.:-1.)+vec3(n1(vP.xy*23.)-.5,n1(vP.yx*23.+9.)-.5,0.)*.03)); float way=atan(r.y,r.x);
@@ -55,6 +58,8 @@ void main(){
   if(uHot>.5) c=mix(c,vec3(.93,1.,.40),.30);
   o=vec4(haze(c,vP),a);
 }`;
+// What stands still is where it was
+const STILL = FS.replace('in vec3 vP,vR;', 'in vec3 vP;').replaceAll('vR', 'vP');
 // A scan by somebody else. Its photograph has the light of the day it was taken in it already, so none is added.
 const SCAN = `precision highp float;
 ${GLSL}
@@ -139,7 +144,7 @@ export function castShadows(renderer, at, size, H, others = []) {
   }
   shadow ||= {
     ...sunPicture(
-      [built.solid, built.former, built.since, ...built.scans].map((m) => m.geometry).concat(others),
+      [built.solid, built.former, built.since, ...built.scans, ...built.moving].map((m) => m.geometry).concat(others),
       170,
       size,
     ),
@@ -153,6 +158,8 @@ export function castShadows(renderer, at, size, H, others = []) {
   shadow.at = at;
   shadow.past = built.past;
 }
+// Has the next frame draw the shadows again, because something has moved
+export const newShadows = () => shadow && (shadow.at = null);
 // The shadow of a former building on the ground. The ground is a picture with today's shadows already in it, so this is laid
 // over it, and darkens it as much as pipeline/landscape/ground.py does.
 function groundShadow(geometry, box) {
@@ -290,8 +297,8 @@ export async function loadNear(J, url, leaveOut, size) {
     geometry.computeBoundingSphere();
     const material = new THREE.ShaderMaterial({
       glslVersion: THREE.GLSL3,
-      vertexShader: VS(J.mats, true),
-      fragmentShader: numbered(FS, J.mats),
+      vertexShader: VS(J.mats, { far: true }),
+      fragmentShader: numbered(STILL, J.mats),
       side: THREE.DoubleSide, // walls that became thinner can be seen from behind
       transparent: glass,
       depthWrite: !glass,
@@ -365,8 +372,8 @@ export async function loadBuilt(size) {
       g.setIndex(new THREE.BufferAttribute(ix, 1));
       const m = new THREE.ShaderMaterial({
         glslVersion: THREE.GLSL3,
-        vertexShader: VS(J.mats),
-        fragmentShader: o.photo ? SCAN : numbered(FS, J.mats),
+        vertexShader: VS(J.mats, { moves: o.moves }),
+        fragmentShader: o.photo ? SCAN : numbered(o.moves ? FS : STILL, J.mats),
         side: o.side ?? THREE.FrontSide,
         transparent: !!o.t,
         depthWrite: !o.t || !!o.w,
@@ -379,6 +386,7 @@ export async function loadBuilt(size) {
           uHot: { value: 0 },
           uInside: { value: o.i ? 1 : 0 },
           uLift: { value: o.l ?? 0 },
+          uRest: { value: new THREE.Matrix4() },
         },
       });
       const M = new THREE.Mesh(g, m);
@@ -388,6 +396,25 @@ export async function loadBuilt(size) {
       group.add(M);
       return M;
     };
+  // What moves is drawn by itself, so it is taken out of the rest
+  const movers = new Map((J.movements || []).flatMap(({ moves }) => moves.map((move) => [J.ids.indexOf(move.feature), []])));
+  for (const [name, o] of movers.size
+    ? [
+        ['solid', {}],
+        ['glass', { t: 1, side: THREE.DoubleSide, r: 6 }],
+      ]
+    : []) {
+    const all = sets[name],
+      its = (f) => all.filter((_, i) => feature[all[i - (i % 3)]] === f);
+    for (const [f, meshes] of movers) {
+      const own = its(f);
+      if (own.length) meshes.push(mk(own, { ...o, moves: true }, `moving-${name}`));
+    }
+    sets[name] = all.filter((_, i) => !movers.has(feature[all[i - (i % 3)]]));
+  }
+  const toRest = (f, [a, b, c, d, e, g, h, i, j], t) => {
+    for (const { material } of movers.get(f)) material.uniforms.uRest.value.set(a, b, c, t[0], d, e, g, t[1], h, i, j, t[2], 0, 0, 0, 1).invert();
+  };
   const solid = mk(sets.solid, {}, 'solid'),
     gl = mk(sets.glass, { t: 1, side: THREE.DoubleSide, r: 6 }, 'glass'),
     gone = mk(sets.former, {}, 'former'),
@@ -429,6 +456,8 @@ export async function loadBuilt(size) {
     ids: J.ids,
     info: J.info,
     clocks: clocksOf(J, attr.position, feature, box),
+    movements: movementsOf(J, attr.position, attr.aN, feature, box, toRest),
+    moving: [...movers.values()].flat().filter((m) => m.name === 'moving-solid'),
     box,
     pos,
     feature, // of each corner

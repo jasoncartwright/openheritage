@@ -116,6 +116,18 @@ Draw no more than the photographs show. A plain wall is better than windows that
 
   Choose points that are spread over the picture, at different heights and distances. If the position is give or take more than about 3 metres, add points that are much nearer or further away than the rest, because a long lens far away and a short one close by see nearly the same wall. If one point is far off when the rest fit, that is what's wrong, or you have read it wrongly. At Holy Trinity, this showed a gateway that was turned by 9 degrees. `--numbers` leaves out the picture, for while you put the points right. Put the position that it gives in `photos.csv`, so that `beside` stands there too.
 
+### When something moves
+
+A bridge that opens, or a wheel that turns, can have a button on the map that sets it going. [How to write that down](formats.md#what-moves) is in the page about formats. Most places won't have one.
+
+- **Only what really moves or moved**, and where seeing it explains the place. Flags, smoke and passing cars don't belong.
+- **Only with a source** for what moves, which way and how far. A hinge that you worked out from a photograph is a guess, so call it one in `evidence`. If nobody knows how it moved, leave it still and describe it in words.
+- **Get it right standing still first.** Draw it at rest, as visitors usually find it. The laser survey and the photographs are then still right to compare it with.
+- **Give each piece that moves a part of its own**, and leave out of it what stays still. Each is drawn by itself, so nothing is missing behind it when it has gone. The most is 30,000 triangles for all that moves in a building, and far fewer is better, because a phone works out every corner again many times a second.
+- **Keep the words on the button short**, and say what it does: "Raise the bridge", not "Animate".
+- **Look at it at rest, half way and at the other end**, from in front and from behind. Look for gaps, for pieces that go through each other, and for a tree in the way. Press it on a narrow screen too. Put the three pictures in the pull request.
+- **Say if it no longer moves in life**, in the description.
+
 If you need a material, a part or a format that doesn't exist, make it in a pull request of its own, and wait for it. That goes for a colour too, if the thing would look wrong at first sight without it.
 
 ## 5. Write the guide

@@ -35,11 +35,78 @@
       "items": {"$ref": "#/$defs/named_part"},
       "minItems": 1,
       "description": "The parts that the shape file names, and what is known about each. Leave it out if there is nothing to say about one that isn't true of the whole building."
+    },
+    "movements": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/movement"},
+      "minItems": 1,
+      "description": "What moves when a visitor presses a button on the map, such as a bridge that opens. Draw everything at rest."
     }
   },
   "required": ["file"],
+  "dependentRequired": {"movements": ["parts"]},
   "additionalProperties": false,
   "$defs": {
+    "spot": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "x, y and z in metres, in the shape file."
+    },
+    "movement": {
+      "type": "object",
+      "description": "Something that a button sets going. All its parts move together.",
+      "properties": {
+        "id": {"$ref": "common.json#/$defs/slug", "description": "A name for it, such as open."},
+        "button": {"type": "string", "minLength": 1, "maxLength": 30, "description": "The words on its button, such as Open the bridge."},
+        "back": {"type": "string", "minLength": 1, "maxLength": 30, "description": "The words on the button for the way back, such as Close the bridge."},
+        "kind": {
+          "enum": ["there-and-back", "onwards"],
+          "description": "there-and-back for something with two ends, such as a bridge or a lift. onwards for something that goes on round, such as a wheel: each press takes it on by the same amount again."
+        },
+        "seconds": {"type": "number", "minimum": 1, "maximum": 30, "description": "How long it takes on the map."},
+        "real_seconds": {"type": "number", "exclusiveMinimum": 0, "description": "How long it takes in life. The map says how much faster it shows it."},
+        "moves": {"type": "array", "items": {"$ref": "#/$defs/move"}, "minItems": 1, "description": "What each part does."}
+      },
+      "required": ["id", "button", "kind", "seconds", "moves"],
+      "if": {"properties": {"kind": {"const": "there-and-back"}}, "required": ["kind"]},
+      "then": {"required": ["back"]},
+      "additionalProperties": false
+    },
+    "move": {
+      "type": "object",
+      "description": "How one part moves, in a turn or in a straight line.",
+      "properties": {
+        "part": {"$ref": "common.json#/$defs/slug", "description": "The id of the part, which is among the parts."},
+        "turn": {
+          "type": "object",
+          "description": "A turn about an axis.",
+          "properties": {
+            "at": {"$ref": "#/$defs/spot", "description": "A point on the axis, such as the middle of a hinge."},
+            "axis": {"$ref": "#/$defs/spot", "description": "The way the axis runs, such as [0, 1, 0]."},
+            "degrees": {"type": "number", "description": "How far it turns, the same way round as rotate(degrees, axis) in OpenSCAD."}
+          },
+          "required": ["at", "axis", "degrees"],
+          "additionalProperties": false
+        },
+        "itself": {
+          "type": "object",
+          "description": "For a part that is carried round by the turn, but doesn't turn with it: a gondola that stays level, or a cog.",
+          "properties": {
+            "at": {"$ref": "#/$defs/spot", "description": "The middle of the part, which goes round in a circle."},
+            "degrees": {"type": "number", "description": "How far the part itself turns meanwhile, as seen from the ground. 0 keeps it level."}
+          },
+          "required": ["at", "degrees"],
+          "additionalProperties": false
+        },
+        "slide": {"$ref": "#/$defs/spot", "description": "How far it goes along x, y and z, in a straight line."}
+      },
+      "required": ["part"],
+      "oneOf": [{"required": ["turn"]}, {"required": ["slide"]}],
+      "dependentRequired": {"itself": ["turn"]},
+      "additionalProperties": false
+    },
     "named_part": {
       "type": "object",
       "description": "One part of the building, such as a nave or a porch.",

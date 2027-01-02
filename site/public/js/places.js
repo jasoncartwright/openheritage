@@ -9,7 +9,9 @@ import { tagId, tagName } from './tags.js';
 
 export const EVERY = '/places';
 const ORANGE = '#ff6a2b'; // a place with a model, as on the front page
-const DOTS = ['modelled', 'pictures', 'modelled-names', 'kinds', 'near-kinds', 'names', 'dots']; // what can be tapped, the first ones first
+const PINS = ['shown', 'pictures', 'modelled', 'kinds', 'near-kinds'], // what marks a place, apart from the small dots
+  NAMES = ['modelled-names', 'names'],
+  DOTS = [...PINS, ...NAMES, 'dots']; // what can be tapped
 const NEAR = 9; // the zoom from which places that are drawn in another's model show by themselves
 let around = []; // what shows where nothing has been modelled
 // The country's own towns and roads, because the map has no ground for the others.
@@ -37,6 +39,7 @@ const WHOLE = [
 const MENUS = ['tag', 'period', 'nation', 'organisation']; // in the panel, and in the address
 const MANY = 700, // with fewer places than this on the map, each can have a bigger dot
   FEW = 100; // and bigger still
+const BESIDE = 150; // metres between places that are in the same spot, as a lighthouse and its headland are
 const ROWS = 50; // in the list, until more are asked for
 const byName = new Intl.Collator('en', { numeric: true }).compare;
 const slugOf = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-'); // as in site/worker/list.js
@@ -193,6 +196,8 @@ export function addPlaces(to, opens, pad, lowers) {
       'symbol-sort-key': wholeFirst,
     },
   });
+  // The place that has the pop-up always has its own drawing, even where that of another was. As the last layer it is given room first.
+  map.addLayer({ ...kinds, id: 'shown', filter: only(), layout: { ...kinds.layout, 'icon-overlap': 'always' } });
   around = [...streets, 'villages', 'towns', 'keep-off', ...DOTS];
   map.on('moveend', list);
   let over = false;
@@ -202,6 +207,8 @@ export function addPlaces(to, opens, pad, lowers) {
     over = now;
   });
 }
+
+const only = (id = '') => ['all', ['!', ['get', 'modelled']], ['==', ['get', 'id'], id]];
 
 const SHARP = 2, // pixels of a marker's picture to one of the page
   PALE = '#fff3d6',
@@ -571,19 +578,32 @@ function remember(place) {
   history.replaceState(null, '', (query.size ? `?${query}` : EVERY) + location.hash); // main.js keeps the camera after the #
 }
 
-// The place nearest to a point on the screen, with a little room for fingers. One with a model wins.
+// The place at a point on the screen, with a little room for fingers: the one whose drawing or name is there, or else the nearest. One
+// with a model wins, and one whose dot is behind the drawing of another can't be meant.
 function under({ x, y }, room = 6) {
   if (map.getZoom() >= top) return null;
+  const at = (f) => map.project(f.geometry.coordinates);
+  const away = (f) => {
+    const p = at(f);
+    const { modelled, inside } = f.properties;
+    return Math.hypot(p.x - x, p.y - y) - (modelled ? 1000 : 0) + (inside && map.getZoom() < NEAR ? 500 : 0);
+  };
+  const near = (some) => some.sort((a, b) => away(a) - away(b));
   const box = [
     [x - room, y - room],
     [x + room, y + room],
   ];
-  const away = (f) => {
-    const p = map.project(f.geometry.coordinates);
-    const { modelled, inside } = f.properties;
-    return Math.hypot(p.x - x, p.y - y) - (modelled ? 1000 : 0) + (inside && map.getZoom() < NEAR ? 500 : 0);
+  const found = near(map.queryRenderedFeatures(box, { layers: DOTS }));
+  if (!found.length) return null;
+  const topmost = (point, layers) => {
+    const all = map.queryRenderedFeatures(point, { layers }); // the top layer comes first
+    return near(all.filter((f) => f.layer.id === all[0].layer.id))[0];
   };
-  return map.queryRenderedFeatures(box, { layers: DOTS }).sort((a, b) => away(a) - away(b))[0];
+  const behind = (f) => {
+    const pin = topmost(at(f), PINS);
+    return pin && pin.properties.id !== f.properties.id;
+  };
+  return topmost([x, y], PINS) || topmost([x, y], NAMES) || found.find((f) => !behind(f)) || found[0];
 }
 // Returns whether there was a place there.
 export function tapPlace(point) {
@@ -601,6 +621,13 @@ function show(place) {
   if (place.modelled) name.onclick = (e) => follow(e, place.id);
   const more = el('a', { href: name.href, textContent: place.modelled ? 'Open in 3D' : 'See more' });
   more.onclick = name.onclick;
+  const middle = new ml.LngLat(...place.at),
+    others = wanted().filter((p) => p !== place && Math.abs(p.at[1] - place.at[1]) < 0.01 && middle.distanceTo(new ml.LngLat(...p.at)) < BESIDE);
+  const also = others.flatMap((p, i) => {
+    const link = el('a', { href: `/place/${p.id}`, textContent: p.name });
+    link.onclick = (e) => (p.modelled ? follow(e, p.id) : look(e, p));
+    return i ? [', ', link] : [link];
+  });
   const words = el(
     'div',
     {},
@@ -608,11 +635,16 @@ function show(place) {
     ...names.map(([lang, textContent]) => el('p', { className: 'muted', lang, textContent })),
     el('p', { textContent: place.description }),
     el('p', { className: 'muted', textContent: place.operator.join(', ') }),
+    ...(also.length ? [el('p', {}, 'Also here: ', ...also)] : []),
     el('p', {}, more),
   );
   const mine = (popup = new ml.Popup({ offset: 12, maxWidth: '280px', focusAfterOpen: false }).setLngLat(place.at).setDOMContent(words).addTo(map));
+  map.setFilter('shown', only(place.id));
   remember(place.id);
-  mine.on('close', () => remember());
+  mine.on('close', () => {
+    map.setFilter('shown', only());
+    remember();
+  });
   loadPictures().then(() => {
     const [src, credit] = pictures[place.id] || [];
     if (src && mine.isOpen())

@@ -63,6 +63,7 @@ MOST_GROUND = 3  # megabytes, for the picture of the ground from above
 SCAN_LICENCES = "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "OGL-UK-3.0"
 MOST_MEGABYTES = {".glb": 15, ".scad": 0.5}  # for one building's shape
 MOST_TRIANGLES = 100_000  # for one building
+MOST_MOVING = 30_000  # of those, in the parts that move, because the map works out every corner of them again for each frame
 MOST_ACROSS = 400  # metres from a building's zero point
 TWICE = 0.25  # of the smaller of two buildings, inside the other, from which they are likely to be the same one
 OUTSIDE = 2  # metres that part of a garden can be over its edge
@@ -702,17 +703,47 @@ def check_building(place, building, report):
 
     if not model:
         return
+    if "movements" in model:
+        check_movements(building, report)
     if building.scan:
         check_scan(place, building, report)
     if check_shape(place, building, report):
         check_drawing(place, building, report)
 
 
+def check_movements(building, report):
+    """What a button moves has to be there to be seen, and somebody has to know how it moves."""
+    path, parts, found = building.path, building.parts, building.model["movements"]
+    if building.former:
+        report.problem(path, "is no longer there, so nothing in it can move. Remove 'movements'", "model")
+        return
+    if "movement" not in building.tags["evidence"]:
+        report.problem(path, "needs to say how 'movement' is known: what moves, which way and how far", "evidence")
+    names = [movement["id"] for movement in found]
+    for name in sorted({name for name in names if names.count(name) > 1}):
+        report.problem(path, f"two movements have the id {name!r}. Change one")
+    for movement in found:
+        where = f"movement {movement['id']}"
+        if movement["kind"] == "onwards" and "back" in movement:
+            report.problem(path, "always goes onwards, so it has no way back. Remove 'back', or make it there-and-back", where)
+        for move in movement["moves"]:
+            name = move["part"]
+            if name not in parts:
+                report.problem(path, f"moves {name!r}, which isn't among the parts. {schema.nearest(name, [*parts])}", where)
+            elif name not in (building.shown or []):
+                report.problem(path, f"moves {name!r}, which the map doesn't show. Only what is outside and still there can move", where)
+            if building.moving.count(name) > 1:
+                report.problem(path, f"{name!r} is moved twice. Give each part one move, or make two parts of it", where)
+            if "turn" in move and not any(move["turn"]["axis"]):
+                report.problem(path, f"the axis of {name!r} has no length. Use [0, 1, 0] for one that runs along y", where)
+
+
 def check_facts(place, path, feature, drawn, where, report):
     """What is said about a building or a thing in the guide: how it is known, its sources, its photos and its words."""
     tags = feature["properties"]
     inside = f"{where}, " if where else ""
-    check_evidence(path, tags, drawn, f"{inside}evidence", report)
+    fields = [*tags, *(["movement"] if "movements" in feature.get("model", {}) else [])]
+    check_evidence(path, tags, drawn, f"{inside}evidence", report, fields)
     sources = {source["name"] for source in place.package["sources"]}
     for name in dict.fromkeys(sources_in(feature)):
         if name not in sources:
@@ -736,8 +767,12 @@ def check_words(place, path, tags, inside, report):
             report.problem(path, fault, inside + field)
 
 
-def check_evidence(path, tags, drawn, where, report):
-    """Everything drawn, and every fact that sources often disagree about, has to say how it is known."""
+def check_evidence(path, tags, drawn, where, report, fields=None):
+    """Everything drawn, and every fact that sources often disagree about, has to say how it is known.
+
+    `fields` are what else there can be evidence for, which is usually any of the tags.
+    """
+    fields = fields or [*tags]
     evidence = tags["evidence"]
     about = schema.load("common")["$defs"]["evidence"]["properties"]
     needed = [*about] if drawn else ["position"]
@@ -746,8 +781,8 @@ def check_evidence(path, tags, drawn, where, report):
             hint = f"{about[name]['description']} " if name in about else ""
             report.problem(path, f'needs to say how {name!r} is known. {hint}If nothing says so, its basis is "guess"', where)
     for name in evidence:
-        if name not in about and name not in tags:
-            report.problem(path, f"is for {name!r}, which this file doesn't have. {schema.nearest(name, [*about, *tags])}", where)
+        if name not in about and name not in fields:
+            report.problem(path, f"is for {name!r}, which this file doesn't have. {schema.nearest(name, [*about, *fields])}", where)
 
 
 def check_ground_photo(place, report):
@@ -781,7 +816,7 @@ def check_scan(place, building, report):
         )
     if building.shape.suffix != ".glb":
         report.problem(building.path, "a scan is a .glb file with its picture inside it", "model")
-    for field in ("parts", "on_top_of_survey"):
+    for field in ("parts", "movements", "on_top_of_survey"):
         if building.model.get(field):
             report.problem(building.path, f"a scan can't have {field!r}", "model")
     if building.former:
@@ -829,6 +864,10 @@ def check_drawing(place, building, report):
     if len(points) > MOST_TRIANGLES:
         report.problem(
             building.path, f"takes {len(points):,} triangles. The most is {MOST_TRIANGLES:,}. Use fewer sides, or less detail"
+        )
+    if (moving := sum(scene.triangles(f"{building.id}/{part}") for part in building.moving)) > MOST_MOVING:
+        report.problem(
+            building.path, f"moves {moving:,} triangles. The most is {MOST_MOVING:,}. Leave what stays still out of the parts that move"
         )
     x, y = place.grid.to_grid(building.anchor)
     west, south, east, north = place.settings["extent"]
