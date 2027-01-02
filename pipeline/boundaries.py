@@ -50,6 +50,7 @@ NOT_IT = {  # places whose boundary is of something bigger, or only of a part
     "the-great-hall-winchester": "the whole castle",
     "twthill-castle-motte": "land added to the first boundary",
     "waltham-abbey-gatehouse-and-bridge": "the whole abbey",
+    "westonbirt-arboretum": "the house and its park as well",
     "white-horse-hill": "only the figure of the horse",
 }
 
