@@ -30,7 +30,7 @@
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
     "photos": ["commons-174097300", "commons-158874242", "commons-199520912", "commons-171601187", "commons-195710458"],
-    "view": {"center": [-5.70877965, 50.12722897], "zoom": 20.6, "pitch": 64, "bearing": -68},
+    "view": {"center": [-5.70877965, 50.12722897], "zoom": 19.48, "pitch": 67, "bearing": -70},
     "wikidata": "Q26613191",
     "listing": ["NHLE 1327826"]
   },
