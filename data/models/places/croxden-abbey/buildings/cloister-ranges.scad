@@ -144,17 +144,31 @@ translate([5, 22, 0]) {    // zero is in the middle of the cloister
   // ---- The parlour: a solid block with a passage through it ----
   difference() {
     union() {
-      material(STONE) translate([-0.5, -33.9, -1.6]) cube([9.7, 5.2, 6.4]);
-      for (i = [0 : 9], j = [0 : 4]) let (h = rands(0.15, 0.75, 1, 200 + i * 7 + j)[0])           // its broken top
-        material(CORE) translate([-0.45 + i * 0.96, -33.85 + j * 1.02, 4.7]) cube([0.97, 1.03, h]);
+      material(STONE) translate([-0.5, -33.9, -1.6]) cube([9.4, 5.2, 5.9]);
+      for (i = [0 : 9]) let (r = rands(-0.16, 0.16, 12, 200 + i * 7))                               // its broken top, highest in the middle
+        material(CORE) translate([-0.45 + i * 0.95, -28.72, 0]) rotate([90, 0, -90]) mirror([0, 0, 1]) linear_extrude(0.96)
+          polygon(concat([[5.1, 4.1], [0, 4.1]], [for (k = [0 : 11]) [k * 5.1 / 11, 4.75 + 0.75 * sin(k * 180 / 11) + r[k]]]));
+      // Its east face has lost its cut stones, so the rough middle shows, above a foot of worn blocks
+      material(CORE) {
+        translate([8.8, -33.8, -1.2]) cube([0.35, 5, 5.9]);
+        for (k = [0 : 21], j = [0 : 9]) let (r = rands(0, 1, 4, 900 + k * 31 + j))
+          translate([9.05, -33.85 + j * 0.5 + (k % 2) * 0.22 + r[0] * 0.1, 0.15 + k * 0.215]) cube([0.08 + r[1] * 0.2, 0.3 + r[2] * 0.2, 0.12 + r[3] * 0.1]);
+      }
+      material("worn-grey-stone") translate([8.9, -34, -1.6]) cube([0.55, 5.4, 1.75]);
     }
     material(STONE) translate([-1, -31.2, -0.4]) rotate([90, 0, 90]) linear_extrude(11) arch("pointed", 1.9, 3.9, 1.3);
+    material(STONE) translate([8.7, -32.15, -2]) cube([1, 1.9, 1.75]);
     material(STONE) for (x = [2, 5.5]) translate([x, -28.7, 0.2]) rotate([90, 0, 0]) linear_extrude(0.5, center = true) arch("pointed", 2.3, 3.7, 1.7);
     material(STONE) translate([2.5, -33.9, -0.9]) rotate([90, 0, 0]) linear_extrude(0.6, center = true) arch("pointed", 3.2, 4.8, 2);
   }
   material(TRIM) translate([2.5, -33.9, -0.9]) rotate([90, 0, 0]) linear_extrude(0.2, center = true) difference() {
     arch("pointed", 3.5, 5, 2.2);
     arch("pointed", 3.1, 4.75, 2);
+  }
+  material(TRIM) translate([9.1, -31.2, -0.4]) rotate([90, 0, 90]) linear_extrude(0.28) difference() {     // the cut stones round the passage
+    arch("pointed", 2.5, 4.25, 1.6);
+    arch("pointed", 1.9, 3.9, 1.3);
+    translate([-2, -1]) square([4, 1.02]);
   }
   material("shadow") translate([2.5, -33.58, -0.9]) rotate([90, 0, 0]) linear_extrude(0.06) arch("round", 1.1, 2.4);
 

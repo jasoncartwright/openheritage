@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lane-hedges",
+  "geometry": {"type": "Point", "coordinates": [-1.90253721, 52.95481585]},
+  "properties": {
+    "name": "Hedges along the lane",
+    "ele": 127.0,
+    "how": "Drawn on the lines that the [laser survey](environment-agency-lidar) shows. A [photograph along the lane](commons-144898334) shows that they are clipped hedges.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "Each hedge has one height here, which is the usual one along it"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "A gate is drawn nowhere, but the gap on the north side is where the survey and the photograph have one"
+      }
+    },
+    "photos": ["commons-144898334"]
+  },
+  "model": {"file": "lane-hedges.scad", "turn": 0}
+}
