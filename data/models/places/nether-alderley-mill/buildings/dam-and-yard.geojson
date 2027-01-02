@@ -9,19 +9,23 @@
     "barrier": "retaining_wall",
     "ele": 96.16,
     "description": "Visitors go in from a yard that is really the top of an old brick kiln. It lost its roof and upper floor in about 1940. Steps climb from there to the dam, which holds back the mill pond.",
-    "how": "The levels of the yard and the dam are from the [laser survey](environment-agency-lidar). The brick wall is measured in [a photograph from the road](commons-142079382), and the steps are drawn from [one of the yard](commons-117538660). The size of the kiln is from [a building report of 2012](matrix-archaeology-2012).",
+    "how": "The levels of the yard, the grass bank and the dam are from the [laser survey](environment-agency-lidar). The brick wall, its blocked arch and its pipe are measured in [a photograph from the road](commons-142079382) and [another](commons-148340771). The steps and the brick kerb are drawn from [one of the yard](commons-117538660). The size of the kiln is from [a building report of 2012](matrix-archaeology-2012).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "outline": {"basis": "guess", "note": "The brick wall is measured in photographs. How far the stone wall goes on behind the shrubs is a guess"},
+      "outline": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "matrix-archaeology-2012"],
+        "note": "The brick wall is measured in photographs, and the depth of the yard is from the report"
+      },
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {
         "basis": "guess",
-        "note": "The number of steps and the line of the railings are judged by eye from [one photograph](commons-117538660). The slope of the dam to the pond, and the bare earth on the bank, where shrubs grow, are a guess"
+        "note": "The number of steps, the line of the railings and the length of the brick kerb are judged by eye from [one photograph](commons-117538660). Two photographs put the pipe on the brick wall 1.7 m apart, so it is drawn between"
       },
       "description": {"basis": "recorded", "sources": ["matrix-archaeology-2012"]}
     },
     "view": {"center": [-2.23620064, 53.28286498], "zoom": 19.8, "pitch": 58, "bearing": -60},
-    "photos": ["commons-117538660", "commons-142079382", "commons-107538050"]
+    "photos": ["commons-117538660", "commons-142079382", "commons-148340771"]
   },
-  "model": {"file": "dam-and-yard.scad", "turn": 54.75}
+  "model": {"file": "dam-and-yard.scad", "turn": 54.75, "lies_on_ground": true}
 }

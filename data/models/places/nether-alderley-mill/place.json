@@ -15,5 +15,11 @@
     "winter": "S2C_30UWE_20260128_0_L2A"
   },
   "water": ["w143398472"],
+  "planting": [
+    {"at": [[-2.23613582, 53.28301891]], "plant": "weeping-willow", "every": true},
+    {"at": [[-2.23610386, 53.28290224]], "plant": "scots-pine", "every": true},
+    {"at": [[-2.23651035, 53.28301829]], "plant": "sycamore", "every": true},
+    {"at": [[-2.23653986, 53.28294615]], "plant": "yew", "every": true}
+  ],
   "guide": ["mill", "dam-and-yard", "green-before-the-mill", "mill-pond"]
 }
