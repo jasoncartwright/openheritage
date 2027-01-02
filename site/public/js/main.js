@@ -411,16 +411,38 @@ async function beside(slug) {
       NEAR.push(near);
       addNear(near);
       nameNear(near);
+      about(near);
     });
   } finally {
     if (slug === PLACE) forget(); // what was left of the others
+  }
+}
+// Who to thank for what is shown of a place close by, and what its buildings are called. Only its own page says.
+async function about(near) {
+  try {
+    const r = await fetch(near.page);
+    if (!r.ok) throw new Error(`${near.page} ${r.status}`);
+    const { sources, guide } = await r.json();
+    if (!NEAR.includes(near)) return; // another place has been chosen
+    THANKS.push(...sources);
+    if (!S.all) credit3D();
+    const named = new Set([near.name, ...D.guide.map((p) => p.name)]);
+    near.guide = guide.filter((p) => p.group === 'Buildings' && !p.former && near.has.has(p.model));
+    // A statue is too small to be named from another place. Parliament Square has twelve.
+    const large = ({ model, height }) => height > 10 || near.has.get(model) > 8;
+    nameThings(
+      near,
+      near.guide.filter((p) => !named.has(p.name) && large(p)),
+    );
+  } catch (e) {
+    console.log(e);
   }
 }
 // The ground of the places close by, over the blurred surroundings of the one that is open.
 let GROUNDS = [], // their ids
   THANKS = []; // and the sources of what is shown of them
 const besideOf = (id) => `beside://${id}/{z}/{x}/{y}?${groundLook()}`;
-function layBeside(id, { credits, ...ground }) {
+function layBeside(id, ground) {
   joinGround(id, ground, phone);
   const { frame, extent } = ground,
     at = extent.map((v, i) => v - frame.origin[i % 2]),
@@ -436,14 +458,6 @@ function layBeside(id, { credits, ...ground }) {
   });
   map.addLayer({ id: `beside-${id}`, type: 'raster', source: `beside-${id}`, paint: { 'raster-fade-duration': 0 } }, 'water');
   GROUNDS.push(id);
-  fetch(credits)
-    .then((r) => r.json())
-    .then(({ sources }) => {
-      if (!GROUNDS.includes(id)) return;
-      THANKS.push(...sources);
-      if (D && !S.all) credit3D(); // there is none while another place is on its way
-    })
-    .catch((e) => console.log(e));
 }
 // Takes them off again, but for one that is being gone to, whose own ground takes a while.
 function liftBeside(but) {
@@ -618,8 +632,9 @@ function tagsOf(place) {
   $('tags').hidden = !tags.length;
 }
 // Opens a place that has a model or is in one. `address` is whether it needs a step in the browser's history, or has one already.
-function enter(id, address = true) {
-  const path = homeOf(id),
+// `inside` is for something in it that is to be open: its address, and its view if that is known.
+function enter(id, address = true, inside = null) {
+  const path = inside?.path ?? homeOf(id),
     slug = modelOf(id);
   // Until the list has come, nothing here knows whose model shows another place, but that place's own page does
   if (!live() || (address && !allHere())) return location.assign(path);
@@ -665,7 +680,7 @@ function enter(id, address = true) {
   $('lead').textContent = it?.description || '';
   document.title = it ? `${it.name} - OpenHeritage` : 'OpenHeritage';
   step.start();
-  if (near) go(near.view, 4000);
+  if (near) go(inside?.view ?? near.view, 4000);
   else if (it) go({ center: it.at, zoom: 9, pitch: 0, bearing: 0 }, 2500); // nearer, while it loads
   $('main-content').focus({ preventScroll: true });
   queue = queue
@@ -1168,6 +1183,31 @@ function nameNear({ id, name, uv, height }) {
   L.sort((a, b) => a.p - b.p);
   place();
 }
+// And so have its buildings, closer in, where the names of the place that is open leave room. They open at their own place.
+const CLOSER = 14.5;
+function nameThings(near, things) {
+  const first = 1000 * (1 + NEAR.indexOf(near)),
+    known = [...things].sort((a, b) => b.photos.length - a.photos.length);
+  for (const [i, p] of known.entries()) {
+    const n = el('a', { className: 'lab near', href: homeIn(near, p), tabIndex: -1 }, p.name);
+    n.onclick = (e) => {
+      e.stopPropagation();
+      if (!live() || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      enterIn(near, p);
+    };
+    box.append(n);
+    L.push({ n, w: 0, uv: lngLatToFlat(...p.at), height: p.height, z0: CLOSER, z1: 30, p: first + i });
+  }
+  L.sort((a, b) => a.p - b.p);
+  place();
+}
+// Some of them are places in the list themselves, with an address of their own
+const homeIn = (near, { id }) => {
+  const itself = itselfAt(near.id, id);
+  return itself ? homeOf(itself) : `${homeOf(near.id)}/${encodeURIComponent(id)}`;
+};
+const enterIn = (near, p) => enter(itselfAt(near.id, p.id) ?? near.id, true, { path: homeIn(near, p), view: p.view });
 // The parts of the map that buttons cover. They are only measured again when something could have moved.
 function controls() {
   const key = [
@@ -2142,8 +2182,11 @@ function tap(e) {
     max = g ? g.t + 1 : 1e4,
     b = W.built.pick(ray.o, ray.d, max),
     p = W.plants.visible && map.getZoom() > 13.5 ? W.plants.pick(ray.o, ray.d, b ? b.t : max) : null;
-  const far = NEAR.map((near) => [near.pick(ray.o, ray.d, max), near.id]).sort((a, b) => a[0] - b[0])[0];
-  if (far?.[0] < Math.min(b?.t ?? Infinity, p?.t ?? Infinity)) return enter(far[1]);
+  const far = NEAR.map((near) => ({ near, ...near.pick(ray.o, ray.d, max) })).sort((a, b) => a.t - b.t)[0];
+  if (far?.t < Math.min(b?.t ?? Infinity, p?.t ?? Infinity)) {
+    const it = far.near.guide?.find((q) => q.model === far.id && q.name !== far.near.name);
+    return it ? enterIn(far.near, it) : enter(far.near.id);
+  }
   if (p && p.t < opt.far) return open({ plant: p, key: false }, false);
   if (b) {
     return open({ ...building(b.id.split('/')[0]), key: false }, false);
