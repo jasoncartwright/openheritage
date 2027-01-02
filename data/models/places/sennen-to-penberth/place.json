@@ -8,5 +8,11 @@
   "guide": ["penberth-windlass"],
   "sea": -0.2,
   "sun": {"azimuth": 157, "altitude": 34},
-  "view": {"center": [-5.62968253, 50.04774326], "zoom": 18.8, "pitch": 54, "bearing": -21}
+  "view": {"center": [-5.62968253, 50.04774326], "zoom": 18.8, "pitch": 54, "bearing": -21},
+  "sentinel": {
+    "spring": "S2B_29UQR_20260526_0_L2A",
+    "summer": "S2C_29UQR_20260710_0_L2A",
+    "autumn": "S2B_29UQR_20261013_0_L2A",
+    "winter": "S2B_29UQR_20240107_0_L2A"
+  }
 }
