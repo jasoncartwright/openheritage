@@ -36,6 +36,11 @@ from .shapes import Problem
 TABLE = "photos.csv"
 LISTED = [*COLUMNS, "shown", "rank", "address"]  # `shown` is yes for those on the place's page. The lowest rank is the best
 KEY = "~/.config/openheritage-photo.key"  # <its name in upload.js>:<the private half, in base64>
+OTHERS = {  # Photographs of other buildings, chosen while data/places.geojson had the place somewhere else. They leave its table
+    "goodshaw-chapel": {"commons-113012707", "commons-123118962", "commons-138251258", "commons-165997166"},
+    "hadrians-wall-brunton-turret": {"commons-132047847", "commons-132047848", "commons-166574890"},
+    "north-hinksey-conduit-house": {"commons-5140426", "commons-158437290"},
+}
 MESSAGE = "Credits of photographs for agents, to be published [skip ci]"
 
 
@@ -153,7 +158,7 @@ def publish(bucket, commit, cache, briefly):
 def _table(slug, listed):
     """All that we have of a place: first those that its page shows, then these, best first."""
     shown = [row | {"shown": "yes", "rank": 0} for row in _shown().get(slug, [])]
-    known = {row["id"] for row in shown}
+    known = {row["id"] for row in shown} | OTHERS.get(slug, set())
     rest = sorted((row for row in listed if row["id"] not in known), key=lambda row: (int(row["rank"]), row["id"]))
     lines = shown + [row | {"shown": ""} for row in rest]
     return _text([row | {"address": f"{FILES}/{_name(row | {'place': slug})}"} for row in lines], LISTED)
