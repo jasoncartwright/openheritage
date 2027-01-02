@@ -386,6 +386,9 @@ ${jsonLink('/organisations.json')}`;
   return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
 }
 
+// The list of them in the breadcrumb of every page under it, where its whole title would be long.
+const NATIONS = ['/nations', 'Nations'];
+
 // The nations of the UK, then the islands round it that aren't part of it.
 export function nations(all, bar) {
   const title = 'Nations and islands';
@@ -520,10 +523,9 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
 <noscript><button type="submit">Sort</button></noscript>
 </form>
 <script type="module" src="${versioned('/js/sort.js')}"></script>`;
-  const nations = ['/nations', 'Nations and islands'];
   const trail = {
-    nation: [nations],
-    county: [nations, [`/nation/${it.nation?.id}`, it.nation?.name]],
+    nation: [NATIONS],
+    county: [NATIONS, [`/nation/${it.nation?.id}`, it.nation?.name]],
     organisation: [['/organisations', 'Organisations']],
     tag: [['/tags', 'Tags']],
   }[kind];
@@ -704,8 +706,12 @@ const nearby = (all, place, shown) => {
   return `<h2>Nearby</h2>\n${list}`;
 };
 
-// The pages that a place is under: its nation and its county.
-const above = (place) => [[nationOf(place), place.country], ...(place.council ? [[`/nation/${countyOf(place)}`, place.council]] : [])];
+// The pages that a place is under: the list of nations, its nation and its county.
+const above = (place) => [
+  NATIONS,
+  [nationOf(place), place.country],
+  ...(place.council ? [[`/nation/${countyOf(place)}`, place.council]] : []),
+];
 
 // Every photo of a place whose own page only has room for the first few.
 export function photos(all, bar, place, files = '') {
