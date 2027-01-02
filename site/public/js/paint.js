@@ -701,6 +701,7 @@ const P = {
   brick: [2.7, 1.8, (g, n) => bricks(g, n, ['#a4573d', '#94492f', '#ae6547', '#8b4a36', '#a55c40'], '#a08c7a', 24, 12)],
   bluegrey: [2, 2, (g, n) => plain(g, n, '#4b6878', ['#58788a', '#3f5764'])],
   aluminium: [2, 2, (g, n) => plain(g, n, '#b3b7b9', ['#c1c5c7', '#a3a7a9'])],
+  polishedmetal: [2, 2, (g, n) => plain(g, n, '#b3b7b9', ['#b6babc', '#b0b4b6'])],
   greenpanel: [2, 2, (g, n) => plain(g, n, '#1c8069', ['#22907a', '#17705c'])],
   bluegreen: [2, 2, (g, n) => plain(g, n, '#8fb8b4', ['#9cc2be', '#82aaa6'])],
   redwash: [2.7, 1.8, (g, n) => bricks(g, n, ['#cb5d42', '#c75a3f', '#ce6045', '#c95c41'], '#bd5339', 24, 12)],

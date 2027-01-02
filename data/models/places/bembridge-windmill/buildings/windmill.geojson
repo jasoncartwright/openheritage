@@ -8,7 +8,7 @@
     "building": "yes",
     "wikidata": "Q4885081",
     "ele": 36.55,
-    "how": "The circle fitted to the 2021 laser points narrows from 4 m radius at the foot to about 2.6 m below the cap. The survey shows the bare stocks, as in [this repair view](commons-144927449). The [complete sails](commons-94463597) supply their latticework.",
+    "how": "The south side of the tower is covered in cement render, and the north side is bare stone. We fitted ten photographs together on the taper that the laser survey measured. Every window, the door and both edges of the render come from them, such as [the east edge](commons-28719597) and [the west edge](commons-161168266). [The view from the north](commons-28719596) gave the back of the cap, with the wheel that turned it, and [the one from the south](commons-125840157) the sails.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar", "ea-aerial"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -16,7 +16,7 @@
       "details": {
         "basis": "photographs",
         "sources": ["wikimedia-commons", "historic-england-list"],
-        "note": "The sail angle is one possible position. Lattice spacing, the rear of the cap and the openings on the far side are estimates. The [close view](commons-3870655) shows the changing width of the tower. The extent of the cement render on the south side is approximate."
+        "note": "Directions round the tower are right to about 4 degrees. The sail angle is one possible position. The patches on the render, and which stones stand out from the wall, are made up. So are the timbers under the back of the cap, where [the photographs](commons-144303235) show only shade."
       },
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
@@ -27,7 +27,20 @@
     "description": "A wooden cap sits on the tapering stone tower. Turning the cap brought all four sails into the wind.",
     "group": "Buildings",
     "view": {"center": [-1.09563653, 50.683533], "zoom": 19.1, "bearing": 20, "pitch": 60},
-    "photos": ["commons-94463597", "commons-3870655", "commons-144927449", "commons-28719617", "commons-28719616", "commons-144928148"],
+    "photos": [
+      "commons-94463597",
+      "commons-28719597",
+      "commons-144303235",
+      "commons-28719596",
+      "commons-161168266",
+      "commons-104600290",
+      "commons-125840157",
+      "commons-3870655",
+      "commons-144927449",
+      "commons-28719617",
+      "commons-28719616",
+      "commons-144928148"
+    ],
     "man_made": "windmill"
   },
   "model": {"file": "windmill.scad", "turn": 0}

@@ -73,7 +73,7 @@ WRITING = [
 LINES = [[24, 0.46, 0.66], [66, 0.28, 0.6], [111, 0.28, 0.66], [207, 0.42, 0.66]];
 
 translate([0, 0, FACE]) {
-  material("aluminium") translate([0, 0, -0.02]) cylinder(r = PLATE, h = 0.02, $fn = 64);
+  material("polished-metal") translate([0, 0, -0.02]) cylinder(r = PLATE, h = 0.02, $fn = 64);
   material("white-paint") {
     for (r = [0.975, 0.87, 0.678, 0.662]) ring(r * PLATE, 0.0012);
     // the plan of the fort in the middle: its banks, broken by the entrances, and the trees

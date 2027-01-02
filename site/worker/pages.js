@@ -486,7 +486,7 @@ const SORTS = {
   '3d': ['3D models first', (a, b) => b.modelled - a.modelled],
 };
 
-// The counties of a nation, closed because England has more than a hundred and its places come after them.
+// The counties of a nation, closed because England has more than a hundred.
 const countyList = (some) =>
   some.length
     ? `<details class="counties">
@@ -560,34 +560,34 @@ export function group(all, bar, url, kind, id, shown) {
   }[kind];
   const title = `<h1>${kind === 'organisation' ? icon(id) : ''}${escaped(name)}</h1>
 ${it.description ? `<p>${escaped(it.description)}</p>` : ''}`;
-  const onMap = `/places?${escaped(seen)}`;
   const narrower =
     parts.length > 1
       ? `<nav class="choices" aria-label="${area ? 'Organisations' : 'Nations'}">${choices.join('')}${named.length < parts.length ? '<a href="/organisations">All organisations</a>' : ''}</nav>`
       : '';
   const counted = `<div class="count">
-<p>${many(showing.length)}${part ? (area ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}${area ? `. <a href="${onMap}">See ${showing.length > 1 ? 'them' : 'it'} on the map</a>` : ''}</p>
+<p>${many(showing.length)}${part ? (area ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}</p>
 ${showing.length > 1 ? sortForm : ''}
 </div>`;
   const [, compare, fact] = SORTS[sort];
   const inOrder = [...showing].sort(compare);
   const list = `${paged(inOrder, url, shown, [kind, part && other], fact)}
 ${jsonLink(`${path}.json`)}`;
-  // An organisation has a column beside its list, which on a phone goes between its name and the list.
+  // All but a tag have a column beside the list, which on a phone goes between the name and the list.
   const beside = () => {
     const { width, height } = cropped(showing);
     return `<aside class="beside">
-<a class="small-map" href="${onMap}">
+<a class="small-map" href="/places?${escaped(seen)}">
 <img src="/places.svg?${escaped(seen)}" alt="" width="${width}" height="${height}" />
 <span>See ${showing.length > 1 ? 'them' : 'it'} on the map</span>
 </a>
 ${narrower}
 ${elsewhere.length ? `<ul class="elsewhere">${elsewhere.map((one) => `<li>${one}</li>`).join('')}</ul>` : ''}
+${kind === 'nation' ? countyList(all.counties.filter((c) => c.nation.id === id)) : ''}
 </aside>`;
   };
   const main = `${breadcrumb(trail)}
 ${
-  kind === 'organisation' && showing.length
+  kind !== 'tag' && showing.length
     ? `<div class="with-sidebar">
 <div class="titled">${title}</div>
 ${beside()}
@@ -595,7 +595,6 @@ ${beside()}
 ${list}</div>
 </div>`
     : `${title}
-${kind === 'nation' ? countyList(all.counties.filter((c) => c.nation.id === id)) : ''}
 ${counted}
 ${narrower}
 ${list}`

@@ -1,0 +1,14 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "polished-metal",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.45, 0.47, 0.48, 1], "metallicFactor": 1, "roughnessFactor": 0.2},
+      "extras": {
+        "description": "Bare metal with a shine, such as an engraved plate. On the map it reflects the sky, and trees near the horizon",
+        "paint": "polishedmetal",
+        "metres_per_repeat": [2, 2]
+      }
+    }
+  ]
+}
