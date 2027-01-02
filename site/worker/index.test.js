@@ -400,6 +400,7 @@ test('a place with more photos than its page has room for has a page for them al
   assert.equal(seen(every), 7);
   assert.doesNotMatch(every, /all-photos|<template/);
   assert.match(every, /<link rel="canonical" href="https:\/\/openheritage.uk\/place\/c-place\/photos"/);
+  assert.match(every, /<a href="\/nations">Nations<\/a><\/li>\s*<li><a href="\/nation\//);
   assert.match(every, /"@type":"ImageGallery"/);
   assert.match(await (await ask('/sitemap-pages.xml', some(7))).text(), /place\/c-place\/photos</);
   assert.equal((await ask('/place/c-place/photos.json', some(7))).headers.get('location'), '/place/c-place.json');
@@ -491,7 +492,7 @@ test('each county has a page and a file, and every list of places links to it', 
   const text = async (path) => (await ask(path, files)).text();
   const newry = '/nation/northern-ireland/newry-mourne-down';
   const tyrone = await text('/nation/northern-ireland/tyrone');
-  assert.match(tyrone, /<a href="\/nations">Nations and islands<\/a>[^]*<a href="\/nation\/northern-ireland">Northern Ireland<\/a>[^]*<h1>Tyrone<\/h1>/);
+  assert.match(tyrone, /<a href="\/nations">Nations<\/a>[^]*<a href="\/nation\/northern-ireland">Northern Ireland<\/a>[^]*<h1>Tyrone<\/h1>/);
   assert.match(tyrone, /1 place\. <a href="\/places\?nation=northern-ireland&#38;county=tyrone">See it on the map</);
   assert.match(tyrone, /\/place\/c-place/);
   assert.doesNotMatch(tyrone, /\/place\/[ab]-place|undefined/);
@@ -525,7 +526,7 @@ test('the islands that are not in the UK are on the page of nations, and not on 
   assert.doesNotMatch(await text('/'), /<ul class="nations">[^]*\/nation\/isle-of-man[^]*<h2>Organisations/);
   const nations = await text('/nations');
   assert.match(nations, /<h1>Nations and islands<\/h1>[^]*<h2>United Kingdom<\/h2>[^]*\/nation\/wales[^]*<h2>Isle of Man and Channel Islands<\/h2>[^]*<a href="\/nation\/isle-of-man">Isle of Man<\/a><span class="muted">1 place</);
-  assert.match(await text('/nation/isle-of-man'), /<a href="\/nations">Nations and islands<\/a>[^]*<h1>Isle of Man<\/h1>/);
+  assert.match(await text('/nation/isle-of-man'), /<a href="\/nations">Nations<\/a>[^]*<h1>Isle of Man<\/h1>/);
   forget();
   assert.doesNotMatch(await (await ask('/nations', listed)).text(), /Channel Islands<\/h2>/);
 });
@@ -632,7 +633,7 @@ const told = async (path, files = listed) =>
 test('search engines are told all that the list says about a place', async () => {
   const [page, castle] = (await told('/place/b-place'))['@graph'];
   assert.deepEqual(page.mainEntity, { '@id': castle['@id'] });
-  assert.deepEqual(page.breadcrumb.itemListElement.map((step) => step.name), ['OpenHeritage', 'Wales', 'Bryn Castle']);
+  assert.deepEqual(page.breadcrumb.itemListElement.map((step) => step.name), ['OpenHeritage', 'Nations', 'Wales', 'Bryn Castle']);
   assert.deepEqual(castle['@type'], ['LandmarksOrHistoricalBuildings', 'Church']);
   assert.deepEqual(castle.alternateName, [{ '@language': 'cy', '@value': 'Castell y Brŷn' }]);
   assert.deepEqual(castle.sameAs, ['https://historicengland.org.uk/12', 'https://www.openstreetmap.org/way/34']);
