@@ -1,0 +1,44 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "queen-charlottes-cottage",
+  "geometry": {"type": "Point", "coordinates": [-0.30372194, 51.47293541]},
+  "properties": {
+    "name": "Queen Charlotte's Cottage",
+    "group": "Buildings",
+    "osm": "w55462671",
+    "wikidata": "Q17531131",
+    "listing": ["NHLE 1262486"],
+    "building": "yes",
+    "historic": "folly",
+    "roof:material": "thatch",
+    "building:material": "brick",
+    "start_date": "[..1771]",
+    "description": "A thatched cottage in the woods, built before 1771 for Queen Charlotte. It is usually open only at weekends in summer.",
+    "how": "The thatch, its ridges and its edges follow the laser survey. Walls, timbers, doors and windows are measured from photographs of the east front. No photograph shows the back or the two ends, so their timbers are a guess, and any doors and windows there are missing.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The edges of the thatch are measured. The walls stand back under it, as far as photographs of the front show"
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The chimney pots, and the heights of doors and windows, are from photographs"
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Only the back and the two ends are guessed: their timbers are copied from the front, and no doors or windows are drawn there. The front is from photographs"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"], "note": "Built before 1771"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-166010854", "commons-169899657", "commons-82325801", "commons-82325807", "commons-82325808", "commons-82325803", "commons-71585945"],
+    "ele": 7.3,
+    "view": {"center": [-0.303689, 51.472937], "zoom": 19.3, "pitch": 66, "bearing": 265}
+  },
+  "model": {"file": "queen-charlottes-cottage.scad", "turn": -2.1}
+}

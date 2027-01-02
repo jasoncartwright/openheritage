@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "queen-charlottes-cottage-path",
+  "drawn_as_in": "2019",
+  "keeps_trees": true,
+  "how": "The path to the doors is placed by eye from [a photograph of 2019](commons-82325803).",
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "heights": {"basis": "typical"},
+    "plants": {"basis": "typical"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.30364186, 51.47285502], [-0.30308312, 51.47297284], [-0.30307845, 51.47309866], [-0.30363586, 51.4730168], [-0.30364186, 51.47285502]]]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "path",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.30362808, 51.472907], [-0.30351339, 51.47292168], [-0.30337864, 51.47294115], [-0.3032436, 51.47298087], [-0.30311041, 51.473038],
+            [-0.30313651, 51.47306171], [-0.3032667, 51.47300576], [-0.30339371, 51.47296833], [-0.30351947, 51.47295201], [-0.30362949, 51.47296453],
+            [-0.30362808, 51.472907]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    }
+  ]
+}
