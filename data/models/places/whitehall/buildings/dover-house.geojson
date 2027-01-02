@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "dover-house",
+  "geometry": {"type": "Point", "coordinates": [-0.12676633, 51.50414708]},
+  "properties": {
+    "name": "Dover House",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "r1902531",
+    "wikidata": "Q277020",
+    "listing": ["NHLE 1066101"],
+    "start_date": "1758",
+    "architect": "James Paine",
+    "description": "James Paine designed this house in the 1750s for Matthew Featherstonhaugh. In 1787 Henry Holland filled the yard in front with a round, domed hall for the Duke of York, and the columns along the street hide it. It is now the Scotland Office.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the heights are from the [laser survey](environment-agency-lidar). The columns, the porch and the dome are read from photographs of [the front](commons-62764918) and [the porch](commons-62764919). The back is from [a photograph from Horse Guards Parade](commons-136590425).",
+    "photos": ["commons-62764918", "commons-62764919", "commons-58150927", "commons-194354858", "commons-128796026"],
+    "ele": 4.3,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sides, which other buildings hide, are a guess."},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "view": {"center": [-0.126907, 51.504221], "zoom": 18.3, "pitch": 58, "bearing": -80}
+  },
+  "model": {
+    "file": "dover-house.scad",
+    "turn": 6,
+    "parts": [{"id": "house", "name": "The house"}, {"id": "rotunda", "name": "Round hall"}, {"id": "street-front", "name": "Front to Whitehall"}]
+  }
+}

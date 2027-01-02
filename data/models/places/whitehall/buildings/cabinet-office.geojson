@@ -1,0 +1,38 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cabinet-office",
+  "geometry": {"type": "Point", "coordinates": [-0.12648604, 51.50325232]},
+  "properties": {
+    "name": "Cabinet Office",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w1105485949;w1084667003",
+    "listing": ["NHLE 1267063"],
+    "start_date": "1847",
+    "architect": "Charles Barry",
+    "description": "John Soane designed this front for the Board of Trade in the 1820s. In the 1840s Charles Barry took it down to its columns and put it up again a storey higher. The building behind is much older in places, and has pieces of Henry VIII's Palace of Whitehall inside it. It was the Treasury until bombs damaged it in 1940, and is now the Cabinet Office.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the heights are from the [laser survey](environment-agency-lidar). The columns, the carved band and the urns are read from photographs of [the front from the north](commons-111385746), [the same front](commons-52348712) and [the middle of it](commons-147486129). The back to Horse Guards Parade is from [a photograph from there](commons-136590425).",
+    "photos": ["commons-62764810", "commons-111385746", "commons-147486129", "commons-52348712", "commons-145071070"],
+    "ele": 4.1,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Windows are spaced evenly along each wall, so their number can be wrong. The carving between the capitals is simplified. The walls to the inner courts and to Downing Street are a guess."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "archiseek-board-of-trade"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "view": {"center": [-0.126585, 51.50365], "zoom": 17.7, "pitch": 58, "bearing": -75}
+  },
+  "model": {
+    "file": "cabinet-office.scad",
+    "turn": 3,
+    "parts": [{"id": "whitehall-front", "name": "The front to Whitehall"}, {"id": "old-treasury", "name": "The old Treasury"}]
+  }
+}

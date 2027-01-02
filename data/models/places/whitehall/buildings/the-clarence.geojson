@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "the-clarence",
+  "geometry": {"type": "Point", "coordinates": [-0.1268033, 51.50610068]},
+  "properties": {
+    "name": "The Clarence",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w140515796",
+    "wikidata": "Q28026682",
+    "start_date": "1862",
+    "description": "This pub was rebuilt in 1862. It was called the Duke of Clarence, and is probably named after the duke who ran the Navy from an office across the road and became William IV.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the heights are from the [laser survey](environment-agency-lidar). The front is read from [a photograph of the whole of it](commons-63371394).",
+    "photos": ["commons-63371394", "commons-158718077"],
+    "ele": 4.6,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sign and the back are left out, and the side wall is a guess."},
+      "description": {"basis": "recorded", "sources": ["camra-clarence"]},
+      "start_date": {"basis": "recorded", "sources": ["camra-clarence"]}
+    },
+    "view": {"center": [-0.126827, 51.506171], "zoom": 18.9, "pitch": 58, "bearing": 75}
+  },
+  "model": {"file": "the-clarence.scad", "turn": 25, "parts": [{"id": "pub", "name": "The pub"}]}
+}

@@ -1,0 +1,38 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "55-whitehall",
+  "geometry": {"type": "Point", "coordinates": [-0.12660899, 51.50577117]},
+  "properties": {
+    "name": "55 Whitehall and 3–8 Whitehall Place",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w30656466;w547522418",
+    "listing": ["NHLE 1066106"],
+    "start_date": "1909",
+    "architect": "John Murray",
+    "description": "These offices were built in 1909 for the Office of Woods, which looked after the Crown's land. The longer wing behind, along Whitehall Place, was added in 1951 and 1952. The Ministry of Agriculture was here for many years.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the heights are from the [laser survey](environment-agency-lidar). The front is read from photographs of [the whole of it](commons-29310994) and [the corner of Whitehall Place](commons-62765277).",
+    "photos": ["commons-29310994", "commons-62765277", "commons-62765278", "commons-113759014", "commons-107244485", "commons-161830751"],
+    "ele": 4.5,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Windows are spaced evenly along each wall, so their number can be wrong. The Historic England list calls the architect J. W. Murray, and its photograph archive calls him John Murray. The back is a guess."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "historic-england-archive-55-whitehall"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "view": {"center": [-0.126446, 51.505985], "zoom": 17.9, "pitch": 58, "bearing": 50}
+  },
+  "model": {
+    "file": "55-whitehall.scad",
+    "turn": 24,
+    "parts": [{"id": "corner-building", "name": "55 Whitehall"}, {"id": "whitehall-place", "name": "3–8 Whitehall Place"}]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "treasury",
+  "geometry": {"type": "Point", "coordinates": [-0.12646674, 51.50126462]},
+  "properties": {
+    "name": "The Treasury",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "r78284;r15851587;w1172590375;w1172590376;w546936786;w1486332017;w546936787;w1172590369;w1172590370;w1172590371;w1172590372;w1172590373;w1172590374;w1172590377;w1172590379;w1172590380;w1172590382;w1486317434;w1486317435;w1486317436;w1486317437;w1486332018;w1486332019;w1486332020;w1486351451;w1486351452;w1486351455;w1486351456;w1486351458;w1486351461;w1486351462;w1486351464;w1486351469",
+    "wikidata": "Q5589008",
+    "listing": ["NHLE 1066103"],
+    "architect": "John Brydon",
+    "description": "These offices fill a whole block between Parliament Street and St James's Park, round a circular court. John Brydon won the competition for them in 1898, but died before they were built, and Henry Tanner finished them. The Cabinet War Rooms are in the basement. The Treasury moved here in 1940, when its old offices were bombed.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the heights are from the [laser survey](environment-agency-lidar). The towers and the rows of windows are read from photographs of [the front to Parliament Street](commons-13532910), [the same front from the south](commons-109168805), [Great George Street](commons-12289619) and [the park end](commons-122819558).",
+    "photos": ["commons-109168805", "commons-13532910", "commons-108932074", "commons-122819558", "commons-131986627", "commons-12289619", "commons-115012317"],
+    "ele": 5.2,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Windows are spaced evenly along each wall, so their number can be wrong. The carving in the pediment to Parliament Street is by Bertram Mackennal, and here it is three plain shapes. We found different years for when it was finished, so none is given. The north side and the courts are a guess."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "government-art-collection-great-george-street", "treasury-history"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "view": {"center": [-0.127564, 51.501552], "zoom": 16.9, "pitch": 58, "bearing": -35}
+  },
+  "model": {
+    "file": "treasury.scad",
+    "turn": -4,
+    "parts": [
+      {"id": "walls", "name": "Walls"},
+      {"id": "fronts", "name": "Windows and columns"},
+      {"id": "centres", "name": "Middles of the fronts"},
+      {"id": "towers", "name": "Towers"},
+      {"id": "roofs", "name": "Roofs"}
+    ]
+  }
+}
