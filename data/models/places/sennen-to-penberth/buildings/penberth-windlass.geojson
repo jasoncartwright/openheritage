@@ -1,0 +1,41 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "penberth-windlass",
+  "geometry": {"type": "Point", "coordinates": [-5.62963337, 50.04762892]},
+  "properties": {
+    "name": "Penberth Cove capstan",
+    "ele": 6.34,
+    "group": "Buildings",
+    "description": "A long black beam spans two stone walls. Below it, iron stays run from the spindle to the timber arms of the capstan. On the right as you look uphill, the wall runs further down the slipway.",
+    "how": "The two laser surveys put the beam about 31 degrees north of east. The [view from the slipway](commons-97351969) shows how the masonry steps down. The [view from behind](commons-97351971) shows the spindle and arms. An [earlier photograph](commons-130640381) helps with the stays, and a [view from across the cove](commons-134556980) shows the shape of the platform.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap", "historic-england-list"],
+        "note": "The beam line and the two abutments give the centre. It is 0.8 m from the list entry point and 3.8 m south of the mapped node."
+      },
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The two end walls and the beam follow the 2020 and 2024 laser returns. The rounded front of the platform, the ends of the walls and the width of the beam are estimated."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The beam reaches about 8.7 m above sea level. The grass under it is near 6.35 m. Both heights come from the laser survey. The heights of the arms and fittings are estimated."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The number and length of the arms, the stays, stone courses, roller and small plate are estimated. The plate is blank. The chain and loose gear are omitted."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-97351969", "commons-97351971", "commons-130640381", "commons-134556980"],
+    "view": {"center": [-5.62963337, 50.04762892], "zoom": 21, "pitch": 64, "bearing": -31},
+    "osm": "n2959904369",
+    "listing": ["NHLE 1138278"]
+  },
+  "model": {"file": "penberth-windlass.scad", "turn": 31.4}
+}
