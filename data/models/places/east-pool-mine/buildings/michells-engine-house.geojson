@@ -1,0 +1,51 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "michells-engine-house",
+  "geometry": {"type": "Point", "coordinates": [-5.2647223, 50.22801174]},
+  "properties": {
+    "name": "Michell’s Shaft engine house",
+    "group": "Buildings",
+    "description": "A green beam projects above the winding drums and the flywheel. Six arched windows face the road. The chimney rises from the far corner of the house.",
+    "osm": "w390468231",
+    "listing": ["NHLE 1160518"],
+    "ele": 109.86,
+    "photos": [
+      "commons-134427781",
+      "commons-172653681",
+      "commons-193572810",
+      "commons-11568162",
+      "commons-57797802",
+      "commons-200607502",
+      "commons-73782164",
+      "commons-114779770",
+      "commons-193601309"
+    ],
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The mapped building identifies the site. Fitting the ridge of the taller roof to both flights fixes its position."
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The eaves span about 6.7 m. The low roof against the south wall reaches about 6.5 m from it. The stone base beneath the drums is approximate."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The 2020 and 2023 flights put the ridge at 124.2 and 124.1 m above sea level. The deck is near 119 m and the rim of the chimney at 131.7 m. The estimated ground is 109.86 m."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The beam, window spacing, flywheel and winding drums follow photographs. The diameter of the flywheel and the stairs at the back are estimates. The machinery is shown at rest."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "how": "The [side view](commons-172653681) shows the flywheel beside the six windows. In the [view from the other end](commons-193572810) the chimney stands against the back gable above a low slate roof. The shapes of the drums and crank follow this [closer photograph](commons-11568162) and the rail and raised lettering follow the [view along the beam](commons-114779770).",
+    "view": {"center": [-5.2647223, 50.22801174], "bearing": 224, "pitch": 62, "zoom": 19.5}
+  },
+  "model": {"file": "michells-engine-house.scad", "turn": 27.882}
+}

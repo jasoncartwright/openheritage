@@ -1,0 +1,50 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "taylors-engine-house",
+  "geometry": {"type": "Point", "coordinates": [-5.26261105, 50.23105714]},
+  "properties": {
+    "name": "Taylor’s Shaft engine house",
+    "group": "Buildings",
+    "description": "A balcony with red rails wraps round the end of the beam below the boarded gable. Arched windows climb the side wall.",
+    "osm": "w450373177",
+    "listing": ["NHLE 1142600"],
+    "ele": 104.37,
+    "photos": [
+      "commons-134427806",
+      "commons-14101319",
+      "commons-153582382",
+      "commons-171318152",
+      "commons-115721660",
+      "commons-106371854",
+      "commons-13656234",
+      "commons-73753821"
+    ],
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The central ridge was fitted to the two flights. The outline on the map is offset by about a metre."
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The eaves span about 10.3 m. The outer ends of the deck and the wall thickness are approximate."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The 2020 and 2023 flights put the roof ridge at 124.2 m above sea level. The deck is near 116.2 m. The floor is estimated at 104.37 m."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The red boards and ironwork are drawn from photographs. The window sizes, beam, column bases and obscured supports are estimates. The east housing appears in two views. The rear and the window arrangement on the east remain unfinished."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "how": "The [red gable](commons-134427806) and [balcony](commons-153582382) establish the colour and railing pattern. The [red side housing](commons-171318152) stands below a lean-to roof with a fall of 1.1 m over 2.2 m in the survey. The [view across the yard](commons-14101319) shows the tall iron posts and the round heads of the windows.",
+    "view": {"center": [-5.26261105, 50.23105714], "bearing": 5, "pitch": 59, "zoom": 19.52}
+  },
+  "model": {"file": "taylors-engine-house.scad", "turn": 26.76}
+}

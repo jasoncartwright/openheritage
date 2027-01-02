@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "taylors-chimney",
+  "geometry": {"type": "Point", "coordinates": [-5.26226715, 50.23119862]},
+  "properties": {
+    "name": "Taylor’s Shaft chimney",
+    "osm": "n3936165871",
+    "ele": 104.6,
+    "group": "Buildings",
+    "description": "The tapering chimney has a stone lower section and a red brick upper shaft.",
+    "how": "The [first photograph](commons-106371854) and [another view](commons-13656234) show the form and materials. The 2023 laser returns put the rim near 135.8 m above sea level. The taper, flue diameter and change of material are estimates. The [white letters](commons-106371854) run down the brickwork. Their size and direction are approximate.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The mapped location and laser returns indicate the outline. Edges between returns are estimates."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The principal heights follow the 2020 and 2023 laser returns. Profiles between the returns are estimated."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The 2023 laser returns put the rim near 135.8 m above sea level. The taper, flue diameter and change of material are estimates."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-73753821", "commons-171318152", "commons-106371854", "commons-13656234"],
+    "view": {"center": [-5.26226715, 50.23119862], "zoom": 19.22, "pitch": 65, "bearing": -38},
+    "listing": ["NHLE 1328183"]
+  },
+  "model": {"file": "taylors-chimney.scad", "turn": 0}
+}

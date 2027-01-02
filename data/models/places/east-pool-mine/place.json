@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [167400, 41900],
+  "extent": [167000, 41500, 167800, 42300],
+  "core": [167200, 41700, 167600, 42100],
+  "laser": {"survey": 2022},
+  "guide": ["taylors-engine-house", "taylors-chimney", "michells-engine-house"],
+  "sun": {"azimuth": 187, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "sentinel": {
+    "spring": "S2B_29UQR_20260526_0_L2A",
+    "summer": "S2C_29UQR_20260710_0_L2A",
+    "autumn": "S2A_30UUA_20261017_0_L2A",
+    "winter": "S2B_30UUA_20240107_0_L2A"
+  },
+  "view": {"center": [-5.26251816, 50.23107911], "zoom": 17.87, "pitch": 59, "bearing": -18}
+}
