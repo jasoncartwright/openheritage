@@ -2,24 +2,52 @@
   "type": "Feature",
   "format": 2,
   "id": "westminster-bridge",
-  "geometry": {"type": "Point", "coordinates": [-0.12181561, 51.50084581]},
+  "geometry": {"type": "Point", "coordinates": [-0.1218152, 51.50085569]},
   "properties": {
     "name": "Westminster Bridge",
-    "osm": "w1254907848;w920237507;w920237508;w216998718;w369912041;w369912042;w369912043;w369912044;w369912045;w369912046",
+    "group": "Buildings",
+    "osm": "w1254907848;w920237507;w920237508;w216998718;w369912041;w369912042;w369912043;w369912044;w369912045;w369912046;w1138337122;w256511114",
+    "wikidata": "Q456960",
+    "listing": ["NHLE 1066172", "NHLE 1081058"],
     "building": "bridge",
+    "start_date": "1862",
+    "architect": "Thomas Page",
+    "description": "Thomas Page designed this iron bridge of seven arches, which opened on 24 May 1862. It took the place of a bridge of 1750 that was sinking into the river. It is painted green, and shields and three-lobed openings decorate its sides.",
+    "how": "The [laser survey](environment-agency-lidar) gives the rise of the road, the width, and the places of the lamps and piers. The curve of the arches is worked out from [a view across the river](commons-134491456) and [one beside a pier](commons-35141386), which also shows the shields and the open parapet. The ironwork follows [a view from the east bank](commons-134502483), the lamps [a close photograph](commons-51284359), and the coats of arms on the pavement side [another](commons-28512500).",
     "ele": 3.25,
-    "how": "The pier centres follow [OpenStreetMap](openstreetmap). The laser survey gives the rise of the road. The profiles of the arches and lamps are estimates from the [view across the river](commons-1634181).",
     "evidence": {
-      "position": {"basis": "measured", "sources": ["openstreetmap"]},
-      "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
-      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The deck rises from about 9 to 10.6 metres above sea level."},
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The road, parapet and ledges of the piers are from the survey. It can't see under the road, so the arches are scaled from photographs."
+      },
       "details": {
-        "basis": "guess",
+        "basis": "photographs",
         "sources": ["wikimedia-commons"],
-        "note": "The ribs, parapets, lamps and pier ends are simplified. The survey cannot see the underside of the deck."
-      }
+        "note": "The number of ribs under the road is a guess, and so are the walls where the bridge meets the banks. The coats of arms are reduced to plain quarters, and there are fewer gilded badges than on the real bridge. The cycle lanes and traffic lights aren't drawn."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "photos": ["commons-1634181"]
+    "photos": [
+      "commons-35141386",
+      "commons-28512492",
+      "commons-28512491",
+      "commons-73017283",
+      "commons-134502483",
+      "commons-51284359",
+      "commons-28512493",
+      "commons-28512500",
+      "commons-1634181",
+      "commons-73214252",
+      "commons-28512501",
+      "commons-19166393",
+      "commons-51284361"
+    ],
+    "view": {"center": [-0.1218, 51.5009], "zoom": 17.15, "pitch": 70, "bearing": -22}
   },
-  "model": {"file": "westminster-bridge.scad", "turn": -1.1}
+  "model": {"file": "westminster-bridge.scad", "turn": -1.15}
 }
