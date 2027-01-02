@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "south-engine-house",
+  "geometry": {"type": "Point", "coordinates": [-5.61299481, 50.17163528]},
+  "properties": {
+    "name": "Carn Galver engine house and chimney",
+    "osm": "w390207430;w804268678;w804268679;w804268681;w804268687",
+    "ele": 136.5,
+    "group": "Buildings",
+    "description": "A brick flue rises from the corner of the ruined engine house. The lowest opening has a shallow arch. Two small sockets sit between the upper windows.",
+    "how": "The [view through the gable](commons-94622334) shows the sockets, the arch and the change from stone to brick. The [stepped outline](commons-11958256) and [view with the second house](commons-165865286) help place the broken side walls. The 2020 and 2023 laser surveys locate the surviving masonry.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "Most wall lines follow the returns. The thickness of the walls and the short low walls beside the chimney are estimated."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The chimney top reaches about 155 m above sea level. The steps between surveyed heights are estimated. Near the middle, the one-metre surface gives 142.52 m. Eight nearby laser returns from the two flights fall between 137.94 and 138.30 m. The model follows these lower points inside the open walls."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The window openings, lintels, stones around the arch and rough ends of the walls are scaled from the photos. Some low rubble and vegetation are omitted."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-94622334", "commons-11958256", "commons-165865286", "commons-172070856", "commons-156459983"],
+    "view": {"center": [-5.61299481, 50.17163528], "zoom": 19.35, "pitch": 64, "bearing": -13},
+    "wikidata": "Q26528810"
+  },
+  "model": {"file": "south-engine-house.scad", "turn": 44}
+}

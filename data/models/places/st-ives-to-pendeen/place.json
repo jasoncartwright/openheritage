@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [142300, 37100],
+  "extent": [141400, 36200, 143200, 38000],
+  "core": [141800, 36300, 142800, 37300],
+  "laser": {"survey": 2022},
+  "guide": ["south-engine-house", "north-engine-house"],
+  "sentinel": {
+    "spring": "S2B_29UQR_20260526_0_L2A",
+    "summer": "S2C_29UQR_20260710_0_L2A",
+    "autumn": "S2B_29UQR_20261013_0_L2A",
+    "winter": "S2B_29UQR_20240107_0_L2A"
+  },
+  "sun": {"azimuth": 222, "altitude": 34},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "sea": -0.3,
+  "view": {"center": [-5.61288095, 50.17174138], "zoom": 18.97, "pitch": 56, "bearing": -24}
+}
