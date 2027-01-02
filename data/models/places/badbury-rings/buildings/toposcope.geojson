@@ -6,22 +6,26 @@
   "properties": {
     "name": "Toposcope",
     "ele": 100.1,
-    "how": "A single [laser return](environment-agency-lidar) at 101.05 metres near the mapped viewpoint suggests the location and height. The [stepped stone base](commons-139794549) and [blue plate](commons-174338904) give the proportions. The widths, orientation and fixings are estimates. The granite finish approximates the weathered stone in the photographs. The lettering is omitted.",
+    "how": "The sizes were fitted to five photographs at once, among them [the stepped stone base](commons-139794549) and [its north-west side](commons-13919323), then scaled to a single [laser return](environment-agency-lidar) 0.95 metres above the grass. The plate is bare metal. It looks [blue under a blue sky](commons-174338904) and [white under a grey one](commons-13919323), and trees show in it [from close by](commons-114929560). Its rings, lines and writing follow [a photograph](commons-114929539) that was flattened by the eight screws. The writing is drawn as strokes that can't be read, and the small pictures round the edge are left out.",
     "evidence": {
       "position": {
         "basis": "guess",
         "sources": ["environment-agency-lidar", "openstreetmap"],
-        "note": "An isolated high point near the mapped location may be the top."
+        "note": "An isolated high point near the mapped location may be the top. Two names on the plate, [Charlton Marshall and Melbury Hill](commons-114929539), show which way it is turned, to within about 10 degrees."
       },
-      "heights": {"basis": "guess", "sources": ["environment-agency-lidar"]},
-      "outline": {"basis": "guess"},
+      "heights": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The height rests on one laser return. The height of each course beside the others is from photographs."
+      },
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Its widths depend on the height, which is a guess."},
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
     "group": "Landscape",
-    "description": "A blue disc on three courses of stone marks the clearing near the summit. The lines on the disc point towards landmarks beyond the fort.",
-    "photos": ["commons-139794549", "commons-174338904", "commons-157989089"],
-    "view": {"center": [-2.05247643, 50.82643131], "zoom": 22.7, "pitch": 66, "bearing": 35}
+    "description": "A round metal plate on three courses of rough stone marks the clearing near the summit. It reflects the sky, so it can look blue, grey or white. Lines and names engraved on it point towards landmarks beyond the fort, with a small plan of the rings in the middle.",
+    "photos": ["commons-139794549", "commons-114929539", "commons-174338904", "commons-13919323", "commons-114929560", "commons-157989089", "commons-124893423"],
+    "view": {"center": [-2.05247643, 50.82643131], "zoom": 23, "pitch": 48, "bearing": 20}
   },
-  "model": {"file": "toposcope.scad", "turn": 0}
+  "model": {"file": "toposcope.scad", "turn": 45}
 }
