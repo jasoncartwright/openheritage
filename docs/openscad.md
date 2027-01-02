@@ -578,6 +578,7 @@ One plain hand for `clock_hands()`, pointing at twelve. `length` is from the mid
 | `pink-rubble` | Weathered pinkish buff stone in thin courses, as in the barracks at Edinburgh Castle |
 | `pink-sandstone` | Smooth brownish pink sandstone blocks, as round the gate of Edinburgh Castle |
 | `pink-stone` | Blocks of pinkish brown and grey sandstone |
+| `polished-metal` | Bare metal with a shine, such as an engraved plate. On the map it reflects the sky, and trees near the horizon |
 | `portland-stone` | Portland stone or another pale grey limestone, in smooth blocks stained by rain |
 | `ragstone` | Rough grey and buff stones of all sizes with wide joints, as in a medieval wall |
 | `rail` | Steel rails, brown with rust |
