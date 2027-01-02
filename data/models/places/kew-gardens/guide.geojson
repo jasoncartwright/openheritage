@@ -166,6 +166,24 @@
         },
         "view": {"from": [-0.299783, 51.477378], "to": [-0.29965, 51.47701]}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "ruined-arch-bushes",
+      "geometry": {"type": "Point", "coordinates": [-0.29308, 51.47388]},
+      "properties": {
+        "name": "Bushes round the Ruined Arch",
+        "group": "Gardens",
+        "description": "Evergreens and ivy on the banks of the cutting that the path goes through.",
+        "how": "[Ivy and bushes](commons-175195892) cover the banks on both sides of the arch. Where each one stands is a guess.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"center": [-0.292956, 51.47386], "zoom": 20, "pitch": 50, "bearing": 30},
+        "photos": ["commons-175195892"]
+      }
     }
   ]
 }

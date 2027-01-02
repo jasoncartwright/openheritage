@@ -360,10 +360,10 @@
         "openmap_local": "os-518451-176419",
         "building:part": "yes",
         "ele": 7.97,
-        "height": 1.76,
+        "height": 2.5,
         "roof:shape": "flat",
-        "building:material": "brick",
-        "roof:material": "lead"
+        "building:material": "metal",
+        "roof:material": "metal"
       }
     },
     {

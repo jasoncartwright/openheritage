@@ -639,6 +639,7 @@ One plain hand for `clock_hands()`, pointing at twelve. `length` is from the mid
 | `weathered-sandstone` | Pinkish brown sandstone, worn and without joints |
 | `weathered-slate` | Small pale slates, weathered grey-brown |
 | `weathered-stone` | Old stone, stained and worn |
+| `weathering-steel` | Steel left to rust to an even dark red-brown, as on the Treetop Walkway at Kew Gardens |
 | `wet-rock` | Rock between the tides, dark with weed |
 | `whinstone` | Rough brown and grey whinstone of all sizes, without courses, as in the walls of Stirling Castle |
 | `white-door` | White door with a small pane of glass at the top. Stretched once over the opening |

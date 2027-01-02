@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "ruined-arch-bushes",
+  "drawn_as_in": "2024",
+  "keeps_trees": true,
+  "how": "[Ivy and bushes](commons-175195892) cover the banks on both sides of the arch. Where each one stands is a guess.",
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "guess"},
+    "heights": {"basis": "typical"},
+    "plants": {"basis": "guess", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.29284837, 51.47373211], [-0.29306731, 51.47375956], [-0.29316154, 51.47378963], [-0.29314306, 51.47388854], [-0.29311252, 51.4739731],
+            [-0.29304958, 51.47399225], [-0.29283247, 51.47395117], [-0.29274647, 51.47393207], [-0.29275328, 51.47384518],
+            [-0.29278374, 51.47376082], [-0.29284837, 51.47373211]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "west-bank",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.29306515, 51.47376937], [-0.29305608, 51.47381402], [-0.29303893, 51.47386694], [-0.2930294, 51.47390242], [-0.29302272, 51.4739382],
+            [-0.29301153, 51.47396895], [-0.29304902, 51.47398197], [-0.29310482, 51.47396499], [-0.29313338, 51.47388591],
+            [-0.29315009, 51.47379647], [-0.29306515, 51.47376937]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "share": 4, "height": 1.1},
+          {"plant": "evergreen-shrub", "share": 2, "height": 1.8},
+          {"plant": "shrub", "share": 2, "height": 1.4},
+          {"plant": "rough-grass", "share": 1, "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 1.3}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "east-bank",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.29283448, 51.47394137], [-0.29284806, 51.47390176], [-0.29286474, 51.47383967], [-0.29287334, 51.47378585],
+            [-0.29288453, 51.47375511], [-0.29284989, 51.47374238], [-0.2927917, 51.47376823], [-0.29276314, 51.47384731], [-0.29275712, 51.47392419],
+            [-0.29283448, 51.47394137]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "share": 4, "height": 1.1},
+          {"plant": "evergreen-shrub", "share": 2, "height": 1.8},
+          {"plant": "shrub", "share": 2, "height": 1.4},
+          {"plant": "rough-grass", "share": 1, "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 1.3}
+      }
+    }
+  ]
+}

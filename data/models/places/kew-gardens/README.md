@@ -44,6 +44,7 @@ These are in [guide.geojson](guide.geojson).
 - Japanese Landscape (`japanese-landscape`)
 - Pagoda Vista (`pagoda-vista`)
 - The Lake (`lake`)
+- Bushes round the Ruined Arch (`ruined-arch-bushes`)
 
 ## Viewpoints
 
@@ -61,5 +62,6 @@ Every bed, path and plant in these gardens has been drawn by hand.
 - Mediterranean Garden ([mediterranean-garden](gardens/mediterranean-garden.geojson))
 - Palm House Parterre ([palm-house-parterre](gardens/palm-house-parterre.geojson))
 - Lawn of Queen Charlotte's Cottage ([queen-charlottes-cottage-path](gardens/queen-charlottes-cottage-path.geojson))
+- Bushes round the Ruined Arch ([ruined-arch-bushes](gardens/ruined-arch-bushes.geojson))
 
 Another 730 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

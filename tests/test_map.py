@@ -12,7 +12,7 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from pipeline import camera, serve
-from pipeline.dates import in_words
+from pipeline.dates import in_words, when
 from pipeline.geo import BRITISH, IRISH
 from pipeline.page import EARTH, _mercator, _terms, frame
 from pipeline.place import PLACES, ROOT, Place
@@ -49,6 +49,10 @@ from pipeline.shapes import Problem
 def test_dates_read_as_words(date, words):
     assert in_words(date) == words
     assert _date_problems(date) == []
+
+
+def test_something_that_ended_on_a_known_day_says_on():
+    assert [when(date) for date in ("1938", "2025-10", "2025-10-22")] == ["in 1938", "in October 2025", "on 22 October 2025"]
 
 
 @pytest.mark.parametrize("date", ["1889ish", "122", "2500 BC", "XXXX", "..1879", "[1879]", "18XX-", "-54"])

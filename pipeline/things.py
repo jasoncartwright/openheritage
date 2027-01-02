@@ -8,7 +8,7 @@ import json
 
 from shapely.geometry import shape
 
-from .dates import in_words
+from .dates import in_words, when
 from .place import is_viewpoint
 
 NAME = "things.json"
@@ -39,7 +39,7 @@ def _thing(name, feature, former):
     if "start_date" in tags:
         thing["date"] = in_words(tags["start_date"])
     if former:
-        thing["former"] = f"{tags['end'].capitalize()} in {in_words(tags['end_date'])}"
+        thing["former"] = f"{tags['end'].capitalize()} {when(tags['end_date'])}"
     return thing
 
 
