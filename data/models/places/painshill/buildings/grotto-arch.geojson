@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "grotto-arch",
+  "geometry": {"type": "Point", "coordinates": [-0.43063989, 51.32814538]},
+  "properties": {
+    "name": "Grotto Arch",
+    "group": "Buildings",
+    "listing": ["NHLE 1286954"],
+    "start_date": "176X",
+    "architect": "Joseph Lane",
+    "bridge": "yes",
+    "ele": 16.5,
+    "description": "A bridge that looks like a cave. Grass runs over the top, and below it the water of the lake passes under a rough vault hung with stone icicles. Visitors reach the door of the Crystal Grotto by a boardwalk at the water's edge.",
+    "how": "The grass, the edges and the two tall piles of stone are from the [laser survey](environment-agency-lidar). The ragged arch and its skyline were traced from [a photograph taken from the lake](commons-112790918). The cave under it, the boardwalk and the grille are from photographs of the south side, [one from 2019](commons-144620662) and [one from 2025](commons-168747810). The level ground before the grille, at the height of the boardwalk, is from the first of them. A program made the single stones. How far the cave goes in under the grass is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The underside of the arch is from a photograph, with the two piles of stone as the ruler"
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The openings, the boardwalk and the fences are from photographs. The single stones and the depth of the cave are guesses"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-112790918", "commons-112789868", "commons-168747810", "commons-144620662", "commons-148508090", "commons-168747569"],
+    "view": {"center": [-0.43065362, 51.32816355], "zoom": 19.8, "pitch": 70, "bearing": 150},
+    "ground_view": {"center": [-0.43066049, 51.32817263], "zoom": 20.2, "pitch": 80, "bearing": 155}
+  },
+  "model": {"file": "grotto-arch.glb", "holds_ground": true}
+}

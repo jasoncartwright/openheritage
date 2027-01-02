@@ -10,30 +10,30 @@
     "building": "government",
     "architect": "Charles Barry, Augustus Pugin",
     "ele": 4.3,
-    "how": "The [river front](commons-150464407) gives the spacing of the bays and the [view along the terrace](commons-175135731) shows the projecting ribs. The court plan follows [OpenStreetMap](openstreetmap) and the [aerial photograph](environment-agency-aerial-photo). The smaller roofs, carvings and court elevations are simplified.",
+    "how": "The plan of the courts follows [OpenStreetMap](openstreetmap) and the [aerial photograph](environment-agency-aerial-photo), and the roofs follow the laser survey. The bays and windows of the [west front](commons-35141393) follow photographs, and so does one of the [iron ventilation towers](commons-114104406). The river front and the Central Tower are drawn as models of their own. The walls of the inner courts are simplified.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
       "outline": {
         "basis": "measured",
         "sources": ["openstreetmap", "environment-agency-aerial-photo", "environment-agency-lidar"],
-        "note": "The ridges in the 2012 laser surface give the angles of St Stephen’s Hall and the north passage. Smaller court projections and the width of the terrace are approximate."
+        "note": "The ridges in the 2012 laser surface give the angles of St Stephen’s Hall and the north passage. Smaller court projections are approximate."
       },
       "heights": {
         "basis": "measured",
-        "sources": ["environment-agency-lidar", "wikipedia"],
-        "note": "Cross-sections of the survey give the flat tops and sloping sides of the chamber roofs, cross passages and river pavilions. Heights in one-metre rings around the lobby give the lower stages of the octagonal tower. The [91 m Central Tower](https://en.wikipedia.org/wiki/Palace_of_Westminster#Central_Tower) tapers above the last returns. The terrace edge and two awning heights follow the 2012 surface. The parapet and minor roof heights are estimates."
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "Cross-sections of the survey give the flat tops and sloping sides of the chamber roofs and cross passages. The levels of the windows are those of the river front, and can be out on the other sides."
       },
       "details": {
         "basis": "photographs",
         "sources": ["wikimedia-commons"],
-        "note": "Bay widths follow the mapped projections. The awning stripes, dormers, mullions, carved panels, pinnacles and west entrance are reduced to simple shapes. Some court walls have no windows."
+        "note": "The carved panels, pinnacles and west entrance are reduced to simple shapes. All the ventilation towers are drawn like the one in the photograph, and most walls of the inner courts have no windows."
       },
       "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
       "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
     },
     "group": "Buildings",
-    "description": "Two projecting pavilions frame the long river front. Behind them the octagonal Central Tower rises over the lobby between the two debating chambers. It was designed to ventilate the building.",
-    "photos": ["commons-150464407", "commons-175135731", "commons-52687480", "commons-35141393", "commons-173044049"],
+    "description": "The seat of the House of Commons and the House of Lords. Most of it was built from 1840 to designs by Charles Barry and Augustus Pugin, round a dozen courts.",
+    "photos": ["commons-52687480", "commons-35141393", "commons-114104406", "commons-173044049", "commons-150464407"],
     "view": {"center": [-0.12457645, 51.49938777], "zoom": 16.9, "pitch": 65, "bearing": -88},
     "listing": ["NHLE 1226284"]
   },

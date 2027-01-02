@@ -1,11 +1,19 @@
 {
   "format": 1,
   "people": {"jasoncartwright": {"up_to": 387, "agent": "Claude Code", "tokens": 217570000}},
+  "other_pulls": {
+    "391": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]},
+    "392": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]},
+    "448": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]},
+    "474": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}
+  },
   "places": {
     "2-willow-road": {
       "pull-290": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Sonnet", "version": "5.6"}, {"model": "Claude Opus", "version": "5.6"}]}},
       "pull-297": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
     },
+    "all-saints-billesley": {"pull-544": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
+    "antony": {"pull-664": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
     "attingham-park": {"pull-117": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
     "attingham-park-estate-town-walls-tower": {
       "pull-321": {
@@ -16,6 +24,9 @@
         }
       }
     },
+    "badbury-rings": {"pull-418": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
+    "bembridge-fort-and-downs": {"pull-545": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
+    "bembridge-windmill": {"pull-485": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
     "blaenavon-ironworks": {
       "pull-200": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
       "pull-227": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
@@ -23,12 +34,25 @@
     "boarstall-tower": {
       "pull-294": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Sonnet", "version": "5.6"}, {"model": "Claude Opus", "version": "5.6"}]}}
     },
+    "bodiam-castle": {"pull-430": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
+    "brading-roman-villa": {
+      "pull-559": {
+        "built_using": {
+          "agent": "Claude Code",
+          "models": [{"model": "Claude Opus", "version": "5.6"}],
+          "also": [{"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}]
+        }
+      }
+    },
+    "buckingham-palace": {"pull-446": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
+    "burnham-on-sea-low-lighthouse": {"pull-484": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
     "calke-abbey": {
       "pull-133": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
       "pull-180": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
       "pull-329": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
     },
     "canna-and-sanday": {"pull-204": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "castle-of-mey": {"pull-443": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
     "cheddar-gorge": {"pull-375": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
     "clifton-suspension-bridge": {"pull-280": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 840000}}},
     "clitheroe-castle": {"pull-436": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
@@ -97,12 +121,14 @@
     },
     "cromwells-castle": {"pull-118": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
     "devenish-monastic-site": {"pull-285": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "dun-dornaigil": {"pull-449": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
     "dunham-massey": {
       "pull-126": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
       "pull-313": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
     },
     "edinburgh-castle": {"pull-337": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
     "fair-isle": {"pull-261": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Sonnet", "version": "5.6"}]}}},
+    "forth-bridge": {"pull-402": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
     "giants-causeway": {
       "pull-39": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
       "pull-43": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
@@ -119,6 +145,7 @@
       "pull-138": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 8070000}},
       "pull-329": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
     },
+    "hardy-monument": {"pull-519": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
     "hilton-of-cadboll": {"pull-385": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 770000}}},
     "holy-trinity-goodramgate-york": {
       "pull-100": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
@@ -134,6 +161,7 @@
       "pull-112": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 4850000}},
       "pull-329": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
     },
+    "kinwarton-dovecote": {"pull-486": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
     "merkland-cross": {
       "pull-74": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
       "pull-85": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
@@ -152,6 +180,18 @@
       "pull-288": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
       "pull-360": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
     },
+    "neist-point-lighthouse": {
+      "pull-393": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}], "tokens": 529071}},
+      "pull-394": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}
+    },
+    "painshill": {
+      "pull-684": {
+        "title": "Painshill is on the map, with its lake, its Crystal Grotto and all the follies round it.",
+        "built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}
+      }
+    },
+    "palace-of-westminster": {"pull-452": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
+    "penshaw-monument": {"pull-521": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
     "pitmedden-garden": {
       "pull-310": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Sonnet", "version": "5.6"}, {"model": "Claude Opus", "version": "5.6"}]}}
     },
@@ -177,9 +217,11 @@
       "pull-106": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
       "pull-116": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Fable", "version": "5.2"}]}}
     },
+    "tintagel-old-post-office": {"pull-665": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
     "tintern-abbey": {"pull-440": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
     "tower-of-london": {"pull-169": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
     "wellington-arch": {"pull-459": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "wellington-monument": {"pull-520": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
     "whalley-abbey-gatehouse": {"pull-439": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
     "whitby-abbey": {"pull-435": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
     "york-cold-war-bunker": {

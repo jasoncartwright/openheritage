@@ -103,7 +103,7 @@ const modelRow = ({ places_added: places, changes: made, ...model }) => `<tr>
 </tr>`;
 
 function section(agent) {
-  const { people, changes: made, tokens: used, changes_with_tokens: counted, changes_with_several_models: several, models = [] } = agent;
+  const { people, changes: made, tokens: used, changes_with_tokens: counted, changes_with_models: withModels = 0, changes_with_several_models: several, models = [] } = agent;
   const facts = [
     changes(made),
     `${count(people)} ${people === 1 ? 'person' : 'people'}`,
@@ -115,22 +115,28 @@ function section(agent) {
 ${models.map(modelRow).join('\n')}
 </tbody>
 </table>`;
-  const both = several && `<p class="muted">${changes(several)} had more than one model, and ${several === 1 ? 'counts' : 'count'} for each.</p>`;
+  const unsaid = made - withModels;
+  const notes = [
+    unsaid > 0 && `${changes(unsaid)} ${unsaid === 1 ? "doesn't" : "don't"} say which model.`,
+    several && `${changes(several)} had more than one model, and ${several === 1 ? 'counts' : 'count'} for each.`,
+  ].filter(Boolean);
   return `<section class="agent">
 <div class="agent-name">${agentIcon(agent, 40)}<div><h2>${escaped(agentName(agent))}</h2><p class="muted">${facts.filter(Boolean).join(' · ')}</p></div></div>
 ${models.length ? table : ''}
-${both || ''}
+${models.length && notes.length ? `<p class="muted">${notes.join(' ')}</p>` : ''}
 </section>`;
 }
 
 export function agents({ contributors: people, agents: used }, bar) {
   const title = 'Agents';
   const description = 'The AI agents and models that people have used to add places to OpenHeritage or change them.';
-  const counted = sum(used, 'changes_with_tokens');
+  // From the people, as a change that two agents made is in the figures of both
+  const counted = sum(people, 'changes_with_tokens');
+  const withModels = sum(people, 'changes_with_models');
   const all = sum(people, 'changes');
   const figures = [
-    ['Changes that say which model', `${count(sum(used, 'changes_with_models'))} of ${count(all)}`],
-    counted && [counted < all ? `Tokens, in ${changes(counted)}` : 'Tokens', tokens(sum(used, 'tokens'))],
+    withModels && ['Changes that say which model', `${count(withModels)} of ${count(all)}`],
+    counted && [counted < all ? `Tokens, in ${changes(counted)}` : 'Tokens', tokens(sum(people, 'tokens'))],
   ].filter(Boolean);
   const main = `${breadcrumb([[PATH, 'Contributors']])}
 <div class="index-layout">

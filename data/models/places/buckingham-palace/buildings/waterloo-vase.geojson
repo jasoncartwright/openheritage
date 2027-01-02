@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "waterloo-vase",
+  "geometry": {"type": "Point", "coordinates": [-0.14836712, 51.50181025]},
+  "properties": {
+    "name": "Waterloo Vase",
+    "group": "Landscape",
+    "osm": "w542451753",
+    "listing": ["NHLE 1239244"],
+    "man_made": "monument",
+    "artist_name": "Richard Westmacott",
+    "description": "Napoleon picked out this block of Italian marble and had it roughly shaped to hold scenes of his victories. After Waterloo it came to the Prince Regent, and Richard Westmacott carved it with the battle that Napoleon lost. It was too heavy for the floors of Windsor Castle, and has stood in this garden since about 1903.",
+    "how": "The laser survey gives the place and the height. The shape follows [a photograph of 2022](commons-118644179). The battle is only hinted at, with a ring of horses and riders.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["historic-england-list", "environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "Only the top is measured"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The figures in the battle are a guess, and so is which way it faces"}
+    },
+    "photos": ["commons-118644179"],
+    "view": {"center": [-0.14836712, 51.50181], "zoom": 20.6, "pitch": 74, "bearing": 330},
+    "ele": 9.36
+  },
+  "model": {"file": "waterloo-vase.scad", "turn": 350}
+}

@@ -1,0 +1,36 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "harbour-walls",
+  "geometry": {"type": "Point", "coordinates": [-5.25886376, 50.01512526]},
+  "properties": {
+    "name": "Mullion harbour walls",
+    "osm": "w680145704;w680145706;w805810765;w805811435",
+    "ele": 4.3,
+    "group": "Buildings",
+    "description": "The high outer harbour wall shelters a stone quay. Steps descend beside the harbour entrance. A low rail follows the smaller pier opposite.",
+    "how": "The [entrance](commons-106171191) and [view across the smaller pier](commons-106170486) show the arch, ladder and rails. The [quayside](commons-169462287) shows the row of bollards. The [2021 and 2024 laser points](environment-agency-lidar) put the outer parapet near 6.9 m above sea level. The 2024 flight traces the steps down from the entrance towards the inner harbour. The [small block supporting the pole](commons-106170486) reaches about 7.1 m above sea level.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The mapped location and laser returns indicate the outline. Edges between returns are estimates."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The principal heights follow the 2021 and 2024 laser returns. Profiles between the returns are estimated."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The arch is a recess of estimated depth. The position and height of the rails, ladder, pole, details of the pier head, individual treads and bollards, the parapet profile and submerged faces are estimated."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-13682653", "commons-135131467", "commons-106171191", "commons-148398241", "commons-169462287", "commons-106170486"],
+    "view": {"center": [-5.25886376, 50.01512526], "zoom": 18.34, "pitch": 49, "bearing": 18}
+  },
+  "model": {"file": "harbour-walls.glb", "turn": 0}
+}

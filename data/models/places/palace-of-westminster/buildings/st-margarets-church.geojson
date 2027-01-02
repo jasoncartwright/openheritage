@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-margarets-church",
+  "geometry": {"type": "Point", "coordinates": [-0.12676841, 51.49988186]},
+  "properties": {
+    "name": "St Margaret's Church",
+    "osm": "w54486345;w153342493;w153342503;w364378053;w1127627316;w1127627317;w1149973629;w1149973630;w1149973631;w1149973632;w1149973633",
+    "building": "church",
+    "ele": 4.7,
+    "how": "The plan follows OpenStreetMap, and the laser survey gives the heights. A [view from Parliament Square](commons-82626214) shows the north side and the tower, with its blue sundials, tall bell openings and open turret. The sides that our photographs don't show are drawn to match.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The roofs, parapets and pinnacles."},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Only the north side and the tower show well. The east, south and west sides are drawn to match them."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "This church stands beside the Abbey and dates mostly from the early 16th century. John James rebuilt most of the tower in the 1730s, and the whole church was faced in Portland stone.",
+    "photos": ["commons-82626214"],
+    "view": {"center": [-0.12681, 51.49995], "zoom": 18.6, "pitch": 60, "bearing": 215},
+    "listing": ["NHLE 1226286"],
+    "wikidata": "Q823412"
+  },
+  "model": {"file": "st-margarets-church.scad", "turn": 2.2}
+}

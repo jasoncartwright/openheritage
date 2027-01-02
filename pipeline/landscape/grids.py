@@ -4,20 +4,30 @@ A box is always (west, south, east, north) in metres, and `size` is how many met
 """
 
 import base64
+from contextlib import ExitStack
 
 import numpy as np
+import rasterio
 from rasterio.enums import Resampling
 from rasterio.features import rasterize
 from rasterio.merge import merge
 from rasterio.transform import from_origin
+from rasterio.vrt import WarpedVRT
 from scipy import ndimage
 
 EMPTY = -9999
 
 
 def mosaic(files, box, size):
-    """Survey tiles joined into one grid, with gaps as nan."""
-    grid, _ = merge(sorted(files), bounds=box, res=size, nodata=EMPTY, resampling=Resampling.bilinear)
+    """Survey tiles joined into one grid, with gaps as nan.
+
+    A few tiles don't say which national grid they are on. They are taken to be on the same one as the others.
+    """
+    with ExitStack() as opened:
+        tiles = [opened.enter_context(rasterio.open(file)) for file in sorted(files)]
+        if crs := next((tile.crs for tile in tiles if tile.crs), None):
+            tiles = [tile if tile.crs else opened.enter_context(WarpedVRT(tile, src_crs=crs, crs=crs)) for tile in tiles]
+        grid, _ = merge(tiles, bounds=box, res=size, nodata=EMPTY, resampling=Resampling.bilinear)
     grid = grid[0].astype("f4")
     grid[(grid < -100) | (grid > 65535)] = np.nan
     return grid

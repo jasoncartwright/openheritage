@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [509400, 159900],
+  "extent": [508380, 159460, 510320, 160440],
+  "core": [508400, 159600, 510200, 160300],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "brick", "roof": "roof_tiles"},
+  "view": {"center": [-0.4326, 51.32855], "zoom": 16.9, "pitch": 68, "bearing": 78},
+  "laser": {"survey": 2022, "fine": 2016, "flights": [2023]},
+  "sentinel": {
+    "spring": "S2B_30UXB_20230526_0_L2A",
+    "summer": "S2B_30UXB_20240520_0_L2A",
+    "autumn": "S2B_30UXB_20241027_0_L2A",
+    "winter": "S2B_30UXB_20240118_0_L2A"
+  },
+  "water": ["r2683117", "w200504973", "w1004801991"],
+  "guide": [
+    "turkish-tent",
+    "five-arch-bridge",
+    "crystal-grotto",
+    "grotto-arch",
+    "west-rock-arch",
+    "rock-arch",
+    "gothic-temple",
+    "ruined-abbey",
+    "chinese-bridge",
+    "temple-of-bacchus",
+    "gothic-tower",
+    "hermitage",
+    "waterwheel",
+    "mausoleum",
+    "woollett-bridge",
+    "lake",
+    "vines",
+    "great-cedar",
+    "amphitheatre",
+    "from-the-turkish-tent",
+    "across-to-the-grotto"
+  ],
+  "no_tree": [[-0.4295548, 51.3294482], [-0.4406648, 51.3256399], [-0.4406086, 51.3256032], [-0.4405516, 51.3255934]]
+}

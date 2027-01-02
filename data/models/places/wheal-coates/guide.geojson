@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "mine-paths",
+      "geometry": {"type": "Point", "coordinates": [-5.23204819, 50.30523708]},
+      "properties": {
+        "name": "Paths across the mine",
+        "group": "Landscape",
+        "osm": "w364027448;w226867328;w1142191688;w1508046432;w226875058;w226875214;w226875048;w1508046433;w226873753;w226873752",
+        "description": "Footpaths wind through patches of coastal heath between the mine buildings and along the cliff.",
+        "how": "The tracks follow OpenStreetMap. The [cliff path](commons-160767842) and [upper track](commons-73662045) show their surfaces and the scrub.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "photos": ["commons-160767842", "commons-73662045", "commons-81883998"],
+        "view": {"center": [-5.23204819, 50.30523708], "zoom": 18.95, "pitch": 63, "bearing": 60}
+      }
+    }
+  ]
+}

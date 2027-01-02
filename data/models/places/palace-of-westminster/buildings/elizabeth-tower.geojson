@@ -9,26 +9,35 @@
     "wikidata": "Q41225",
     "building": "yes",
     "ele": 3.85,
-    "how": "The [clock and belfry](commons-3668596) give the proportions. The [restored faces](commons-175194815) show the blue hands and gold trim. The hands show the time now.",
+    "how": "Every stage was scaled from photos of [the clock and roofs](commons-62277827) and [the shaft](commons-3668596). The colours are those of [the tower since its repair](commons-138046388), with blue hands and cream and gold round the dials. The [foot](commons-193475662) is partly behind trees. The hands show the time now.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-aerial-photo"]},
       "heights": {
         "basis": "measured",
-        "sources": ["environment-agency-lidar", "wikipedia"],
-        "note": "The newer survey includes scaffolding, so the roof follows the 2012 returns. The [96 m height and dial width](https://en.wikipedia.org/wiki/Big_Ben) set the scale. The levels of the cornices are estimates from photographs."
+        "sources": ["wikipedia", "wikimedia-commons"],
+        "note": "The newer survey includes scaffolding, so it was not used for the roofs. The [96 m height and dial width](https://en.wikipedia.org/wiki/Big_Ben) set the scale. Every level between is scaled from photographs, so it can be some tens of centimetres out."
       },
       "details": {
         "basis": "photographs",
         "sources": ["wikimedia-commons"],
-        "note": "The depths of the mouldings and the sizes of individual pinnacles are estimates."
+        "note": "The depths of the mouldings are estimates. The prayer under each dial has a stroke for each letter, not the letters. Small carvings, and the gilt tracery round the dials, are simpler than the real ones."
       },
       "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
     },
     "group": "Buildings",
     "description": "Big Ben is the great bell inside Elizabeth Tower. Four clock faces nearly seven metres across look out over Westminster.",
-    "photos": ["commons-3668596", "commons-175194815", "commons-47976490", "commons-45611550"],
-    "view": {"center": [-0.12457674, 51.5007013], "zoom": 18.35, "pitch": 55, "bearing": 125},
+    "photos": [
+      "commons-62277827",
+      "commons-138046388",
+      "commons-3668596",
+      "commons-193475662",
+      "commons-28785543",
+      "commons-175194815",
+      "commons-47976490",
+      "commons-45611550"
+    ],
+    "view": {"center": [-0.122117, 51.501417], "zoom": 17.25, "pitch": 74, "bearing": 65},
     "listing": ["NHLE 1226284"]
   },
   "model": {"file": "elizabeth-tower.scad", "turn": -4.9}

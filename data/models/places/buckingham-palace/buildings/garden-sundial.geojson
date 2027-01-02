@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-sundial",
+  "geometry": {"type": "Point", "coordinates": [-0.14631959, 51.50166999]},
+  "properties": {
+    "name": "Sundial",
+    "man_made": "sundial",
+    "how": "[A photograph of 2021](commons-154758065) shows its shape, and says where the photographer stood. The survey is too coarse to find it.",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "It may be several metres out"},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-154758065"],
+    "ele": 7.66
+  },
+  "model": {"file": "garden-sundial.scad", "turn": 0}
+}

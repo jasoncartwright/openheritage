@@ -8,18 +8,20 @@ from .uses import shared
 from .downloads import MEASURED, SITE, attribution, write_downloads
 from .gltf import PICTURES, kind_of, write_glb
 from .markdown import with_addresses
+from .nearby import simpler
 from .outline import outlines
 from .page import make_page, write_page
 from .pages import write_pages
 from .place import PLACES, ROOT, Place
 from .scad import shown_colour
-from .scene import Scene
+from .scene import INSIDE, Scene
 from .shapes import Problem
 
 BUILD = ROOT / "build"
 CLOSE, SMALL = 2000, 16  # steps to the metre for things under 16 m from their middle, where a centimetre would spoil a carving
 NEAR, FAR = (100, 25)  # steps to the metre for features under and over 325 m from their middle
 HERE = {"model": ".", "landscape": "landscape", "photo": "photos"}  # where the map finds each kind. publish.py uses other folders
+ROUGH = 20  # the same for both, in the model that is only seen from far off
 WRAPPED = 32000  # steps across the photograph of a scan
 FINE, COARSE = 200, 50  # the same for texture positions, under and over 160
 
@@ -36,6 +38,7 @@ def build(slug):
     written = [write_page(folder / "page.json", page), write_pages(folder / "pages.json", place, page)]
     written += write_pictures(folder, scene)
     written += write_map_model(folder, scene)
+    written += write_near_model(folder, scene, page)
     written += write_downloads(folder, place)
     extras = {
         b.id: {
@@ -105,14 +108,40 @@ def write_map_model(folder, scene):
     map-model.json has the names and what the numbers mean, and map-model.bin has the triangles. site/public/js/mesh.js reads
     them. The order of the triangles is kept, because where two are in the same place, the last is the one that shows.
     """
+    model, lists = _numbered(scene, *scene.mesh.arrays())
+    model["info"] = scene.info
+    if scene.mesh.clocks:
+        model["clocks"] = scene.mesh.clocks
+    if scene.mesh.pictures:  # materials with a number after those in `mats`
+        model["pictures"] = [f"scan-{i}{PICTURES[kind_of(picture)]}" for i, picture in enumerate(scene.mesh.pictures)]
+    return _write_model(folder, "map-model", model, lists)
+
+
+def write_near_model(folder, scene, page):
+    """The same with far less in it, for the map of another place close by, which shows it in the distance.
+
+    near-model.json also says all that the map needs to know of the place by then, so that it reads nothing else about it.
+    """
     points, uvs, materials, features = scene.mesh.arrays()
+    unseen = [i for i, name in enumerate(scene.mesh.ids) if name.startswith((INSIDE, "former-"))]
+    kept = ~np.isin(features, unseen) & (materials < len(scene.materials))  # a scan is one skin with holes in it
+    less = simpler(points[kept], uvs[kept], materials[kept], features[kept])
+    model, lists = _numbered(scene, *less, far_off=True)
+    model["osm"] = {name: about["osm"] for name, about in scene.info.items() if about.get("osm")}
+    model |= {name: page[name] for name in ("name", "extent", "frame", "view")}
+    return _write_model(folder, "near-model", model, lists)
+
+
+def _numbered(scene, points, uvs, materials, features, far_off=False):
+    """What a model's first file says of the numbers in the second, and the lists that go in that."""
     extras = [scene.place.library.materials[name]["extras"] for name in scene.materials]
     extras += [{}] * len(scene.mesh.pictures)
-    repeats = np.array([e.get("metres_per_repeat", (1, 1)) for e in extras])[materials]
+    repeats = np.array([e.get("metres_per_repeat", (1, 1)) for e in extras]).reshape(-1, 2)[materials]
     uvs = uvs - (np.floor(uvs.min(1) / repeats) * repeats)[:, None]  # whole repeats taken off, so the numbers stay small
     small_points, small_uvs = np.zeros(points.shape, "<i2"), np.zeros(uvs.shape, "<i2")
     frames = []
-    for mine in scene.mesh.by_feature():
+    for name in range(len(scene.mesh.ids)):
+        mine = np.flatnonzero(features == name)
         if not len(mine):
             frames.append([0, 0, 0, NEAR, FINE])
             continue
@@ -123,13 +152,15 @@ def write_map_model(folder, scene):
         fine = CLOSE if wide < SMALL else FINE if wide < 160 else COARSE
         if materials[mine[0]] >= len(scene.materials):
             fine = WRAPPED
+        if far_off:
+            steps = fine = ROUGH
         small_points[mine] = np.round((points[mine] - middle) * steps)
         small_uvs[mine] = np.round(uvs[mine] * fine)
         frames.append([*middle.tolist(), steps, fine])
     own = materials < len(scene.materials)
     used = np.unique(materials[own])  # the map paints every one that it is given, which takes memory
     materials = np.where(own, np.searchsorted(used, materials), len(used) + materials.astype(int) - len(scene.materials))
-    order, kept = _shared_corners(small_points, small_uvs, materials, features, _facing(points))
+    order, kept = _shared_corners(small_points, small_uvs, materials, features, _facing(points, 4 if far_off else 100))
     model = {
         "origin": scene.origin,
         "mats": [paint(scene.place.library.materials[scene.materials[i]]) for i in used],
@@ -137,26 +168,25 @@ def write_map_model(folder, scene):
         "triangles": len(points),
         "corners": len(kept),
         "frames": frames,
-        "info": scene.info,
     }
     if scene.mesh.normals:  # the map works out how a smooth surface faces, so it only needs to know which features have one
         model["rounded"] = sorted({scene.mesh.features[triangle] for triangle in scene.mesh.normals})
-    if scene.mesh.clocks:
-        model["clocks"] = scene.mesh.clocks
-    if scene.mesh.pictures:  # materials with a number after those in `mats`
-        model["pictures"] = [f"scan-{i}{PICTURES[kind_of(picture)]}" for i, picture in enumerate(scene.mesh.pictures)]
-    names, triangles = folder / "map-model.json", folder / "map-model.bin"
-    names.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     columns = [*small_points.reshape(-1, 3)[kept].T, *small_uvs.reshape(-1, 2)[kept].T]
-    columns += [features[kept // 3], materials[kept // 3]]
+    return model, (order, [*columns, features[kept // 3], materials[kept // 3]])
+
+
+def _write_model(folder, name, model, lists):
+    order, columns = lists
+    names, triangles = folder / f"{name}.json", folder / f"{name}.bin"
+    names.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     triangles.write_bytes(_bytes_apart(order, "<u4") + b"".join(_steps(column) for column in columns))
     return [names, triangles]
 
 
-def _facing(points):
-    """Which way each triangle faces, in hundredths."""
+def _facing(points, parts=100):
+    """Which way each triangle faces, in hundredths, or in fewer `parts` to take those that are nearly in one plane together."""
     across = np.cross(points[:, 1] - points[:, 0], points[:, 2] - points[:, 0])
-    return np.round(across / np.maximum(np.linalg.norm(across, axis=1, keepdims=True), 1e-12) * 100).astype("i1")
+    return np.round(across / np.maximum(np.linalg.norm(across, axis=1, keepdims=True), 1e-12) * parts).astype("i1")
 
 
 def _shared_corners(points, uvs, materials, features, facing):
@@ -193,4 +223,4 @@ def _steps(values):
 
 def _bytes_apart(values, kind):
     """All the first bytes, then all the second. Most of the second are 0, so they take next to no space when squeezed."""
-    return values.astype(kind).view("u1").reshape(len(values), -1).T.tobytes()
+    return values.astype(kind).view("u1").reshape(-1, np.dtype(kind).itemsize).T.tobytes()

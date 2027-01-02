@@ -1,0 +1,36 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "north-walls",
+  "geometry": {"type": "Point", "coordinates": [-5.23175643, 50.30581973]},
+  "properties": {
+    "name": "Walls north of the engine houses",
+    "osm": "w775780124",
+    "ele": 92.6,
+    "group": "Buildings",
+    "description": "A sloping wall meets a higher cross-wall beside the track north of the engine houses. A lower corner survives beyond the gap.",
+    "how": "The [view across the mine](commons-172502548) shows the roofless walls beside the path, below the eastern ruins. The [2020 and 2023 laser points](environment-agency-lidar) trace a high end to the south and a much lower corner to the north. OpenStreetMap records the site as a ruin.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The surviving walls follow the laser points within and beside the mapped ruin. The length of the lower return is uncertain."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The southern wall reaches about 95.8 m above sea level and the lower end of the west wall falls to about 93.7 m. The steps between the measured heights are estimates."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Only a distant view is available. The wall thickness, broken edges, gap and stonework are estimates. No door or window can be placed reliably."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-172502548"],
+    "view": {"center": [-5.23175643, 50.30581973], "zoom": 20.5, "pitch": 62, "bearing": 152}
+  },
+  "model": {"file": "north-walls.glb", "turn": -16}
+}

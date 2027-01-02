@@ -1,0 +1,41 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "foreign-office",
+  "geometry": {"type": "Point", "coordinates": [-0.12780375, 51.50274279]},
+  "properties": {
+    "name": "Foreign Office",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "r78291;w547238381;w1489424247;w1489424248;w1489424249;w1489424250;w1489424251;w1489424252;w1489424253;w1489424254",
+    "listing": ["NHLE 1066102"],
+    "architect": "George Gilbert Scott",
+    "description": "George Gilbert Scott first drew this as a Gothic palace. The Prime Minister, Lord Palmerston, wanted something Italian, and got it. It was finished in 1868 for four government departments and now belongs to one. It fills the whole south side of Downing Street.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the parapets and the towers are from the [laser survey](environment-agency-lidar). The rows of windows come from photographs of [the front to Whitehall](commons-30964501), [the corner by the park](commons-144867982) and [the tower by Downing Street](commons-117098193).",
+    "photos": ["commons-30964501", "commons-144867982", "commons-122819546", "commons-117098193", "commons-31875198", "commons-131534304", "commons-15903910"],
+    "ele": 4.4,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Windows are spaced evenly along each wall, so their number can be wrong, and most of the carving is left out. That on the front to Whitehall is by [Henry Hugh Armstead and John Birnie Philip](https://victorianweb.org/sculpture/foreignoffice/8.html). We have not found out who carved the arches over King Charles Street. The walls to the inner courts are a guess."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "view": {"center": [-0.12766, 51.50274], "zoom": 17.2, "pitch": 58, "bearing": 30}
+  },
+  "model": {
+    "file": "foreign-office.scad",
+    "turn": 0,
+    "parts": [
+      {"id": "main", "name": "The building"},
+      {"id": "towers", "name": "Towers"},
+      {"id": "statues", "name": "Statues on the roof"},
+      {"id": "arches", "name": "Arches over King Charles Street"}
+    ]
+  }
+}

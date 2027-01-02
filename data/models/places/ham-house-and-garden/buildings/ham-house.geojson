@@ -1,0 +1,74 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ham-house",
+  "geometry": {"type": "Point", "coordinates": [-0.31408677, 51.44430139]},
+  "properties": {
+    "name": "Ham House",
+    "group": "Buildings",
+    "osm": "w28410119",
+    "listing": ["NHLE 1080832"],
+    "wikidata": "Q1572552",
+    "building": "house",
+    "historic": "stately_home",
+    "start_date": "1610",
+    "ele": 7.4,
+    "description": "Sir Thomas Vavasour, an officer at the court of James I, built this house by the Thames in 1610, in the shape of an H. Elizabeth Murray, who became Duchess of Lauderdale, and her second husband filled in the whole south side in the 1670s and nearly doubled it, so the two fronts look like two different houses. It belongs to the National Trust, and most of its old furniture is still there.",
+    "how": "The plan, the roofs, the eaves and the chimneys are measured from laser points. The garden front is drawn from [a photograph taken straight on](commons-175193399), the river front from [one across the forecourt](commons-175194619), and the side on the service yard from [one taken there](commons-175193091). The [row of round and square shafts](commons-175193072) on each old wing and the [carved doorway](commons-175203055) have photographs of their own. The blinds that hang in many of the windows are left out.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The windows on the east side north of its first corner, and those of the old wings that face the service yard and the Cherry Garden, which no photograph of ours shows"
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "events": [
+      {
+        "date": "1672/1675",
+        "what": "extended",
+        "note": "The space between the wings on the south side was filled, and hipped roofs took the place of the gables",
+        "sources": ["historic-england-list"]
+      },
+      {"date": "1948", "what": "other", "note": "Given to the National Trust", "sources": ["wikipedia"]}
+    ],
+    "photos": [
+      "commons-175193399",
+      "commons-175194619",
+      "commons-175193427",
+      "commons-95984361",
+      "commons-95984350",
+      "commons-95984357",
+      "commons-158662880",
+      "commons-175193091",
+      "commons-175193072",
+      "commons-175203055",
+      "commons-175203061",
+      "commons-105683450",
+      "commons-175202817"
+    ],
+    "view": {"center": [-0.31406448, 51.44426823], "zoom": 18.3, "pitch": 62, "bearing": -24}
+  },
+  "model": {
+    "file": "ham-house.scad",
+    "turn": 24.1,
+    "parts": [
+      {
+        "id": "jacobean",
+        "name": "House of 1610",
+        "start_date": "1610",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["historic-england-list"]}}
+      },
+      {
+        "id": "lauderdale",
+        "name": "South range and roofs of the 1670s",
+        "start_date": "1672/1675",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["historic-england-list"]}}
+      }
+    ]
+  }
+}

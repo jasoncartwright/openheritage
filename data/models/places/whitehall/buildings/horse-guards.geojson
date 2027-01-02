@@ -1,0 +1,59 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "horse-guards",
+  "geometry": {"type": "Point", "coordinates": [-0.12723071, 51.50477661]},
+  "properties": {
+    "name": "Horse Guards",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w133153176;w133153169;w1395753962;w1548197255;w1548197256;w1548197257;w1548197258;w1548197259;w1548197260;w1548197261;w1548197262;w1548197263;w1548197264;w1548197265;w1548197266;w1548197267;w1548197268;w1548197269;w1548197270",
+    "wikidata": "Q492350",
+    "listing": ["NHLE 1066100", "NHLE 1267077"],
+    "start_date": "1750/1759",
+    "architect": "William Kent",
+    "description": "William Kent designed this home for the King's guards, but died before it was begun in 1750. Its arch is still the official way in to St James's from Whitehall, and only the monarch may drive through it without a pass. The dark patch by the two on the clock is said to mark the hour when Charles I was beheaded across the street. Two soldiers on horseback keep guard from ten until four.",
+    "how": "The plan and the roofs are from the [laser survey](environment-agency-lidar) and [OpenStreetMap](openstreetmap). The windows and bands come from photographs of [the front to the parade ground](commons-134169463), [the front to Whitehall](commons-104264969) and [one of the end pavilions](commons-153547525). The clock is drawn from [a photograph of the tower](commons-142024365), and it shows the right time.",
+    "photos": [
+      "commons-134169463",
+      "commons-104264969",
+      "commons-142024365",
+      "commons-153547525",
+      "commons-128659074",
+      "commons-122810856",
+      "commons-131535376",
+      "commons-28095893",
+      "commons-140586711",
+      "commons-26666750",
+      "commons-129383771",
+      "commons-157899235",
+      "commons-109245631"
+    ],
+    "ele": 3.9,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The levels of the windows are read from photographs. The walls to the inner yards, which no photograph shows, are left plain, and the royal arms are simplified."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.127245, 51.504775], "zoom": 18.2, "pitch": 58, "bearing": 80}
+  },
+  "model": {
+    "file": "horse-guards.scad",
+    "turn": 12.5,
+    "parts": [
+      {"id": "middle", "name": "The middle and its arches"},
+      {"id": "clock-tower", "name": "Clock tower"},
+      {"id": "north-side", "name": "North side"},
+      {"id": "south-side", "name": "South side"},
+      {"id": "gates", "name": "Gates and sentry boxes"}
+    ]
+  }
+}

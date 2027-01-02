@@ -1,0 +1,60 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "carved-stones",
+  "geometry": {"type": "Point", "coordinates": [-5.2178031, 56.00820121]},
+  "properties": {
+    "name": "Kilmodan Sculptured Stones",
+    "group": "Buildings",
+    "listing": ["HES SM90318"],
+    "start_date": "14XX~/1636",
+    "ele": 10.32,
+    "description": "Eleven carved stones stand against the walls of a small white building. Most are grave slabs of the late Middle Ages, made for important local families by carvers who worked in the West Highland tradition. Some show armed men, swords and plaits of interlace. One has a woman at prayer, and another a pair of blacksmith's tongs. The newest is the gravestone of Donald McCloy, a minister, dated 1636. Nine of the slabs were found under the turf of the churchyard in 1969.",
+    "how": "We found no 3D scan with an open licence, so the stones are worked out from photographs. Three photographs of the room, [south](commons-109935258), [west](commons-109935314) and [north](commons-109935335), were fitted together, with the room's recorded width of 3 m as the ruler. That gave the size and place of each stone, to about 3 cm. Then a close photograph of each, such as [stone 6](commons-13538304) and [stone 9](commons-78891401), was squared up. The carving was traced from that by hand. Light from the skylights rakes down the stones, which makes worn lines easier to see. Raised parts are drawn in a lighter colour so that they can be made out. Plaits and rows of small knots are made regular, and the hunts and leaves are simpler than the real ones.",
+    "evidence": {
+      "position": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "openstreetmap"],
+        "note": "Three ways of working it out agree to within about 4 metres: a sight line from a photograph taken by the churchyard gate, a pillar that two photographs share, and the point that Historic Environment Scotland gives. Which way it faces is judged from the edge of the churchyard"
+      },
+      "outline": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "hes-kilmodan-stones"],
+        "note": "The room is recorded as 3 m square. Everything else is measured against it"
+      },
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The stones are 1.45 m to 1.85 m tall, give or take about 3 cm"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The depth of the carving, the thickness of the slabs and the backs are guesses. On the most worn stones, such as 2, 5, 8 and 10, some of the lines may be wrong. Moss isn't drawn. The first stone, on the wall by the door, is drawn by eye from [one photograph](commons-13538298)"
+      },
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["hes-kilmodan-stones", "hes-kilmodan-statement"],
+        "note": "The slabs are called late medieval, and the newest stone has its date on it. Stone 1 may be older"
+      },
+      "description": {"basis": "recorded", "sources": ["hes-kilmodan-stones", "hes-kilmodan-statement"]}
+    },
+    "photos": [
+      "commons-109935314",
+      "commons-78891401",
+      "commons-13538304",
+      "commons-13538306",
+      "commons-109935258",
+      "commons-109935335",
+      "commons-13538301",
+      "commons-13538302",
+      "commons-13538303",
+      "commons-13538305",
+      "commons-13538299",
+      "commons-13538300",
+      "commons-13538298"
+    ],
+    "view": {"center": [-5.2178031, 56.00820121], "zoom": 22, "pitch": 70, "bearing": -95}
+  },
+  "model": {
+    "file": "carved-stones.glb",
+    "turn": -2.3,
+    "parts": [{"id": "stones", "name": "The stones, seen through the door"}, {"id": "inside", "name": "The stones and the room", "where": "inside"}]
+  }
+}

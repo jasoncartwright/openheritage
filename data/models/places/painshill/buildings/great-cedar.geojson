@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "great-cedar",
+  "geometry": {"type": "Point", "coordinates": [-0.42960719, 51.3293842]},
+  "properties": {
+    "name": "The Great Cedar",
+    "group": "Landscape",
+    "osm": "n5680159184",
+    "natural": "tree",
+    "species": "Cedrus libani",
+    "ele": 20.5,
+    "description": "A cedar of Lebanon with many trunks, which Charles Hamilton planted beside the lake. In 2010 it was about 40 metres high, and it is said to be the largest cedar of its kind in Europe.",
+    "how": "The broad flat top, the plates of leaves below it and the height of about 34 metres are from the [laser survey](environment-agency-lidar) of 2023. The trunks and the great limbs were traced from [a photograph across the lake](commons-128992670), and [one from further south](commons-148507966) showed how far each leans. A few plates that the top hides from the laser are from the same photographs. A program made the small branches and the sprays of leaves, so those are like the real ones but not copies of them.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The laser survey of 2023 makes it about 34 metres high, less than the 40 metres that Wikipedia gives for 2010"
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The trunks and limbs are from photographs from the south and west. The small branches, the single sprays and the trunks on the north side are guesses"
+      }
+    },
+    "photos": ["commons-128992670", "commons-148507966"],
+    "view": {"center": [-0.42960719, 51.3293842], "zoom": 18.6, "pitch": 74, "bearing": 20},
+    "ground_view": {"center": [-0.42960719, 51.3293842], "zoom": 18.8, "pitch": 82, "bearing": 33}
+  },
+  "model": {"file": "great-cedar.glb"}
+}

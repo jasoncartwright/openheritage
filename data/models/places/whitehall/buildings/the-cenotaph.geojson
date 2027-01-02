@@ -1,0 +1,46 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "the-cenotaph",
+  "geometry": {"type": "Point", "coordinates": [-0.12608755, 51.50267492]},
+  "properties": {
+    "name": "The Cenotaph",
+    "group": "Buildings",
+    "building": "no",
+    "osm": "w1222922473",
+    "wikidata": "Q2896743",
+    "listing": ["NHLE 1357354"],
+    "start_date": "1920",
+    "architect": "Edwin Lutyens",
+    "artist_name": "Francis Derwent Wood",
+    "description": "The nation's war memorial stands in the middle of the road, and its name means an empty tomb. Edwin Lutyens designed it in wood and plaster for the peace parade of 1919, and it was so loved that it was built again in Portland stone by November 1920. Francis Derwent Wood carved its wreaths. Hardly a line of it is straight: its sides would meet about 300 metres up.",
+    "how": "The steps, the shoulders and the top are from the [laser survey](environment-agency-lidar). The setbacks, the wreaths and the flags come from photographs of [the west side](commons-128795791), [the north end](commons-15903905) and [the east side at night](commons-131744856).",
+    "photos": [
+      "commons-32768399",
+      "commons-128795791",
+      "commons-15903905",
+      "commons-11291844",
+      "commons-131744856",
+      "commons-109105648",
+      "commons-15903910",
+      "commons-23593830"
+    ],
+    "ele": 4.45,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The sizes of the setbacks are read from photographs. The flags are simplified and always hang still."
+      },
+      "description": {"basis": "recorded", "sources": ["english-heritage", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["english-heritage"]},
+      "architect": {"basis": "recorded", "sources": ["english-heritage"]},
+      "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.126087, 51.502697], "zoom": 19.9, "pitch": 60, "bearing": -16}
+  },
+  "model": {"file": "the-cenotaph.scad", "turn": 0, "parts": [{"id": "stone", "name": "The stone"}, {"id": "flags", "name": "Flags"}]}
+}

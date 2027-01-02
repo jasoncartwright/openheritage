@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "rock-arch",
+  "geometry": {"type": "Point", "coordinates": [-0.4302276, 51.32794472]},
+  "properties": {
+    "name": "Rock Arch",
+    "group": "Buildings",
+    "ele": 20.2,
+    "description": "An arch of pale stone, eaten into holes like a sponge, that stands by itself on the lawn of Grotto Island. It is about 6 metres wide and 3 metres high.",
+    "how": "The place, the length and the height are from the [laser survey](environment-agency-lidar). The spikes and the holes were traced from [a photograph from the east](commons-108021444), and [one against the sky](commons-73130805) shows the same outline from behind, with the rocks on the bank below, whose height is from the laser survey too. A program made the small holes in the stone.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The outline is from photographs. The single pits, and most of the shape of the rocks on the bank, are guesses"
+      }
+    },
+    "photos": ["commons-108021444", "commons-73130805"],
+    "view": {"center": [-0.4302276, 51.32794472], "zoom": 20.6, "pitch": 70, "bearing": -90},
+    "ground_view": {"center": [-0.4302276, 51.32794472], "zoom": 21, "pitch": 80, "bearing": -90}
+  },
+  "model": {"file": "rock-arch.glb"}
+}

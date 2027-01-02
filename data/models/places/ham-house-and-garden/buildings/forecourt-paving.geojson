@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "forecourt-paving",
+  "geometry": {"type": "Point", "coordinates": [-0.31429622, 51.44461304]},
+  "properties": {
+    "name": "Forecourt paving",
+    "ele": 7.4,
+    "how": "The circle and the ways to it are traced from a photograph from straight above. The worn stones are from [photographs](commons-175191333).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How far the gravel of the drive and the cobbles of the yard go"}
+    },
+    "photos": ["commons-175191333", "commons-175193427"]
+  },
+  "model": {
+    "file": "forecourt-paving.glb",
+    "turn": 24.1,
+    "lies_on_ground": true,
+    "parts": [{"id": "paving", "name": "Stone paving"}, {"id": "drive", "name": "Gravel drive"}, {"id": "yard", "name": "Cobbles of the service yard"}]
+  }
+}

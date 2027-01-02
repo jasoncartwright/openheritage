@@ -1,0 +1,36 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "central-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.12472472, 51.49938657]},
+  "properties": {
+    "name": "Central Tower",
+    "building": "government",
+    "architect": "Charles Barry, Augustus Pugin",
+    "ele": 4.3,
+    "how": "The laser survey gives the width of the octagon and the height of its parapet. Two photographs, from [the west](commons-114104406) and [a roof nearby](commons-35774975), give everything above it in proportion.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "heights": {
+        "basis": "photographs",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The tip is at 80 m, scaled from photographs above the parapet that the survey shows at about 49 m. [Wikipedia](https://en.wikipedia.org/wiki/Palace_of_Westminster#Central_Tower) says 91 m, but that fits neither the survey nor [the towers beside it](commons-150464407).",
+        "others": [{"value": "91 m", "sources": ["wikipedia"]}]
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The depths of the mouldings and the number of leaves up the spire are estimates."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "group": "Buildings",
+    "description": "The octagonal tower stands over the Central Lobby, between the two debating chambers. It was designed to ventilate the building.",
+    "photos": ["commons-114104406", "commons-35774975", "commons-150464407"],
+    "view": {"center": [-0.123182, 51.499942], "zoom": 17.6, "pitch": 70, "bearing": 60},
+    "listing": ["NHLE 1226284"]
+  },
+  "model": {"file": "central-tower.scad", "turn": -5.6}
+}

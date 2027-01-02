@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [241700, 68200],
+  "extent": [241500, 68000, 241900, 68400],
+  "core": [241500, 68000, 241900, 68400],
+  "laser": {"survey": 2022},
+  "guide": ["mill"],
+  "sentinel": {
+    "spring": "S2B_30UVA_20250518_0_L2A",
+    "summer": "S2B_30UVA_20260811_0_L2A",
+    "autumn": "S2A_30UVA_20261017_1_L2A",
+    "winter": "S2B_30UVB_20260103_0_L2A"
+  },
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"}
+}

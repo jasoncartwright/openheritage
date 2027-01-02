@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "wilderness-hedges",
+  "geometry": {"type": "Point", "coordinates": [-0.3132474, 51.44307565]},
+  "properties": {
+    "name": "Hedges and huts of the Wilderness",
+    "osm": "w852417995;w852417996;w852417997;w852417998;w852417999;w852418000;w852418001;w852418002;w852418003;w852418004;w852418005;w852418006;w852418007;w852418008;w852418009;w852418010;w852418011;w852418012;w852418013;w852418014;w852418015;w852418016;w852418017;w852418018;w852418019;w852418020;w852418021;w852418022;w852418023;w852418024;w852418025;w852418026;w852418027;w852418028;w852418029;w852418030;w852418031",
+    "barrier": "hedge",
+    "ele": 6.3,
+    "how": "Every corner of the hedges, and the place and height of the four huts, was fitted to laser points. The huts look as they do in [a photograph of one](commons-28297794).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The tubs and seats round the clearing, which are known from a description, and which way each hut faces"
+      }
+    },
+    "photos": ["commons-28275353", "commons-28297794", "commons-105683525"]
+  },
+  "model": {
+    "file": "wilderness-hedges.scad",
+    "turn": 24.1,
+    "parts": [{"id": "hedges", "name": "Hornbeam hedges"}, {"id": "huts", "name": "Huts"}, {"id": "clearing", "name": "Tubs and seats"}]
+  }
+}

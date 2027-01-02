@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "abbey-west-towers",
+  "geometry": {"type": "Point", "coordinates": [-0.12732772, 51.49940087]},
+  "properties": {
+    "name": "West towers of Westminster Abbey",
+    "osm": "r15535549;r15535550;w1149648661;w1149648662;w1149648665;w1149648666;w1149648667;w1149648668;w1149648669;w1149648670;w1149648671;w1149648672;w1149648633",
+    "building": "yes",
+    "ele": 4.7,
+    "how": "The heights come from the laser survey. The [west front](commons-104264941) gives the stages, the windows and the panels. Statues of [ten modern martyrs](commons-53704288) stand over the door as plain figures. The [clock](commons-35774772) shows the time now, and has one hand, as the real one does.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The top of each stage of the towers."},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Nobody's likeness is drawn in the ten martyrs. The thinnest mouldings are left out."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "The Abbey's two west towers look medieval but were finished in 1745, to a design by Nicholas Hawksmoor. Ten martyrs of the 20th century have stood above the great west door since 1998.",
+    "photos": ["commons-104264941", "commons-201877868", "commons-145071121", "commons-109048681", "commons-35774772", "commons-53704288"],
+    "view": {"center": [-0.12851419, 51.49947178], "zoom": 18.0, "pitch": 66, "bearing": 80},
+    "listing": ["NHLE 1291494"]
+  },
+  "model": {"file": "abbey-west-towers.scad", "turn": -4.1}
+}

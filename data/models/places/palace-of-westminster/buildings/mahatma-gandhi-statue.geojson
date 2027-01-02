@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "mahatma-gandhi-statue",
+  "geometry": {"type": "Point", "coordinates": [-0.12730394, 51.50056037]},
+  "properties": {
+    "name": "Statue of Mahatma Gandhi",
+    "artist_name": "Philip Jackson",
+    "osm": "n9818244431",
+    "wikidata": "Q19593953",
+    "historic": "memorial",
+    "ele": 5.35,
+    "how": "A program made the figure from simple rounded shapes. The [shawl and the joined hands](commons-41392752) come from photographs. Its place is from OpenStreetMap.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sizes of the plinth are estimates"},
+      "heights": {
+        "basis": "measured",
+        "sources": ["openstreetmap"],
+        "note": "OpenStreetMap says the figure is 2.7 m high. The height of the plinth is an estimate."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The face and the folds of the clothes are simple, and not a close likeness"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "Gandhi stands in a shawl with his hands together, lower and nearer to passers-by than the politicians. Philip Jackson made the statue, which was unveiled in 2015.",
+    "photos": ["commons-41392752", "commons-101307958", "commons-160701770", "commons-52348673", "commons-141135778"],
+    "view": {"center": [-0.12730394, 51.50056037], "zoom": 20.1, "pitch": 72, "bearing": 270}
+  },
+  "model": {"file": "mahatma-gandhi-statue.glb", "turn": 90}
+}

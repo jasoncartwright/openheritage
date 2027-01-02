@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "women-of-world-war-two",
+  "geometry": {"type": "Point", "coordinates": [-0.1261536, 51.50355816]},
+  "properties": {
+    "name": "Monument to the Women of World War II",
+    "group": "Buildings",
+    "building": "no",
+    "osm": "w297183679",
+    "wikidata": "Q6906912",
+    "start_date": "2005",
+    "artist_name": "John W. Mills",
+    "description": "Seventeen sets of clothes hang round this bronze block, as if the women who wore them had just gone home. They stand for the hundreds of jobs that women did in the war. John W. Mills made it, and it was unveiled in 2005. The lettering copies the ration books of the time.",
+    "how": "The plan is from [OpenStreetMap](openstreetmap). The clothes and the lettering come from photographs of [one long side](commons-102285547) and [the other](commons-11291941).",
+    "photos": ["commons-102285547", "commons-11291941", "commons-18171256", "commons-136797275", "commons-117875024", "commons-127018713"],
+    "ele": 4.3,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "recorded", "sources": ["wikipedia"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The clothes are simplified, and those at the two ends are a guess."},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.126153, 51.503571], "zoom": 20.2, "pitch": 60, "bearing": -25}
+  },
+  "model": {"file": "women-of-world-war-two.scad", "turn": -3}
+}

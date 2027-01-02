@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "victoria-memorial-reliefs",
+  "geometry": {"type": "Point", "coordinates": [-0.14058954, 51.50184773]},
+  "properties": {
+    "name": "Carvings above the pools",
+    "listing": ["NHLE 1273864"],
+    "artwork_type": "relief",
+    "artist_name": "Sir Thomas Brock",
+    "ele": 7.65,
+    "description": "Sea nymphs, children and dolphins swim round the walls above the two pools, cut by Sir Thomas Brock in low relief.",
+    "how": "One panel is modelled by program from [a photograph of the wall](commons-131924301) and used for all of them, because we have no clear photograph of each. The bronze panels above [the fountains](commons-138047668) are made in the same way.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The real panels are all different"}
+    },
+    "photos": ["commons-131924301", "commons-138047668"]
+  },
+  "model": {"file": "victoria-memorial-reliefs.glb", "turn": 125}
+}

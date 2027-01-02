@@ -92,6 +92,7 @@ ${place || !asked ? block(prompt(place), 'wrap') : '<p>Choose a place first, or 
 <p>Our ${link(`${GIT}/issues?q=is%3Aissue+state%3Aopen`, 'open issues on GitHub')} list what still looks wrong or is missing, place by place.</p>
 <ul>
 <li><b>Fix one thing.</b> Pick a line from an issue, and give your agent the prompt above with a link to the issue. One line makes a good first pull request.</li>
+<li><b>Ask an assistant.</b> With <a href="/data#mcp">our MCP server</a>, it can find places near you that nobody has drawn.</li>
 <li><b>Tell us what you know.</b> If you've been to the place, comment on its issue with what you saw.</li>
 <li><b>Add a photograph.</b> Many faults are guesses that one good photograph would settle. Put it on ${link('https://commons.wikimedia.org/wiki/Special:UploadWizard', 'Wikimedia Commons')} and link to it from the issue.</li>
 </ul>

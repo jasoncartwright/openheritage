@@ -7,7 +7,7 @@
     "name": "Statue in the War Memorial Garden",
     "group": "Buildings",
     "historic": "memorial",
-    "architect": "Bertram Mackennal",
+    "artist_name": "Bertram Mackennal",
     "ele": 68.2,
     "description": "Bertram Mackennal's bronze woman throws back her head and spreads her arms over the graves. The words below her say that the dead are at peace.",
     "how": "The figure, the pedestal and its words are from [a photograph taken from below](commons-24264226).",
@@ -20,7 +20,7 @@
         "sources": ["wikimedia-commons"],
         "note": "The exact place, which trees hide from the laser survey, and the size and back of the figure"
       },
-      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+      "artist_name": {"basis": "recorded", "sources": ["historic-england-list"]}
     },
     "photos": ["commons-24264226"],
     "view": {"center": [-0.689992, 51.55786128], "zoom": 19.4, "pitch": 60, "bearing": 90},

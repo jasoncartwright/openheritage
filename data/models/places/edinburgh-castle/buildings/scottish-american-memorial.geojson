@@ -23,11 +23,11 @@
       },
       "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
-      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+      "artist_name": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
     },
-    "description": "A young soldier in a kilt looks up at the castle. People of Scottish descent in the United States gave this memorial after the First World War. It is called The Call. Behind him, men from every walk of life follow a pipe band to join the army.",
+    "description": "A young soldier in a kilt looks up at the castle. People of Scottish descent in the United States gave this memorial after the First World War. It is called The Call. Robert Tait McKenzie made it. Behind him, men from every walk of life follow a pipe band to join the army.",
     "start_date": "1924/1927",
-    "architect": "Robert Tait McKenzie",
+    "artist_name": "Robert Tait McKenzie",
     "photos": ["commons-29383118"]
   },
   "model": {"file": "scottish-american-memorial.scad", "turn": 17}

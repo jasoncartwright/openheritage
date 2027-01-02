@@ -1,6 +1,6 @@
 # Cliveden
 
-Grand Italian-style mansion above the Thames, once home of the Astors.
+Italian-style mansion above the Thames, once home of the Astors.
 
 This page is written by `python3 -m pipeline tidy`. Edit the files it lists instead.
 

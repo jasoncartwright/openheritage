@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "victoria-memorial-marble",
+  "geometry": {"type": "Point", "coordinates": [-0.14058954, 51.50184773]},
+  "properties": {
+    "name": "Queen Victoria and the marble groups",
+    "listing": ["NHLE 1273864"],
+    "artwork_type": "statue",
+    "artist_name": "Sir Thomas Brock",
+    "ele": 7.65,
+    "description": "Queen Victoria faces The Mall with the orb and sceptre. A mother with her children faces the palace, and winged Truth and Justice stand at the sides. Sir Thomas Brock carved them all from Italian marble.",
+    "how": "Each figure is modelled by program from photographs, such as [the Queen](commons-19360519), [the mother and children](commons-192760460) and [the whole side](commons-35481671).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The heights of the groups are measured, and the parts of each figure are judged by eye"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The faces, the hands and the folds are simple, and not a close likeness"}
+    },
+    "photos": ["commons-19360519", "commons-192760460", "commons-35481671"]
+  },
+  "model": {"file": "victoria-memorial-marble.glb", "turn": 125}
+}

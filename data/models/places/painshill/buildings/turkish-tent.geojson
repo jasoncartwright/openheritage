@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "turkish-tent",
+  "geometry": {"type": "Point", "coordinates": [-0.43597221, 51.32877495]},
+  "properties": {
+    "name": "Turkish Tent",
+    "group": "Buildings",
+    "osm": "w596181298",
+    "ele": 35.8,
+    "description": "A white and blue tent with a gilded crescent on top, open towards one of the widest views over the lake. Charles Hamilton put up the first about 1760, to a design by Henry Keene, in painted canvas. This modern copy stands further south, and what looks like cloth is fibreglass round a white brick wall.",
+    "how": "The two ovals of the tent, the slope of its cloth and its dome are from the [laser survey](environment-agency-lidar). The curtains, the swags, the cornice and the finial were measured on [a photograph of the front](commons-4613721), and the back is from [a photograph of 2025](commons-168748092). The dark blue fringe and the long bench are as they were [in 2018](commons-142070950).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The spike and the crescent are too thin for the laser, and their height is from a photograph."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-142070950", "commons-4613721", "commons-107889725", "commons-112790061", "commons-168748092", "commons-113521661"],
+    "view": {"center": [-0.43597221, 51.32877495], "zoom": 19.6, "pitch": 68, "bearing": -75}
+  },
+  "model": {"file": "turkish-tent.scad", "turn": -8}
+}

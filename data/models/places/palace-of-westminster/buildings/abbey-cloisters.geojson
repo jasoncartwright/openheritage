@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "abbey-cloisters",
+  "geometry": {"type": "Point", "coordinates": [-0.12732772, 51.49940087]},
+  "properties": {
+    "name": "Great Cloisters of Westminster Abbey",
+    "osm": "w1149648663;w1149648622",
+    "building": "yes",
+    "ele": 4.7,
+    "how": "The plan is OpenStreetMap's and the roofs follow the laser survey. The arches and their tracery come from photographs of the [garth](commons-28465292) and the [walks](commons-182907735).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The roofs of the four walks."},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Every bay has the same tracery. In the real cloister it changes from walk to walk."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "Monks worked, washed and walked in these four covered passages around a square of grass. They were rebuilt over more than a century, so the window tracery changes as you go round.",
+    "photos": ["commons-28465292", "commons-182907735", "commons-183352717", "commons-154055840"],
+    "view": {"center": [-0.12747857, 51.49907756], "zoom": 18.7, "pitch": 48, "bearing": 20},
+    "listing": ["NHLE 1066370"]
+  },
+  "model": {"file": "abbey-cloisters.scad", "turn": -4.1}
+}

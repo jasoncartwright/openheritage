@@ -67,7 +67,7 @@
         "name": "Moss Garden",
         "group": "Gardens",
         "osm": "w1096129464",
-        "description": "A quiet clearing carpeted with moss, inside a ring of tall trees. This was the rose garden until the trees grew too big for roses to do well.",
+        "description": "A clearing carpeted with moss, inside a ring of tall trees. This was the rose garden until the trees grew too big for roses to do well.",
         "how": "The trees are where the [laser survey](environment-agency-lidar) found them. [The moss](commons-106548873) is drawn as short grass.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["garden-ninja"]}},
         "label_height": 22,

@@ -1,0 +1,58 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "old-light",
+  "geometry": {"type": "Point", "coordinates": [-4.67337237, 51.16720205]},
+  "properties": {
+    "name": "Old Light",
+    "group": "Buildings",
+    "osm": "w34185231",
+    "listing": ["NHLE 1326646", "NHLE 1016039"],
+    "wikidata": "Q17536768",
+    "start_date": "1819",
+    "architect": "Daniel Asher Alexander",
+    "description": "Lundy’s first lighthouse stands on Beacon Hill. Fog often hid its lantern, so a second light was added at the foot of the tower in 1829. The North and South Lights took over in 1897.",
+    "how": "Circles fitted to the [laser points](environment-agency-lidar) give the taper of the shaft. The [south side](commons-170505134) shows the gallery and the porch, the [north side](commons-165699201) the projecting bay of the keeper’s house and the blank wall of the outbuilding. Its single roof slope falls towards the [courtyard](commons-170891361). Old Light Cottage is the smaller building to the left in the north view. Its ridge follows the two roof slopes measured in the laser points. The laser points show the fall of the south wall towards the west corner. The [stile](https://www.openstreetmap.org/node/391935933) in the north wall lines up with the break in the photograph. The south view shows a white window at the far end of the store. The [courtyard view](commons-170891361) shows the slope of the projecting stonework above the ground floor. The low stone structure in front of the house in the north view has a flat top at about 139.52 m above sea level in the 2024 points. The [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1326646) describes the covered passage.",
+    "photos": ["commons-170505134", "commons-165699201", "commons-11123597", "commons-124908631", "commons-168412595", "commons-170891361", "commons-119899299"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The course joints in the tower, the edges of the low stone structure, the sizes and spacing of the small windows, the eaves, ironwork and remains of the lower lantern are estimates. The width and bars of the south gate and the north stile, the projection of the stone skirts and the framing of the southwest window in the store are estimates. The outbuilding stands clear of the tower. Its roof slope is measured. The openings and the finish of the roof are estimates. The dimensions and panes of the north window at Old Light Cottage, the gutter and the south coping are estimated from commons-165699201. The unseen faces are plain. The walls follow the survey and mapped lines. The widths, individual stones and rough coping are estimates."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "view": {
+        "basis": "guess",
+        "note": "The position for commons-170505134 is fitted to thirteen points on the tower and nearby roofs and walls at an assumed eye height of 1.65 m. The north view in commons-165699201 is fitted to seventeen landmarks at an assumed eye height of 1.65 m above the surveyed ground. The courtyard view in commons-170891361 is estimated from the corners of the outbuilding and the house."
+      }
+    },
+    "ele": 143.05,
+    "view": {"center": [-4.67331626, 51.16722132], "zoom": 17.8, "pitch": 62, "bearing": -12}
+  },
+  "model": {
+    "file": "old-light.scad",
+    "turn": 34,
+    "parts": [
+      {"id": "tower", "name": "Tower and lantern"},
+      {"id": "house", "name": "Keeper’s house and covered way"},
+      {
+        "id": "lower-light",
+        "name": "Lower lantern room",
+        "start_date": "1829",
+        "evidence": {
+          "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+          "outline": {"basis": "guess", "note": "The curve of the roofless annexe is estimated from the south view."}
+        }
+      },
+      {"id": "store", "name": "Courtyard outbuilding", "osm": "w233486722"},
+      {"id": "cottage", "name": "Old Light Cottage", "osm": "w34185092"},
+      {"id": "yard", "name": "Dry-stone walls of the yard", "osm": "w173016704;w296291131"},
+      {"id": "platform", "name": "Low stone structure north of the wall", "osm": "w233486721"}
+    ]
+  }
+}

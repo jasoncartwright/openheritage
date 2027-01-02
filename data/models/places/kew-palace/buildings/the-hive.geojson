@@ -8,7 +8,7 @@
     "group": "Buildings",
     "osm": "w491130274",
     "building": "yes",
-    "architect": "Wolfgang Buttress",
+    "artist_name": "Wolfgang Buttress",
     "wikidata": "Q124784386",
     "start_date": "2016",
     "ele": 6.6,
@@ -20,7 +20,7 @@
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {"basis": "guess", "note": "The number and size of the rods, which are far fewer than the real ones", "sources": ["wikimedia-commons"]},
       "start_date": {"basis": "recorded", "sources": ["dezeen-hive"]},
-      "architect": {"basis": "recorded", "sources": ["dezeen-hive", "kew-hive"]},
+      "artist_name": {"basis": "recorded", "sources": ["dezeen-hive", "kew-hive"]},
       "description": {"basis": "recorded", "sources": ["dezeen-hive", "kew-hive"]}
     },
     "photos": ["commons-176452054"],

@@ -22,7 +22,9 @@
     {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2027-01-01"},
     {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2027-01-01"},
     {"name": "environment-agency-lidar", "used_for": "Shape of the ground, and heights of trees and buildings", "accessed": "2027-01-01"},
-    {"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2027-01-01"}
+    {"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2027-01-01"},
+    {"name": "national-forest-inventory", "used_for": "Which woods are broadleaved, conifer or mixed", "accessed": "2027-01-01"},
+    {"name": "os-openmap-local", "used_for": "Outlines of buildings that aren't on OpenStreetMap", "accessed": "2027-01-01"}
   ],
   "resources": [
     {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},

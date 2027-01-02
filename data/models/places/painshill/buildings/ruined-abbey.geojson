@@ -1,0 +1,39 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ruined-abbey",
+  "geometry": {"type": "Point", "coordinates": [-0.42708516, 51.3278097]},
+  "properties": {
+    "name": "Ruined Abbey",
+    "group": "Buildings",
+    "osm": "w551067533",
+    "listing": ["NHLE 1030128"],
+    "start_date": "1772~",
+    "ele": 17.65,
+    "description": "A make-believe abbey, built as a ruin in about 1772. It was the last thing that Charles Hamilton added to his garden, and it hid a brickworks that had failed. It is little more than a front: plastered to look like stone towards the lake, and bare brick behind.",
+    "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The windows and the broken tops are measured on [a photograph from across the lake](commons-168747461) and [another from further right](commons-168747425). [The tower at the eastern end](commons-112791316) is from before ivy hid it, and [the back](commons-170691959) is from 2018.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar"],
+        "note": "Measured, except for the low wall that runs back at the eastern end, which trees hide"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": [
+      "commons-168747425",
+      "commons-168747461",
+      "commons-170691959",
+      "commons-112791316",
+      "commons-116201663",
+      "commons-73130857",
+      "commons-4611589",
+      "commons-168747369"
+    ],
+    "view": {"center": [-0.42708516, 51.3277697], "zoom": 19.6, "pitch": 74, "bearing": -12}
+  },
+  "model": {"file": "ruined-abbey.scad", "turn": 9}
+}

@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "churchyard-wall",
+  "geometry": {"type": "Point", "coordinates": [-5.21754481, 56.00847181]},
+  "properties": {
+    "name": "Churchyard wall and graves",
+    "group": "Landscape",
+    "ele": 10.9,
+    "description": "A rubble wall runs round the churchyard, with an iron gate on the side of the car park. Among the gravestones are two family plots with iron railings. One has four tall stone pillars in a row.",
+    "how": "The line of the wall is OpenStreetMap's. Its height is judged by eye, and so is the place of the gate. We placed 50 gravestones by working out where five photographs were taken from, such as [this one](commons-78891431) and [this one](commons-202553946), and following the foot of each stone down to the ground. That is good to a metre near the church, and to two or three farther away. Each has about the right height, but its shape is made up. There are many more than we could place.",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The wall is by eye"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The shapes of most gravestones are made up. The railings and pillars follow [photographs](commons-109935535)"
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-109935535", "commons-78891431", "commons-202553946", "commons-141790703", "commons-137773174"],
+    "view": {"center": [-5.2174, 56.00832], "zoom": 19, "pitch": 62, "bearing": -25}
+  },
+  "model": {"file": "churchyard-wall.scad", "turn": 1.06}
+}

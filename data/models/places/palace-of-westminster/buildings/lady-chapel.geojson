@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lady-chapel",
+  "geometry": {"type": "Point", "coordinates": [-0.12732772, 51.49940087]},
+  "properties": {
+    "name": "Henry VII's Lady Chapel",
+    "osm": "w1149648648;w363815745;w363815747;w1149648531",
+    "building": "yes",
+    "ele": 4.7,
+    "how": "The laser survey gives the roof, the parapets and the turrets. Photographs of the [east end](commons-54387631) and the [side by the road](commons-139008731) give the many-sided bays, the domed turrets and the panels.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "Parapets and roofs. The turrets' domes are estimates from photographs."},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The statues' niches are empty, and the carved beasts are left out."},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "Henry VII began this chapel in 1503 as a place for his own tomb. Mary, Elizabeth I and Mary, Queen of Scots lie here too. Outside, domed turrets and bay windows cover almost every wall.",
+    "photos": ["commons-54387631", "commons-139008731", "commons-27908401", "commons-131500459", "commons-102445086", "commons-23467316"],
+    "view": {"center": [-0.12681996, 51.49932783], "zoom": 18.3, "pitch": 60, "bearing": 285},
+    "listing": ["NHLE 1291494"]
+  },
+  "model": {"file": "lady-chapel.scad", "turn": -4.1}
+}

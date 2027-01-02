@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "arcade-beside-the-tribunal",
+  "geometry": {"type": "Point", "coordinates": [-2.7170066, 51.14765822]},
+  "properties": {
+    "name": "Arcade beside the Tribunal",
+    "building": "retail",
+    "ele": 20,
+    "how": "Heights and roofs from the [laser survey](environment-agency-lidar). The end of the front that touches the Tribunal is from [this photograph](commons-117486318), and the number of windows and the skylights are from [an aerial photograph](ea-aerial).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons", "ea-aerial"], "note": "The shopfront beyond its first window, and the back"}
+    },
+    "photos": ["commons-68496797", "commons-117486318"]
+  },
+  "model": {"file": "arcade-beside-the-tribunal.scad", "turn": 14}
+}

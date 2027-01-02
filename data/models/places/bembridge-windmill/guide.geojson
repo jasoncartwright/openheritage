@@ -12,7 +12,7 @@
         "description": "The last windmill on the Isle of Wight stands on a low hill. From the field to the west you can see all four sails.",
         "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
         "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
-        "view": {"from": [-1.097, 50.6834], "to": [-1.095743, 50.68338], "height": 3}
+        "view": {"from": [-1.097, 50.6834], "to": [-1.095743, 50.68338], "to_height": 1, "height": 3}
       }
     }
   ]

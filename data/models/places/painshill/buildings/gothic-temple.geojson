@@ -1,0 +1,38 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "gothic-temple",
+  "geometry": {"type": "Point", "coordinates": [-0.42733588, 51.32881007]},
+  "properties": {
+    "name": "Gothic Temple",
+    "group": "Buildings",
+    "osm": "w596181287",
+    "listing": ["NHLE 1030124"],
+    "ele": 32.27,
+    "description": "A white pavilion with ten sides, pinnacles and battlements, set at the top of the slope above the lake. It looks like stone, but it is made of timber and plaster. Walk in from the trees and the whole valley opens up through its pointed arches.",
+    "how": "The width, the roof and the tops of the battlements are from the [laser survey](environment-agency-lidar). The arches, their hanging tracery and the quatrefoils were measured on [a photograph of 2007](commons-4611710), and the boarded sides on [one of 2025](commons-168746891). The [painted ceiling](commons-112791266) and the [inlaid floor](commons-107718903) each have a photograph of their own.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The tips of the pinnacles are higher than any laser point, and are from a photograph."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": [
+      "commons-4611710",
+      "commons-168746891",
+      "commons-148508012",
+      "commons-131699288",
+      "commons-112791266",
+      "commons-107718903",
+      "commons-108021421",
+      "commons-168747835",
+      "commons-127945494"
+    ],
+    "view": {"center": [-0.42733588, 51.32881007], "zoom": 19.6, "pitch": 66, "bearing": 60}
+  },
+  "model": {"file": "gothic-temple.scad", "turn": 8.5}
+}

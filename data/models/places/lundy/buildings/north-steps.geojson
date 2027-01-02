@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "north-steps",
+  "geometry": {"type": "Point", "coordinates": [-4.6761146, 51.2008648]},
+  "properties": {
+    "name": "Steps to the North Light",
+    "osm": "w34167684",
+    "how": "The [steps and rail](commons-128795411) follow the [mapped path](openstreetmap) down the [headland](commons-126673232). The [laser survey](environment-agency-lidar) gives the rise of the slope. The 2024 flight shows the rock about 3 metres above the steps near the top. Behind it, two granite shelves are traced at half-metre intervals from the same flight. The photograph shows a pale split in the granite and a rocky ridge on the other side of the path. The rail follows the rise of the steps, with sleeves above the posts. The line of stones follows the [footpath](https://www.openstreetmap.org/way/34167680) beyond the last step.",
+    "photos": ["commons-128795411", "commons-170505608", "commons-126673232"],
+    "ele": 71.3,
+    "view": {"center": [-4.6761146, 51.2008648], "zoom": 17.4, "pitch": 59, "bearing": -37},
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The laser points give the profile of the ridge. Fractures in the granite, patches of turf and the outlines of individual rocks follow the photographs. The fine shape of the face beside the upper landing, the side of the rail, landings, and number and spacing of treads, posts, collars and stones on the path are estimates.",
+        "sources": ["wikimedia-commons", "environment-agency-lidar"]
+      }
+    }
+  },
+  "model": {"file": "north-steps.scad", "turn": 0}
+}

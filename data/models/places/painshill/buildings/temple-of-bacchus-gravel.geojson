@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "temple-of-bacchus-gravel",
+  "geometry": {"type": "Point", "coordinates": [-0.43858547, 51.32771598]},
+  "properties": {
+    "name": "Gravel round the Temple of Bacchus",
+    "building": "no",
+    "ele": 40.5,
+    "how": "The edges were measured on photographs of [the front in 2025](commons-168748179) and [in 2018](commons-74685679), and the heights are from the laser survey.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "temple-of-bacchus-gravel.scad", "turn": -148.96, "lies_on_ground": true}
+}

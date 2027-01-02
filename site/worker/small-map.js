@@ -1,4 +1,4 @@
-// The small maps on the front page and beside the list of an organisation: places as dots on the coast, as one light picture.
+// The small maps on the front page and beside the list of a nation, a county or an organisation: places as dots on the coast, as one light picture.
 import { NEARBY, UK } from './land.js';
 
 const WEST = -8.9,

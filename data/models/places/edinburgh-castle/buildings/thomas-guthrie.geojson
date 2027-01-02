@@ -19,11 +19,11 @@
       "details": {"basis": "guess", "note": "The back. The rest is from photographs", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
-      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+      "artist_name": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
     },
-    "description": "The preacher who founded the Ragged Schools, with one hand on a boy's shoulder.",
+    "description": "The preacher who founded the Ragged Schools, with one hand on a boy's shoulder. Frederick William Pomeroy made the statue.",
     "start_date": "1910",
-    "architect": "Frederick William Pomeroy",
+    "artist_name": "Frederick William Pomeroy",
     "photos": ["commons-11526703"],
     "view": {"center": [-3.202635, 55.9508111], "zoom": 20.5, "pitch": 62, "bearing": 180}
   },

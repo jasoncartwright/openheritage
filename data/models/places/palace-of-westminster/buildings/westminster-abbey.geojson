@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "westminster-abbey",
+  "geometry": {"type": "Point", "coordinates": [-0.12732772, 51.49940087]},
+  "properties": {
+    "name": "Westminster Abbey",
+    "osm": "w364313092;w153342452;w363728287;w363745138;w364176784;w1149648625;w1149648649;w1150157566",
+    "wikidata": "Q5933",
+    "building": "yes",
+    "ele": 4.7,
+    "how": "The plan is OpenStreetMap's, and the ridges, walls and buttresses follow the laser survey. The windows of the [north side of the nave](commons-53822814) and the [flying buttresses](commons-54502461) are counted and sized from photographs. The towers, transepts, Lady Chapel and cloisters are models of their own. The King Charles III Sacristy is left out, because it was still being built beside the nave.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Ridges, parapets and aisle roofs. Sills and arches are estimates from photographs."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The tracery has the right number of lights, but its mouldings are simple."},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "Kings and queens have been crowned here since 1066. Henry III began the present church in 1245, in the French style, with the highest Gothic vault in England. The nave took another 150 years to finish.",
+    "photos": [
+      "commons-52871855",
+      "commons-109245232",
+      "commons-53822814",
+      "commons-54502461",
+      "commons-104264941",
+      "commons-131857977",
+      "commons-19020773",
+      "commons-165622109"
+    ],
+    "view": {"center": [-0.12765212, 51.49941306], "zoom": 17.35, "pitch": 58, "bearing": 150},
+    "listing": ["NHLE 1291494"]
+  },
+  "model": {"file": "westminster-abbey.scad", "turn": -4.1}
+}

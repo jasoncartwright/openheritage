@@ -1,6 +1,6 @@
 // Turns the files that `python3 -m pipeline build` makes of a place's buildings into triangles that are ready to draw.
 // This has no page to look at, because mesh-worker.js runs it, so that the page can carry on drawing in the meantime.
-import { toFlat } from './flat.js';
+import { F, toFlat, moved } from './flat.js';
 
 // map-model.bin: the corners of every triangle, then seven numbers for each corner. Their bytes are apart, as build.py says.
 function unpack(data, { triangles, corners }) {
@@ -131,16 +131,18 @@ export const holds = (ring, x, y) =>
     return (bx - ax) * (y - ay) - (by - ay) * (x - ax) >= 0;
   });
 
-// `J` is map-model.json and `scale` how often each material's pattern repeats in a metre. The answer has only plain lists.
-export function mesh(J, data, scale) {
-  const raw = unpack(data, J),
+// `J` is map-model.json and `scale` how often each material's pattern repeats in a metre. `onto` is the frame of the place that is
+// open, if it isn't this one. The answer has only plain lists.
+export function mesh(J, data, scale, onto) {
+  const shift = onto ? moved(F, onto) : (u, v) => [u, v],
+    raw = unpack(data, J),
     { index, feature, material } = raw,
     n = feature.length,
     pos = new Float32Array(n * 3),
     uv = new Float32Array(n * 2);
   for (let c = 0; c < n; c++) {
     const [x, y, z, steps, fine] = J.frames[feature[c]],
-      [a, b] = toFlat(x + raw.x[c] / steps, y + raw.y[c] / steps),
+      [a, b] = shift(...toFlat(x + raw.x[c] / steps, y + raw.y[c] / steps)),
       s = scale[material[c]] || [1, 1]; // a scan's picture has none
     pos[c * 3] = a;
     pos[c * 3 + 1] = b;
@@ -190,7 +192,7 @@ export function mesh(J, data, scale) {
     since = J.ids.flatMap((id, f) => {
       const [w, s, , e, n] = box[f];
       // furniture has no facts
-      return /^n\d+$/.test(id) && !J.info[id] && stood.some(({ ring }) => holds(ring, (w + e) / 2, (s + n) / 2)) ? [f] : [];
+      return /^n\d+$/.test(id) && !J.info?.[id] && stood.some(({ ring }) => holds(ring, (w + e) / 2, (s + n) / 2)) ? [f] : [];
     });
   // What is drawn together, and in which order
   const sets = { solid: [], glass: [], former: [], formerGlass: [], since: [] },

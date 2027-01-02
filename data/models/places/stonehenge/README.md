@@ -1,6 +1,6 @@
 # Stonehenge
 
-World-famous stone circle built in stages from about 3000 BC, lined up with the sun.
+Famous stone circle built in stages from about 3000 BC, lined up with the sun.
 
 This page is written by `python3 -m pipeline tidy`. Edit the files it lists instead.
 

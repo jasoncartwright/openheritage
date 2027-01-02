@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "mercury",
+  "geometry": {"type": "Point", "coordinates": [-0.3135072, 51.44336239]},
+  "properties": {
+    "name": "Mercury",
+    "group": "Gardens",
+    "historic": "memorial",
+    "ele": 5.92,
+    "description": "Mercury stands at the entrance to the Wilderness, as a statue did in the 17th century. This is a modern cast.",
+    "how": "Drawn from [a photograph from close by](commons-50526115). They stand under trees, where the laser missed them, so their place is where that photograph and [one from the house](commons-109038517) have them, to about a metre.",
+    "evidence": {
+      "position": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "To about a metre"},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "guess", "note": "The height of the figure and its pedestal"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The features of the figure, which a program modelled"},
+      "description": {"basis": "recorded", "sources": ["national-trust-garden"]}
+    },
+    "photos": ["commons-50526115", "commons-175193419", "commons-95314669", "commons-175193387"],
+    "view": {"center": [-0.3135072, 51.44336239], "zoom": 20, "pitch": 64, "bearing": -24}
+  },
+  "model": {"file": "mercury.glb", "turn": 224.1, "parts": [{"id": "pedestal", "name": "Pedestal"}, {"id": "figure", "name": "Mercury"}]}
+}

@@ -1,0 +1,45 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "south-pier",
+  "geometry": {"type": "Point", "coordinates": [-4.69832695, 50.69179412]},
+  "properties": {
+    "name": "South harbour pier",
+    "osm": "w1206024484",
+    "ele": 4.8,
+    "group": "Buildings",
+    "description": "A curved parapet shelters the pier. A broad flight climbs to the crest at the rounded end. A longer flight runs down the harbour face to the water.",
+    "how": "The [pier head](commons-139553129) and [view along the crest](commons-153859248) show the upper steps and mooring posts. The [harbour steps](commons-153859236) and [small store](commons-156423099) show the flight to the water, handrail and door. The [path over the rock](commons-153859248) rises at the landward end. The 2019 and 2024 [laser returns](environment-agency-lidar) put the crest near 7.2 m, the store roof near 6.8 m and the deck near 5.1 m above sea level.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The mapped location and laser returns indicate the outline. Edges between returns are estimates."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The principal heights follow the 2019 and 2024 laser returns. Profiles between the returns are estimated."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The ramp, step counts, rail, posts, small store, coping, lifebuoy and submerged faces are estimated from the views and survey."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": [
+      "commons-139553129",
+      "commons-153859236",
+      "commons-156423099",
+      "commons-153859248",
+      "commons-156422365",
+      "commons-156424209",
+      "commons-156424387",
+      "commons-162369933"
+    ],
+    "view": {"center": [-4.69832695, 50.69179412], "zoom": 19, "pitch": 59, "bearing": -46}
+  },
+  "model": {"file": "south-pier.glb", "turn": 0, "holds_ground": true}
+}

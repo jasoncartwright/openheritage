@@ -1,0 +1,38 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "waterwheel",
+  "geometry": {"type": "Point", "coordinates": [-0.43746062, 51.3273903]},
+  "properties": {
+    "name": "Waterwheel",
+    "group": "Buildings",
+    "osm": "w1004802061",
+    "listing": ["NHLE 1030126"],
+    "start_date": "183X",
+    "ele": 17.5,
+    "description": "An iron wheel nearly ten metres across, made by Bramah in the 1830s to lift water for the park. The stream pushes it round from below, and the pumps are in the dark boarded house beside it. It was working again by about 1988.",
+    "how": "The circle of the wheel and the slope of the roof are fitted to the [laser survey](environment-agency-lidar). Photographs of 2025 show [the wheel in its pit](commons-168748402), [its paddles](commons-168748420) and [the door and the mossy roof](commons-168748384).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The number of arms, the south wall, the walls of the pit upstream and the depth of the pit. The water is as high as in the [laser survey](environment-agency-lidar), but [in 2025](commons-168748435) it was lower and the wheel stood almost clear of it"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": [
+      "commons-167143788",
+      "commons-168748435",
+      "commons-168748402",
+      "commons-168748420",
+      "commons-168748384",
+      "commons-168748409",
+      "commons-168748393"
+    ],
+    "view": {"center": [-0.43746062, 51.3273903], "zoom": 19.6, "pitch": 66, "bearing": 215}
+  },
+  "model": {"file": "waterwheel.scad", "turn": -23.5, "holds_ground": true}
+}

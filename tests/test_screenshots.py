@@ -32,8 +32,10 @@ def test_the_whole_place_comes_first_and_then_every_building(taken):
         "the-nook.jpg",
         "visitor-centre.jpg",
         "on-the-grand-causeway.jpg",
+        "west-from-the-grand-causeway.jpg",
+        "the-grand-causeway-from-the-side.jpg",
         "the-grand-causeway-from-above.jpg",
-        "back-from-the-organ.jpg",
+        "the-amphitheatre-from-the-cliffs.jpg",
     ]
     assert taken[0][0] == {} and all("eye" in shot for shot in taken[0][1:5]) and all("view" in shot for shot in taken[0][5:])
     assert {Image.open(path).size for path in found} == {screenshots.SIZE}
@@ -74,8 +76,8 @@ def test_the_pictures_are_on_github_but_not_in_the_branch(taken, monkeypatch, tm
     for _ in range(2):  # and once more, after a change
         text = screenshots.send("giants-causeway").read_text()
     commit = text.partition("someone/openheritage/")[2].partition("/")[0]
-    assert text.count(f"(https://raw.githubusercontent.com/someone/openheritage/{commit}/") == 8
-    assert git("ls-tree", "--name-only", commit, folder=github).split()[1] == "causeway-hotel.jpg"
+    assert text.count(f"(https://raw.githubusercontent.com/someone/openheritage/{commit}/") == 10
+    assert git("ls-tree", "--name-only", commit, folder=github).split()[0] == "causeway-hotel.jpg"
     assert git("rev-parse", "nook", folder=github) == git("rev-parse", "HEAD"), "the branch is as it was"
     assert git("status", "--porcelain") == ""
 

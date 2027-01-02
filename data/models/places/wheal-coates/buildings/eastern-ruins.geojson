@@ -1,0 +1,36 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "eastern-ruins",
+  "geometry": {"type": "Point", "coordinates": [-5.23156175, 50.30531359]},
+  "properties": {
+    "name": "Eastern ruins and chimney",
+    "osm": "w1508046434;w1508046435;w775780123;n7237304591",
+    "ele": 96.0,
+    "group": "Buildings",
+    "description": "A separate round chimney stands uphill from a group of roofless stone buildings. A gable and window openings survive among the lower walls.",
+    "how": "The walls follow the [survey](environment-agency-lidar) and the ruins mapped on OpenStreetMap. Nine high returns in 2020 place the detached chimney rim at about 108.4 m above sea level. The [older view](commons-165713460) and [view across the site](commons-148100203) show its shape and the gable.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The mapped location and laser returns indicate the outline. Edges between returns are estimates."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The rim is from the 2020 laser survey. The high points of the east gable and adjacent walls are around 103 m above sea level."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Openings, broken walls, chimney taper and coping are estimates. The low northern walls are particularly uncertain."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-165713460", "commons-148100203", "commons-171567662", "commons-160767326"],
+    "view": {"center": [-5.23156175, 50.30531359], "zoom": 19.34, "pitch": 56, "bearing": -98}
+  },
+  "model": {"file": "eastern-ruins.glb", "turn": 0}
+}

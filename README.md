@@ -25,7 +25,7 @@ Every place looked after by the main heritage bodies is in one list, [data/place
 | [site/worker/](site/worker) | The part of [openheritage.uk](https://openheritage.uk) that runs on Cloudflare |
 | [docs/](docs) | [Shapes](docs/openscad.md), [file formats](docs/formats.md), [sources](docs/sources.md), [landscape](docs/landscape.md), [laser surveys](docs/laser-surveys.md), [photographs from the air](docs/aerial-photos.md), [satellite pictures](docs/satellite.md), [lessons](docs/lessons.md) and [reviewing](docs/reviewing.md) |
 
-To use the data in a map or program of your own, read [openheritage.uk/data](https://openheritage.uk/data).
+To use the data in a map or program of your own, read [openheritage.uk/data](https://openheritage.uk/data). AI assistants can ask for it at `https://openheritage.uk/mcp`, and [that page says how to connect one](https://openheritage.uk/data#mcp).
 
 Finished models are built from these files after every merge and are never kept here. [docs/publishing.md](docs/publishing.md) says how.
 

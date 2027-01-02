@@ -153,6 +153,12 @@ pip install -r requirements-landscape.txt     # only to make a whole place
 python3 -m pipeline                 # lists the commands
 ```
 
+Any name will do for the branch, and if your program picks its own, keep that. If the choice is yours, we suggest:
+
+- **A new place:** its slug, such as `kinwarton-dovecote`
+- **A better model of a place:** `improve-` and its slug, such as `improve-kinwarton-dovecote`
+- **Anything else:** a few words on what it is for, such as `fix-map-zoom`
+
 | Command | What it does |
 | --- | --- |
 | `python3 -m pipeline basic <place>` | Makes a place with everything that needs no drawing: its area, ground, trees and ordinary buildings |
@@ -225,6 +231,8 @@ For a place that is on the map already. It takes the ground, trees and photograp
    - under the picture, who took the photograph, its licence and a link to where it came from, which are all in `photos.csv`
 
    Ask the person to drop the picture into the issue in a web browser, because `gh` can't send one. Not every fault needs a picture. Choose the ones that are hard to put into words.
+
+   Each place has one issue for all its faults, called "Kinwarton Dovecote: what still looks wrong", with a box to tick for each. Add to it if it is there. A new one gets the labels `improve model`, `model` and `good first issue`. Only maintainers can add labels, so if you can't, leave them off and we will do it.
 3. **Take the pictures from before**, while nothing is changed:
 
    ```sh
@@ -245,7 +253,7 @@ For a place that is on the map already. It takes the ground, trees and photograp
 
 ## Correct a fact
 
-1. For a place's name, position, tags, description or who looks after it, edit its line in `data/places.geojson`. Its own pages on the websites of whoever runs it go in `websites`, the main one for visitors first. Give one page for each organisation, never a page about a whole region. Give a home page only if the whole site is about this place. Leave it out if you aren't sure. Search for its slug, because the file is long. Keep it on one line. `name` is the English name, and its names in other languages go in `other_names`, such as `{"cy": ["Castell y Waun"]}`. Add one only if a source gives it, and never translate a name yourself. A place with `other_names` also gets the tag `non-english name`. Its ids in other lists go in `identifiers`, official registers first, such as `{"scheme": "nhle", "id": "1201161", "type": "listed building"}`, `{"scheme": "wikidata", "id": "Q4664008"}` and `{"scheme": "osm", "id": "way/135475998"}`. They and `wikipedia` have to be about the place itself, and not the parish, town or protected area around it. Leave them out if nothing fits. `part_of` is the id of the bigger place that it stands inside. If its `id` has to change, put the old one in `old_ids`.
+1. For a place's name, position, tags, description or who looks after it, edit its line in `data/places.geojson`. Its own pages on the websites of whoever runs it go in `websites`, the main one for visitors first. Give one page for each organisation, never a page about a whole region. Give a home page only if the whole site is about this place. Leave it out if you aren't sure. Search for its slug, because the file is long. A description is [facts and no praise](docs/places.md#writing-its-description). Keep it on one line. `name` is the English name, and its names in other languages go in `other_names`, such as `{"cy": ["Castell y Waun"]}`. Add one only if a source gives it, and never translate a name yourself. A place with `other_names` also gets the tag `non-english name`. Its ids in other lists go in `identifiers`, official registers first, such as `{"scheme": "nhle", "id": "1201161", "type": "listed building"}`, `{"scheme": "wikidata", "id": "Q4664008"}` and `{"scheme": "osm", "id": "way/135475998"}`. They and `wikipedia` have to be about the place itself, and not the parish, town or protected area around it. Leave them out if nothing fits. `part_of` is the id of the bigger place that it stands inside. If its `id` has to change, put the old one in `old_ids`.
 2. For a building, find its file in the place's `README.md` and edit `properties`.
 3. If the fact comes from a source that isn't in the place's `datapackage.json`, add it to `sources` there, then name it in the building's `evidence`, beside the fact. If it is in `data/sources.json`, give only its `name`, what it was `used_for` and when you `accessed` it. If not, give its `title`, `license` and the rest too.
 4. Run `tidy`, then `check`.
@@ -422,7 +430,7 @@ A place needs only its `place.json` for this. **Ours come first.** openheritage.
 - **Look at every one.** The choice is made from titles and from where the camera stood, and both can be wrong. Take out what doesn't show the place, and it won't be chosen again.
 - **Run it again whenever you like.** What is in `photos.csv` stays, and it only fills the gaps. You can add a photograph by hand too.
 - **A few places have hardly any.** It says so and gives what there is. Draw only what they show, call the rest a guess, and ask the person you work for if they can take some.
-- **A few places have a video from a drone**, which shows roofs and sides that no photograph does. `photos` prints the addresses of 24 stills from it. Download those and draw from them, but leave them out of `photos.csv`.
+- **Some places have videos**, many of them from a drone, which shows roofs and sides that no photograph does. `photos` prints the addresses of 24 stills from each. Download those and draw from them, but leave them out of `photos.csv`.
 - **For drawing a building**, you need its sides more than its best view. If one is missing, look for it on Wikimedia Commons and add that photograph by hand.
 
 ## Change something shared
@@ -498,8 +506,12 @@ Then read the description as a stranger would. Take out what only you would unde
    Tokens: 1,580,000
    ```
 
-   - `Agent` is the program that you run in, `Model` is the name of the model without its version, and `Version` is the version alone. Take them from what your program tells you about itself, or ask the person. Never guess: leave a line empty if you don't know.
+   - `Agent` is the program that you run in, `Model` is the name of the model without its version, and `Version` is the full version alone.
+   - **Check each model's full version** in the session details or usage report of the agent that ran it. Keep every digit, including trailing zeros. A short name on screen can leave out part of the version.
+   - In Codex, look for the `model` field of the thread that did the work. For example, a model ID beginning with `gpt-6.3-` gives `Agent: Codex`, `Model: GPT` and `Version: 6.3`.
+   - If you only have a short name, ask the person for the full version. Report only what you can verify and leave unknown fields empty. Never guess a decimal or copy a version from an example.
    - If more than one model did a real part of the work, such as one that drew and another that corrected, give each a `Model:` line with its own `Version:` line under it. Put the one that drew the most first.
+   - A model belongs to the agent above it. If a model ran in another program, such as GPT in Codex on work that you went on with in Claude Code, give that program an `Agent:` line of its own, with its models under it.
    - If a person made it without AI, write `By hand` instead of these lines.
    - `Tokens` is one number for the whole change: **input and output, of every model and helper, without the input that was only read again from a cache**. Those reads are most of the total in long work, and say little about it. What was written to a cache does count. Round it if you like, but write all the digits.
    - Only write a number that your program shows. In Claude Code, the person can type `/usage` and give you what is under "Usage by model": for each model, add up `input`, `output` and `cache write`, and leave out `cache read`. If the work took several sessions, add them together. If you can't see a figure, or it includes other work, leave the line empty. Never estimate it.

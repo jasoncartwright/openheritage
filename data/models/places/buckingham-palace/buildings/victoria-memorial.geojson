@@ -5,29 +5,33 @@
   "geometry": {"type": "Point", "coordinates": [-0.14058954, 51.50184773]},
   "properties": {
     "name": "Victoria Memorial",
-    "osm": "w374945234",
+    "osm": "w374945234;w374945233;w374945230;w374945229;w374945232;w374945231;w554703202;w554703203;w554703204;w554703205",
     "listing": ["NHLE 1273864"],
     "wikidata": "Q1333411",
     "building": "yes",
     "historic": "monument",
     "start_date": "1911",
     "ele": 7.65,
-    "how": "The [survey](environment-agency-lidar) gives the stepped base and the taper of the central pier. The [view across the forecourt](commons-6488843) shows the spread of the gilded wings. The [view from The Mall](commons-131529568) shows the square pier, the seated Queen and the figures below the globe.",
+    "how": "The [laser survey](environment-agency-lidar) gives the steps, the platform, the pools and the height of each stage. The [steps and lettering](commons-192760477), [the arches over the statues](commons-192760460), [the carved walls](commons-131924301) and [the fountains](commons-138047668) follow photographs.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {
-        "basis": "guess",
+        "basis": "photographs",
         "sources": ["wikimedia-commons"],
-        "note": "The seated figures stand for groups of carvings. The four sides repeat the same simplified drapery. Their poses, the wing tips and the mouldings are approximate. The outer sculptures and fountains are omitted."
+        "note": "The carvings on the walls, the prows and the eagles are simple shapes, and their order round the walls is a guess. The lamps round the memorial aren't drawn"
       },
-      "start_date": {"basis": "recorded", "sources": ["openstreetmap"]}
+      "start_date": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "artist_name": {"basis": "recorded", "sources": ["historic-england-list"]}
     },
-    "photos": ["commons-6488843"],
-    "view": {"center": [-0.14058954, 51.50184773], "zoom": 19.2, "bearing": -110, "pitch": 65},
-    "description": "A gilded winged figure crowns the Victoria Memorial at the head of The Mall, across from the palace forecourt.",
-    "group": "Buildings"
+    "photos": ["commons-35481671", "commons-109541263", "commons-192760477", "commons-131924301", "commons-138047668"],
+    "view": {"center": [-0.14058954, 51.50184773], "zoom": 19.1, "bearing": -120, "pitch": 70},
+    "description": "Queen Victoria sits at the head of The Mall, under a gilded figure of Victory. Sir Thomas Brock made the sculptures, and Sir Aston Webb designed the setting, with its two curving pools. George V unveiled it in 1911.",
+    "group": "Buildings",
+    "architect": "Sir Aston Webb",
+    "artist_name": "Sir Thomas Brock"
   },
-  "model": {"file": "victoria-memorial.scad", "turn": 125}
+  "model": {"file": "victoria-memorial.scad", "turn": 125, "holds_ground": true}
 }

@@ -7,6 +7,7 @@ import {
   setPlace,
   findLatest,
   hasHistory,
+  gridIn,
   insideOf,
   itselfAt,
   modelOf,
@@ -18,16 +19,18 @@ import {
   json,
 } from './frame.js';
 import { tagId, tagName } from './tags.js';
-import { elevFlat, elevGrid } from './terrain.js';
-import { startNation, nationTile, startTiles, prepareTiles, groundTile, hillTile, COUNTRY, UNDER } from './tiles.js';
+import { elevFlat, elevGrid, knownTerrain } from './terrain.js';
+import { startNation, nationTile, startTiles, prepareTiles, groundTile, hillTile, joinGround, leaveGround, besideTile, COUNTRY, UNDER } from './tiles.js';
 import { shade, whiten, DARK } from './streets.js';
-import { layer, loadScene, unloadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade, snowFade, deepSnow } from './scene.js';
+import { around as closeTo, loadBeside } from './beside.js';
+import { layer, addNear, forget, reframe, loadScene, unloadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade, snowFade, deepSnow } from './scene.js';
 import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
-import { EVERY, addPlaces, allHere, follow as openPlace, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, country } from './places.js';
+import { EVERY, addPlaces, allHere, everyPlace, follow as openPlace, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, closePopup, country } from './places.js';
 import { licence, listing, referred } from './credits.js';
 import { enlarge } from './lightbox.js';
 import { sayView, readView } from './camera-link.js';
-import { addGrades, addresses, chosen, ending, howFar, inShort, isViewpoint, links, onMapOf, parts, tabbed } from './guide.js';
+import { lookUp, STEEPEST } from './look-up.js';
+import { addGrades, addresses, chosen, ending, hasContents, howFar, inShort, isViewpoint, onMapOf, parts, size } from './guide.js';
 
 const $ = (id) => document.getElementById(id),
   el = (tag, props = {}, ...kids) => {
@@ -101,13 +104,13 @@ async function words() {
   if (!S.all) credit3D();
   lists();
   if (location.pathname !== HOME) $('detail').before($('load')); // the loading bar is in the part that is hidden
-  follows(false);
+  if (wanted === PLACE) follows(false); // or somebody has gone back since, and this would change the address again
 }
 // Who to thank, and what the map is called, while a place is open.
 function credit3D() {
   $('credits').href = `${HOME}/sources`;
   $('map').setAttribute('aria-label', `3D map of ${D.name}`);
-  $('ground-credit').textContent = [...new Set(D.sources.map((s) => s.on_map).filter(Boolean))]
+  $('ground-credit').textContent = [...new Set([...D.sources, ...THANKS].map((s) => s.on_map).filter(Boolean))]
     .map((name) => `, ${name}`)
     .join('');
 }
@@ -135,7 +138,6 @@ async function start() {
 // The map itself, with the whole country on it. There is only one, and places come and go on it.
 let begun;
 const FURTHEST = 3,
-  STEEPEST = 84, // degrees. At 90 it would look level
   LEVEL = ((90 - STEEPEST) * Math.PI) / 180,
   CLOSEST = 23.9, // about 4 metres from the ground. Layers can only show below 24
   clamp = (n, least, most) => Math.min(most, Math.max(least, n));
@@ -159,6 +161,10 @@ async function makeMap() {
   ml.addProtocol('ground', async (r, { signal }) => {
     const [, z, x, y, s] = part(r.url);
     return got((await groundTile(+z, +x, +y, s, signal)) ?? (await blank()));
+  });
+  ml.addProtocol('beside', async (r, { signal }) => {
+    const [id, z, x, y, s] = part(r.url);
+    return got((await besideTile(id, +z, +x, +y, s, signal)) ?? (await blank()));
   });
   ml.addProtocol('hills', async (r, { signal }) => {
     const [, z, x, y] = part(r.url);
@@ -247,6 +253,14 @@ async function makeMap() {
       },
     },
   });
+  looking = lookUp(map, {
+    metres: (zoom) => screens() / (512 * 2 ** zoom * F.scale),
+    zoomAt: (away) => Math.log2(screens() / (512 * F.scale * away)),
+    ready: () => measured && !S.all && !S.walking,
+    built: () => W?.built,
+    still: () => still.matches,
+    room: () => !!standing?.view.inside && (W?.built.roomBox() ?? true),
+  });
   // Before anything is drawn, or the map would jump aside for the panel later. A new map takes no padding itself.
   map.jumpTo(camera(D ? opening || linked(D.view) : linked({ ...country(map, pad), back: 0 })));
   map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'top-right');
@@ -255,7 +269,9 @@ async function makeMap() {
   map.keyboard.enable();
   map.getCanvas().setAttribute('aria-label', 'Map. Arrow keys move, plus and minus zoom, Shift with arrow keys turns and tilts.');
   window.addEventListener('resize', () => {
+    map.resize(); // it would only see the new size later, and until then it has the camera somewhere else, perhaps under the ground
     fit();
+    looking.again();
     far();
   });
   box = el('div', { className: 'labels' });
@@ -296,7 +312,10 @@ async function load(slug) {
 }
 async function bring(slug) {
   const other = () => wanted && wanted !== slug; // somebody has chosen another one since
-  clear();
+  // To a place close by, what is on the map stays there. A phone hasn't the memory for two whole models.
+  const hop = W && NEAR.some((near) => near.id === slug),
+    ground = hop ? knownTerrain().filter(({ extent }) => extent.join() !== NEAR.find((near) => near.id === slug).extent.join()) : [];
+  clear(hop ? new Map([...(phone ? [] : [[PLACE, W.built.group]]), ...NEAR.map((near) => [near.id, near.group])]) : undefined);
   setPlace(slug);
   HOME = homeOf(slug);
   step.start();
@@ -305,11 +324,12 @@ async function bring(slug) {
   await words();
   if (other()) return;
   setFrame(D.frame);
+  reframe();
   framed = true;
   whenSwitch();
   const direct = !begun, // the address was this place's, so the map opens on it
     base = begin();
-  await startTiles(D.extent, phone);
+  await startTiles(D.extent, phone, ground);
   measured = !other();
   const scones = D.organisations?.some((o) => o.id === 'national-trust');
   step(scones ? 'Baking the scones' : 'Loading the map');
@@ -321,7 +341,8 @@ async function bring(slug) {
   lay(slug);
   if (direct && !touched) {
     const to = camera(opening || linked(D.view)); // a viewpoint needs the heights to say where that is
-    map.jumpTo({ ...to, elevation: elevFlat(...lngLatToFlat(...to.center)) }); // as high as the ground there, which takes longer to load
+    looking.release({ pitch: to.pitch, jumps: true });
+    map.jumpTo({ elevation: elevFlat(...lngLatToFlat(...to.center)), ...to }); // as high as the ground there, which takes longer to load
   }
   names();
   upTo();
@@ -339,6 +360,8 @@ async function bring(slug) {
   await whereItIs(); // it can have been chosen while this was loading
   if (other()) return;
   W = w;
+  layRivers(w.water.userData.beyond);
+  forget(slug); // the simple copy of it
   layGround();
   FE = fe;
   prepare(FE, tags, D, W.built);
@@ -349,8 +372,10 @@ async function bring(slug) {
   far();
   $('load').hidden = true;
   ready();
-  window.heritage = { map, W, S, go, open, stand, view, D };
-  loadPlaces().catch((e) => console.log(e)); // the others, for when somebody looks further out
+  window.heritage = { map, W, S, near: NEAR, go, open, stand: (v) => looking.raised(stand(v)), room: (v) => showInside(roomOf(v)), view, D };
+  loadPlaces() // the others, for when somebody looks further out
+    .then(() => beside(slug))
+    .catch((e) => console.log(e));
   if (S.all) return; // and it is there if somebody comes back to it
   if (S.past) {
     const here = S.pastHere;
@@ -364,13 +389,80 @@ async function bring(slug) {
     open({ ...S.open, key: false }, S.early, null);
     $('main-content').scrollTop = top;
   } else follows(false);
-  if (!S.moved) go(linked(D.view), 6500);
+  if (!S.moved && !(hop && own)) go(linked(D.view), hop ? 1200 : 6500);
   if (arriving && touched) keepView(); // it wasn't kept while this was loading
   arriving = false;
   hint();
 }
+// Shows what stands at the places close by. They come last, so nobody waits for them.
+const ALONE = location.search === '?pictures'; // pipeline/camera.py wants the same picture every time
+let NEAR = [];
+async function beside(slug) {
+  const here = placeOf(slug);
+  try {
+    if (slug === PLACE) liftBeside(); // its own ground is there now
+    if (!here || ALONE || slug !== PLACE) return;
+    await loadBeside(closeTo(everyPlace(), here), D, W.built, phone, (near) => {
+      if (!near) return map.getSource(hills).setTiles([`${hillsOf(slug)}?beside`]);
+      layBeside(near.id, near.ground);
+      NEAR.push(near);
+      addNear(near);
+      nameNear(near);
+    });
+  } finally {
+    if (slug === PLACE) forget(); // what was left of the others
+  }
+}
+// The ground of the places close by, over the blurred surroundings of the one that is open.
+let GROUNDS = [], // their ids
+  THANKS = []; // and the sources of what is shown of them
+const besideOf = (id) => `beside://${id}/{z}/{x}/{y}?${groundLook()}`;
+function layBeside(id, { credits, ...ground }) {
+  joinGround(id, ground, phone);
+  const { frame, extent } = ground,
+    at = extent.map((v, i) => v - frame.origin[i % 2]),
+    corners = [0, 2].flatMap((i) => [1, 3].map((k) => gridIn(frame, at[i], at[k]))),
+    [lngs, lats] = [0, 1].map((k) => corners.map((c) => c[k]));
+  map.addSource(`beside-${id}`, {
+    type: 'raster',
+    tiles: [besideOf(id)],
+    tileSize: phone ? 1024 : 512,
+    bounds: [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)],
+    minzoom: UNDER,
+    maxzoom: 19,
+  });
+  map.addLayer({ id: `beside-${id}`, type: 'raster', source: `beside-${id}`, paint: { 'raster-fade-duration': 0 } }, 'water');
+  GROUNDS.push(id);
+  fetch(credits)
+    .then((r) => r.json())
+    .then(({ sources }) => {
+      if (!GROUNDS.includes(id)) return;
+      THANKS.push(...sources);
+      if (D && !S.all) credit3D(); // there is none while another place is on its way
+    })
+    .catch((e) => console.log(e));
+}
+// Takes them off again, but for one that is being gone to, whose own ground takes a while.
+function liftBeside(but) {
+  for (const id of GROUNDS) {
+    if (id === but) continue;
+    map.removeLayer(`beside-${id}`);
+    map.removeSource(`beside-${id}`);
+    leaveGround(id);
+  }
+  GROUNDS = GROUNDS.filter((id) => id === but);
+  THANKS = [];
+}
+// The rivers of a place go on past its edge in the same colour, over the country's own water and under its roads.
+function layRivers(beyond) {
+  if (!beyond) return;
+  map.addSource('beyond', { type: 'geojson', data: beyond.data, tolerance: 0.2 });
+  const paint = { 'fill-color': beyond.colour, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11, 0, 12.5, 1] };
+  map.addLayer({ id: 'beyond', type: 'fill', source: 'beyond', minzoom: 11, paint }, 'open-sea');
+}
 // The ground and hills of a place, which replace those of the place before.
 let hills;
+const hillsOf = (slug) => `hills://${slug}/{z}/{x}/{y}`;
 function lay(slug) {
   for (const id of ['under', 'ground'])
     if (map.getLayer(id)) {
@@ -384,12 +476,15 @@ function lay(slug) {
   map.addSource('ground', { ...picture, minzoom: phone ? COUNTRY : COUNTRY + 1, maxzoom: 19 });
   map.addLayer({ id: 'under', type: 'raster', source: 'under', paint }, 'water'); // seen until sharper ground is ready
   map.addLayer({ id: 'ground', type: 'raster', source: 'ground', paint }, 'water');
+  if (map.getLayer('beyond')) map.removeLayer('beyond'), map.removeSource('beyond');
+  liftBeside(slug);
+  for (const id of GROUNDS) map.moveLayer(`beside-${id}`, 'water');
   const before = hills;
   hills = `hills-${slug}`;
   if (before !== hills) {
     const heights = {
       type: 'raster-dem',
-      tiles: [`hills://${slug}/{z}/{x}/{y}`],
+      tiles: [hillsOf(slug)],
       tileSize: 256,
       maxzoom: 15,
       encoding: 'terrarium',
@@ -401,19 +496,22 @@ function lay(slug) {
   map.getSource('former').setData(formerPlan());
 }
 // Takes the place that was open off the map.
-function clear() {
+function clear(keep) {
   if (S.past) showPast(false);
   if (map) {
     if (S.walking) stop();
+    looking.down();
     mark(null);
     walk(null);
     map.getSource('former').setData(BLANK);
   }
   for (const l of L.splice(0)) l.n.remove();
   pin.uv = null;
-  unloadScene();
+  unloadScene(keep);
+  if (map && !keep) liftBeside();
   framed = measured = false;
   standing = null;
+  NEAR = [];
   D = W = FE = TH = whenMenu = null;
   Object.assign(S, { sel: null, walk: null, open: null, inside: null, moved: false, top: 0, list: null, kind: null });
   const when = $('when').cloneNode(false); // without its menu, and what that listens for
@@ -480,22 +578,25 @@ async function dusk() {
     console.log(e); // it is only paler
   }
 }
-// The places around the one that is open, which are under everything else in its panel. The Worker puts them in the page of each place,
-// so for a place that was opened from another one's page they come from there. The page of a building or a photo has none.
+// The videos of the place that is open and the places around it, which are under everything else in its panel. The Worker puts them in the
+// page of each place, so for a place that was opened from another one's page they come from there. The page of a building or a photo has none.
+const PANELS = ['videos', 'nearby'].map($);
 let around = null; // the place whose they are to be
-async function nearby(id) {
-  const box = $('nearby');
+async function under(id) {
   around = id;
-  box.hidden = !id || box.dataset.of !== id || !box.children.length;
-  if (!id || box.dataset.of === id) return;
+  for (const box of PANELS) box.hidden = !id || box.dataset.of !== id || !box.children.length;
+  if (PANELS[0].hidden) for (const video of PANELS[0].querySelectorAll('video')) video.pause();
+  if (!id || PANELS.every((box) => box.dataset.of === id)) return;
   try {
     const answer = await fetch(homeOf(id));
     if (!answer.ok) throw new Error(`${id} ${answer.status}`);
     const page = new DOMParser().parseFromString(await answer.text(), 'text/html');
     if (around !== id) return; // another place has been opened since
-    box.replaceChildren(...[...page.getElementById('nearby').childNodes].map((n) => document.importNode(n, true)));
-    box.dataset.of = id;
-    box.hidden = !box.children.length;
+    for (const box of PANELS) {
+      box.replaceChildren(...[...page.getElementById(box.id).childNodes].map((n) => document.importNode(n, true)));
+      box.dataset.of = id;
+      box.hidden = !box.children.length;
+    }
   } catch (e) {
     console.log(e); // the rest of the panel is there without it
   }
@@ -509,7 +610,7 @@ $('nearby').onclick = (e) => {
 // The Worker puts them in the page of the place that it is asked for.
 function tagsOf(place) {
   const tags = (place?.tags || []).map((tag) => el('a', { href: `/tag/${tagId(tag)}`, textContent: tagName(tag) }));
-  $('tags').replaceChildren(...(tags.length ? [many(tags)] : []));
+  $('tags').replaceChildren(el('h2', { textContent: 'More places like this' }), el('p', {}, many(tags)));
   $('tags').hidden = !tags.length;
 }
 // Opens a place that has a model or is in one. `address` is whether it needs a step in the browser's history, or has one already.
@@ -529,6 +630,7 @@ function enter(id, address = true) {
   if (address && location.pathname !== path) {
     const kept = ['season', 'snow'].map((name) => [name, OPTIONS[name].say()]).filter(([, value]) => value);
     history.pushState(null, '', kept.length ? `${path}?${new URLSearchParams(kept)}` : path);
+    at = spot(); // so that Back is noticed while it loads
   }
   if (slug === PLACE && D && (W || busy)) {
     // it is still there
@@ -543,7 +645,8 @@ function enter(id, address = true) {
     if (W) hint();
     return;
   }
-  const it = placeOf(id);
+  const it = placeOf(id),
+    near = W && NEAR.find((one) => one.id === slug);
   $('detail').hidden = true;
   $('home').hidden = false;
   $('home').querySelector('.about').after($('load'));
@@ -551,13 +654,15 @@ function enter(id, address = true) {
   $('main-content').scrollTop = 0;
   for (const id of ['names', 'websites']) $(id).hidden = true;
   tagsOf(it);
-  nearby(id);
+  under(id);
   $('lists').replaceChildren();
+  $('model').hidden = true;
   $('name').textContent = it?.name || '';
   $('lead').textContent = it?.description || '';
   document.title = it ? `${it.name} - OpenHeritage` : 'OpenHeritage';
   step.start();
-  if (it) go({ center: it.at, zoom: 9, pitch: 0, bearing: 0 }, 2500); // nearer, while it loads
+  if (near) go(near.view, 4000);
+  else if (it) go({ center: it.at, zoom: 9, pitch: 0, bearing: 0 }, 2500); // nearer, while it loads
   $('main-content').focus({ preventScroll: true });
   queue = queue
     .then(() => wanted === slug && !(W && PLACE === slug) && load(slug)) // it can have been loading already
@@ -579,7 +684,7 @@ async function everywhere(address = true) {
     if (address) history.pushState(null, '', EVERY);
   }
   wanted = null;
-  nearby(null);
+  under(null);
   at = spot();
   shown = thing();
   $('home').hidden = $('detail').hidden = $('tools').hidden = $('hint').hidden = true;
@@ -634,7 +739,11 @@ function sheet() {
 function fit() {
   document.documentElement.style.setProperty('--sheet', $('panel').offsetHeight + 'px');
   if (standing && map?.isMoving()) return; // it is on its way there, and this would stop it
-  if (standing && W && !own) return void map.jumpTo(camera(standing.view), { going: true }); // or a taller window would be further back
+  if (standing && W && !own) {
+    const to = camera(standing.view); // or a taller window would be further back
+    looking.release({ pitch: to.pitch, jumps: true });
+    return void map.jumpTo(to, { going: true });
+  }
   map?.setPadding(pad());
 }
 function far() {
@@ -652,9 +761,10 @@ let opening = null, // the view of what the address says, if that isn't the whol
 let standing = null, // the viewpoint that the camera was sent to, for as long as that is open
   framed = false, // whether metres on the ground can be worked out for this place yet,
   measured = false; // and how high it is
-// The camera of a viewpoint: on the spot, turned to what it is for. The others are as they come. The map can't look up, or quite level,
-// so it looks at the ground a few metres ahead, and what is far away is in the top half of the picture.
-function stand({ from, to, height = 1.6, ...v }) {
+// The camera of a viewpoint: on the spot, turned to what it is for. The others are as they come. It looks at the ground, and what is
+// far away is in the top half of the picture, unless the viewpoint says how high above the ground to look. Then that is in the middle,
+// and the camera may look up to it. The rest is then as look-up.js has it: where the camera would be if it looked as low as STEEPEST.
+function stand({ from, to, height = 1.6, to_height: above, ...v }) {
   if (!from) return v;
   if (!framed) return { center: from, zoom: 19, pitch: 60, bearing: 0, back: 0 }; // there is no map to show it on yet
   const [a, b] = [from, to].map((at) => lngLatToFlat(...at)),
@@ -663,7 +773,8 @@ function stand({ from, to, height = 1.6, ...v }) {
     turn = Math.atan2(...ahead),
     high = (at) => (measured ? elevFlat(...at) : 0),
     eye = [...a, high(a) + height],
-    down = Math.max(Math.atan2(eye[2] - high(b), far), LEVEL),
+    wanted = Math.atan2(eye[2] - high(b) - (above ?? 0), far),
+    down = Math.max(wanted, LEVEL),
     way = [Math.sin(turn) * Math.cos(down), Math.cos(turn) * Math.cos(down), -Math.sin(down)],
     hit = measured && groundHit({ o: eye, d: way }, 20000, -Infinity),
     t = hit ? hit.t : height / Math.sin(down), // as if it were flat, until the heights are there
@@ -671,7 +782,7 @@ function stand({ from, to, height = 1.6, ...v }) {
   return {
     center,
     zoom: Math.log2(screens() / (512 * F.scale * t)),
-    pitch: 90 - (down * 180) / Math.PI,
+    pitch: 90 - ((above == null ? down : wanted) * 180) / Math.PI,
     bearing: (turn * 180) / Math.PI,
     back: 0,
   };
@@ -680,23 +791,29 @@ function stand({ from, to, height = 1.6, ...v }) {
 const smaller = () => (small.matches ? 0.75 : $('stage').clientWidth < 1000 ? 0.35 : 0),
   camera = (view) => {
     const { own, back = smaller(), ...v } = stand(view);
-    return { ...v, zoom: v.zoom - back, padding: pad() };
+    return { ...looking.raised({ ...v, zoom: v.zoom - back }), padding: pad() };
   };
 // Move the camera to a view. If it is the visitor's `own`, and not that of what is open, the address says it.
 function go(v, ms = 3200) {
   if (!map) return void (opening = v);
   if (arriving && touched) return; // it stays where they put it
-  const to = camera(v),
-    why = v.own ? { own: true } : { going: true };
-  if (still.matches || arriving) map.jumpTo(to, why);
+  const why = v.own ? { own: true } : { going: true },
+    jumps = still.matches || arriving,
+    view = stand(v),
+    up = !jumps && view.pitch > STEEPEST,
+    to = camera(up ? { ...view, pitch: STEEPEST } : view);
+  const high = looking.release({ pitch: to.pitch, then: up && view.pitch, to: to.center, jumps, data: why });
+  if (jumps) map.jumpTo(to, why);
   else {
     const low = map.getCenterElevation();
     map.flyTo({ ...to, duration: ms, essential: true, curve: 1.3 }, why);
-    if (v.from && measured) landing = { low, high: elevFlat(...lngLatToFlat(...to.center)), start: performance.now(), ms };
+    if ((v.from && measured) || high)
+      landing = { low, high: measured && !S.all ? elevFlat(...lngLatToFlat(...to.center)) : 0, start: performance.now(), ms };
   }
 }
 // The map only knows how high the ground is where it has loaded it, and until then a flight ends as high as where it began. That is
-// nothing from far away, but a long drop for somebody standing there. So this says how high the ground is on the way to a viewpoint.
+// nothing from far away, but a long drop for somebody standing there. So this says how high the ground is on the way to a viewpoint,
+// and on the way from a view that looked up, whose middle was in the air.
 let landing = null;
 const lands = () => {
   if (!landing) return {};
@@ -705,24 +822,30 @@ const lands = () => {
 };
 // Once a visitor has moved the map, where the camera is stays in the address after the #, so that a link shows exactly the same.
 // The address of a view that comes with a place or a building needs nothing more. Moving isn't a step that Back undoes.
-let own = false, // whether the camera is where the visitor put it
+let looking = null, // what lets the camera look up
+  own = false, // whether the camera is where the visitor put it
   keeping;
 // The shorter side of the part of the map that the panel leaves free, in pixels. What fits in it here has to fit on other screens.
-const room = () => {
+// From a spot where it looks up, the camera can't stand further back on a smaller screen, so only the height of the window counts.
+const room = (pitch = 0) => {
+  if (pitch > STEEPEST) return Math.max(100, $('stage').clientHeight);
   const { left, bottom } = pad();
   return Math.max(100, Math.min($('stage').clientWidth - left, $('stage').clientHeight - bottom));
 };
-const viewHere = () => readView(location.hash, room()),
+const viewHere = () => readView(location.hash, room),
   linked = (v) => viewHere() || v, // what the address says goes before the view that something comes with
   hashHere = () => (viewHere() ? location.hash : ''); // and not that of the skip link
+function viewNow() {
+  const up = looking.said();
+  if (up) return { ...up, lng: up.center[0], lat: up.center[1] };
+  return { ...map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() };
+}
 function keepView() {
   clearTimeout(keeping);
   keeping = setTimeout(() => {
     // Browsers only allow so many changes to the address, so it waits until the map is still
     if (map.isMoving() || S.walking || (busy && !S.all)) return;
-    const hash = own
-      ? sayView({ ...map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() }, room())
-      : '';
+    const hash = own ? sayView(viewNow(), room(map.getPitch())) : '';
     if (hash !== hashHere()) history.replaceState(history.state, '', location.pathname + location.search + hash);
   }, 300);
 }
@@ -731,7 +854,7 @@ function keepView() {
 function outside({ center, zoom, pitch, bearing, elevation: loaded }) {
   const known = lands(),
     { elevation = loaded } = known;
-  if (!W || zoom < 15) return known;
+  if (!W || zoom < 15 || looking.keeps() || standing?.view.inside) return known;
   const [tilt, turn] = [pitch, bearing].map((a) => (a * Math.PI) / 180),
     back = [-Math.sin(turn) * Math.sin(tilt), -Math.cos(turn) * Math.sin(tilt), Math.cos(tilt)], // from the ground to it
     away = screens() / (512 * 2 ** zoom * F.scale),
@@ -754,6 +877,7 @@ function outside({ center, zoom, pitch, bearing, elevation: loaded }) {
 function wheel(event) {
   const e = event.originalEvent;
   if (e.deltaY) own = touched = true; // MapLibre doesn't say that a move came from the wheel
+  if (looking.is()) event.preventDefault();
   if (!W || !view.ready || map.getZoom() < 15 || !e.deltaY || e.shiftKey) return;
   if (!aim || Math.hypot(e.clientX - aim.x, e.clientY - aim.y) > 10) {
     const box = map.getCanvas().getBoundingClientRect(),
@@ -769,7 +893,10 @@ function wheel(event) {
       goal: 0,
     };
   }
-  if (!aim) return;
+  if (!aim) {
+    if (looking.is()) looking.forward(-clamp(e.deltaY * (e.deltaMode === 1 ? 40 : 1), -200, 200) / 300, { own: true });
+    return;
+  }
   event.preventDefault();
   // As much for each turn of a wheel or slide on a trackpad as MapLibre does, which tells them apart like this too
   const delta = e.deltaY * (e.deltaMode === 1 ? 40 : 1),
@@ -793,8 +920,13 @@ function approach(to, before) {
       done = still.matches || Math.abs(left) < 0.003;
     const now = done ? to.goal : to.now + left * (1 - Math.exp(-Math.max(0, time - before) / 90)),
       far = to.far / 2 ** now,
-      eye = to.on.map((v, k) => v - to.way[k] * far),
-      [tilt, turn] = [map.getPitch(), map.getBearing()].map((a) => (a * Math.PI) / 180),
+      eye = to.on.map((v, k) => v - to.way[k] * far);
+    if (looking.is()) {
+      to.now = now;
+      looking.stand(eye, { aimed: true });
+      return void (done || approach(to, time));
+    }
+    const [tilt, turn] = [map.getPitch(), map.getBearing()].map((a) => (a * Math.PI) / 180),
       ahead = [Math.sin(turn) * Math.sin(tilt), Math.cos(turn) * Math.sin(tilt), -Math.cos(tilt)],
       ground = groundHit({ o: eye, d: ahead });
     // What is in the middle of the view has to be on the ground for the map, and no nearer than its closest zoom
@@ -818,7 +950,8 @@ function compass() {
       flat = Math.abs(now.bearing) < 0.5 && now.pitch < 0.5,
       to = before || (flat && D && !S.all ? { bearing: D.view.bearing, pitch: D.view.pitch } : { bearing: 0, pitch: 0 });
     before = before || flat ? null : now;
-    map.easeTo({ ...to, duration: 1000 }, { compass: true });
+    if (looking.is() || to.pitch > STEEPEST) looking.glideTo(to.pitch, to.bearing, 1000, { compass: true });
+    else map.easeTo({ ...to, duration: 1000 }, { compass: true });
   };
   const turned = (e) => {
     if (!e.compass) before = null;
@@ -827,6 +960,13 @@ function compass() {
   map.on('pitchstart', turned);
   const button = document.querySelector('.maplibregl-ctrl-compass');
   button.title = 'Face north, or turn back';
+  // MapLibre tilts the needle as much as the map, and so nothing of it shows when that is level
+  const needle = () => {
+    const tilt = Math.min(75, map.getPitch());
+    button.firstElementChild.style.transform = `scale(${1 / Math.cos((tilt * Math.PI) / 180) ** 0.5}) rotateX(${tilt}deg) rotateZ(${-map.getBearing()}deg)`;
+  };
+  map.on('pitch', needle);
+  map.on('rotate', needle);
   button.setAttribute('aria-label', button.title);
 }
 // Says how to turn the map, which nothing on the screen shows, on the first few visits or until somebody does it or closes this.
@@ -923,6 +1063,9 @@ let box; // that they are in
 const OUT = 12.4; // the zoom from which the names in a place show, and the other places don't
 // Where a name can go to keep clear of the others: how many pixels up, and how far along the name its line is.
 const SPOTS = [0, 24, 48, 72, 96].flatMap((up) => [0.5, 0.12, 0.88].map((along) => [up, along]));
+// A place close by is often at the top of the map, where the buttons are, so its name can also go under it.
+const BELOW = -1;
+const NEAR_SPOTS = [...SPOTS, ...[0.5, 0.12, 0.88].map((along) => [BELOW, along])];
 const pin = { z0: 0, z1: 30, p: 0, uv: null }; // where a photograph was taken
 function names() {
   const add = (n, o) => {
@@ -960,6 +1103,14 @@ function names() {
     for (const l of L) l.w = 0;
     place();
   });
+}
+// A place close by has its name on the map too, which goes there.
+function nameNear({ id, name, uv, height }) {
+  const n = el('a', { className: 'lab near', href: homeOf(id), tabIndex: -1, onclick: (e) => (e.stopPropagation(), openPlace(e, id)) }, name);
+  box.append(n);
+  L.push({ n, w: 0, near: true, uv, height, z0: OUT, z1: 30, p: 19 });
+  L.sort((a, b) => a.p - b.p);
+  place();
 }
 // The parts of the map that buttons cover. They are only measured again when something could have moved.
 function controls() {
@@ -1003,9 +1154,10 @@ function place() {
         s = pin.uv && screenOf(...pin.uv, elevFlat(...pin.uv));
       } else {
         const g = elevFlat(l.uv[0], l.uv[1]);
-        s = screenOf(l.uv[0], l.uv[1], g + (l.place.former && !S.past ? 1.5 : l.place.height + 2));
+        s = screenOf(l.uv[0], l.uv[1], g + (l.place?.former && !S.past ? 1.5 : (l.place ?? l).height + 2));
         if (
           s &&
+          !l.near &&
           Math.hypot(eye[0] - l.uv[0], eye[1] - l.uv[1], eye[2] - g) > 500 + 40 * Math.max(0, eye[2] - g) // from the ground, far names would only pile up on the horizon
         )
           s = null;
@@ -1018,26 +1170,31 @@ function place() {
         l.h = l.n.offsetHeight;
       }
       // The words, and the line from them down to the spot.
-      const boxes = ([up, along], gap = 0) => [
-          [s[0] - l.w * along - gap, s[1] - l.h - up + 5 - gap, s[0] + l.w * (1 - along) + gap, s[1] - up - 13 + gap],
-          [s[0] - 2, s[1] - up, s[0] + 2, s[1]],
-        ],
-        inside = (b) => b[0][0] > x0 && b[0][2] < w && b[0][1] > 0,
+      const boxes = ([up, along], gap = 0) => {
+          const y = up === BELOW ? s[1] + l.h : s[1] - up; // where the words' own box ends
+          const [a, b] = up === BELOW ? [13, 5] : [5, 13]; // the empty part of it above and below them
+          return [
+            [s[0] - l.w * along - gap, y - l.h + a - gap, s[0] + l.w * (1 - along) + gap, y - b + gap],
+            up === BELOW ? [s[0] - 2, s[1], s[0] + 2, s[1] + 12] : [s[0] - 2, s[1] - up, s[0] + 2, s[1]],
+          ];
+        },
+        inside = (b) => b[0][0] > x0 && b[0][2] < w && b[0][1] > 0 && (!l.near || b[0][3] < y1),
         free = (b) => !used.some((u) => b.some((c) => c[0] < u[2] && c[2] > u[0] && c[1] < u[3] && c[3] > u[1]));
       // A name that has moved stays there until there is plenty of room in the usual spot, so that it doesn't jump about.
       let spot =
         l.on && l.spot && !free(boxes(SPOTS[0], 8)) && free(boxes(l.spot))
           ? l.spot
-          : (l.place ? SPOTS : SPOTS.slice(0, 1)).find((n) => (inside(boxes(n)) || !l.place) && free(boxes(n)));
+          : (l === pin ? SPOTS.slice(0, 1) : l.near ? NEAR_SPOTS : SPOTS).find((n) => (inside(boxes(n)) || l === pin) && free(boxes(n)));
       if (!spot && sel) spot = SPOTS[0];
       on = !!spot;
       if (on) {
         const [up, along] = spot;
         used.push(...boxes(spot));
-        l.n.style.transform = `translate(${(s[0] - l.w * along).toFixed(1)}px,${(s[1] - l.h - up).toFixed(1)}px)`;
+        l.n.style.transform = `translate(${(s[0] - l.w * along).toFixed(1)}px,${(up === BELOW ? s[1] : s[1] - l.h - up).toFixed(1)}px)`;
         if (spot !== l.spot) {
           l.spot = spot;
-          l.n.style.setProperty('--up', `${up}px`);
+          l.n.classList.toggle('under', up === BELOW);
+          l.n.style.setProperty('--up', `${up === BELOW ? 0 : up}px`);
           l.n.style.setProperty('--along', `${along * 100}%`);
         }
       }
@@ -1123,13 +1280,12 @@ const OPTIONS = {
       if (picked) S.pastHere = false; // it stays when the page is closed
     },
   },
-  // Which part of the place its panel shows.
+  // Which list of the place its panel shows. Without one it shows the contents.
   list: {
     say: (path) => {
       if (path !== HOME) return null;
       if (!D) return asked('list');
-      const now = chosen(D.parts, S.list);
-      return tabbed(D.parts) && now !== D.parts[0] ? now.id : null;
+      return chosen(D.parts, S.list)?.id;
     },
     take: (value) => {
       if (location.pathname === HOME) showList(value); // the page of one thing leaves it as it was
@@ -1189,7 +1345,7 @@ function visit(q, title, replace = false, stays = replace) {
   shown = thing();
   freshen();
   const itself = slug && itselfAt(PLACE, slug);
-  nearby(itself || (q ? null : PLACE));
+  under(itself || (q ? null : PLACE));
   document.querySelector('link[type="application/json"]')?.setAttribute('href', `${hasData(slug) ? path : HOME}.json`);
   document.title = `${itself ? title : `${title ? title + ', ' : ''}${D.name}`} - OpenHeritage`;
 }
@@ -1259,97 +1415,157 @@ function withList(id) {
   S.list = was;
   return address;
 }
-// The tabs, and the switch between the kinds of thing under them. They are links, so each part can be opened in a new tab or shared.
-function partLinks() {
-  const { tabs, kinds } = links(D.parts, chosen(D.parts, S.list), S.kind);
-  const nav = (label, className, all) =>
-    el(
-      'nav',
-      { className, ariaLabel: label, hidden: !all.length },
-      ...all.map(({ name, to, on }) =>
-        el('a', {
-          href: withList(to.id),
-          'data-list': to.id,
-          'aria-current': on ? 'true' : null,
-          textContent: name,
-          onclick: (e) => {
-            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-            e.preventDefault();
-            showList(to.id);
-            chose();
-            $('lists').querySelector(`.${className} [aria-current]`).focus({ preventScroll: true });
-          },
-        }),
-      ),
-    );
-  return [nav('Parts of this page', 'tabs', tabs), nav('Kinds of thing', 'kinds', kinds)];
+// A link to one part of the panel, or back to the contents. It can also be opened in a new tab or shared.
+function partLink(id, props, ...kids) {
+  return el(
+    'a',
+    {
+      ...props,
+      href: withList(id),
+      'data-list': id ?? '',
+      onclick: (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        const from = S.list;
+        showList(id);
+        chose();
+        const next = id ? 'h1' : `.tiles [data-list="${from}"]`;
+        $('lists').querySelector(next).focus({ preventScroll: true });
+      },
+    },
+    ...kids,
+  );
 }
-// Shows one part of the panel, or the first if there is no such part.
+const first = (p) => p.photos.map((i) => pic(i)).find(Boolean);
+// The contents: a picture for each part, which opens its list. No two have the same picture if there are others.
+function contents() {
+  const used = new Set();
+  const fresh = (photos) => {
+    const all = photos.filter((i) => D.photos[i]?.width),
+      id = all.find((i) => !used.has(i)) ?? all[0];
+    used.add(id);
+    return id && pic(id);
+  };
+  const cover = (p) => {
+    if (p.things) return fresh(p.things.flatMap((t) => t.photos)) || el('span', { className: 'no' }, p.things.every(isViewpoint) ? rays() : '3D');
+    return p.walks ? routeShape(p.walks[0]) : fresh(inOrder(p.photos).map((photo) => photo.id));
+  };
+  const covers = new Map(D.parts.toSorted((a, b) => !!a.photos - !!b.photos).map((p) => [p, cover(p)])); // photos have the most to choose from
+  return el(
+    'nav',
+    { className: 'tiles', ariaLabel: 'What is here' },
+    ...D.parts.map((p) =>
+      partLink(p.id, {}, covers.get(p), el('span', {}, el('b', { textContent: p.name }), ' ', el('small', { textContent: size(p) }))),
+    ),
+  );
+}
+// Shows one list, or the contents if there is none with that id. A small place has neither, because everything in it shows at once.
 function showList(id) {
-  S.list = id;
-  if (!D) return; // it is looked at again once there is something to show
+  if (!D) return void (S.list = id); // it is looked at again once there is something to show
   const box = $('lists'),
-    now = chosen(D.parts, id);
-  if (now.things) S.kind = now.id;
-  if (!box.querySelector('section[data-part]') || !tabbed(D.parts)) return; // not drawn yet, or everything shows at once
-  for (const s of box.querySelectorAll('section')) s.hidden = s.dataset.part !== now.id;
-  box.querySelectorAll('nav').forEach((n) => n.remove());
-  box.prepend(...partLinks());
-  const scroll = $('main-content');
-  scroll.scrollTop = Math.min(scroll.scrollTop, box.offsetTop); // a long list can have been scrolled further than the new one goes
+    now = chosen(D.parts, id),
+    scroll = $('main-content');
+  S.list = now?.id;
+  if (!box.querySelector('section[data-part]') || !hasContents(D.parts)) return; // not drawn yet, or everything shows at once
+  const was = box.dataset.shown;
+  if (was === '') S.contentsTop = scroll.scrollTop;
+  for (const s of box.querySelectorAll('section')) {
+    const on = s.dataset.part === now?.id;
+    s.hidden = !on;
+    const title = s.querySelector('h1, h2');
+    title.replaceWith(el(on ? 'h1' : 'h2', { textContent: title.textContent, tabIndex: on ? -1 : null }));
+  }
+  box.querySelectorAll(':scope > :is(nav, .back)').forEach((n) => n.remove());
+  box.prepend(now ? partLink(null, { className: 'back', textContent: `Back to ${D.name}` }) : contents());
+  box.dataset.shown = S.list ?? '';
+  if (was !== undefined && was !== box.dataset.shown) scroll.scrollTop = now ? 0 : S.contentsTop || 0;
+}
+// Photographs with those of the guide first.
+function inOrder(photos) {
+  const order = [...new Set(D.guide.flatMap((p) => p.photos))],
+    rank = ({ id }) => {
+      const n = order.indexOf(id);
+      return n < 0 ? 1e6 : n;
+    };
+  return photos.toSorted((a, b) => rank(a) - rank(b));
 }
 function lists() {
   const box = $('lists'),
     on = box.contains(document.activeElement) && document.activeElement.getAttribute('href'); // a link that the page came with
-  const first = (p) => p.photos.map((i) => pic(i)).find(Boolean) || el('span', { className: 'no' }, isViewpoint(p) ? rays() : '3D');
-  const order = [...new Set(D.guide.flatMap((p) => p.photos))],
-    rank = (i) => {
-      const n = order.indexOf(i);
-      return n < 0 ? 1e6 : n;
-    },
-    tile = (p) => {
-      const i = pic(p.id);
-      i.alt = p.title;
-      i.loading = 'lazy';
-      return el('button', { type: 'button', title: p.title, onclick: () => open({ photo: p.id }) }, i);
-    };
+  const picture = (t) => first(t) || el('span', { className: 'no' }, isViewpoint(t) ? rays() : '3D');
+  // Each opens over the page, where left and right go through them all. What else is known of it is in a page of its own.
   const grid = (photos, n = 24) => {
-    const all = photos.toSorted((a, b) => rank(a.id) - rank(b.id)),
-      g = el('div', { className: 'grid' }, ...all.slice(0, n).map(tile));
+    const all = inOrder(photos);
+    const more = (p) =>
+      el('button', {
+        type: 'button',
+        className: 'about-photo',
+        textContent: 'More about this photo',
+        onclick: () => {
+          $('large').close();
+          open({ photo: p.id });
+        },
+      });
+    const large = all.map((p) => forLarge(p, () => more(p)));
+    // The focus goes to the one that was showing last, which can be one that the list doesn't have yet
+    const after = (i) => {
+      if (!g.checkVisibility()) return;
+      if (!g.children[i]) rest();
+      g.children[i].focus();
+    };
+    const tile = (p, i) => {
+      const img = pic(p.id);
+      img.alt = p.title;
+      img.loading = 'lazy';
+      return el('button', { type: 'button', title: p.title, onclick: (e) => enlarge(large, i, e.detail > 0, after) }, img);
+    };
+    const tiles = all.map((p, i) => [p, i]),
+      g = el('div', { className: 'grid' }, ...tiles.slice(0, n).map((t) => tile(...t)));
     if (all.length <= n) return [g];
-    const more = el('button', {
-      type: 'button',
-      className: 'btn two',
-      textContent: `Show all ${all.length}`,
-      onclick: (e) => {
-        g.append(...all.slice(n).map(tile));
-        e.target.parentNode.remove();
-        g.children[n].focus();
-      },
-    });
-    return [g, el('div', { className: 'acts' }, more)];
+    const acts = el(
+      'div',
+      { className: 'acts' },
+      el('button', {
+        type: 'button',
+        className: 'btn two',
+        textContent: `Show all ${all.length}`,
+        onclick: () => {
+          rest();
+          g.children[n].focus();
+        },
+      }),
+    );
+    const rest = () => {
+      g.append(...tiles.slice(n).map((t) => tile(...t)));
+      acts.remove();
+    };
+    return [g, acts];
   };
   const inPart = (p) => {
-    if (p.things) return [el('ul', {}, ...p.things.map((t) => row(first(t), t.name, inShort(t), { place: t.id })))];
+    if (p.things) return [el('ul', {}, ...p.things.map((t) => row(picture(t), t.name, inShort(t), { place: t.id })))];
     if (p.walks) return [el('ul', {}, ...p.walks.map((w) => row(routeShape(w), w.name, howFar(w), { walk: w.id })))];
-    if (p.photos) return grid(p.photos);
-    return [
-      el('p', {
-        textContent:
-          'The model and its data are free to use under the Open Database Licence. Photos keep their own licences and are credited one by one.',
-      }),
-      el(
-        'ul',
-        { className: 'plist' },
-        el('li', {}, link(`${HOME}/sources`, 'Sources, credits and licence')),
-        hasHistory() ? el('li', {}, link(`${HOME}/history`, 'How this model has changed')) : null,
-        REPOSITORY
-          ? el('li', {}, link(`${REPOSITORY}/tree/main/data/models/places/${PLACE}`, 'The files of this model, on GitHub'))
-          : null,
-      ),
-      dataLink(HOME),
-    ];
+    return grid(p.photos);
   };
+  $('model').replaceChildren(
+    el('h2', { textContent: 'About this model' }),
+    el('p', {
+      textContent:
+        'The model and its data are free to use under the Open Database Licence. Photos keep their own licences and are credited one by one.',
+    }),
+    el(
+      'ul',
+      { className: 'plist' },
+      el('li', {}, link(`${HOME}/sources`, 'Sources, credits and licence')),
+      hasHistory() ? el('li', {}, link(`${HOME}/history`, 'How this model has changed')) : null,
+      REPOSITORY
+        ? el('li', {}, link(`${REPOSITORY}/tree/main/data/models/places/${PLACE}`, 'The files of this model, on GitHub'))
+        : null,
+    ),
+    dataLink(HOME),
+  );
+  $('model').hidden = false;
+  delete box.dataset.shown;
+  S.contentsTop = 0;
   box.replaceChildren(
     ...D.parts.map((p) =>
       el(
@@ -1411,12 +1627,24 @@ function credit(p) {
   );
 }
 const whole = (p) => el('img', { src: file(`photo/${p.id}.webp`), alt: p.title, width: p.width, height: p.height });
+// The same for over the page. `more` makes something to go after its credit.
+const forLarge = (p, more) => ({
+  src: file(`photo/${p.id}.webp`),
+  alt: p.title,
+  width: p.width,
+  height: p.height,
+  credit: () => {
+    const says = credit(p);
+    if (more) says.append(' ', more());
+    return says;
+  },
+});
 function shots(ids) {
   const P = ids.map((i) => D.photos[i]).filter((p) => p?.width);
   if (!P.length) return [];
   const f = el('figure'),
     bar = el('div', { className: 'shots' }),
-    large = P.map((p) => ({ src: file(`photo/${p.id}.webp`), alt: p.title, width: p.width, height: p.height, credit: () => credit(p) })),
+    large = P.map((p) => forLarge(p)),
     // The one that was showing over the page is the one left here
     after = (i) => {
       if (!f.isConnected || bar.children[i]?.getAttribute('aria-pressed') !== 'false') return;
@@ -1527,7 +1755,7 @@ function open(q, move = true, replace = false) {
         className: 'back',
         href: withOptions(HOME),
         'data-path': HOME,
-        textContent: `Back to ${D.name}`,
+        textContent: `Back to ${chosen(D.parts, S.list)?.title || D.name}`,
         onclick: closes,
       }),
     ];
@@ -1585,6 +1813,7 @@ function open(q, move = true, replace = false) {
       S.pastHere = true;
     }
     mark(null);
+    showInside(roomOf(p.view));
     if (move && isViewpoint(p)) {
       standing = p;
       S.early ||= !measured; // it goes there again once it is known how high that is
@@ -1724,7 +1953,7 @@ function open(q, move = true, replace = false) {
           textContent: 'Go closer',
           onclick: () => {
             const g = flatToLngLat(p.at[0], p.at[1]);
-            map.flyTo({ center: g, zoom: 19, pitch: 70, padding: pad(), duration: still.matches ? 0 : 2000 }, { own: true });
+            go({ center: g, zoom: 19, pitch: 70, back: 0, own: true }, 2000);
           },
         }),
       ),
@@ -1855,6 +2084,8 @@ function tap(e) {
     max = g ? g.t + 1 : 1e4,
     b = W.built.pick(ray.o, ray.d, max),
     p = W.plants.visible && map.getZoom() > 13.5 ? W.plants.pick(ray.o, ray.d, b ? b.t : max) : null;
+  const far = NEAR.map((near) => [near.pick(ray.o, ray.d, max), near.id]).sort((a, b) => a[0] - b[0])[0];
+  if (far?.[0] < Math.min(b?.t ?? Infinity, p?.t ?? Infinity)) return enter(far[1]);
   if (p && p.t < opt.far) return open({ plant: p, key: false }, false);
   if (b) {
     return open({ ...building(b.id.split('/')[0]), key: false }, false);
@@ -1975,6 +2206,7 @@ function layGround() {
   if (tiles() === laid) return;
   laid = tiles();
   for (const source of ['ground', 'under']) map.getSource(source)?.setTiles([laid]);
+  for (const id of GROUNDS) map.getSource(`beside-${id}`).setTiles([besideOf(id)]);
 }
 // Which country it is in is on the list of places, which the page can do without until then.
 const whereItIs = () => snowing() && loadPlaces().catch((e) => console.log(e));
@@ -2058,6 +2290,8 @@ function insideButton(p) {
     },
   });
 }
+// The room that a viewpoint is in, if it is in one
+const roomOf = (v) => (v?.inside && D.guide.find((x) => x.id === v.inside)?.inside) || null;
 function showInside(id) {
   if (!W || (S.inside ?? null) === id) return;
   S.inside = id;
@@ -2270,7 +2504,7 @@ $('grip').onclick = () => {
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape' || $('large').open) return;
   if (S.walking) stop();
-  else if (!$('detail').hidden) close();
+  else if (!closePopup() && !$('detail').hidden) close();
 });
 fit();
 queue = start().catch(failed);

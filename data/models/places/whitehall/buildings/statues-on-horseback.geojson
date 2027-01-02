@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "statues-on-horseback",
+  "geometry": {"type": "Point", "coordinates": [-0.1268768, 51.50475585]},
+  "properties": {
+    "name": "Statues on horseback",
+    "group": "Buildings",
+    "building": "no",
+    "osm": "w1395753985;w1395753986;n25507035;n587985997",
+    "artist_name": "Harry Bates; William Goscombe John; Alfred Hardiman; Adrian Jones",
+    "description": "Four generals ride through Whitehall in bronze. Adrian Jones made the Duke of Cambridge, who led the army for nearly forty years, in 1907, and Alfred Hardiman made Haig in 1937. Both stand in the middle of the street. Behind Horse Guards, Wolseley is by William Goscombe John, of 1920, and Roberts is a smaller copy, of 1924, of one that Harry Bates made for Calcutta.",
+    "how": "The places are from [OpenStreetMap](openstreetmap), and the heights from the [laser survey](environment-agency-lidar). The Duke of Cambridge's stone is drawn from [a photograph](commons-136797272).",
+    "photos": ["commons-136797272", "commons-134169463"],
+    "ele": 3.97,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "All four have the same horse and rider, so they aren't likenesses, and their stones are simplified."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.126568, 51.504773], "zoom": 17.4, "pitch": 55, "bearing": -20}
+  },
+  "model": {
+    "file": "statues-on-horseback.scad",
+    "turn": 0,
+    "parts": [
+      {"id": "roberts", "name": "Earl Roberts"},
+      {"id": "wolseley", "name": "Viscount Wolseley"},
+      {"id": "haig", "name": "Earl Haig"},
+      {"id": "cambridge", "name": "Duke of Cambridge"}
+    ]
+  }
+}

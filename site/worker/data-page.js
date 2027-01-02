@@ -66,6 +66,7 @@ const SECTIONS = {
   building: 'One building, garden or walk',
   models: '3D models',
   code: 'Code to start from',
+  mcp: 'Ask with an AI assistant',
   sure: 'How sure we are',
   missing: 'What is missing',
   current: 'How current it is',
@@ -78,6 +79,7 @@ const heading = (id) => `<h2 id="${id}">${SECTIONS[id]}</h2>`;
 const JAVASCRIPT = `const answer = await fetch('${SITE}/organisation/cadw.json');
 const { places } = await answer.json();
 const castles = places.filter((place) => place.tags?.includes('castle'));`;
+const QUESTIONS = ['Which ruined abbeys are within 20 miles of Whitby?', 'What did Clumber House look like, and how do we know?', 'Show me Tower Bridge in 3D.', 'Find me a small place near Hexham that nobody has drawn yet.'];
 const PYTHON = `import geopandas
 
 places = geopandas.read_file("${SITE}/places.geojson")
@@ -192,6 +194,7 @@ ${heading('models')}
 <li><b>Sizes</b> are in metres, and up is <code>y</code>.</li>
 <li><b>The area</b> that a place's model covers is <code>model</code> under <code>area</code> in the place's JSON, in square metres. It is the whole rectangle on the map, with any sea or town in it, and not the size of the place itself.</li>
 <li><b>Each building</b> is a node of its own. Its name is the <code>model</code> of the same building in its own JSON, under <code>properties</code>, and in <code>buildings.geojson</code>.</li>
+<li><b>One building by itself</b> is at its own address with <code>.glb</code> after it, such as ${code(`/place/${EXAMPLE}/chapel.glb`)}.</li>
 <li><b>To put one on a map</b>, use <code>crs</code> and <code>origin</code> in the file's <code>asset.extras</code>. A node is <code>x</code> metres east of the origin and <code>z</code> metres south of it.</li>
 </ul>
 <p>The ground isn't in these files yet. The map draws it from files of its own, which can change without notice.</p>
@@ -202,6 +205,22 @@ ${heading('code')}
 ${block(JAVASCRIPT, true)}
 <p>A map of every place in Wales, in Python:</p>
 ${block(PYTHON, true)}
+
+${heading('mcp')}
+<p>An assistant such as Claude or ChatGPT can look things up here while you talk to it. Give it the address of our ${link('https://modelcontextprotocol.io', 'MCP')} server:</p>
+${block(`${SITE}/mcp`, 'wrap')}
+<ul>
+<li><b>Claude:</b> add it as a ${link('https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp', 'custom connector')}.</li>
+<li><b>ChatGPT:</b> add it as a ${link('https://developers.openai.com/api/docs/guides/custom-mcp-server', 'custom MCP server')}, with no authentication.</li>
+<li><b>Claude Code:</b> <code>claude mcp add --transport http openheritage ${SITE}/mcp</code></li>
+<li><b>Codex:</b> <code>codex mcp add openheritage --url ${SITE}/mcp</code></li>
+<li><b>Anything else</b> that takes the address of a remote MCP server works too. There is nothing to sign in to.</li>
+</ul>
+<p>Then ask something:</p>
+<ul>
+${QUESTIONS.map((words) => `<li>“${words}”</li>`).join('\n')}
+</ul>
+<p>It can only read. If you find a mistake, it can fill in our form on GitHub for you to check and send. Some assistants can show a map or a building in 3D in the chat. ${code('/mcp/guide.md')} is what we tell them about the data.</p>
 
 ${heading('sure')}
 <p>Every named building and garden says how each thing about it is known, in <code>evidence</code>:</p>
@@ -276,7 +295,7 @@ ${heading('mistake')}
 <ul><li><a href="#sure">How sure we are</a></li><li><a href="#missing">What is missing</a></li><li><a href="#credit">How to credit it</a></li></ul></section>
 <section><h2>Build something</h2>
 <p>JSON, GeoJSON and 3D models, each at an address of its own.</p>
-<ul><li><a href="#place">Files for each place</a></li><li><a href="#models">3D models</a></li><li><a href="#code">Code to start from</a></li><li><a href="${BROWSE}">Browse all the files</a></li><li><a href="/openapi.json">OpenAPI definition</a></li></ul></section>
+<ul><li><a href="#place">Files for each place</a></li><li><a href="#models">3D models</a></li><li><a href="#code">Code to start from</a></li><li><a href="#mcp">Ask with an AI assistant (MCP)</a></li><li><a href="${BROWSE}">Browse all the files</a></li><li><a href="/openapi.json">OpenAPI definition</a></li></ul></section>
 </div>
 <div class="with-contents">
 <aside><nav aria-labelledby="contents"><b id="contents">On this page</b><ul>

@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "chapter-house",
+  "geometry": {"type": "Point", "coordinates": [-0.12732772, 51.49940087]},
+  "properties": {
+    "name": "Chapter House and Pyx Chamber",
+    "osm": "w363961396;w363746413;w363728292;w1138659037;w1138659032;w1138659038;w1149973679",
+    "building": "yes",
+    "ele": 4.7,
+    "how": "The eight sides follow OpenStreetMap, and the laser survey gives the roof. A [view from the garden](commons-182970270) shows the great windows, the plain parapet and the buttresses that stand away from the walls. The Pyx Chamber is under the long roof beside the cloister. The [rooms inside](commons-50534521) aren't drawn.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The ridge of the lead roof, the parapets and the heads of the buttresses."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The tracery is simple, and the west side is partly hidden in photographs."},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "Monks met every day in this eight-sided room from the 1250s, and the House of Commons later used it. Its medieval tiled floor survives. The Pyx Chamber next door is an 11th-century vault that became a royal treasury.",
+    "photos": ["commons-182970270", "commons-50534521", "commons-28447043", "commons-35480025"],
+    "view": {"center": [-0.12707025, 51.49902158], "zoom": 18.8, "pitch": 56, "bearing": 320},
+    "listing": ["NHLE 1003579", "NHLE 1066370"],
+    "wikidata": "Q21768374"
+  },
+  "model": {"file": "chapter-house.scad", "turn": -4.1}
+}

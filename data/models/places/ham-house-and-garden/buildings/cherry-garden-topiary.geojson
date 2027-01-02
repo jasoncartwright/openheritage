@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cherry-garden-topiary",
+  "geometry": {"type": "Point", "coordinates": [-0.31348487, 51.44462705]},
+  "properties": {
+    "name": "Hedges and topiary of the Cherry Garden",
+    "osm": "w141113689;w141113708;w141113710;w141113725;w141113745;w141113765;w141113774;w141113781;w141113783;w141113791;w141113792;w141113804;w48519022",
+    "barrier": "hedge",
+    "ele": 6.4,
+    "how": "The lattice is traced from a photograph from straight above and the laser points, which show nearly every one of the 80 cones. The colours and the sundial are from [photographs](commons-137365398).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The stems of the hornbeam, how high it is clipped underneath, and the archways through it"
+      }
+    },
+    "photos": ["commons-203538069", "commons-137365398", "commons-137365439", "commons-113993724", "commons-135792187"]
+  },
+  "model": {
+    "file": "cherry-garden-topiary.scad",
+    "turn": 24.1,
+    "parts": [
+      {"id": "parterre", "name": "Box edging and cones"},
+      {"id": "hedges", "name": "Yew hedges"},
+      {"id": "tunnels", "name": "Hornbeam tunnels"},
+      {"id": "sundial", "name": "Sundial"}
+    ]
+  }
+}

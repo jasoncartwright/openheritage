@@ -1,0 +1,39 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "cross-approach",
+      "geometry": {"type": "Point", "coordinates": [-4.80293925, 50.2200151]},
+      "properties": {
+        "name": "Approach to the cross",
+        "group": "Landscape",
+        "osm": "w1135464066;w1099732987;w1056258368;w1056258369",
+        "description": "At the fork the worn track opens onto bare ground at the steps. The inland path leads through grass towards the Watch House.",
+        "how": "The [view along the path](commons-162692688) and [view by the cross](commons-94546541) show how the path opens out.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "photos": ["commons-162692688", "commons-94546541", "commons-94546084"],
+        "view": {"center": [-4.80303924, 50.2199749], "zoom": 19.42, "pitch": 66, "bearing": -124}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bulwark",
+      "geometry": {"type": "Point", "coordinates": [-4.80556414, 50.22392868]},
+      "properties": {
+        "name": "The Bulwark",
+        "group": "Landscape",
+        "osm": "w173691989;w639158345;w361873274;w368194656",
+        "description": "The bank and ditch run across the neck of the headland. The track follows the hollow between a high bank on the seaward side and a lower one inland.",
+        "how": "The two banks show in the [ground survey](environment-agency-lidar). The [track](commons-108179975) and [narrow path](commons-94546068) pass through thick scrub. The path width and individual plants are estimates.",
+        "photos": ["commons-108179975", "commons-108180247", "commons-94546061", "commons-94546068", "commons-129028445"],
+        "view": {"center": [-4.80556414, 50.22392868], "zoom": 18.0, "pitch": 61, "bearing": 66},
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]}
+        }
+      }
+    }
+  ]
+}

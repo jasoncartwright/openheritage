@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-summer-house",
+  "geometry": {"type": "Point", "coordinates": [-0.14826555, 51.50214767]},
+  "properties": {
+    "name": "Summer House",
+    "osm": "w1173202018",
+    "group": "Landscape",
+    "listing": ["NHLE 1239210"],
+    "building": "yes",
+    "description": "Four carved figures hold up the front of this white garden shelter, which is thought to be by William Kent, the designer of Kensington Gardens. It looks over the rose garden.",
+    "how": "The laser survey gives its place, its width and the height of its roof. The rest follows [a photograph of 2022](commons-118644174).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["historic-england-list", "environment-agency-lidar"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "wikimedia-commons", "openstreetmap"],
+        "note": "OpenStreetMap has its width. Trees hide its edges from above, so its depth is a guess"
+      },
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The back is hidden in the photograph, and is a guess"}
+    },
+    "photos": ["commons-118644174"],
+    "view": {"center": [-0.14826555, 51.50214], "zoom": 21, "pitch": 74, "bearing": 20},
+    "ele": 11.45
+  },
+  "model": {"file": "garden-summer-house.scad", "turn": 350}
+}

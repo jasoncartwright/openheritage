@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "maze",
+  "geometry": {"type": "Point", "coordinates": [-5.11736665, 50.10706301]},
+  "properties": {
+    "name": "Glendurgan Maze",
+    "osm": "w70011276",
+    "ele": 34.53,
+    "group": "Gardens",
+    "description": "Curving laurel hedges wind round the thatched summerhouse on the valley slope.",
+    "how": "The lines follow ridges in the [laser survey](environment-agency-lidar) from 2019, 2023 and 2024 within the area mapped by OpenStreetMap. The [view across the maze](commons-125044975) shows the clipped tops. Trees hide parts of the south side. Some turns and junctions are uncertain, so the model does not give a route through the maze.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The median height along the surveyed hedge lines is about 1.3 metres. Each run follows the slope of the ground."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The hedge width, rounded shoulders and junctions between runs are estimates."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-136261283", "commons-125044975", "commons-115796692", "commons-150700201"],
+    "view": {"center": [-5.11736665, 50.10706301], "zoom": 19.25, "pitch": 44, "bearing": -88}
+  },
+  "model": {"file": "maze.scad"}
+}

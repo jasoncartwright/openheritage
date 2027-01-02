@@ -32,8 +32,10 @@
     "causeway-school",
     "the-nook",
     "on-the-grand-causeway",
+    "west-from-the-grand-causeway",
+    "the-grand-causeway-from-the-side",
     "the-grand-causeway-from-above",
-    "back-from-the-organ"
+    "the-amphitheatre-from-the-cliffs"
   ],
   "walks": [
     {"id": "blue-trail", "name": "Blue Trail", "osm": "r9749721"},

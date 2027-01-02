@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [200100, 39300],
+  "extent": [199200, 38400, 201000, 40200],
+  "core": [199600, 39100, 200600, 40100],
+  "laser": {"survey": 2022},
+  "sea": -0.3,
+  "guide": ["dodman-cross", "cross-approach", "watch-house", "bulwark"],
+  "sentinel": {
+    "spring": "S2B_30UUA_20260526_0_L2A",
+    "summer": "S2C_30UUA_20260710_0_L2A",
+    "autumn": "S2A_30UUA_20261017_0_L2A",
+    "winter": "S2A_30UUA_20240119_0_L2A"
+  },
+  "sun": {"azimuth": 128, "altitude": 33},
+  "materials": {"walls": "stone", "roof": "slate"}
+}

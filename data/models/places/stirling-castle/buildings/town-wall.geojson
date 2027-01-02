@@ -11,7 +11,7 @@
     "historic": "citywalls",
     "start_date": "1547",
     "ele": 66,
-    "description": "Stirling put up its wall in a hurry in 1547, and worked on it again until the rising of 1745. The best stretches stand along the Back Walk, the path outside it. This one begins at the terrace of Cowane's Hospital.",
+    "description": "Stirling put up its wall in a hurry in 1547, and worked on it again until the rising of 1745. Stretches of it stand along the Back Walk, the path outside it. This one begins at the terrace of Cowane's Hospital.",
     "how": "Its line, its height and the ground on both sides are measured from the [laser survey](scottish-lidar).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},

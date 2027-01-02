@@ -1,0 +1,41 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "north-light",
+  "geometry": {"type": "Point", "coordinates": [-4.67727374, 51.20172105]},
+  "properties": {
+    "name": "North Lighthouse",
+    "group": "Buildings",
+    "osm": "w1026250365;w411281537;w659111239",
+    "listing": ["NHLE 1277976"],
+    "wikidata": "Q15618802",
+    "start_date": "1897",
+    "description": "One of the two lights built in 1897 to replace the Old Light. A passage leads up the slope from the tower to the accommodation block.",
+    "how": "The [steps down the headland](commons-128795411) give a view over the roofs. The [view from the path](commons-170505508) shows the green doors and the low wall on the slope. The [view from the sea](commons-141638611) shows the lantern lattice, the glazed end of the engine house and the hut beyond the ledge. The [laser points](environment-agency-lidar) give the heights of the buildings and the slope below them, with the layout checked against the [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1277976).",
+    "photos": [
+      "commons-141638611",
+      "commons-128795411",
+      "commons-158896106",
+      "commons-170505508",
+      "commons-170505608",
+      "commons-126673232",
+      "commons-149325444"
+    ],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The positions of windows and doors, low wall, guardrail, equipment over the glazed end and details of the passage are estimated. The hut openings, chimney profile and ladder are approximate. The outlines of individual slabs on the shelf, the fractures and the grass between them are estimates."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "view": {"basis": "guess", "note": "Camera positions for commons-128795411 are estimated from the visible walls and ground."}
+    },
+    "ele": 45.55,
+    "view": {"center": [-4.67727322, 51.20171207], "zoom": 17.6, "pitch": 58, "bearing": 139}
+  },
+  "model": {"file": "north-light.scad", "turn": 9}
+}

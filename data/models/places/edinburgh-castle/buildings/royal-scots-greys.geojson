@@ -19,11 +19,11 @@
       "details": {"basis": "guess", "note": "The figure and the shape of the rocks. The rest is from photographs", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
-      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+      "artist_name": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
     },
-    "description": "A trooper of Scotland's cavalry regiment on his horse, on a pile of rocks.",
+    "description": "A trooper of Scotland's cavalry regiment on his horse, on a pile of rocks. William Birnie Rhind made it.",
     "start_date": "1906",
-    "architect": "William Birnie Rhind",
+    "artist_name": "William Birnie Rhind",
     "photos": ["commons-66807729"]
   },
   "model": {"file": "royal-scots-greys.scad", "turn": 287}

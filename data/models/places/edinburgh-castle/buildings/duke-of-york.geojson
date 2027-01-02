@@ -19,11 +19,11 @@
       "details": {"basis": "guess", "note": "The back of the statue. The rest is from photographs", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"], "others": [{"value": "1839", "sources": ["hes-castle"]}]},
-      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+      "artist_name": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
     },
     "description": "Frederick, the second son of George III, was commander-in-chief of the army until 1827. He may be the duke in the nursery rhyme who marched his men up the hill, though it could be older than he was. Thomas Campbell made the statue, and it was unveiled in 1836.",
     "start_date": "1836",
-    "architect": "Thomas Campbell",
+    "artist_name": "Thomas Campbell",
     "photos": ["commons-133209795", "commons-73770543"]
   },
   "model": {"file": "duke-of-york.scad", "turn": 6}

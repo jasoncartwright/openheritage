@@ -130,8 +130,9 @@ A viewpoint puts the visitor on a spot where people stop to look, as the symbol 
 - **Start from photographs.** If several people took the same view, that is the spot. `photos.csv` often says where they stood. Name the photograph in `photos`, and in `how` say how you found the spot.
 - **It has to be somewhere a visitor can stand**, and say so in the description if it is only open at times, or only at low tide.
 - **What it shows has to be drawn well**, near and far. If the best view is of something that is only a rough block, leave it out.
-- **The map can't look up.** It looks at least 6 degrees down, so the top of the picture is about 12 degrees above level. Something 20 m high has to be about 100 m away, or its top is cut off.
+- **Look up where the top is cut off.** Without a `to_height` the picture looks at least 6 degrees down, and its top is only about 12 degrees above level, so something 20 m high has to be about 100 m away. Closer to, give a `to_height`: how high above the ground at `to` the middle of the picture should be. About half way up is usual, so that the foot and the top both show. Leave it out if the top shows without it, because a picture with less sky is better.
 - **On a wall, a bridge or a tower**, give a `height` that is above it, because the height is from the ground. `check` says if the camera would be inside a building.
+- **In a room**, such as one with carved stones, name the building in `inside`, and the map shows the room. Stand against the wall or in the doorway, because the picture is only about two thirds as high as the distance to what it shows. Give a `to_height` of about 1.
 - **Look at each one yourself**, on a wide screen and a narrow one. A tree may stand in the way where the photograph has none. Moving a few metres usually helps. `screenshots` takes a picture from each.
 
 ## 6. Set it beside its photographs

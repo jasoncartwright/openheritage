@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "vines",
+  "geometry": {"type": "Point", "coordinates": [-0.4255857, 51.3281945]},
+  "properties": {
+    "name": "The Vineyard",
+    "group": "Gardens",
+    "osm": "w199817446",
+    "ele": 23.48,
+    "description": "Rows of vines on the warm slope above the lake. Charles Hamilton planted a vineyard here in the 1740s, and a French grower helped him to make better wine. It was lost under pine trees in the 19th century, and new vines were planted when the garden was restored. They were all in by 1992.",
+    "how": "The direction of the rows, the 2.1 m between them and the height of the posts are fitted to the tops of the posts in the [laser survey](environment-agency-lidar). The leaves are drawn as they are in [early summer](commons-168746815).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where each post stands along its row, and how thick the leaves are"}
+    },
+    "photos": ["commons-168746815"],
+    "view": {"center": [-0.4255857, 51.3281945], "zoom": 18, "pitch": 62, "bearing": 20}
+  },
+  "model": {"file": "vines.scad", "turn": 13.2}
+}

@@ -139,7 +139,7 @@
     {
       "name": "videos",
       "path": "videos.csv",
-      "title": "Videos of places with no model yet, best first",
+      "title": "Videos of places, best first",
       "format": "csv",
       "mediatype": "text/csv",
       "schema": {

@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-4.80242837, 50.22058087], [-4.80240106, 50.22060137], [-4.80243301, 50.22061889], [-4.80246032, 50.22059839], [-4.80242837, 50.22058087]]]
+      },
+      "properties": {
+        "osm": "w912691662",
+        "building:part": "yes",
+        "ele": 113.74,
+        "height": 2.48,
+        "roof:shape": "gabled",
+        "roof:height": 0.84,
+        "building:material": "wood",
+        "roof:material": "slate"
+      }
+    }
+  ]
+}

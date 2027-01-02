@@ -11,10 +11,11 @@ const picture = ({ title, url, width, height }) =>
 const and = (names) => names.join(', ').replace(/, ([^,]*)$/, ' and $1');
 
 // "Built using Claude Opus 5.6 in Claude Code, with 1.6 million tokens"
-const built = ({ agent, models = [], tokens, by_hand }) => {
+const built = ({ tokens, by_hand, also = [], ...main }) => {
   if (by_hand) return 'Built by hand';
-  const names = and(models.map(({ model, version }) => [model, version].filter(Boolean).join(' ')));
-  return `Built using ${escaped([names, agent].filter(Boolean).join(' in '))}${tokens ? `, with ${count(tokens)} tokens` : ''}`;
+  const each = ({ agent, models = [] }) =>
+    [and(models.map(({ model, version }) => [model, version].filter(Boolean).join(' '))), agent].filter(Boolean).join(' in ');
+  return `Built using ${escaped(and([main, ...also].map(each)))}${tokens ? `, with ${count(tokens)} tokens` : ''}`;
 };
 
 const entry = ({ id, date, title, by, built_using, url, pictures = [], because = [] }) => {

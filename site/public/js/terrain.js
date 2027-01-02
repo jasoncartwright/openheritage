@@ -28,7 +28,17 @@ function bil(g, c, r) {
   return ((a[i] * (1 - fc) + a[i + 1] * fc) * (1 - fr) + (a[i + g.w] * (1 - fc) + a[i + g.w + 1] * fc) * fr) / 10 - 50;
 }
 export const readTerrain = (urls) => Promise.all(urls.map(heights));
+// Places close by, whose maps say how high the ground is there better than radar does, which in a town measures the roofs.
+let beside = [];
+export function addTerrain(places) {
+  beside = places.map(({ extent, grid }) => ({ extent, grid, ext: extent.map((v, i) => v - F.origin[i % 2]) }));
+}
+// The ground that is known here, for the map of a place close by to begin with.
+export const knownTerrain = () => [{ extent: place, grid: est }, ...beside.map(({ extent, grid }) => ({ extent, grid }))];
+let place;
 export function setTerrain(extent, grids) {
+  beside = [];
+  place = extent;
   ext = [extent[0] - F.origin[0], extent[1] - F.origin[1], extent[2] - F.origin[0], extent[3] - F.origin[1]];
   [est, wide, nat] = grids;
 }
@@ -45,7 +55,17 @@ export function elevGrid(x, y) {
   return around(x, y) + (h - around(nx, ny)) * (1 - out / JOIN);
 }
 const JOIN = 150; // metres outside a place in which its ground meets the coarse heights
-const around = (x, y) => bil(wide, (x - ext[0] + 17000) / 100 - 0.5, (ext[3] + 17000 - y) / 100 - 0.5);
+const coarse = (x, y) => bil(wide, (x - ext[0] + 17000) / 100 - 0.5, (ext[3] + 17000 - y) / 100 - 0.5);
+function around(x, y) {
+  let h = coarse(x, y);
+  for (const { ext: e, grid } of beside) {
+    const nx = Math.min(Math.max(x, e[0]), e[2]),
+      ny = Math.min(Math.max(y, e[1]), e[3]),
+      out = Math.hypot(x - nx, y - ny);
+    if (out < JOIN) h += (bil(grid, (nx - e[0]) / 2 - 0.5, (e[3] - ny) / 2 - 0.5) - (out ? coarse(nx, ny) : h)) * (1 - out / JOIN);
+  }
+  return h;
+}
 // How far the ground in the place is below a height, as a picture whose red is 0 to 255 for 0 to `deepest` metres. Its green is
 // 255 in each hollow that has one of the points in `dry`, where a bank keeps the water out.
 export function depthsBelow(level, dry = [], deepest = 3) {

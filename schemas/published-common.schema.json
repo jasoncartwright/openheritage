@@ -195,7 +195,9 @@
           "properties": {
             "from": {"$ref": "repository/common.json#/$defs/viewpoint/properties/from"},
             "height": {"type": "number", "description": "Metres from the ground to the eyes or the camera."},
-            "to": {"$ref": "repository/common.json#/$defs/viewpoint/properties/to"}
+            "to": {"$ref": "repository/common.json#/$defs/viewpoint/properties/to"},
+            "to_height": {"$ref": "repository/common.json#/$defs/viewpoint/properties/to_height"},
+            "inside": {"$ref": "repository/common.json#/$defs/viewpoint/properties/inside"}
           },
           "required": ["from", "height", "to"],
           "additionalProperties": false

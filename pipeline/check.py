@@ -7,7 +7,7 @@ from datetime import date
 
 import numpy as np
 from shapely import box as boxes
-from shapely import intersects, polygons, transform, union_all
+from shapely import intersects, make_valid, polygons, transform, union_all
 from shapely.geometry import Point, Polygon, box, shape
 from shapely.validation import explain_validity
 
@@ -68,6 +68,7 @@ TWICE = 0.25  # of the smaller of two buildings, inside the other, from which th
 OUTSIDE = 2  # metres that part of a garden can be over its edge
 MOST_UP = 180  # metres above its ground
 NEAREST = 5  # metres from a viewpoint to what it looks at
+ACROSS = 1  # the same, in a room
 
 OTHER_FILES = {"README.md", "LESSONS.md", "ground.webp", "photos.csv", "wildlife.csv", "trees.csv"}
 
@@ -213,7 +214,7 @@ def check_list_photos(package, report):
 
 
 def check_list_videos(package, report):
-    """The videos of places that have no model yet, in data/videos.csv."""
+    """The videos of places, in data/videos.csv."""
     fields = next(r["schema"]["fields"] for r in package["resources"] if r["path"] == VIDEOS.name)
     check_table(VIDEOS, fields, ("place", "id"), report)
     for line, row in enumerate(rows(VIDEOS), 2):
@@ -859,7 +860,7 @@ def check_twice(place, building, triangles, report):
         if not plan.intersects(whole_box):
             continue
         above = triangles[intersects(bounds, plan)]
-        shared = union_all(polygons(above), grid_size=0.01).intersection(plan).area if len(above) else 0
+        shared = union_all(polygons(above), grid_size=0.01).intersection(make_valid(plan)).area if len(above) else 0
         if shared < 1:
             continue
         if shared / plan.area < TWICE:  # it can still be most of this one
@@ -908,10 +909,19 @@ def check_viewpoint(place, path, feature, report):
         report.problem(path, "stands at one point in 'geometry' and at another in 'from' of its 'view'. Make them the same", where)
         return
     stands, looks = (np.array(place.grid.to_grid(view[end])) for end in ("from", "to"))
-    if np.hypot(*(looks - stands)) < NEAREST:
-        report.problem(path, f"looks at something less than {NEAREST} m away. Its 'to' only has to be in the right direction", where)
+    nearest = ACROSS if "inside" in view else NEAREST
+    if np.hypot(*(looks - stands)) < nearest:
+        report.problem(path, f"looks at something less than {nearest} m away. Its 'to' only has to be in the right direction", where)
     if not box(*place.settings["extent"]).contains(Point(stands)):
         report.problem(path, "stands outside the place's 'extent'. Longitude comes before latitude", where)
+        return
+    if "inside" in view:
+        building = next((b for b in place.buildings if b.id == view["inside"]), None)
+        if not building or not building.rooms or "group" not in building.tags:
+            fault = f"is inside {view['inside']!r}, which isn't a building in the guide with a part that is inside or underground"
+            report.problem(path, fault, where)
+        elif not transform(shape(outline(place, building)), place.grid.to_grid).buffer(ACROSS).contains(Point(stands)):
+            report.problem(path, f"stands outside {building.id}, and its 'view' says that it is inside", where)
         return
     for name in _over(place, Point(stands), view.get("height", EYE)):
         report.problem(path, f"stands inside {name}, or under it. Move it, or give a 'height' that is above it", where)

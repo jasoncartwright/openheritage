@@ -93,6 +93,11 @@
               "additionalProperties": false
             }
           },
+          "changes_with_models": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How many of their changes say which model made them."
+          },
           "by_hand": {
             "type": "integer",
             "minimum": 1,
@@ -118,7 +123,7 @@
     },
     "agents": {
       "type": "array",
-      "description": "The agents that the changes were made with, the one in most changes first. Only the changes where it is known count, and each counts for one agent.",
+      "description": "The agents that the changes were made with, the one in most changes first. Only the changes where it is known count. One that several agents made counts for each.",
       "items": {
         "type": "object",
         "properties": {
@@ -145,7 +150,7 @@
           "changes_with_several_models": {
             "type": "integer",
             "minimum": 1,
-            "description": "How many of the changes more than one model made together."
+            "description": "How many of the changes more than one of its models made together."
           },
           "changes_with_models": {
             "type": "integer",
@@ -245,7 +250,7 @@
     "changes_with_tokens": {
       "type": "integer",
       "minimum": 1,
-      "description": "In how many of the changes the tokens are known."
+      "description": "In how many of the changes the tokens are known. For an agent, not those that several agents made, as nobody knows how many each used."
     },
     "model": {
       "type": "string",

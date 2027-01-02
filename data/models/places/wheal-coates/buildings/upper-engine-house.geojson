@@ -1,0 +1,36 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "upper-engine-house",
+  "geometry": {"type": "Point", "coordinates": [-5.23186958, 50.30529603]},
+  "properties": {
+    "name": "Stamps and Whim Engine House",
+    "osm": "w511123637",
+    "ele": 94.3,
+    "group": "Buildings",
+    "description": "Three arches face uphill in the gable of this roofless engine house. Its lowest opening is partly blocked. A round stack rises at the corner.",
+    "how": "The [south wall](commons-167150079) gives the name of the engine house. The [detail of the blocked opening](commons-160767366) and [east front](commons-167149937) show its arches and sockets. The [other side](commons-148100203) and [rear](commons-12995806) show the broken skyline. The 2020 and 2023 [laser flights](environment-agency-lidar) both put the gable near 107.6 m above sea level. The rear parapet and attached stack are lower at about 102.8 m and 106.6 m.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The mapped location and laser returns indicate the outline. Edges between returns are estimates."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The principal heights follow the 2020 and 2023 laser returns. Profiles between the returns are estimated."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The height of the blocking, arch spans, jambs, surrounds, socket depths and broken wall tops are estimated from photographs."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-167149937", "commons-167150079", "commons-148100203", "commons-12995806", "commons-153709021", "commons-160767366", "commons-160767326"],
+    "view": {"center": [-5.23186958, 50.30529603], "zoom": 19.94, "pitch": 60, "bearing": -64}
+  },
+  "model": {"file": "upper-engine-house.glb", "turn": 103}
+}

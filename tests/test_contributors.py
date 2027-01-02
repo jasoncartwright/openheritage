@@ -159,6 +159,21 @@ def test_the_models_agents_and_tokens_are_added_up(merge, tmp_path):
     assert {"by_hand": True, "people": 1, "changes": 1} in rest
 
 
+def test_a_version_can_be_corrected_for_a_change_without_a_place(merge, tmp_path):
+    short = built("Agent: Codex", "Model: GPT", "Version: 6")
+    merge("maker", body=short)
+    merge("maker", "castle", body=built("Agent: Codex", "Model: GPT", "Version: 6.3"))
+    merge("maker", body=short)
+    full = {"model": "GPT", "version": "6.3"}
+    corrections = {"format": 1, "other_pulls": {"1": {"agent": "Codex", "models": [full]}}, "places": {}}
+    assert problems(corrections, "history") == []
+    (tmp_path / "history.json").write_text(json.dumps(corrections))
+    (maker,), _ = listed()
+    assert maker["models"] == [{**full, "changes": 2}, {"model": "GPT", "version": "6", "changes": 1}]
+    (codex,) = json.loads(c.contributors()[0])["agents"]
+    assert codex["models"][0] == {**full, "changes": 2, "places_added": maker["places_added"]}
+
+
 def test_the_total_for_somebodys_earlier_changes_is_used_in_place_of_what_they_say(merge, tmp_path):
     merge("maker", body=built(*OPUS, "Tokens: 1,000"))
     merge("maker", body="Nothing about it")
@@ -174,6 +189,19 @@ def test_the_total_for_somebodys_earlier_changes_is_used_in_place_of_what_they_s
     code = json.loads(c.contributors()[0])["agents"][0]
     assert (code["agent"], code["tokens"], code["changes_with_tokens"], code["changes"]) == ("Claude Code", 5200, 3, 4)
     assert code["changes_with_models"] == 3
+
+
+def test_a_change_by_two_agents_counts_for_both_with_their_own_models(merge):
+    merge("maker", "villa", body=built(*OPUS, "Agent: Codex", "Model: GPT", "Tokens: 900"))
+    (maker,), _ = listed()
+    assert [model["model"] for model in maker["models"]] == ["Claude Opus", "GPT"]
+    assert (maker["tokens"], maker["changes_with_models"]) == (900, 1)
+    used = json.loads(c.contributors()[0])["agents"]
+    assert [(a["agent"], a["changes"], [(m["model"], len(m["places_added"])) for m in a["models"]]) for a in used] == [
+        ("Claude Code", 1, [("Claude Opus", 1)]),
+        ("Codex", 1, [("GPT", 1)]),
+    ]
+    assert not any("tokens" in agent or "changes_with_several_models" in agent for agent in used)
 
 
 def test_an_agent_with_several_names_is_one_and_a_vague_name_is_none(merge):

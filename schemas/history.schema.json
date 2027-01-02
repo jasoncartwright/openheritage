@@ -48,6 +48,16 @@
         }
       }
     },
+    "other_pulls": {
+      "type": "object",
+      "description": "What pull requests without a place history were made with, by pull request number. Used on the contributors and agents pages.",
+      "propertyNames": {
+        "pattern": "^[1-9][0-9]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/built_using"
+      }
+    },
     "people": {
       "type": "object",
       "description": "How many tokens somebody used before pull requests began to say so, by their name on GitHub. The contributors page uses it in place of what those pull requests say.",
@@ -90,6 +100,33 @@
   ],
   "additionalProperties": false,
   "$defs": {
+    "models": {
+      "type": "array",
+      "description": "The AI models, the one that did most first.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "Its name without the version, such as Claude Opus."
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "Such as 5.6."
+          }
+        },
+        "required": [
+          "model"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 5
+    },
     "built_using": {
       "type": "object",
       "description": "What a change was made with.",
@@ -101,37 +138,35 @@
           "description": "The program that did the work, such as Claude Code."
         },
         "models": {
-          "type": "array",
-          "description": "The AI models, the one that did most first.",
-          "items": {
-            "type": "object",
-            "properties": {
-              "model": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 60,
-                "description": "Its name without the version, such as Claude Opus."
-              },
-              "version": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 60,
-                "description": "Such as 5.6."
-              }
-            },
-            "required": [
-              "model"
-            ],
-            "additionalProperties": false
-          },
-          "minItems": 1,
-          "maxItems": 5
+          "$ref": "#/$defs/models"
         },
         "tokens": {
           "type": "integer",
           "minimum": 1,
           "maximum": 999999999999,
           "description": "How many tokens all the models used for this change, helpers too: input and output, without the input that was only read again from a cache. It can be rounded, and is left out when nobody knows it."
+        },
+        "also": {
+          "type": "array",
+          "description": "Other agents that did a real part of the work, each with the models that it ran. Those above are of the one that did most.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "agent": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "description": "The program, such as Codex."
+              },
+              "models": {
+                "$ref": "#/$defs/models"
+              }
+            },
+            "minProperties": 1,
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 4
         },
         "by_hand": {
           "const": true,

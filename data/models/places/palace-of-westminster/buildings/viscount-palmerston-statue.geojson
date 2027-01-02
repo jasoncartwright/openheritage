@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "viscount-palmerston-statue",
+  "geometry": {"type": "Point", "coordinates": [-0.12709813, 51.500906]},
+  "properties": {
+    "name": "Statue of Viscount Palmerston",
+    "artist_name": "Thomas Woolner",
+    "osm": "n347144815",
+    "wikidata": "Q18162030",
+    "historic": "memorial",
+    "ele": 5.17,
+    "how": "A program made the figure from simple rounded shapes. The [frock coat, and the overcoat on his arm](commons-55018040), come from photographs. The laser survey and OpenStreetMap give its place.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sizes of the plinth are estimates"},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The height of the figure is an estimate. The laser survey saw the top of the plinth."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The face and the folds of the clothes are simple, and not a close likeness"},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "Lord Palmerston was prime minister twice in the 1850s and 1860s. Thomas Woolner shows him with an overcoat over one arm. The statue was unveiled in 1876.",
+    "photos": ["commons-55018040", "commons-160703255", "commons-163067580", "commons-180072150"],
+    "view": {"center": [-0.12709813, 51.500906], "zoom": 20.1, "pitch": 72, "bearing": 356},
+    "listing": ["NHLE 1265876"]
+  },
+  "model": {"file": "viscount-palmerston-statue.glb", "turn": 4}
+}

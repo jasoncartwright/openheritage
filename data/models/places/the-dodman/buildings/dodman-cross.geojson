@@ -1,0 +1,47 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "dodman-cross",
+  "geometry": {"type": "Point", "coordinates": [-4.80315883, 50.21993423]},
+  "properties": {
+    "name": "Dodman Point cross",
+    "osm": "n3662862740",
+    "ele": 111.24,
+    "group": "Buildings",
+    "description": "A granite cross stands on three steps. The middle step carries four lines of lettering ending with the year 1896. Two joints divide the tapering shaft.",
+    "how": "The [lettering](commons-94546536) gives the date. The [steps](commons-94546542), [back](commons-94546538) and [head](commons-94546537) show the masonry joints, chamfers and metalwork. The 2019, 2023 and 2024 [laser returns](environment-agency-lidar) on the steps help set the bearing. None reaches the head. The [walker on the approach](commons-106333573) gives a rough height of 7.6 m.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The measured steps suggest a smaller plinth than the full stone apron. The three flights give different bearings. The shaft faces along the approach in the photographs."
+      },
+      "heights": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The surveyed top step is around 112 m above sea level. The arms and height of the head are estimated from the photographs."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The lettering is redrawn from the photograph. The letterforms, joints, bevels, taper, metal strip and rod are estimates."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": [
+      "commons-129028412",
+      "commons-106333573",
+      "commons-94546542",
+      "commons-94546536",
+      "commons-94546537",
+      "commons-94546538",
+      "commons-94546540",
+      "commons-129028428",
+      "commons-94546533",
+      "commons-94546541"
+    ],
+    "view": {"center": [-4.80315883, 50.21993423], "zoom": 20.46, "pitch": 68, "bearing": -109}
+  },
+  "model": {"file": "dodman-cross.glb", "turn": 109}
+}

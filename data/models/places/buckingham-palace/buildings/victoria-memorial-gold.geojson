@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "victoria-memorial-gold",
+  "geometry": {"type": "Point", "coordinates": [-0.14058954, 51.50184773]},
+  "properties": {
+    "name": "Winged Victory",
+    "listing": ["NHLE 1273864"],
+    "artwork_type": "statue",
+    "artist_name": "Sir Thomas Brock",
+    "ele": 7.65,
+    "description": "Victory stands on a globe with a palm in her hand. Courage, with a club, and Constancy, with a ship's compass, sit at her feet. Sir Thomas Brock made the three in bronze, and they are covered in gold leaf.",
+    "how": "Modelled by program from photographs of [the front](commons-173274056), [the face](commons-162701473) and [the back](commons-106968065).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The heights of the groups are measured, and the parts of each figure are judged by eye"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The faces, the hands and the folds are simple, and not a close likeness"}
+    },
+    "photos": ["commons-162701473", "commons-173274056", "commons-106968065"]
+  },
+  "model": {"file": "victoria-memorial-gold.glb", "turn": 125}
+}

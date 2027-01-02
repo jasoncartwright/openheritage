@@ -19,11 +19,11 @@
       "details": {"basis": "guess", "note": "The figures, which are simplified. The rest is from photographs", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
-      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+      "artist_name": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
     },
-    "description": "A cast-iron fountain from Antoine Durenne's works in France, which was shown at the London exhibition of 1862. Daniel Ross, a gunmaker, bought it for the city. The four women stand for science, art, industry and poetry. It was put up here in 1872 and restored in its bright colours in 2018.",
+    "description": "A cast-iron fountain from Antoine Durenne's works in France, which was shown at the London exhibition of 1862. Jean-Baptiste Klagmann was its sculptor. Daniel Ross, a gunmaker, bought it for the city. The four women stand for science, art, industry and poetry. It was put up here in 1872 and restored in its bright colours in 2018.",
     "start_date": "1862/1872",
-    "architect": "Jean-Baptiste Klagmann",
+    "artist_name": "Jean-Baptiste Klagmann",
     "photos": ["commons-164299412"]
   },
   "model": {"file": "ross-fountain.scad", "turn": 10}

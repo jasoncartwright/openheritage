@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "hermitage",
+  "geometry": {"type": "Point", "coordinates": [-0.44051, 51.3256549]},
+  "properties": {
+    "name": "Hermitage",
+    "group": "Buildings",
+    "osm": "w596181301",
+    "start_date": "2004",
+    "ele": 39.35,
+    "description": "A thatched hut for a make-believe hermit, with two rooms and a cross on its roof. You step in from the path, but at the back it stands on tree trunks over a steep slope. The first one was here by 1752 and had gone by the late 1940s, and this one was built in 2004.",
+    "how": "The roof is fitted to the [laser survey](environment-agency-lidar). Walls, windows and door are measured on [a photograph from the path](commons-129612223), and the trunks are from two that look up the slope, [one from 2010](commons-103668105) and [one from later](commons-81749151).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The windows on the north and north-east sides, and what closes the space under the floor. The rest is from photographs"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-129612223", "commons-81749151", "commons-103668105", "commons-122769059"],
+    "view": {"center": [-0.44051, 51.3256549], "zoom": 20.2, "pitch": 72, "bearing": 75}
+  },
+  "model": {"file": "hermitage.scad", "turn": 8}
+}

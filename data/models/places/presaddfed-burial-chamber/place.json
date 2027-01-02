@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [234800, 380900],
+  "extent": [234600, 380700, 235200, 381200],
+  "core": [234600, 380700, 235200, 381200],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "view": {"center": [-4.481, 53.29914], "zoom": 21.4, "pitch": 74, "bearing": 62},
+  "sentinel": {
+    "spring": "S2A_29UQV_20260430_1_L2A",
+    "summer": "S2B_29UQV_20240622_0_L2A",
+    "autumn": "S2B_30UUE_20261013_0_L2A",
+    "winter": "S2C_29UQV_20260118_1_L2A"
+  },
+  "guide": ["standing-chamber", "collapsed-chamber", "outcrop", "worn-ground", "both-from-the-west", "both-from-the-north"]
+}

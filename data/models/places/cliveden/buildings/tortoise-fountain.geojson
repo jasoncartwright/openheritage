@@ -8,10 +8,10 @@
     "group": "Buildings",
     "osm": "n1906010704",
     "listing": ["NHLE 1317221"],
-    "architect": "Thomas Waldo Story",
+    "artist_name": "Thomas Waldo Story",
     "start_date": "1900~",
     "ele": 57.3,
-    "description": "Three marble bowls stand one above the other on the wooded slope over the Thames, with bronze tortoises on the upper ones.",
+    "description": "Three marble bowls stand one above the other on the wooded slope over the Thames, with bronze tortoises on the upper ones. Thomas Waldo Story made it.",
     "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The bowls, the carving and the tortoises are from [a view of the whole fountain](commons-196633184) and [a close view of the lion’s head](commons-24264262).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -23,7 +23,7 @@
         "note": "The finer carving, which is simpler than the real thing, and the parts that the photographs don't show"
       },
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
-      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+      "artist_name": {"basis": "recorded", "sources": ["historic-england-list"]}
     },
     "photos": ["commons-196633184", "commons-24264262", "commons-127014431", "commons-108250641"],
     "view": {"center": [-0.6898376, 51.55555492], "zoom": 20.4, "pitch": 48, "bearing": -90}

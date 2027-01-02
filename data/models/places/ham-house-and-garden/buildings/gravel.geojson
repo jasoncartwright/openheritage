@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "gravel",
+  "geometry": {"type": "Point", "coordinates": [-0.31391965, 51.44405273]},
+  "properties": {
+    "name": "Gravel walks",
+    "ele": 7.4,
+    "how": "The walks of the three gardens are cut from the same shapes as the lawns and beds, and follow the ground that the laser measured.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The gravel of the kitchen garden, which no photograph of ours shows"}
+    },
+    "photos": ["commons-62384161", "commons-137365398"]
+  },
+  "model": {
+    "file": "gravel.glb",
+    "turn": 24.1,
+    "lies_on_ground": true,
+    "parts": [
+      {"id": "terrace", "name": "Terrace and plats"},
+      {"id": "cherry-garden", "name": "Cherry Garden"},
+      {"id": "kitchen-garden", "name": "Kitchen garden"}
+    ]
+  }
+}

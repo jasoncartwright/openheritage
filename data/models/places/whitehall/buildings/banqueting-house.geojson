@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "banqueting-house",
+  "geometry": {"type": "Point", "coordinates": [-0.12602024, 51.50438498]},
+  "properties": {
+    "name": "Banqueting House",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w140470549",
+    "wikidata": "Q642039",
+    "listing": ["NHLE 1357353"],
+    "start_date": "1622",
+    "architect": "Inigo Jones",
+    "description": "Inigo Jones designed this hall for James I, and it was finished in 1622. It is the only large part of the Palace of Whitehall that outlived the fire of 1698. Charles I was beheaded on a scaffold in front of it in 1649. Inside, which isn't drawn, the ceiling was painted by Peter Paul Rubens.",
+    "how": "The walls, the parapet and the roof are from the [laser survey](environment-agency-lidar). The levels between them, the columns and the garlands are read from photographs of [the front to Whitehall](commons-63371275) and [the back and the north end](commons-12241754).",
+    "photos": ["commons-62764981", "commons-63371275", "commons-12241754", "commons-11230821", "commons-94562923", "commons-108525668", "commons-108525672"],
+    "ele": 4.2,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The garlands and the bust over the door are simplified, and the south wall, which the next building hides, is a guess."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.125914, 51.504547], "zoom": 18.6, "pitch": 58, "bearing": 115}
+  },
+  "model": {"file": "banqueting-house.scad", "turn": 11.22, "parts": [{"id": "hall", "name": "The hall"}, {"id": "entrance", "name": "Entrance block"}]}
+}

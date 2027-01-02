@@ -1,0 +1,39 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "south-terrace",
+  "geometry": {"type": "Point", "coordinates": [-0.31394416, 51.4440892]},
+  "properties": {
+    "name": "South terrace",
+    "group": "Gardens",
+    "osm": "w141113756",
+    "barrier": "retaining_wall",
+    "ele": 7.4,
+    "description": "A broad gravel walk along the whole garden front, raised so that people could look down on the lawns and across to the Wilderness. Terracotta jars stand along its wall.",
+    "how": "The wall, the steps and the levels are measured. The jars are from [a photograph along the wall](commons-62384161), and the planting from [one from the lawn](commons-175193399).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "How far apart the jars, the yew spires and the plants are, and the steps at the two ends"
+      },
+      "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}
+    },
+    "photos": ["commons-62384161", "commons-175193399", "commons-55775169", "commons-95984350", "commons-105683450"],
+    "view": {"center": [-0.31395307, 51.44410246], "zoom": 18.6, "pitch": 62, "bearing": 1}
+  },
+  "model": {
+    "file": "south-terrace.scad",
+    "turn": 24.1,
+    "parts": [
+      {"id": "wall", "name": "Terrace wall"},
+      {"id": "steps", "name": "Steps"},
+      {"id": "jars", "name": "Terracotta jars"},
+      {"id": "planting", "name": "Planting"},
+      {"id": "seats", "name": "Seats"}
+    ]
+  }
+}

@@ -9,25 +9,25 @@
     "wikidata": "Q114004148",
     "building": "yes",
     "ele": 4.3,
-    "how": "The ridge and eaves follow the laser survey. The [west side](commons-175371966) shows the lower range and the [slate roof](commons-175194815) shows its slope. The north doorway and window are approximate, following the [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1226284).",
+    "how": "The ridge, eaves, towers and buttresses follow the laser survey. The [north front](commons-82394053) gives the great window, the porch and the towers, and the [western side](commons-54386996) the buttresses, their pinnacles and the flying arches.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-aerial-photo"]},
       "heights": {
         "basis": "measured",
         "sources": ["environment-agency-lidar"],
-        "note": "The ridge and eaves follow the 2012 laser surface. The north doorway, finials and entrance heights are estimates."
+        "note": "The ridge, eaves and towers follow the 2012 laser surface. The windows, pinnacles and entrance are scaled from photographs."
       },
       "details": {
         "basis": "photographs",
         "sources": ["wikimedia-commons"],
-        "note": "The depths of the mouldings and the sizes of individual pinnacles are estimates."
+        "note": "The depths of the mouldings are estimates. Statues are simple shapes, and the east wall has no windows drawn, because no photograph shows it."
       },
       "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
     },
     "group": "Buildings",
     "description": "Westminster Hall dates from the reign of William II. The steep roof covers a single span of more than 20 metres. The great north window sits between two square towers.",
-    "photos": ["commons-175371966", "commons-175194815", "commons-175371971", "commons-35768815"],
+    "photos": ["commons-82394053", "commons-54386996", "commons-138046542", "commons-175371966", "commons-35768815"],
     "view": {"center": [-0.12537759, 51.49988458], "zoom": 18.2, "pitch": 56, "bearing": 150},
     "listing": ["NHLE 1226284"]
   },

@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "abraham-lincoln-statue",
+  "geometry": {"type": "Point", "coordinates": [-0.12772752, 51.50052576]},
+  "properties": {
+    "name": "Statue of Abraham Lincoln",
+    "artist_name": "Augustus Saint-Gaudens",
+    "osm": "n382800994",
+    "wikidata": "Q25338500",
+    "historic": "memorial",
+    "ele": 5.22,
+    "how": "A program made the figure from simple rounded shapes. The [bowed head, the hand on the coat and the chair](commons-203152781) come from photographs. Its place is from OpenStreetMap.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sizes of the plinth are estimates"},
+      "heights": {
+        "basis": "measured",
+        "sources": ["openstreetmap"],
+        "note": "OpenStreetMap says the figure is 3.7 m high. The height of the plinth is an estimate."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The face and the folds of the clothes are simple, and not a close likeness"},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "Lincoln has just stood up from his chair to speak. This is a copy of a statue by Augustus Saint-Gaudens in Chicago, and it has stood here since 1920.",
+    "photos": ["commons-203152781", "commons-61766372", "commons-52871815", "commons-24772980", "commons-193475578", "commons-131533223"],
+    "view": {"center": [-0.12772752, 51.50052576], "zoom": 20.1, "pitch": 72, "bearing": 268},
+    "listing": ["NHLE 1265875"]
+  },
+  "model": {"file": "abraham-lincoln-statue.glb", "turn": 92}
+}

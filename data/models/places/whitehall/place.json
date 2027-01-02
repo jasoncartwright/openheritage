@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [530080, 180000],
+  "extent": [529880, 179680, 530300, 180300],
+  "core": [529920, 179700, 530260, 180270],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "lead"},
+  "view": {"center": [-0.12665, 51.5039], "zoom": 17.8, "pitch": 60, "bearing": -20},
+  "laser": {"survey": 2022, "fine": 2012, "flights": [2020, 2018]},
+  "sentinel": {
+    "spring": "S2C_30UXC_20260525_0_L2A",
+    "summer": "S2C_30UXC_20260813_0_L2A",
+    "autumn": "S2A_30UXC_20261031_0_L2A",
+    "winter": "S2A_30UXC_20251225_0_L2A"
+  },
+  "guide": [
+    "downing-street",
+    "horse-guards",
+    "banqueting-house",
+    "the-cenotaph",
+    "churchill-war-rooms",
+    "foreign-office",
+    "women-of-world-war-two",
+    "statues-on-horseback"
+  ]
+}

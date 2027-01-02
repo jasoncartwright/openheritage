@@ -253,6 +253,7 @@ export function loadPlaces() {
   }));
 }
 export const allHere = () => places.length > 0; // the list has come
+export const everyPlace = () => places;
 export const placeOf = (id) => places.find((p) => p.id === id);
 
 // The panel is in the page already at /places. On the page of a place, it comes from there the first time it is asked for.
@@ -422,4 +423,12 @@ function show(place) {
   popup = new ml.Popup({ offset: 12, maxWidth: '280px', focusAfterOpen: false }).setLngLat(place.at).setDOMContent(words).addTo(map);
   remember(place.id);
   popup.on('close', () => remember());
+}
+// For the Escape key. Returns whether there was one to close.
+export function closePopup() {
+  if (!popup?.isOpen()) return false;
+  const inside = popup.getElement().contains(document.activeElement);
+  popup.remove();
+  if (inside) map.getCanvas().focus({ focusVisible: false }); // so that the keyboard goes on from the map
+  return true;
 }

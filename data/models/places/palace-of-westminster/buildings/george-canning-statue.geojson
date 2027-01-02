@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "george-canning-statue",
+  "geometry": {"type": "Point", "coordinates": [-0.127729, 51.50099926]},
+  "properties": {
+    "name": "Statue of George Canning",
+    "artist_name": "Richard Westmacott",
+    "osm": "n348924286",
+    "wikidata": "Q21546419",
+    "historic": "memorial",
+    "ele": 5.5,
+    "how": "A program made the figure from simple rounded shapes. The [cloak and the tall granite plinth](commons-193475609) come from photographs. The laser survey and OpenStreetMap give its place.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sizes of the plinth are estimates"},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "OpenStreetMap says the figure is 3.56 m high. The laser survey saw the top of the plinth."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The face and the folds of the clothes are simple, and not a close likeness"},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "George Canning was prime minister for only 119 days in 1827, before he died. Richard Westmacott dressed him like a Roman. The statue was put up in 1832 and moved here in 1867.",
+    "photos": ["commons-193475609", "commons-159709137", "commons-180072162", "commons-14041736"],
+    "view": {"center": [-0.127729, 51.50099926], "zoom": 20.1, "pitch": 72, "bearing": 290},
+    "listing": ["NHLE 1226371"]
+  },
+  "model": {"file": "george-canning-statue.glb", "turn": 70}
+}

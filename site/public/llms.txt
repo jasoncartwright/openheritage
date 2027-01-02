@@ -24,8 +24,15 @@
 - [The places with one tag](https://openheritage.uk/tag/castle.json)
 - [A place](https://openheritage.uk/place/clumber-park.json): the facts about it, the things in it, and links to all of its files. `model_url` is its 3D model (glTF), and `former_model_url` is the one of buildings that have gone.
 - [A building](https://openheritage.uk/place/clumber-park/chapel.json): one GeoJSON feature, with its evidence, sources and photographs. `model_url` is the 3D model of the whole place, and `model` in its properties is the name of this building's node in it.
+- [One building's 3D model](https://openheritage.uk/place/clumber-park/chapel.glb): a building by itself, as glTF.
 - [OpenAPI](https://openheritage.uk/openapi.json): an OpenAPI 3.1 definition of every address with data, and what each one answers.
 - [Guide to the data](https://openheritage.uk/data): every address, what it holds, how sure we are of it and what is missing.
+
+## MCP server
+
+- https://openheritage.uk/mcp: for AI assistants, over Streamable HTTP, with no key. It searches places and what is inside them, shows maps and buildings in 3D, and finds things to contribute. It only reads.
+- [Guide for assistants](https://openheritage.uk/mcp/guide.md): what it holds, ids, where to start, and what goes wrong.
+- [How to connect](https://openheritage.uk/data#mcp)
 
 ## Contributing
 

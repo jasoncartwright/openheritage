@@ -11,7 +11,7 @@
     "historic": "memorial",
     "memorial": "statue",
     "start_date": "2025-10-16",
-    "architect": "Martin Jennings",
+    "artist_name": "Martin Jennings",
     "ele": 35.25,
     "description": "Jane Austen, in her cap and ringlets, rests a hand on her small round writing table. Martin Jennings made this bronze for the 250th anniversary of her birth. She is buried in the cathedral.",
     "how": "The novelist and her table are modelled by a program from photographs of [the front](commons-198616543) and [a little to one side](commons-194010001). No laser survey is new enough to show them, so the place on the lawn is worked out from the path, the tree and the house in [a wider photograph](commons-194010000).",
@@ -33,7 +33,7 @@
         "sources": ["wikimedia-commons"]
       },
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
-      "architect": {"basis": "recorded", "sources": ["wikipedia"]},
+      "artist_name": {"basis": "recorded", "sources": ["wikipedia"]},
       "description": {"basis": "recorded", "sources": ["wikipedia", "visit-winchester"]}
     },
     "photos": ["commons-198616543", "commons-194010001", "commons-194010000"],

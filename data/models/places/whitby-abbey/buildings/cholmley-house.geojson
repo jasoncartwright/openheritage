@@ -13,7 +13,7 @@
     "group": "Buildings",
     "listing": ["NHLE 1055872"],
     "start_date": "1672~",
-    "description": "Sir Hugh Cholmley added this grand wing to his family's house in about 1672, with a formal court in front of it. A great wind wrecked it in about 1775, and it stood without a roof until it became the abbey's visitor centre in 2002. The bronze gladiator in the court is a copy, put there in 2009, of an ancient marble statue, and takes the place of one that Sir Hugh had.",
+    "description": "Sir Hugh Cholmley added this wing to his family's house in about 1672, with a formal court in front of it. A great wind wrecked it in about 1775, and it stood without a roof until it became the abbey's visitor centre in 2002. The bronze gladiator in the court is a copy, put there in 2009, of an ancient marble statue, and takes the place of one that Sir Hugh had.",
     "photos": ["commons-105393648", "commons-173051939", "commons-157304415", "commons-108866703", "commons-56331553", "commons-14465830", "commons-157595085"],
     "view": {"center": [-0.60848725, 54.48785077], "zoom": 19, "pitch": 62, "bearing": 172},
     "events": [{"date": "1775~", "what": "damaged", "sources": ["historic-england-list"]}],

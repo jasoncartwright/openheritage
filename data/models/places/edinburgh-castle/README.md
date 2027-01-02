@@ -1,6 +1,6 @@
 # Edinburgh Castle
 
-Scotland's most famous fortress, home of the Crown Jewels, on a volcanic rock.
+Fortress on a volcanic rock, home of Scotland's Crown Jewels.
 
 This page is written by `python3 -m pipeline tidy`. Edit the files it lists instead.
 

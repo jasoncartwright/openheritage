@@ -73,7 +73,7 @@
         "osm": "w1322381526",
         "label_height": 4,
         "photos": ["commons-109509482", "commons-113024446", "commons-13615122"],
-        "description": "Quiet gardens on the slope below the Chalice Well. The water runs down through them from one pool to the next. Wellesley Tudor Pole founded the trust that looks after them in 1959.",
+        "description": "Gardens on the slope below the Chalice Well. The water runs down through them from one pool to the next. Wellesley Tudor Pole founded the trust that looks after them in 1959.",
         "how": "The lawns, trees and paths are from OpenStreetMap, the [laser survey](environment-agency-lidar) and satellite pictures. Only the well and [the lowest pool](commons-157300011) are drawn by hand.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},

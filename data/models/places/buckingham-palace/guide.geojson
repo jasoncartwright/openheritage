@@ -4,6 +4,51 @@
   "features": [
     {
       "type": "Feature",
+      "id": "palace-garden",
+      "geometry": {"type": "Point", "coordinates": [-0.1448, 51.50115]},
+      "properties": {
+        "name": "Palace Garden",
+        "group": "Landscape",
+        "osm": "w4256976",
+        "photos": ["commons-154758461", "commons-154757269", "commons-118644174", "commons-113624932"],
+        "description": "A high brick wall hides the largest private garden in London. The lawn behind the palace holds the King's garden parties, with a lake, an avenue of horse chestnuts and a long border of summer flowers round it. The garden opens to the public in summer, when the palace does.",
+        "how": "The edge, the lake and the paths follow [OpenStreetMap](openstreetmap), and the trees stand where the [laser survey](environment-agency-lidar) finds them. The border, the roses and the long grass are placed from visitors' photographs. The tennis court, the glasshouses and most of the small statues aren't drawn.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "view": {"center": [-0.1452, 51.5011], "zoom": 16.9, "pitch": 58, "bearing": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "memorial-gardens-north",
+      "geometry": {"type": "Point", "coordinates": [-0.14066, 51.50238]},
+      "properties": {
+        "name": "Memorial Gardens, by Green Park",
+        "group": "Landscape",
+        "osm": "r15858431",
+        "photos": ["commons-168819419", "commons-158661888"],
+        "description": "Curving beds of scarlet pelargoniums and purple salvias face the memorial in summer. Gardeners plant them again with tulips and wallflowers for spring.",
+        "how": "The lawn and the beds follow [OpenStreetMap](openstreetmap), and the flowers follow [a photograph of 2024](commons-168819419).",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "view": {"center": [-0.14066, 51.50236], "zoom": 18.7, "pitch": 62, "bearing": 205}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "memorial-gardens-east",
+      "geometry": {"type": "Point", "coordinates": [-0.13968, 51.50168]},
+      "properties": {
+        "name": "Memorial Gardens, by St James's Park",
+        "group": "Landscape",
+        "osm": "r5579081",
+        "photos": ["commons-39416501", "commons-133227486"],
+        "description": "These lawns and flower beds complete the curve round the memorial, with St James's Park behind them.",
+        "how": "The lawn and the beds follow [OpenStreetMap](openstreetmap), and the flowers are the same as [those on the other side](commons-168819419).",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "view": {"center": [-0.1397, 51.50165], "zoom": 18.7, "pitch": 62, "bearing": 290}
+      }
+    },
+    {
+      "type": "Feature",
       "id": "from-the-victoria-memorial",
       "geometry": {"type": "Point", "coordinates": [-0.14021445, 51.5024927]},
       "properties": {
@@ -16,7 +61,7 @@
           "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
           "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
         },
-        "view": {"from": [-0.14021445, 51.5024927], "to": [-0.1421, 51.5012]}
+        "view": {"from": [-0.14021445, 51.5024927], "to": [-0.1421, 51.5012], "to_height": 11}
       }
     },
     {
@@ -34,6 +79,20 @@
           "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
         },
         "view": {"from": [-0.139282, 51.501749], "to": [-0.1421, 51.5011]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "across-the-main-lawn",
+      "geometry": {"type": "Point", "coordinates": [-0.1446, 51.5003]},
+      "properties": {
+        "name": "Across the main lawn",
+        "group": "Viewpoints",
+        "photos": ["commons-113624932", "commons-199085452"],
+        "description": "The garden front, with its curved bay, looks over the lawn where thousands of guests come for garden parties.",
+        "how": "This is a guess at the spot where [the garden front](commons-113624932) was photographed.",
+        "evidence": {"position": {"basis": "guess", "sources": ["wikimedia-commons"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "view": {"from": [-0.1446, 51.5003], "to": [-0.1431, 51.50075], "to_height": 11}
       }
     }
   ]

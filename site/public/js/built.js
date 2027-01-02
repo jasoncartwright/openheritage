@@ -2,7 +2,7 @@
 import * as THREE from '../lib/three.js';
 import { F, json, file } from './frame.js';
 import { numbered } from './numbers.js';
-import { surfaces, repeats } from './paint.js';
+import { surfaces, stacked, repeats } from './paint.js';
 import { holds } from './mesh.js';
 import { clocksOf } from './clocks.js';
 import { elevFlat } from './terrain.js';
@@ -13,16 +13,17 @@ export let built;
 export const SHADE = `
 uniform highp sampler2DShadow uSh; uniform float uShOn; in vec3 vS;
 float shade(){ if(uShOn<.5) return 1.; vec3 q=vS; vec2 e=abs(q.xy-.5); float k=smoothstep(.5,.44,max(e.x,e.y)); if(k<=0.) return 1.; float s=0.,t=1./float(textureSize(uSh,0).x); for(int i=0;i<4;i++){ vec2 d=vec2(float(i&1)-.5,float(i>>1)-.5)*1.3*t; s+=texture(uSh,vec3(q.xy+d,q.z-.0006)); } return mix(1.,s*.25,k); }`;
-const VS = (mats) => `${AGE(mats)}
+const VS = (mats, far) => `${AGE(mats)}
 in vec2 aUv; out vec3 vP; out vec2 vUv; flat out float vMat; out vec3 vN; in vec4 aN; out vec3 vS; // aN has which way it faces and its material
 uniform float uLift; uniform mat4 uShM;
-void main(){ vP=position; vUv=aUv; vMat=aN.w; age(int(aN.w),position); vN=aN.xyz/32767.; vS=(uShM*vec4(position+vN*.09,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position.z-=uLift*gl_Position.w; }`;
+void main(){ vP=position; vUv=aUv; vMat=aN.w; age(int(aN.w),position); ${far ? 'vUp=9.;' : ''} vN=aN.xyz/32767.; vS=(uShM*vec4(position+vN*.09,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position.z-=uLift*gl_Position.w; }`;
 // Words in capitals such as GLASS are materials, listed in numbers.js.
 const FS = `precision highp float; precision highp sampler2DArray;
 ${GLSL}
 ${SHADE}
 ${WEATHER}
-uniform sampler2DArray uMap; uniform float uHot,uInside; in vec3 vP; in vec2 vUv; flat in float vMat; in vec3 vN; out vec4 o;
+uniform sampler2DArray uMap; uniform float uHot,uInside,uS0,uS1,uMix; in vec3 vP; in vec2 vUv; flat in float vMat; in vec3 vN; out vec4 o;
+float roads(float s){ return s<.5?1.02:s<1.5?1.:s<2.5?.95:.72; } // how light they are in each season
 float h1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float n1(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
 void main(){
@@ -35,10 +36,17 @@ void main(){
   float d=max(dot(n,uSun),0.); float s=.5+.5*n.z, sh=shade();
   bool tuft=abs(vMat-LONG)<.5||abs(vMat-DRY)<.5; if(tuft) sh=.35+.65*sh;
   vec3 c=pow(t.rgb,vec3(1.05)); if(tuft) c*=mix(.5,1.12,smoothstep(0.,.7,vUv.y));   // dark down among the stems
-  if(!pane&&isG<.5){ float w=n1(vec2(vP.x+vP.y,vP.z)*.55)*.6+n1(vec2(vP.x-vP.y,vP.z*.35)*2.3)*.4; c*=.88+.22*w; }   // weathering
+  if(!pane&&isG<.5){ float w=n1(vec2(vP.x+vP.y,vP.z)*.55)*.6+n1(vec2(vP.x-vP.y,vP.z*.35)*2.3)*.4; c*=.88+.22*mix(w,n1(vP.xy*.55)*.6+n1(vP.xy*2.3)*.4,step(.8,n.z)); }   // weathering, without streaks on what is flat
   if(vAge.x>0.&&uInside<.5) c=weather(c,normalize(vN),vP,l,dist);
   if(abs(vMat-GRASS)<.5){ float w=n1(vP.xy*.09)*.5+n1(vP.xy*.4+7.)*.3+n1(vP.xy*1.9+3.)*.2; c*=mix(vec3(.80,.92,.70),vec3(1.12,1.04,.88),w); }   // no lawn is one green
   vec3 L=uSunCol*d*.86*sh+uSky*(.42+.38*s)+uSunCol*.24*l*l*(1.-abs(n.z)); c*=L; float a=1.;
+  if((abs(vMat-TARMAC)<.5||abs(vMat-WORNTAR)<.5)&&n.z>.8&&uInside<.5){                         // a bridge is as light as the roads that are painted on the ground
+    float w=n1(vP.xy*.13)*.5+n1(vP.xy*.45+3.)*.3+n1(vP.xy*1.7)*.2, usual=dot(textureLod(uMap,vec3(.5,.5,vMat),12.).rgb,vec3(.333));
+    c=vec3(.457,.462,.466)*(.86+.28*w)*mix(1.,l/max(.05,usual),.6)*mix(.54,1.,sh)*mix(roads(uS0),roads(uS1),uMix); }
+  if(abs(vMat-METAL)<.5){                                                                     // a mirror of the sky, a little dull, with a line of trees low down
+    vec3 r=reflect(-v,normalize(normalize(vN)*(gl_FrontFacing?1.:-1.)+vec3(n1(vP.xy*23.)-.5,n1(vP.yx*23.+9.)-.5,0.)*.03)); float way=atan(r.y,r.x);
+    float trees=.07+.13*n1(vec2(way*3.,1.))+.05*n1(vec2(way*11.,5.)); vec3 sky=mix(vec3(.72,.81,.88),vec3(.20,.40,.72),smoothstep(.02,.85,r.z));
+    sky=mix(mix(vec3(.17,.23,.13),vec3(.33,.38,.24),n1(vec2(way*9.,r.z*14.))),sky,smoothstep(trees-.05,trees+.05,r.z)); c=mix(c,sky*(.72+.28*uSunCol),.82)+pow(max(dot(r,uSun),0.),120.)*.8*sh; }
   float snow=isG>.5||pane||abs(vMat-WATER)<.5||abs(vMat-POND)<.5?0.:tuft?uSnow*(.6+.2*uDeepSnow)*smoothstep(.1,.8,vUv.y):abs(vMat-GRASS)<.5?uSnow*.9:snowOn(normalize(mix(vN*(gl_FrontFacing?1.:-1.),n,.35)+vec3(0.,0.,(l-.45)*.25)),vP);
   if(snow>0.){ float w=snowDrift(vP.xy*.7+vP.z)*.6+snowDrift(vP.xy*3.1-vP.z)*.4; c=mix(c,snowLit(n,sh)*(.93+.08*w)*mix(1.,.86+.3*l,.7-.4*uDeepSnow),snow); }   // the tiles show faintly through it
   if(uInside>.5) c=pow(t.rgb,vec3(1.05))*vec3(1.02,1.,.97)*(.98+.16*n.z+.16*dot(n.xy,vec2(.8,.6)));   // lamps, not the sun
@@ -217,14 +225,119 @@ async function bytes(name) {
   if (!r.ok) throw new Error(`${name} ${r.status}`);
   return r.arrayBuffer();
 }
-// Has a worker turn those into triangles, which takes seconds on a phone.
-function mesh(J, data, scale) {
+// Has a worker turn those into triangles, which takes seconds on a phone. For a place close by it has another `frame` than ours, and
+// paints the materials as well, in `size` pixels, because somebody may be moving the map by then.
+function mesh(J, data, scale, { frame = { ...F }, onto, size } = {}) {
   const worker = new Worker(new URL('./mesh-worker.js', import.meta.url), { type: 'module' });
   return new Promise((yes, no) => {
     worker.onmessage = ({ data: { answer, error } }) => (error ? no(new Error(error)) : yes(answer));
     worker.onerror = (e) => no(new Error(e.message || 'The mesh worker stopped')); // or it could not start
-    worker.postMessage({ frame: { ...F }, J, data, scale }, [data]);
+    worker.postMessage({ frame, J, data, scale, onto, size }, [data]);
   }).finally(() => worker.terminate());
+}
+// How far a face is along a ray, less than 0 if the ray meets its back, or infinity if it misses
+function strikes(p, index, t, o, d) {
+  const i = index[t * 3] * 3,
+    j = index[t * 3 + 1] * 3,
+    k = index[t * 3 + 2] * 3,
+    e1 = [p[j] - p[i], p[j + 1] - p[i + 1], p[j + 2] - p[i + 2]],
+    e2 = [p[k] - p[i], p[k + 1] - p[i + 1], p[k + 2] - p[i + 2]],
+    h = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]],
+    A = e1[0] * h[0] + e1[1] * h[1] + e1[2] * h[2];
+  if (Math.abs(A) < 1e-9) return Infinity;
+  const s = [o[0] - p[i], o[1] - p[i + 1], o[2] - p[i + 2]],
+    u = (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]) / A;
+  if (u < 0 || u > 1) return Infinity;
+  const Q = [s[1] * e1[2] - s[2] * e1[1], s[2] * e1[0] - s[0] * e1[2], s[0] * e1[1] - s[1] * e1[0]],
+    v = (d[0] * Q[0] + d[1] * Q[1] + d[2] * Q[2]) / A;
+  if (v < 0 || u + v > 1) return Infinity;
+  const T = (e2[0] * Q[0] + e2[1] * Q[1] + e2[2] * Q[2]) / A;
+  return T <= 0 ? Infinity : A < 0 ? -T : T;
+}
+// Where a ray enters the space that a feature takes, or null if it doesn't before `best`
+function crosses(q, o, d, best) {
+  let lo = 0,
+    hi = best;
+  for (let k = 0; k < 3; k++) {
+    const i = 1 / d[k],
+      a = (q[k] - 0.3 - o[k]) * i,
+      b = (q[k + 3] + 0.3 - o[k]) * i;
+    lo = Math.max(lo, Math.min(a, b));
+    hi = Math.min(hi, Math.max(a, b));
+  }
+  return lo > hi ? null : lo;
+}
+// The buildings of a place close by, as its neighbour's map shows them: only what stands there, with patterns of `size` pixels.
+export async function loadNear(J, url, leaveOut, size) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url} ${r.status}`);
+  const made = await mesh(J, await r.arrayBuffer(), repeats(J.mats), { frame: J.frame, onto: { ...F }, size }),
+    { index, pos, uv, look, feature, box, sets } = made,
+    seen = J.ids.map((id, f) => !leaveOut(id, f, box[f])),
+    group = new THREE.Group(),
+    map = stacked(made.painted, size),
+    aged = ageUniforms(1),
+    attributes = { position: [pos, 3], aUv: [uv, 2], aN: [look, 4] };
+  for (const name in attributes) attributes[name] = new THREE.BufferAttribute(...attributes[name]);
+  for (const [name, glass] of [
+    ['solid', false],
+    ['glass', true],
+  ]) {
+    const geometry = new THREE.BufferGeometry(),
+      own = sets[name].filter((_, i, all) => seen[feature[all[i - (i % 3)]]]);
+    for (const key in attributes) geometry.setAttribute(key, attributes[key]);
+    geometry.setIndex(new THREE.BufferAttribute(own, 1));
+    geometry.computeBoundingSphere();
+    const material = new THREE.ShaderMaterial({
+      glslVersion: THREE.GLSL3,
+      vertexShader: VS(J.mats, true),
+      fragmentShader: numbered(FS, J.mats),
+      side: THREE.DoubleSide, // walls that became thinner can be seen from behind
+      transparent: glass,
+      depthWrite: !glass,
+      uniforms: {
+        ...U,
+        ...SHADOW,
+        ...aged,
+        uMap: { value: map },
+        uHot: { value: 0 },
+        uInside: { value: 0 },
+        uLift: { value: 0 },
+      },
+    });
+    const one = new THREE.Mesh(geometry, material);
+    one.name = `near-${name}`;
+    one.renderOrder = glass ? 6 : 1;
+    group.add(one);
+  }
+  const drawn = J.ids.flatMap((_, f) => (seen[f] && box[f][0] < box[f][3] ? [box[f]] : []));
+  return {
+    group,
+    boxes: drawn,
+    drop() {
+      map.dispose();
+      aged.uGround.value.dispose();
+      for (const one of group.children) {
+        one.geometry.dispose();
+        one.material.dispose();
+      }
+    },
+    // How far along a ray its nearest building is, or infinity
+    pick(o, d, max) {
+      let best = Infinity;
+      for (const [f, q] of box.entries()) {
+        if (!seen[f]) continue;
+        const t = crosses(q, o, d, Math.min(best, max));
+        if (t === null) continue;
+        for (let k = made.first[f]; k < made.last[f]; k++) {
+          if (feature[index[k * 3]] !== f) continue;
+          const T = Math.abs(strikes(pos, index, k, o, d));
+          if (T < Math.min(best, max)) best = T;
+        }
+      }
+      return best;
+    },
+  };
 }
 export async function loadBuilt(size) {
   const [J, data] = await Promise.all([json('map-model.json'), bytes('map-model.bin')]),
@@ -309,26 +422,8 @@ export async function loadBuilt(size) {
   gone.visible = goneGlass.visible = false;
   const grounds = stood.map((f) => groundShadow(gone.geometry, f.box));
   for (const { mesh } of grounds) group.add(mesh);
-  // How far a face is along a ray, less than 0 if the ray meets its back, or infinity if it misses
-  const strike = (t, o, d) => {
-    const p = pos,
-      i = index[t * 3] * 3,
-      j = index[t * 3 + 1] * 3,
-      k = index[t * 3 + 2] * 3,
-      e1 = [p[j] - p[i], p[j + 1] - p[i + 1], p[j + 2] - p[i + 2]],
-      e2 = [p[k] - p[i], p[k + 1] - p[i + 1], p[k + 2] - p[i + 2]],
-      h = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]],
-      A = e1[0] * h[0] + e1[1] * h[1] + e1[2] * h[2];
-    if (Math.abs(A) < 1e-9) return Infinity;
-    const s = [o[0] - p[i], o[1] - p[i + 1], o[2] - p[i + 2]],
-      u = (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]) / A;
-    if (u < 0 || u > 1) return Infinity;
-    const Q = [s[1] * e1[2] - s[2] * e1[1], s[2] * e1[0] - s[0] * e1[2], s[0] * e1[1] - s[1] * e1[0]],
-      v = (d[0] * Q[0] + d[1] * Q[1] + d[2] * Q[2]) / A;
-    if (v < 0 || u + v > 1) return Infinity;
-    const T = (e2[0] * Q[0] + e2[1] * Q[1] + e2[2] * Q[2]) / A;
-    return T <= 0 ? Infinity : A < 0 ? -T : T;
-  };
+  const strike = (t, o, d) => strikes(pos, index, t, o, d);
+  let shown = -1; // which of the features is the room that is open
   built = {
     group,
     ids: J.ids,
@@ -365,27 +460,20 @@ export async function loadBuilt(size) {
     // The rooms with this name, or none
     showInside(id) {
       const s = [];
+      shown = id ? J.ids.indexOf(id) : -1;
       if (id) for (let t = 0; t < n; t++) if (J.ids[of(t)] === id) s.push(...corners(t));
       rooms.geometry.setIndex(s);
       veil.visible = rooms.visible = s.length > 0;
     },
+    // The box round the room that is shown: west, south and bottom, then east, north and top
+    roomBox: () => (shown < 0 ? null : box[shown]),
     pick(o, d, max) {
       // nearest face along a ray
       let best = max,
         hit = -1;
       for (let f = 0; f < J.ids.length; f++) {
         if (hidden(f)) continue;
-        const q = box[f];
-        let lo = 0,
-          hi = best;
-        for (let k = 0; k < 3; k++) {
-          const i = 1 / d[k],
-            a1 = (q[k] - 0.3 - o[k]) * i,
-            b1 = (q[k + 3] + 0.3 - o[k]) * i;
-          lo = Math.max(lo, Math.min(a1, b1));
-          hi = Math.min(hi, Math.max(a1, b1));
-        }
-        if (lo > hi) continue;
+        if (crosses(box[f], o, d, best) === null) continue;
         for (let t = first[f]; t < last[f]; t++) {
           if (of(t) !== f) continue;
           const T = Math.abs(strike(t, o, d));

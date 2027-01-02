@@ -1,0 +1,42 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "collapsed-chamber",
+  "geometry": {"type": "Point", "coordinates": [-4.48099236, 53.29916187]},
+  "properties": {
+    "name": "Collapsed chamber",
+    "group": "Buildings",
+    "listing": ["Cadw AN010"],
+    "description": "Only one stone of the northern chamber still stands upright. Another upright and the fallen capstone lean against it. When archaeologists dug here in 2013, they found the socket cut for the standing stone, and hearths beside the chamber full of charcoal. They think that this stone was put up first.",
+    "start_date": "-35XX~",
+    "how": "A program worked out where eight photographers stood, from the stones in their pictures and the [archaeologists' measured plan](uclan-excavation). Each stone was then cut to its outline in every photograph that shows it, such as [this one from the south-east](commons-93922703), [this one from the north](commons-126928636) and [this one in low sun](commons-151890604). The small stones between the large ones follow the plan, and their heights are judged by eye.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": ["welsh-lidar"],
+        "note": "The plan was turned 16 degrees until its stones lay over those in the [laser survey](welsh-lidar)"
+      },
+      "outline": {"basis": "measured", "sources": ["uclan-excavation", "wikimedia-commons"]},
+      "heights": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "welsh-lidar"],
+        "note": "The top is within about 10 cm of the laser survey. The heights of the small stones are a guess"
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The sides of the stones that no photograph shows, and the small bumps and cracks, are a guess"
+      },
+      "start_date": {
+        "basis": "guess",
+        "sources": ["cadw-page"],
+        "note": "Cadw says only that it is Neolithic. The excavation found nothing that had been dated by 2013"
+      },
+      "description": {"basis": "recorded", "sources": ["uclan-excavation"]}
+    },
+    "photos": ["commons-93922703", "commons-126928636", "commons-151890604", "commons-93922705", "commons-93922708", "commons-9206820"],
+    "view": {"center": [-4.48099236, 53.29916187], "zoom": 21.3, "pitch": 72, "bearing": -35},
+    "ele": 36.51
+  },
+  "model": {"file": "collapsed-chamber.glb", "turn": 0}
+}

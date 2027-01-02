@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "temple-of-bacchus",
+  "geometry": {"type": "Point", "coordinates": [-0.43858547, 51.32771598]},
+  "properties": {
+    "name": "Temple of Bacchus",
+    "group": "Buildings",
+    "osm": "w596181296",
+    "start_date": "2018",
+    "ele": 40.5,
+    "description": "A temple to the god of wine, with a wide view over the country behind it. Charles Hamilton had finished the first one by October 1762, after the Roman temple at Nîmes called the Maison Carrée. Its columns were moved to Painshill House in 1925, and the rest stood until the late 1940s. This copy has stood in its place since 2018.",
+    "how": "The roof, the turn and the steps at both ends are from the [laser survey](environment-agency-lidar). The columns, the frieze, the door and the statues were measured on photographs of [the front in 2019](commons-81749119) and [the side in 2018](commons-73827233). The back is from [one of 2025](commons-168748199), and the relief was traced over [a close view of it](commons-122760073).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The statues are simplified, and the statue inside is not drawn."},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-168748160", "commons-81749119", "commons-73827233", "commons-168748199", "commons-122760073", "commons-168748179"],
+    "view": {"center": [-0.43858547, 51.32771598], "zoom": 19.4, "pitch": 68, "bearing": 172}
+  },
+  "model": {"file": "temple-of-bacchus.scad", "turn": -148.96, "holds_ground": true}
+}

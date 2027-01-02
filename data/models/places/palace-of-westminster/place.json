@@ -2,8 +2,8 @@
   "format": 1,
   "crs": "EPSG:27700",
   "origin": [530300, 179500],
-  "extent": [530000, 179200, 530600, 179800],
-  "core": [530100, 179300, 530500, 179700],
+  "extent": [529800, 179200, 530600, 179800],
+  "core": [529900, 179300, 530500, 179800],
   "sentinel": {
     "spring": "S2C_30UXC_20260525_0_L2A",
     "summer": "S2B_30UXC_20260729_0_L2A",
@@ -13,7 +13,7 @@
   "sun": {"azimuth": 218, "altitude": 40},
   "materials": {"walls": "stone", "roof": "slate"},
   "water": ["r28934"],
-  "water_colour": "#6e6044",
+  "water_colour": "#46555d",
   "view": {"center": [-0.12462653, 51.49942789], "zoom": 16.65, "pitch": 58, "bearing": -72},
   "laser": {"survey": 2022, "fine": 2012, "flights": [2020, 2018]},
   "photos": {
@@ -32,5 +32,36 @@
       "commons-74488421"
     ]
   },
-  "guide": ["palace", "elizabeth-tower", "westminster-hall", "victoria-tower", "from-the-albert-embankment"]
+  "guide": [
+    "palace",
+    "elizabeth-tower",
+    "westminster-hall",
+    "victoria-tower",
+    "river-front",
+    "westminster-bridge",
+    "central-tower",
+    "westminster-abbey",
+    "abbey-west-towers",
+    "abbey-transepts",
+    "lady-chapel",
+    "abbey-cloisters",
+    "chapter-house",
+    "st-margarets-church",
+    "weston-tower",
+    "jewel-tower",
+    "portcullis-house",
+    "winston-churchill-statue",
+    "david-lloyd-george-statue",
+    "jan-smuts-statue",
+    "viscount-palmerston-statue",
+    "earl-of-derby-statue",
+    "millicent-fawcett-statue",
+    "benjamin-disraeli-statue",
+    "mahatma-gandhi-statue",
+    "robert-peel-statue",
+    "nelson-mandela-statue",
+    "george-canning-statue",
+    "abraham-lincoln-statue",
+    "from-the-albert-embankment"
+  ]
 }

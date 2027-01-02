@@ -1,6 +1,6 @@
 // The map's own tiles. tile-worker.js makes them, so that the page can carry on drawing in the meantime.
 import { F, file, toFlat } from './frame.js';
-import { setTerrain } from './terrain.js';
+import { addTerrain, setTerrain } from './terrain.js';
 
 const AT_ONCE = 2; // jobs each worker is given, so that it has one to do while the other's files arrive
 const PACKS = 12; // pictures of four tiles kept ready, shared out between the workers
@@ -31,11 +31,11 @@ function hire(kind, setup) {
     busy.clear();
   };
   // A tile that has gone out of view before its turn is never made.
-  const ask = (what, signal) =>
+  const ask = (what, signal, now = false) =>
     new Promise((yes, no) => {
       if (signal?.aborted) return no(signal.reason);
       const job = { what, yes, no };
-      waiting.push(job);
+      now ? waiting.unshift(job) : waiting.push(job);
       signal?.addEventListener('abort', () => {
         const i = waiting.indexOf(job);
         if (i < 0) return;
@@ -70,19 +70,42 @@ export const nationTile = (z, x, y, season, signal) => nation.ask({ tile: [z, x,
 
 let painters = [],
   surveyor;
-export async function startTiles(extent, phone) {
+// `beside` is what is known already of the ground at places close by.
+export async function startTiles(extent, phone, beside = []) {
   const n = phone ? 2 : Math.min(3, Math.max(1, (navigator.hardwareConcurrency || 2) - 1)),
     setup = { frame: { ...F }, extent, folder: file('landscape/*') };
   for (const worker of [surveyor, ...painters]) worker?.quit(); // those of the place before
-  surveyor = hire('hills', setup);
+  surveyor = hire('hills', { ...setup, beside });
   painters = Array.from({ length: n }, () => hire('ground', { ...setup, packs: Math.ceil(PACKS / n) }));
   const [heights] = await Promise.all([surveyor, ...painters].map((w) => w.started));
   setTerrain(extent, heights);
+  addTerrain(beside);
 }
 // Four neighbouring tiles come from one picture, so the same worker makes them.
 const painter = (x, y) => painters[((x >> 1) + (y >> 1)) % painters.length];
 export const groundTile = (z, x, y, season, signal) => painter(x, y).ask({ tile: [z, x, y, season] }, signal);
 export const hillTile = (z, x, y, signal) => surveyor.ask({ tile: [z, x, y] }, signal);
+
+// The ground of places close by, each made by a worker of its own, which starts when some of it comes into view.
+const besides = new Map();
+export function joinGround(id, { frame, extent, folder, around }, phone) {
+  leaveGround(id);
+  let worker;
+  const setup = { frame, extent, folder, around, packs: phone ? 2 : 4 };
+  besides.set(id, { ask: (...job) => (worker ||= hire('ground', setup)).ask(...job), quit: () => worker?.quit() });
+}
+export function leaveGround(id) {
+  besides.get(id)?.quit();
+  besides.delete(id);
+}
+export const besideTile = async (id, z, x, y, season, signal) => besides.get(id)?.ask({ tile: [z, x, y, season] }, signal);
+
+// Has the hills follow the ground of places close by, each an extent and the address of its heights. The map has to ask for them again.
+export async function joinTerrain(beside) {
+  const asked = surveyor,
+    places = await asked.ask({ beside }, null, true); // before more hills, which would have to be made again
+  if (asked === surveyor) addTerrain(places); // or another place has been chosen since
+}
 
 // Makes the hills of the whole place, and its ground at zoom `UNDER`, before the map asks for them. Without them the first
 // flight across the place leaves holes in the ground, and buildings, cliffs and stones are drawn over nothing.

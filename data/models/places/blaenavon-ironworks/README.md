@@ -1,6 +1,6 @@
 # Blaenavon Ironworks
 
-Remarkably well-preserved 18th-century ironworks with blast furnaces and workers' cottages.
+Well-preserved 18th-century ironworks with blast furnaces and workers' cottages.
 
 This page is written by `python3 -m pipeline tidy`. Edit the files it lists instead.
 

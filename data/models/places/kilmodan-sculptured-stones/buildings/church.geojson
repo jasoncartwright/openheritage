@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "church",
+  "geometry": {"type": "Point", "coordinates": [-5.21754481, 56.00847181]},
+  "properties": {
+    "name": "Kilmodan Church",
+    "group": "Buildings",
+    "osm": "w256940459",
+    "wikidata": "Q6408034",
+    "listing": ["HES LB11800"],
+    "start_date": "1783",
+    "ele": 10.9,
+    "description": "The parish church was built in 1783, and is named after St Modan. It is shaped like a T, with white walls, red sandstone round the windows, and a small open bell tower over the middle of the front. Beside the windows on the right is a red stone with two shields and the date 1610, which came from an older church. The inside was done up again in 1937.",
+    "how": "No laser survey covers the church. Its front is measured in four photographs, such as [the front](commons-107220696) and [the south-east corner](commons-141790687), which were fitted together, with its length on OpenStreetMap as the ruler. They agree to about 10 cm. The back wing is drawn from OpenStreetMap and from photographs of [the north-west corner](commons-203101820) and [the east end](commons-124817881).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "To about 10 cm at the front. The back wing is by eye"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "No photograph shows the north end, so its walls are left plain"},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "photos": [
+      "commons-137370515",
+      "commons-107220696",
+      "commons-141790687",
+      "commons-109935573",
+      "commons-202553946",
+      "commons-203101820",
+      "commons-203101815",
+      "commons-137370844"
+    ],
+    "view": {"center": [-5.21741, 56.0085], "zoom": 19.8, "pitch": 64, "bearing": 22}
+  },
+  "model": {"file": "church.scad", "turn": 1.06}
+}

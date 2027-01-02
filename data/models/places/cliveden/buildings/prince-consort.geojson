@@ -8,7 +8,7 @@
     "group": "Buildings",
     "listing": ["NHLE 1165484"],
     "historic": "memorial",
-    "architect": "William Theed",
+    "artist_name": "William Theed",
     "ele": 88.4,
     "description": "Queen Victoria's husband stands on a heap of rocks in Highland dress, with a kilt, a gun and a deerhound. William Theed made the statue.",
     "how": "The Prince, his hound and the rocks were modelled by eye from [a photograph](commons-24264272). The laser survey shows the rocks, but not the dark bronze.",
@@ -17,7 +17,7 @@
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back, which way he faces, and that these are the rocks he stands on"},
-      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+      "artist_name": {"basis": "recorded", "sources": ["historic-england-list"]}
     },
     "photos": ["commons-24264272"],
     "view": {"center": [-0.6890415, 51.56161921], "zoom": 20.6, "pitch": 72, "bearing": 40},

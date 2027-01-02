@@ -16,6 +16,16 @@
     {"name": "wikimedia-commons", "used_for": "Photographs, and what buildings look like", "accessed": "2026-12-29"},
     {"name": "wikipedia", "used_for": "Dates and facts", "accessed": "2026-12-29"},
     {
+      "name": "ea-aerial",
+      "title": "Environment Agency vertical aerial photography, 2009",
+      "publisher": "Environment Agency",
+      "path": "https://files.openheritage.uk/place/glastonbury-tribunal/aerial.tif",
+      "license": "OGL-UK-3.0",
+      "credit": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used_for": "Roofs, skylights and the fronts of the houses beside the Tribunal",
+      "accessed": "2027-01-01"
+    },
+    {
       "name": "white-spring",
       "title": "The White Spring, Glastonbury",
       "path": "https://www.whitespring.org.uk/",

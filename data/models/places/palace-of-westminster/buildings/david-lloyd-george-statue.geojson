@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "david-lloyd-george-statue",
+  "geometry": {"type": "Point", "coordinates": [-0.1266633, 51.500846]},
+  "properties": {
+    "name": "Statue of David Lloyd George",
+    "artist_name": "Glynn Williams",
+    "osm": "n347144267",
+    "wikidata": "Q18162009",
+    "historic": "memorial",
+    "ele": 5.28,
+    "how": "A program made the figure from simple rounded shapes. The [outstretched arm, flying cloak and hat](commons-192947363) come from photographs. The laser survey and OpenStreetMap give its place.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sizes of the plinth are estimates"},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "OpenStreetMap says the figure is 2.4 m high. The laser survey saw the top of the plinth."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The face and the folds of the clothes are simple, and not a close likeness"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "The prime minister of the First World War throws out an arm as if in the middle of a speech. Glynn Williams made the statue, unveiled in 2007. The plinth is slate from Penrhyn in his home county, Caernarfonshire.",
+    "photos": ["commons-192947363", "commons-42197047", "commons-160703270"],
+    "view": {"center": [-0.1266633, 51.500846], "zoom": 20.1, "pitch": 72, "bearing": 348}
+  },
+  "model": {"file": "david-lloyd-george-statue.glb", "turn": 12}
+}

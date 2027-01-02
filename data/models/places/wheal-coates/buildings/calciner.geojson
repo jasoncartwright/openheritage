@@ -1,0 +1,36 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "calciner",
+  "geometry": {"type": "Point", "coordinates": [-5.23234747, 50.30571453]},
+  "properties": {
+    "name": "Calciner",
+    "osm": "w775780125",
+    "ele": 82.7,
+    "group": "Buildings",
+    "description": "Two low arches open in the stonework of the roofless calciner. One projects below a sloping cap. A separate pointed wall stands on the downhill side.",
+    "how": "The [view from the north](commons-141014169) shows both arched mouths, the gables and the gap to the west. The [2020 and 2023 laser points](environment-agency-lidar) put the foot of the north wall near 83 m above sea level and the two high points near 88.5 and 88.6 m.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The recorded outline locates the ruin. The open western side, returns and gaps follow the individual laser points and the north photograph."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The two gable tops reach about 88.5 and 88.6 m above sea level. Returns from both flights place the crests about four metres apart. The lower wall tops vary from about 85 to 87 m."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The single close view leaves the backs of the gables, arch depths and internal flues uncertain. Both mouths end in a recess. The hillside behind is approximate."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-141014169"],
+    "view": {"center": [-5.23234747, 50.30571453], "zoom": 20.33, "pitch": 64, "bearing": 167}
+  },
+  "model": {"file": "calciner.glb", "turn": 0}
+}

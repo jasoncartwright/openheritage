@@ -1,0 +1,38 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "chinese-bridge",
+  "geometry": {"type": "Point", "coordinates": [-0.42969142, 51.32799583]},
+  "properties": {
+    "name": "Chinese Bridge",
+    "group": "Buildings",
+    "osm": "w1004802013",
+    "listing": ["NHLE 1030127"],
+    "wikidata": "Q26281379",
+    "bridge": "yes",
+    "ele": 18.5,
+    "description": "A long white footbridge of crossed timbers, which climbs gently to the middle on eight pairs of posts. It is about 22 metres long and has nine spans. It was restored in 1988, and was closed in 2023 because of the state of its posts.",
+    "how": "Its line, its curve, the height of the rails and the places of the posts are from the [laser survey](environment-agency-lidar). The [crossed rails, the curved braces and the tarred feet](commons-112789957) are from a close photograph, and [the nine bays](commons-144651959) were counted in another.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The deck and the rails are measured. What is under them is from photographs, and what is under the water is a guess"
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The brick on the north side, which no photograph shows, is drawn like that on the south"
+      }
+    },
+    "events": [
+      {"date": "1988", "what": "restored", "sources": ["wikipedia"]},
+      {"date": "2023", "what": "closed", "note": "Because of the state of its posts", "sources": ["wikipedia"]}
+    ],
+    "photos": ["commons-144651959", "commons-112789957", "commons-129613758", "commons-128992498", "commons-131698830", "commons-108021429", "commons-73130722"],
+    "view": {"center": [-0.42969142, 51.32799583], "zoom": 19, "pitch": 70, "bearing": -10}
+  },
+  "model": {"file": "chinese-bridge.scad", "turn": 9.36}
+}

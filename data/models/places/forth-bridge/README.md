@@ -1,6 +1,6 @@
 # Forth Bridge
 
-Mighty red steel railway bridge across the Firth of Forth, a Victorian marvel opened in 1890.
+Red steel railway bridge across the Firth of Forth, opened in 1890.
 
 This page is written by `python3 -m pipeline tidy`. Edit the files it lists instead.
 

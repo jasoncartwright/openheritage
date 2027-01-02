@@ -33,7 +33,7 @@ def test_every_address_on_the_page_works(files, page):
     # The map and a place's sources are pages that Cloudflare fills in, which index.test.js covers
     pages = {link for link in map(html.unescape, links) if re.fullmatch(r"/place/clumber-park/[a-z-]+", link)}
     # Cloudflare serves what is in site/public/ without the Worker
-    served = {link for link in map(html.unescape, links) if not (ROOT / "site" / "public" / link[1:]).is_file()} - pages
+    served = {link for link in map(html.unescape, links) if not (ROOT / "site" / "public" / link[1:]).is_file()} - pages - {"/mcp"}  # which answers programs, by POST
     assert {"/places.csv", f"/{HERE}/buildings.glb", f"/{HERE}/plants.geojson", "/schema/feature.json"} <= served
     assert {link: answer["status"] for link, answer in ask(files, served).items() if answer["status"] != 200} == {}
     for link in pages - {f"/{HERE}/sources"}:

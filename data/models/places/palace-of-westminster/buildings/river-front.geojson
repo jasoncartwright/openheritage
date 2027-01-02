@@ -1,0 +1,39 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "river-front",
+  "geometry": {"type": "Point", "coordinates": [-0.12476947, 51.49943895]},
+  "properties": {
+    "name": "River front and terrace",
+    "building": "government",
+    "architect": "Charles Barry, Augustus Pugin",
+    "ele": 4.3,
+    "how": "The [view across the river](commons-150464407) gives the spacing of the bays and the height of each storey. [Closer](commons-173043974) [photographs](commons-175135740) show the windows, buttresses and towers, and the [view along the terrace](commons-175135731) the awnings. The roofs follow the laser survey.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["openstreetmap", "environment-agency-aerial-photo", "environment-agency-lidar"],
+        "note": "The width of the terrace is approximate."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The ridges, tower roofs, terrace edge and two awning heights are from the 2012 surface. The levels of the windows, parapets and pinnacles are scaled from photographs."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The carved panels between the storeys, the statues and the coats of arms are reduced to simple shapes, and every bay is the same. The depths of the mouldings are estimates."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "group": "Buildings",
+    "description": "The front along the Thames is over 250 metres long, with two towers in the middle and a pavilion at each end. Members of both Houses use the terrace below it.",
+    "photos": ["commons-150464407", "commons-173043974", "commons-175135740", "commons-175135731", "commons-173044049"],
+    "view": {"center": [-0.124821, 51.499675], "zoom": 17.5, "pitch": 72, "bearing": -62},
+    "listing": ["NHLE 1226284"]
+  },
+  "model": {"file": "river-front.scad", "turn": -5.6}
+}

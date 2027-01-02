@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "entrance-gates",
+  "geometry": {"type": "Point", "coordinates": [-0.3144579, 51.44483388]},
+  "properties": {
+    "name": "River gates",
+    "group": "Buildings",
+    "osm": "w852418040",
+    "listing": ["NHLE 1358078"],
+    "barrier": "gate",
+    "start_date": "167X",
+    "ele": 7.15,
+    "description": "Iron gates of the 17th century between stone piers face the river, and Sir William Bruce is said to have designed them. The pineapples on the railings are Coade stone, signed in 1800. The ditch outside is a ha-ha, which keeps animals out without spoiling the view.",
+    "how": "The piers, the railings, the ditch and every height are from laser points. The [open gates and their vases](commons-175204998) and the [railings and pineapples](commons-175205012) are from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How far apart the piers of the railings are"},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia", "parks-and-gardens-uk"]}
+    },
+    "photos": ["commons-175204998", "commons-175205012"],
+    "view": {"center": [-0.31444342, 51.44481232], "zoom": 19.6, "pitch": 66, "bearing": -24}
+  },
+  "model": {
+    "file": "entrance-gates.scad",
+    "turn": 24.1,
+    "holds_ground": false,
+    "parts": [{"id": "gates", "name": "Gates and piers"}, {"id": "railings", "name": "Railings and pineapples"}]
+  }
+}

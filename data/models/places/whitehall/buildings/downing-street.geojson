@@ -1,0 +1,55 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "downing-street",
+  "geometry": {"type": "Point", "coordinates": [-0.12761254, 51.50332966]},
+  "properties": {
+    "name": "Downing Street",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w4244999;r1879842;w105957600;w37743391;w239826996;w239826997",
+    "wikidata": "Q192687",
+    "listing": ["NHLE 1210759", "NHLE 1356989", "NHLE 1210808"],
+    "start_date": "1682/1684",
+    "description": "The Prime Minister lives and works behind the black door of Number 10, and the Chancellor of the Exchequer at Number 11. George Downing, a diplomat who sold secrets, put up the first houses in the 1680s, cheaply and on boggy ground. The bricks are really yellow. Two centuries of soot turned them black, and after they were cleaned, by 1963, they were painted to keep the look that everybody knew. You can see in through the gates on Whitehall, but not walk in.",
+    "how": "The plan is from [OpenStreetMap](openstreetmap), and the eaves and the roofs are from the [laser survey](environment-agency-lidar). The doors and windows come from photographs of [the whole front](commons-19745227), [the front of Number 10](commons-79488288) and [the red house at the end](commons-19745226).",
+    "photos": [
+      "commons-19745226",
+      "commons-204277105",
+      "commons-79488288",
+      "commons-79488331",
+      "commons-79847886",
+      "commons-24269351",
+      "commons-82394051",
+      "commons-78835386",
+      "commons-819229",
+      "commons-19745227"
+    ],
+    "ele": 5.1,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The walls to the garden and to the inner yards are a guess, because hardly any photograph shows them. So are the places of the chimneys and street lamps. The lines between the bricks aren't drawn."
+      },
+      "description": {"basis": "recorded", "sources": ["gov-uk-downing-street"]},
+      "start_date": {"basis": "recorded", "sources": ["gov-uk-downing-street"]}
+    },
+    "view": {"center": [-0.127693, 51.503335], "zoom": 20.3, "pitch": 72, "bearing": -62}
+  },
+  "model": {
+    "file": "downing-street.scad",
+    "turn": 0.6,
+    "parts": [
+      {"id": "number-10", "name": "Number 10"},
+      {"id": "number-11", "name": "Number 11"},
+      {"id": "number-12", "name": "Number 12"},
+      {"id": "street", "name": "Railings and lamps"},
+      {"id": "gates", "name": "Gates"},
+      {"id": "huts", "name": "Guard hut"}
+    ]
+  }
+}

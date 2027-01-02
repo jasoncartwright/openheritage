@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [177200, 27600],
+  "extent": [176600, 27000, 177800, 28200],
+  "core": [176900, 27300, 177500, 27900],
+  "laser": {"survey": 2022},
+  "guide": ["maze", "summerhouse"],
+  "sentinel": {
+    "spring": "S2B_29UQR_20260526_0_L2A",
+    "summer": "S2C_29UQR_20260710_0_L2A",
+    "autumn": "S2A_30UUA_20261017_0_L2A",
+    "winter": "S2A_30UUA_20240119_0_L2A"
+  },
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"}
+}

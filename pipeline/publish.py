@@ -17,7 +17,7 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     contributor/<name>.webp       their pictures
     photos.json                   the photographs of places with no model yet, which are in place/<slug>/photo/ like the others
     photo-count.json              how many photographs there are at all, with those for agents
-    videos.json                   the videos of places with no model yet, which are in place/<slug>/video/ with stills from them
+    videos.json                   the videos of places, which are in place/<slug>/video/ with stills from them
     things.json                   every building, garden and walk with an address of its own, for the search. things.py makes it
     share.json                    the pictures for links that are shared, which are place/<slug>/share.jpg and
                                   place/<slug>/share/<thing>.jpg. share.py makes them

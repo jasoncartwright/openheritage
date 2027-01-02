@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "woollett-bridge",
+  "geometry": {"type": "Point", "coordinates": [-0.43112258, 51.32774772]},
+  "properties": {
+    "name": "Woollett Bridge",
+    "group": "Buildings",
+    "osm": "w1004802058",
+    "bridge": "yes",
+    "start_date": "2012",
+    "ele": 17.3,
+    "description": "Two white timber trusses, about 15 metres long, hold up the path without a post in the water. The first bridge here was made in the 1750s from a design by Palladio. This one was made in 2012 and repaired in 2022.",
+    "how": "Its line, its deck, the places of the tall posts and the slope of the top timbers are from the [laser survey](environment-agency-lidar). How the [timbers, the iron straps and the brick ends](commons-128992548) fit together is from a photograph of 2015.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The deck and the top timbers are measured. What is under the deck is from a photograph"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "openstreetmap"]}
+    },
+    "events": [{"date": "2022", "what": "restored", "note": "Repaired", "sources": ["wikipedia"]}],
+    "photos": ["commons-128992548", "commons-168747554", "commons-168747530", "commons-168747667", "commons-168747657", "commons-168747618"],
+    "view": {"center": [-0.43112258, 51.32774772], "zoom": 19.6, "pitch": 70, "bearing": 90}
+  },
+  "model": {"file": "woollett-bridge.scad", "turn": 39}
+}

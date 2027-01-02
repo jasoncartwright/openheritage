@@ -270,48 +270,86 @@
     {
       "type": "Feature",
       "id": "on-the-grand-causeway",
-      "geometry": {"type": "Point", "coordinates": [-6.5117, 55.2412]},
+      "geometry": {"type": "Point", "coordinates": [-6.5117, 55.2413]},
       "properties": {
         "name": "On the Grand Causeway",
         "group": "Viewpoints",
-        "photos": ["commons-125349462"],
-        "description": "Stand on the tops of the columns, with the cliffs around the bay ahead of you. The stones are slippery when they are wet.",
-        "how": "We chose the spot on the map, to give a view like the one in the photograph of [the top of the Grand Causeway](commons-125349462).",
+        "photos": ["commons-135765022", "commons-9264851"],
+        "description": "Stand out on the stones and look back at the land. The tops of the columns climb towards Aird Snout, the headland that rises about 90 m above them.",
+        "how": "We chose the spot on the map, to give a view like the one in the photographs of [Aird Snout from the stones](commons-135765022) and [the Grand Causeway below it](commons-9264851). The camera is higher than a person's eyes, to see over the nearest stones.",
         "evidence": {
           "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
           "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
         },
-        "view": {"from": [-6.5117, 55.2412], "to": [-6.5055, 55.242]}
+        "view": {"from": [-6.5117, 55.2413], "to": [-6.51079, 55.23983], "height": 4.5, "to_height": 3}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "west-from-the-grand-causeway",
+      "geometry": {"type": "Point", "coordinates": [-6.5117, 55.2412]},
+      "properties": {
+        "name": "West from the Grand Causeway",
+        "group": "Viewpoints",
+        "photos": ["commons-144486028"],
+        "description": "Look across the tops of the columns to the Stookans, the small green hills at the far side of the bay. Rain and spray stay in the hollows of the stones, and they are slippery when they are wet.",
+        "how": "We chose the spot on the map, to give a view like the one in [a photograph that looks west over the stones](commons-144486028).",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-6.5117, 55.2412], "to": [-6.5175, 55.239], "height": 3}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-grand-causeway-from-the-side",
+      "geometry": {"type": "Point", "coordinates": [-6.5119, 55.2403]},
+      "properties": {
+        "name": "The Grand Causeway from the side",
+        "group": "Viewpoints",
+        "photos": ["commons-113065519"],
+        "description": "From the Middle Causeway you see the Grand Causeway from the side, where the columns stand in steps, one above another, and get lower towards the sea.",
+        "how": "We chose the spot on the map, to give a view like the one in [a photograph of the Grand Causeway](commons-113065519). The camera is higher than a person's eyes, to see over the nearest stones.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-6.5119, 55.2403], "to": [-6.5115, 55.241], "height": 4}
       }
     },
     {
       "type": "Feature",
       "id": "the-grand-causeway-from-above",
-      "geometry": {"type": "Point", "coordinates": [-6.5101, 55.2394]},
+      "geometry": {"type": "Point", "coordinates": [-6.51046, 55.23921]},
       "properties": {
         "name": "The Grand Causeway from above",
         "group": "Viewpoints",
-        "photos": ["commons-197614684", "commons-12996791", "commons-135765022"],
-        "description": "From the side of the cliff, you can see how the Grand Causeway slopes down and runs out under the sea.",
-        "how": "We chose the spot on the map, to give a view like the one in the photographs of [the Grand Causeway from the cliffs](commons-197614684), [all three causeways](commons-12996791) and [Aird Snout and the causeways](commons-135765022).",
+        "photos": ["commons-12996791", "commons-197614684"],
+        "description": "From the end of Aird Snout, high above the shore, all three causeways lie below you, and the Grand Causeway runs out under the sea.",
+        "how": "We chose the spot on the map, to give a view like the one in the photographs of [all three causeways](commons-12996791) and [the Grand Causeway from the cliffs](commons-197614684). The camera is a few metres above the ground, to see over the edge.",
         "evidence": {
           "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
           "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
         },
-        "view": {"from": [-6.5101, 55.2394], "to": [-6.5118, 55.2409], "height": 4}
+        "view": {"from": [-6.51046, 55.23921], "to": [-6.5116, 55.2409], "height": 6}
       }
     },
     {
       "type": "Feature",
-      "id": "back-from-the-organ",
-      "geometry": {"type": "Point", "coordinates": [-6.50375, 55.2411]},
+      "id": "the-amphitheatre-from-the-cliffs",
+      "geometry": {"type": "Point", "coordinates": [-6.50341, 55.24345]},
       "properties": {
-        "name": "Back from the Organ",
+        "name": "The Amphitheatre from the cliffs",
         "group": "Viewpoints",
-        "description": "From the path below the Organ, look back across Port Noffer to the causeways and the headlands behind them.",
-        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
-        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
-        "view": {"from": [-6.50375, 55.2411], "to": [-6.5116, 55.2409], "height": 4}
+        "photos": ["commons-197614683"],
+        "description": "From the top of the cliffs, look across the bay at rows of columns one above another, and at the band of red soil below them.",
+        "how": "We chose the spot on the map, beside the path along the top of the cliffs, to give a view like the one in [a wide photograph of the Amphitheatre](commons-197614683). The camera is a few metres above the ground, to see over the edge.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-6.50341, 55.24345], "to": [-6.5018, 55.2452], "height": 8}
       }
     }
   ]

@@ -701,6 +701,7 @@ const P = {
   brick: [2.7, 1.8, (g, n) => bricks(g, n, ['#a4573d', '#94492f', '#ae6547', '#8b4a36', '#a55c40'], '#a08c7a', 24, 12)],
   bluegrey: [2, 2, (g, n) => plain(g, n, '#4b6878', ['#58788a', '#3f5764'])],
   aluminium: [2, 2, (g, n) => plain(g, n, '#b3b7b9', ['#c1c5c7', '#a3a7a9'])],
+  polishedmetal: [2, 2, (g, n) => plain(g, n, '#b3b7b9', ['#b6babc', '#b0b4b6'])],
   greenpanel: [2, 2, (g, n) => plain(g, n, '#1c8069', ['#22907a', '#17705c'])],
   bluegreen: [2, 2, (g, n) => plain(g, n, '#8fb8b4', ['#9cc2be', '#82aaa6'])],
   redwash: [2.7, 1.8, (g, n) => bricks(g, n, ['#cb5d42', '#c75a3f', '#ce6045', '#c95c41'], '#bd5339', 24, 12)],
@@ -2122,6 +2123,20 @@ const P = {
   baresarsen: [3.6, 3.6, (g, n) => crusted(g, n, ['#c2beb3', '#a39e92'], '#7d776a', '#d8d6cc', 0.05)],
   lichenedsarsen: [3.6, 3.6, (g, n) => crusted(g, n, ['#b9b29f', '#9c9582'], '#5f5743', '#cccab6', 0.62)],
   weatheredlog: [1.8, 1.8, (g, n) => crusted(g, n, ['#b39c7c', '#8f7a60'], '#5f4f3e', '#c4b496', 0.1)],
+  brownrender: [
+    3,
+    3,
+    (g, n) => {
+      rock(g, n, '#a58c73', [
+        ['#9a7e68', 60, 0.08, 0.1],
+        ['#b59a84', 60, 0.07, 0.1],
+        ['#7a6250', 1300, 0.0042, 0.6],
+        ['#574536', 420, 0.006, 0.6],
+        ['#cdb9a5', 260, 0.003, 0.5],
+      ]);
+      speckle(g, n, 0, 0.12);
+    },
+  ],
   stainedconcrete: [2.4, 2.4, (g, n) => crusted(g, n, ['#a48d77', '#8f7a67'], '#7a6552', '#c08a4a', 0.2)],
   louvre: [
     'bay',
@@ -2737,7 +2752,7 @@ const P = {
   ],
   yellowbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#bd9560', '#ae8653', '#c8a06a', '#a27c4c', '#b98f5a'], '#b3a489', 24, 12)],
 };
-function stack(list, n, draw) {
+function painted(list, n, draw) {
   const data = new Uint8Array(n * n * 4 * list.length),
     c = new OffscreenCanvas(n, n),
     g = c.getContext('2d', { willReadFrequently: true });
@@ -2753,7 +2768,13 @@ function stack(list, n, draw) {
     const d = g.getImageData(0, 0, n, n).data;
     for (let y = 0; y < n; y++) data.set(d.subarray((n - 1 - y) * n * 4, (n - y) * n * 4), (i * n + y) * n * 4);
   });
-  const t = new THREE.DataArrayTexture(data, n, n, list.length);
+  return data;
+}
+function stack(list, n, draw) {
+  return stacked(painted(list, n, draw), n);
+}
+export function stacked(data, n) {
+  const t = new THREE.DataArrayTexture(data, n, n, data.length / (n * n * 4));
   t.format = THREE.RGBAFormat;
   t.type = THREE.UnsignedByteType;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -2778,13 +2799,13 @@ const pattern = (name) =>
   ];
 // How often each one repeats in a metre, across and up
 export const repeats = (names) => names.map(pattern).map(([w, h]) => (w === 'bay' ? [1, 1] : [1 / w, 1 / h]));
-export function surfaces(names, n) {
+export const surfaces = (names, n) => ({ map: stacked(patterns(names, n), n) });
+// Their pictures alone, which a worker can paint too
+export function patterns(names, n) {
   reseed(77);
-  return {
-    map: stack(names, n, (k, g, s) => {
-      pattern(k)[2](g, s);
-    }),
-  };
+  return painted(names, n, (k, g, s) => {
+    pattern(k)[2](g, s);
+  });
 }
 // ---- leaves, flowers and twigs: white-ish shapes with alpha, coloured later by the plant library
 const leaf = (g, x, y, l, w, a, k) => {

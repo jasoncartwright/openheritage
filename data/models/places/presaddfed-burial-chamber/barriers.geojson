@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-4.4755943, 53.2998325], [-4.47553395, 53.2998237], [-4.4754736, 53.2998149]]},
+      "properties": {"osm": "w807001134", "barrier": "wall", "height": 1.4, "ele": [49.83, 50.31], "source:height": "assumed", "material": "stone", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-4.4759122, 53.2998774], [-4.476052, 53.29989745], [-4.47619179, 53.2999175], [-4.47621256, 53.29989357], [-4.47623333, 53.29986963],
+          [-4.47625409, 53.2998457], [-4.47626229, 53.2998323]
+        ]
+      },
+      "properties": {"osm": "w807001135", "barrier": "wall", "height": 1.29, "ele": [47.21, 47.26, 46.99, 46.78, 46.54, 45.66], "material": "stone", "width": 0.4}
+    }
+  ]
+}

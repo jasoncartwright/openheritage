@@ -1,0 +1,61 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "worn-ground",
+      "geometry": {"type": "Point", "coordinates": [-4.48101, 53.2991]},
+      "properties": {
+        "name": "Worn ground",
+        "group": "Gardens",
+        "photos": ["commons-13110930", "commons-93922701"],
+        "description": "Sheep graze this field and shelter beside the stones. Their feet, and visitors', keep the earth bare.",
+        "how": "Two photographs show where the grass is worn away. Its edge is drawn by eye.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {
+            "basis": "guess",
+            "sources": ["wikimedia-commons"],
+            "note": "Photographs show sheep in the field and bare earth round the stones. That the one made the other is a guess"
+          }
+        },
+        "view": {"center": [-4.48101, 53.2991], "zoom": 21, "pitch": 60, "bearing": 30}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "both-from-the-west",
+      "geometry": {"type": "Point", "coordinates": [-4.481182, 53.299089]},
+      "properties": {
+        "name": "Both chambers, from the west",
+        "group": "Viewpoints",
+        "photos": ["commons-93922708"],
+        "description": "The standing chamber is on the right and the collapsed one on the left, about two metres apart. Behind them is the wood round the field.",
+        "how": "The spot is where [this photograph](commons-93922708) was taken, worked out from the stones in it.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-4.481182, 53.299089], "to": [-4.481, 53.29914]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "both-from-the-north",
+      "geometry": {"type": "Point", "coordinates": [-4.481096, 53.29922]},
+      "properties": {
+        "name": "Both chambers, from the north",
+        "group": "Viewpoints",
+        "photos": ["commons-126928636"],
+        "description": "The stone that still stands from the collapsed chamber is nearest, with its fallen capstone leaning beside it. You can see right through the standing chamber behind them.",
+        "how": "The spot is where [this photograph](commons-126928636) was taken, worked out from the stones in it.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-4.481096, 53.29922], "to": [-4.48101, 53.299135]}
+      }
+    }
+  ]
+}

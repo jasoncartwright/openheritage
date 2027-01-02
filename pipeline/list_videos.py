@@ -1,4 +1,4 @@
-"""The videos on the page of a place that has no model yet, and stills from them for whoever draws it.
+"""The videos on the page of a place, and stills from them for whoever draws it.
 
 data/videos.csv lists them. Like the photographs in list_photos.py, they are too big for git, so whoever has one leaves it on
 GitHub in a commit that no branch has, and publishing takes it from there, once. GitHub refuses a file over 100 MB, so a video

@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [170000, 50100],
+  "extent": [169600, 49700, 170400, 50500],
+  "core": [169800, 49900, 170200, 50300],
+  "laser": {"survey": 2022},
+  "guide": ["towanroath", "upper-engine-house", "eastern-ruins", "calciner", "north-walls", "mine-paths"],
+  "sentinel": {
+    "spring": "S2B_29UQR_20250518_0_L2A",
+    "summer": "S2C_30UUA_20260710_0_L2A",
+    "autumn": "S2B_29UQR_20251028_0_L2A",
+    "winter": "S2B_30UUA_20240107_0_L2A"
+  },
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "sea": -0.5
+}

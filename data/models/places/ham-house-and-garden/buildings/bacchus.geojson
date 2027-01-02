@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "bacchus",
+  "geometry": {"type": "Point", "coordinates": [-0.31348487, 51.44462705]},
+  "properties": {
+    "name": "Bacchus",
+    "group": "Gardens",
+    "historic": "memorial",
+    "ele": 6.4,
+    "description": "The god of wine holds up a bunch of grapes in the middle of the Cherry Garden. The National Trust says that he is an original piece from the Duke and Duchess of Lauderdale's garden.",
+    "how": "His place and height are from laser points. The figure was modelled by a program from [photographs from two sides](commons-109086919), so its pose is close and its features are only hinted at.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "His face, his hands and his back"},
+      "description": {"basis": "recorded", "sources": ["national-trust-garden"]}
+    },
+    "photos": ["commons-109086919", "commons-109038420", "commons-45026106"],
+    "view": {"center": [-0.31348487, 51.44462705], "zoom": 20.6, "pitch": 64, "bearing": -94}
+  },
+  "model": {"file": "bacchus.glb", "turn": 114.1, "parts": [{"id": "pedestal", "name": "Pedestal"}, {"id": "figure", "name": "Bacchus"}]}
+}

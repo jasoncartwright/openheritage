@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [209700, 91400],
+  "extent": [209300, 91000, 210100, 91800],
+  "core": [209500, 91200, 209900, 91600],
+  "laser": {"survey": 2022},
+  "sea": -2.8,
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "view": {"center": [-4.695721, 50.690802], "zoom": 17.7, "pitch": 60, "bearing": -20},
+  "sentinel": {
+    "spring": "S2B_30UUB_20250518_0_L2A",
+    "summer": "S2B_30UUB_20260625_0_L2A",
+    "autumn": "S2B_29UQS_20261020_0_L2A",
+    "winter": "S2B_30UUB_20251227_0_L2A"
+  },
+  "guide": ["south-pier", "north-wall"]
+}

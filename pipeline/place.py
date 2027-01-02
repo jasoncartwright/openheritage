@@ -376,7 +376,7 @@ def is_viewpoint(tags):
 
 def viewpoint(view):
     """A viewpoint's `view`, with its height even if that is the usual one."""
-    return {"from": view["from"], "height": view.get("height", EYE), "to": view["to"]}
+    return {"from": view["from"], "height": view.get("height", EYE), **{end: view[end] for end in ("to", "to_height", "inside") if end in view}}
 
 
 def places():

@@ -33,17 +33,46 @@ export async function search(all, asked) {
   return { ...words(all, query), groups: groupsIn(all, query), near: null, unknown: where || null };
 }
 
+// The same for a program, which can ask for each thing by itself. `keep` says which places or things to look at, and `near` is a postcode, the id
+// or name of a place, or a latitude and longitude, such as 54.6,-3.13. What is found is { rank, one, miles }, the nearest first if there is
+// a `near`, and `unknown` says that we don't know where that is.
+export async function find(all, { kind = 'places', query, keep = () => true, near, within = FAR }) {
+  const from = near && (at(near) || placeAt(all, near) || (await whereIs(all, near)));
+  if (near && !from) return { found: [], corrected: null, near: null, unknown: near };
+  const some = { ...all, places: kind === 'places' ? all.places : [], things: kind === 'things' ? all.things : [] };
+  const searched = wantedIn(query || '').length ? words(some, query, all) : { [kind]: some[kind].map((one) => ({ rank: 0, one })), corrected: null };
+  let found = searched[kind].filter(({ one }) => keep(one));
+  if (from)
+    found = found
+      .map((one) => ({ ...one, miles: distance(from.at, placed(one.one)) }))
+      .filter(({ one, miles }) => miles <= within && one !== from.itself)
+      .sort((a, b) => a.miles - b.miles);
+  return { found, corrected: searched.corrected, near: from || null, unknown: null };
+}
+// People also write a question as they would for the search on the site: castles near York.
+export const splitNear = (query) => {
+  const [, before, where] = query.match(NEAR) || [];
+  return where ? { query: before.trim(), near: where } : POSTCODE.test(query) ? { query: '', near: query } : { query };
+};
+const placeAt = (all, id) => all.byId.has(id) && { name: all.byId.get(id).name, at: all.byId.get(id).at, itself: all.byId.get(id) };
+function at(near) {
+  const [, first, second] = near.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/) || [];
+  if (first === undefined) return null;
+  const [latitude, longitude] = +first < +second ? [+second, +first] : [+first, +second]; // in the UK, the bigger one is always the latitude
+  return { name: `${latitude}, ${longitude}`, at: [longitude, latitude] };
+}
+
 const placed = (one) => one.at || one.place.at; // we don't say where a walk is
 
 // Only places, by their words. The page about contributing asks for these.
 export const searchPlaces = (all, query) => look(all.places, query).map(({ one }) => one);
 
-// Looks for the words as they are and, if nothing has them all, for the most similar ones that we know.
-function words(all, query) {
+// Looks for the words as they are and, if nothing has them all, for the most similar ones that we know, which are in any of `known`.
+function words(all, query, known = all) {
   const found = (text) => ({ places: look(all.places, text), things: look(all.things, text) });
   const first = found(query);
   if (first.places.length || first.things.length) return { ...first, corrected: null };
-  const corrected = respelt(all, query);
+  const corrected = respelt(known, query);
   const second = corrected && found(corrected);
   return second && (second.places.length || second.things.length) ? { ...second, corrected } : { ...first, corrected: null };
 }

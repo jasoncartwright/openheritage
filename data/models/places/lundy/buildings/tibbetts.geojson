@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tibbetts",
+  "geometry": {"type": "Point", "coordinates": [-4.66554987, 51.18542248]},
+  "properties": {
+    "name": "Tibbetts",
+    "group": "Buildings",
+    "osm": "w34180780;w34167472",
+    "listing": ["NHLE 1104918"],
+    "wikidata": "Q26398877",
+    "start_date": "1909",
+    "description": "The Admiralty built this low granite lookout in 1909. It is now private holiday accommodation.",
+    "how": "The flat roof, chimney and curve of the wall show in the [laser survey](environment-agency-lidar). The [southern end](commons-126673181) and [east front](commons-21921027) show the parapet and sashes. The [enclosure](commons-53506899) has a low, nearly level coping. The [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1104918) describes the other windows.",
+    "photos": ["commons-126673181", "commons-128861695", "commons-21921027", "commons-53506899", "commons-49784257"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The width of the splays, position of the gate, top of the pot, individual coping stones and height of the wall are estimated."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "view": {"basis": "guess", "note": "Camera positions for commons-21921027 are estimated from the visible walls and ground."}
+    },
+    "ele": 135.86,
+    "view": {"center": [-4.66554987, 51.18542248], "zoom": 18.9, "pitch": 67, "bearing": -32}
+  },
+  "model": {"file": "tibbetts.scad", "turn": -11}
+}

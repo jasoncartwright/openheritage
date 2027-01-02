@@ -1,12 +1,13 @@
 // The ground picture: our own tiles, tinted for the season with colour changes measured from four real satellite scenes.
 // It takes long enough to make one that the map would stutter, so it is done in tile-worker.js.
 import { F, toFlat, toGrid } from './flat.js';
-let have, ext, file, keep, streets;
+let have, ext, file, keep, streets, others;
 const cache = new Map(),
   tints = {};
 // `address` says where a file is, and `packs` how many pictures of four tiles to hold on to. The picture of the country has no
-// `extent`.
-export async function loadGround(extent, address, packs) {
+// `extent`. `around` is for a place close by to the one that is open: the extents of those whose own ground shows instead of its.
+export async function loadGround(extent, address, packs, around) {
+  others = around?.map((e) => e.map((v, i) => v - F.origin[i % 2]));
   ext = extent && [extent[0] - F.origin[0], extent[1] - F.origin[1], extent[2] - F.origin[0], extent[3] - F.origin[1]];
   file = address;
   keep = packs;
@@ -297,19 +298,28 @@ const gridAt = (z, x, y) => {
   const k = 1 / 2 ** z;
   return toGrid((x * k - F.mx) / F.scale, -(y * k - F.my) / F.scale);
 };
+// Of a place close by only the place itself shows, and it fades in over this many metres from its edge, as its colours aren't quite
+// those of the ground around it.
+const EDGE = 25;
+const within = ([x, y], e) => Math.min(x - e[0], y - e[1], e[2] - x, e[3] - y); // metres to the edge, and less than 0 outside
+const ease = (t) => ((t = Math.min(1, Math.max(0, t))), t * t * (3 - 2 * t));
 // How much of a place's picture to keep at a point: 0 at the edge of its surroundings, and 1 further in
-function kept([x, y]) {
+function kept(at) {
+  if (others) return Math.min(ease(within(at, ext) / EDGE), ...others.map((e) => ease(-within(at, e) / 5)));
+  const [x, y] = at;
   const out = Math.hypot(...[0, 1].map((i) => Math.max(0, ext[i] - [x, y][i], [x, y][i] - ext[i + 2]))),
-    t = Math.min(1, Math.max(0, (AROUND - out) / FADE));
-  return t * t * (3 - 2 * t);
+    t = (AROUND - out) / FADE;
+  return ease(t);
 }
 // The same for a whole tile: 0, 1, or a small picture of it
 function keeping(z, x, y) {
-  const n = 64,
+  const n = others ? 256 : 64,
+    far = others ? 0 : AROUND,
     corners = [gridAt(z, x, y), gridAt(z, x + 1, y), gridAt(z, x, y + 1), gridAt(z, x + 1, y + 1)],
     sides = [0, 1].map((i) => corners.map((c) => c[i]));
-  if (corners.every((c) => kept(c) === 1)) return 1;
-  if ([0, 1].some((i) => Math.max(...sides[i]) < ext[i] - AROUND || Math.min(...sides[i]) > ext[i + 2] + AROUND)) return 0;
+  const clear = (e) => [0, 1].some((i) => Math.max(...sides[i]) < e[i] - 5 || Math.min(...sides[i]) > e[i + 2] + 5);
+  if (corners.every((c) => kept(c) === 1) && (!others || others.every(clear))) return 1;
+  if ([0, 1].some((i) => Math.max(...sides[i]) < ext[i] - far || Math.min(...sides[i]) > ext[i + 2] + far)) return 0;
   const g = canvas(n),
     D = g.createImageData(n, n);
   for (let j = 0; j < n; j++)

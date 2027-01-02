@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [241900, 56200],
+  "extent": [241300, 55600, 242500, 56800],
+  "core": [241600, 55900, 242200, 56500],
+  "laser": {"survey": 2022},
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "view": {"center": [-4.22727416, 50.38526307], "zoom": 17.1, "pitch": 60, "bearing": -43},
+  "sentinel": {
+    "spring": "S2B_30UVA_20250518_0_L2A",
+    "summer": "S2B_30UVA_20260811_0_L2A",
+    "autumn": "S2A_30UVA_20261017_1_L2A",
+    "winter": "S2B_30UVA_20230208_0_L2A"
+  },
+  "guide": ["house"]
+}

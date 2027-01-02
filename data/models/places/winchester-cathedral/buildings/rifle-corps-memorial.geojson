@@ -11,7 +11,7 @@
     "historic": "memorial",
     "memorial": "war_memorial",
     "start_date": "1922",
-    "architect": "John Tweed",
+    "artist_name": "John Tweed",
     "ele": 37.78,
     "description": "A bronze rifleman stands with his left foot forward and his fist closed, and looks out over the ground ahead of him. John Tweed made him for the King's Royal Rifle Corps, which lost 12,840 men in the First World War. The badge of the regiment is carved on the front.",
     "how": "The place, the paving and the height of the stone are from the laser survey. The soldier is modelled by a program from photographs of [the front](commons-147494314), [from below](commons-147494315), [his left side](commons-147494316) and [the back](commons-108004426).",
@@ -29,7 +29,7 @@
         "sources": ["wikimedia-commons"]
       },
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
-      "architect": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "artist_name": {"basis": "recorded", "sources": ["historic-england-list"]},
       "description": {"basis": "recorded", "sources": ["historic-england-list"]}
     },
     "photos": ["commons-147494314", "commons-147494315", "commons-147494316", "commons-108004426", "commons-108004428"],

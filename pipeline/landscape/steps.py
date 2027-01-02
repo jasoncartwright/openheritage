@@ -46,6 +46,7 @@ STEPS = {
         downloads=True,
         keeps=(
             "{place}/osm.json",
+            "{place}/rivers.json",
             "{place}/listed.json",
             "{place}/stands.json",
             "{place}/woods.json",
@@ -103,7 +104,7 @@ STEPS = {
         settings=("walks", "water", "water_reach", "water_colour", "extend_ways", "without_reeds", "sea", "dry"),
         files=("gardens/*", *DRAWN),
         shared=("plants",),
-        code=("gardens", "trees"),
+        code=("gardens", "trees", "beyond"),
     ),
     "photos": Step("download and shrink the photographs", downloads=True),
 }

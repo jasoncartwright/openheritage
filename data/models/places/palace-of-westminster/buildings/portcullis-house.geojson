@@ -1,0 +1,42 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "portcullis-house",
+  "geometry": {"type": "Point", "coordinates": [-0.12486346, 51.50132533]},
+  "properties": {
+    "name": "Portcullis House",
+    "osm": "w256497249;w1146510800;w1146510802;w1146510803;w1146510804;w1146510805;w1146510806;w1146510807;w1146510808;w1146510809;w1146510810;w1146510811;w1146510812;w1146510813;w1146510827;w1146510828;w1146510829;w1146510830;w1146510831;w1146510832;w1146510833;w1146510834;w1146510835;w1146510836;w1146510837;w1146510838;w1146510839;w1146510841;w1146510842;w1146510843;w1146510844;w1146510845;w1146510850;w1146510851;w1146510852;w1146510853;w1146510854;w1146510855;w1146510856;w1146510857;w1146510858;w1146510859;w1146510860;w1146510861;w1146510862;w1146510863;r15484481;r15484482;r15484483",
+    "wikidata": "Q1757027",
+    "building": "yes",
+    "ele": 6.3,
+    "how": "The plan is OpenStreetMap's. The laser survey gives the eaves, the steep roof and all fourteen chimneys. The bays are counted in views of [Bridge Street](commons-141929739) and the [Embankment corner](commons-151367090). A [close view](commons-110151172) gives the windows and the white joints with a hole through each.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"], "note": "The corners and the entrance bays are simplified"},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Eaves, ridge, chimneys and the glass roof of the courtyard. The floors between them are evenly spaced."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The north side and the courtyard are estimates, because the photographs don't show them."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "More than 200 MPs have offices here, across the road from Big Ben. It was designed by Michael Hopkins and opened in 2001. The fourteen chimneys carry no smoke: they draw stale air out of the building without fans.",
+    "photos": [
+      "commons-151367090",
+      "commons-141929739",
+      "commons-158661978",
+      "commons-153612980",
+      "commons-110151172",
+      "commons-185760699",
+      "commons-143778128"
+    ],
+    "view": {"center": [-0.12486844, 51.50123908], "zoom": 17.9, "pitch": 58, "bearing": 268}
+  },
+  "model": {"file": "portcullis-house.scad", "turn": -1.2}
+}

@@ -111,6 +111,15 @@ const ADDRESSES = [
     'Every place has this. `files` has the address of each of its other files, and is empty if it has no 3D model of its own yet. If it is drawn in the model of another place, `model_in` says which.',
   ],
   [ONE_PLACE, '/place/{place}/{thing}.json', 'getThing', 'One building, garden, lake or viewpoint', 'feature', JSON_TYPE, MODELLED],
+  [
+    ONE_PLACE,
+    '/place/{place}/{thing}.glb',
+    'getThingModel',
+    '3D model of one building by itself',
+    null,
+    GLB,
+    'Only for a thing with `model` in its properties. It stands at its place in the whole model, so move it to the middle to look at it.',
+  ],
   [ONE_PLACE, '/place/{place}/walk/{walk}.json', 'getWalk', 'One walk', 'feature', JSON_TYPE, MODELLED],
   // The words for these are the titles in pipeline/downloads.py
   ...[

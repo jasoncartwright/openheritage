@@ -1,9 +1,9 @@
 // The 3D layer: shares MapLibre's canvas, depth and camera, so buildings, trees and water sit properly in the map.
 import * as THREE from '../lib/three.js';
-import { F, toFlat, lngLatToFlat, json } from './frame.js';
+import { F, moved, toFlat, lngLatToFlat, json } from './frame.js';
 import { elevFlat } from './terrain.js';
 import { U, GLSL } from './light.js';
-import { loadBuilt, castShadows, dropShadows } from './built.js';
+import { SHADOW, loadBuilt, castShadows, dropShadows } from './built.js';
 import { runClocks } from './clocks.js';
 import { loadPlants } from './plants.js';
 import { loadGrass } from './grass.js';
@@ -30,7 +30,7 @@ export async function loadScene(opt, place, step) {
   const az = (place.sun.azimuth * Math.PI) / 180,
     al = (place.sun.altitude * Math.PI) / 180;
   U.uSun.value.set(Math.sin(az) * Math.cos(al), Math.cos(az) * Math.cos(al), Math.sin(al)).normalize();
-  const water = await loadWater();
+  const water = await loadWater(place.extent);
   scene.add(water);
   step();
   built = await loadBuilt(opt.texture);
@@ -63,20 +63,70 @@ export async function loadScene(opt, place, step) {
   });
   return { built, plants, rocks, water, grass };
 }
-// Takes everything out again, and frees what it used of the graphics card, so that another place can come.
-export function unloadScene() {
+// Puts a place close by on the map as well, and takes away what was left of it from before, if it was the one that was open.
+export function addNear({ group, id }) {
+  forget(id);
+  scene.add(group);
+  map.triggerRepaint();
+}
+// When somebody goes on to a place close by, the buildings of the place they left stay, and those of the others round it, until
+// that place has its own copies. This is where they are meanwhile, by their places.
+let left = new Map(),
+  leftAt = null; // the frame that they are in
+const leaving = new THREE.Scene();
+export function forget(id) {
+  const ids = id ? [id] : [...left.keys()];
+  for (const one of ids) {
+    const group = left.get(one);
+    if (!group) continue;
+    left.delete(one);
+    group.removeFromParent();
+    free(group);
+  }
+  map?.triggerRepaint();
+}
+// Once the new place has a frame
+export function reframe() {
+  if (!leftAt) return;
+  const to = moved(leftAt);
+  leftAt = null;
+  for (const group of left.values()) {
+    const done = new Set();
+    group.traverse(({ geometry }) => {
+      const at = geometry?.attributes.position;
+      if (!at || done.has(at)) return;
+      done.add(at);
+      for (let i = 0; i < at.array.length; i += 3) [at.array[i], at.array[i + 1]] = to(at.array[i], at.array[i + 1]);
+      at.clearUpdateRanges();
+      at.needsUpdate = true;
+    });
+    group.traverse(({ geometry }) => geometry?.boundingSphere && geometry.computeBoundingSphere());
+  }
+  map.triggerRepaint();
+}
+function free(group) {
+  group.traverse((mesh) => {
+    mesh.geometry?.dispose();
+    for (const { value } of Object.values(mesh.material?.uniforms || {}))
+      if (value?.isTexture && value !== SHADOW.uSh.value) value.dispose(); // the next place can be using that one by now
+    mesh.material?.dispose();
+    if (mesh.isInstancedMesh) mesh.dispose();
+  });
+}
+// Takes everything out again, and frees what it used of the graphics card, so that another place can come. `keep` are the groups
+// to leave on the map, by their places.
+export function unloadScene(keep = new Map()) {
+  forget();
+  left = keep;
+  leftAt = keep.size ? { ...F } : null;
+  for (const group of keep.values()) leaving.add(group); // which takes it out of the scene
   view.ready = false;
   stopClocks?.();
   dropShadows();
   grass?.drop();
   for (const group of [...scene.children]) {
     scene.remove(group);
-    group.traverse((mesh) => {
-      mesh.geometry?.dispose();
-      for (const { value } of Object.values(mesh.material?.uniforms || {})) if (value?.isTexture) value.dispose();
-      mesh.material?.dispose();
-      if (mesh.isInstancedMesh) mesh.dispose();
-    });
+    free(group);
   }
   built = plants = rocks = cliffs = grass = rehearsed = stopClocks = null;
   last = '';
@@ -129,12 +179,19 @@ export const layer = {
     view.eye = [q.x / q.w, q.y / q.w, q.z / q.w];
     view.w = map.getCanvas().clientWidth;
     view.h = map.getCanvas().clientHeight;
-    if (!view.ready || (map.getZoom() < 11.5 && !rehearsed)) return;
+    const waits = !view.ready && left.size > 0;
+    if ((!view.ready && !waits) || (map.getZoom() < 11.5 && !rehearsed)) return;
     U.uEye.value.set(...view.eye);
     U.uWater.value = 1 - seen(map.getZoom(), view.top);
     clear(args);
     camera.projectionMatrix.copy(m);
     camera.projectionMatrixInverse.copy(view.I);
+    if (waits) {
+      SHADOW.uShOn.value = 0;
+      renderer.resetState();
+      renderer.render(leaving, camera);
+      return renderer.resetState();
+    }
     const key =
       view.eye.map((v) => v.toFixed(2)).join() +
       m.elements
@@ -177,6 +234,7 @@ export const layer = {
       grass.update(renderer, view.eye, [f[0] / l, f[1] / l]);
     }
     renderer.render(scene, camera);
+    if (left.size) renderer.render(leaving, camera);
     renderer.resetState();
     rehearsed?.();
     rehearsed = null;

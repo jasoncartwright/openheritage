@@ -5,3 +5,9 @@
   X-Content-Type-Options: nosniff
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
+
+# A chat shows a page of ours in a frame that belongs to nobody, and that can only run scripts that say anybody may have them
+/js/*
+  Access-Control-Allow-Origin: *
+/lib/*
+  Access-Control-Allow-Origin: *

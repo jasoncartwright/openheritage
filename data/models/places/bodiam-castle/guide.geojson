@@ -29,7 +29,7 @@
         "description": "From the corner of the moat you see two sides of the castle at once, with a round tower at each corner.",
         "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
         "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
-        "view": {"from": [0.5427, 51.0028], "to": [0.5435, 51.0023]}
+        "view": {"from": [0.5427, 51.0028], "to": [0.5435, 51.0023], "to_height": 5}
       }
     }
   ]

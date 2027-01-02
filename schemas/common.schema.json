@@ -150,7 +150,17 @@
           "maximum": 100,
           "description": "Metres from the ground to the camera. 1.6 if left out, which is somebody's eyes. More for the top of a wall or a tower."
         },
-        "to": {"$ref": "#/$defs/position", "description": "What to look at. Longitude, then latitude."}
+        "to": {"$ref": "#/$defs/position", "description": "What to look at. Longitude, then latitude."},
+        "to_height": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 400,
+          "description": "Metres from the ground at `to` to what should be in the middle of the picture, such as half way up a tower. The camera looks up if it has to. Left out, it looks at the ground there."
+        },
+        "inside": {
+          "$ref": "#/$defs/slug",
+          "description": "The building whose room it is in, by the name of its file. The map then shows that room, as 'See inside' does. The building needs a 'group' and a part that is inside or underground."
+        }
       },
       "required": ["from", "to"],
       "additionalProperties": false

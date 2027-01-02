@@ -30,11 +30,20 @@ export async function findLatest() {
   if (!r.ok) throw new Error(`latest.json ${r.status}`);
   latest = await r.json();
 }
+// Says where the files of another place are, for what its neighbour's map shows of it.
+export async function filesOf(place) {
+  const home = homeOf(place),
+    r = await fetch(new URL('latest.json', home));
+  if (!r.ok) throw new Error(`${place} latest.json ${r.status}`);
+  const theirs = await r.json();
+  return (name) => address(name, home, theirs);
+}
 export const hasHistory = () => !!latest?.history; // a place on this computer has none, because publishing makes it
-export function file(name) {
+export const file = (name) => address(name, HOME, latest);
+function address(name, home, latest) {
   const [, kind, rest] = name.match(/^(landscape|photo)\/(.+)/) || [, 'model', name];
   const version = latest.versions?.[kind]; // so that files kept from before a change are never mixed with newer ones
-  return new URL(`${latest[kind]}/${rest}${version ? `?v=${version}` : ''}`, HOME).href;
+  return new URL(`${latest[kind]}/${rest}${version ? `?v=${version}` : ''}`, home).href;
 }
 export async function json(name) {
   const r = await fetch(file(name));

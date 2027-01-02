@@ -1,0 +1,36 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "jewel-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.12649344, 51.4984157]},
+  "properties": {
+    "name": "Jewel Tower",
+    "osm": "w136105050;w125581341",
+    "wikidata": "Q1568148",
+    "building": "yes",
+    "ele": 2.9,
+    "how": "The walls follow OpenStreetMap, and the laser survey gives the parapets, the turret and the moat. The [north and east sides](commons-11969586) and the [round-headed windows](commons-28038503) come from photographs. The brick parapet is from [this one](commons-175205390).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The parapets, the turret and the floor of the moat."},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The depths of the windows are estimates."},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "Edward III had this tower built in 1365 and 1366 to keep his treasure in, with a moat round it. It is one of the few parts of the medieval palace that the fire of 1834 left standing.",
+    "photos": [
+      "commons-11969586",
+      "commons-28038503",
+      "commons-175205390",
+      "commons-175205419",
+      "commons-72869331",
+      "commons-72869386",
+      "commons-175205377",
+      "commons-94632853"
+    ],
+    "view": {"center": [-0.126409, 51.49845796], "zoom": 19.55, "pitch": 58, "bearing": 295},
+    "listing": ["NHLE 1225529", "NHLE 1003580", "NHLE 1266310"]
+  },
+  "model": {"file": "jewel-tower.scad", "turn": -8.08}
+}

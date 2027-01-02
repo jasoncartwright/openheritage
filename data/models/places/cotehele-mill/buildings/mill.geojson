@@ -1,0 +1,47 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "mill",
+  "geometry": {"type": "Point", "coordinates": [-4.23354957, 50.49195123]},
+  "properties": {
+    "name": "Cotehele Mill",
+    "osm": "w286134850",
+    "ele": 7.1,
+    "group": "Buildings",
+    "description": "Four bays of white windows overlook the yard. Two millstones lean against the wall by the loading doors. A timber channel crosses the rear path to feed the overshot wheel.",
+    "how": "The [whole frontage](commons-144677710) locates the passage, loading doors and windows. The [close view](commons-14375722) shows the millstones, hatch and glazing. The [back](commons-144677697), [launder](commons-140983479) and [wheel](commons-137770790) show how the timber channel reaches the wheel. The roof heights and ridge direction, 36 degrees north of east, follow planes fitted to the [2020 laser returns](environment-agency-lidar).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The outline was fitted to the mapped feature and the one-metre surface returns. Edges are approximate."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The two ridges are about 17.4 and 14.6 m above sea level. The eaves and ends of the lower range are less certain."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The opening sizes, steps, timber landing, guttering, millstones, wheel diameter and fittings are estimates from photographs. The survey traces parts of the channel. Its supports and the deep wheel pit are uncertain."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": [
+      "commons-144677710",
+      "commons-14375722",
+      "commons-144677697",
+      "commons-137770790",
+      "commons-140983479",
+      "commons-140983424",
+      "commons-14375623",
+      "commons-139991715",
+      "commons-114664817",
+      "commons-139472361"
+    ],
+    "view": {"center": [-4.23354957, 50.49195123], "zoom": 20.12, "pitch": 58, "bearing": -27}
+  },
+  "model": {"file": "mill.glb", "turn": 36}
+}

@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "abbey-transepts",
+  "geometry": {"type": "Point", "coordinates": [-0.12732772, 51.49940087]},
+  "properties": {
+    "name": "North and south transepts of Westminster Abbey",
+    "osm": "w432161262;w363746412;w432161264;w364371391;w364371396;w364683365;w364683366;w1150157564;w1150157565;w1150157567;w1149648550;w1149648551;w1149648553;w1149648570;w1149648575;w1149648576;w1149648577;w1149648578;w1149648626",
+    "building": "yes",
+    "ele": 4.7,
+    "how": "The ridges and the spires follow the laser survey. The [north front](commons-109245232) gives the rose window, the three porches and the flying buttresses. The [south side](commons-165622109) is largely hidden by the cloisters.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Ridges and parapets. The tips of the spires are estimates, because they are too thin for the survey."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The carved figures in the north porches are left out. The glass of the rose windows is plain."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "The north transept was the way in from the Palace, under a great rose window. The front seen today is mostly Victorian, by George Gilbert Scott and John Loughborough Pearson. Poets' Corner is in the south transept.",
+    "photos": ["commons-109245232", "commons-8644899", "commons-82626220", "commons-165622109", "commons-156471431"],
+    "view": {"center": [-0.12728368, 51.49961401], "zoom": 18.1, "pitch": 62, "bearing": 176},
+    "listing": ["NHLE 1291494"]
+  },
+  "model": {"file": "abbey-transepts.scad", "turn": -4.1}
+}

@@ -50,10 +50,12 @@ If a run says that a place was sent but visitors don't get it, the files are on 
 `openheritage.uk/place/<slug>/history` lists every change to a place's model, and the same address with `.json` after it has the data. Nobody keeps it by hand. Each time a place is published, [pipeline/history.py](../pipeline/history.py) looks in git for what was merged since the last time and adds it:
 
 - **A pull request that changed the place's files** says what is under "For its history page" in it, or its title if that is empty. If it says "Nothing.", or "Nothing that a visitor can see is different.", it is left out. Its screenshots are copied to `place/<slug>/history/`, because GitHub doesn't promise to keep them. Without any, the picture for the front page is used, if the same pull request made a new one.
-- **What it was made with** is under "Built using" in the same pull request: the agent, each model with its version, and the [number of tokens](../AGENTS.md#open-the-pull-request), or "By hand". Without any, the page says nothing about it. Only plain names of up to 60 letters are taken, and no more than five models. An agent that people call by several names, such as Codex and OpenAI Codex, gets one from `SAME_AGENT` in [pipeline/history.py](../pipeline/history.py), and words that don't say which it was, such as "An AI agent", are left out.
+- **What it was made with** is under "Built using" in the same pull request: the agent, each model with its version, under the agent that ran it, and the [number of tokens](../AGENTS.md#open-the-pull-request), or "By hand". Without any, the page says nothing about it. Only plain names of up to 60 letters are taken, and no more than five models. An agent that people call by several names, such as Codex and OpenAI Codex, gets one from `SAME_AGENT` in [pipeline/history.py](../pipeline/history.py), and words that don't say which it was, such as "An AI agent", are left out.
 - **A change to something shared**, such as a material, is only listed if the models, or the ground and trees, came out different.
 
 What an entry says is kept from then on, so editing a merged pull request changes nothing. To correct one or leave it out, add it to [data/history.json](../data/history.json) under the place, by its id in `history.json`, such as `pull-88`. `title` and `built_using` say something else instead, and `hidden` leaves it out. Leave out what nobody could see on the map.
+
+For a pull request without a place history, put the contents of `built_using` under `other_pulls` in the same file, keyed by the pull request number, such as `"391"`. This corrects the contributors and agents pages. Check the full version against the original session for each model you correct.
 
 ## Photographs of places with no model yet
 
@@ -70,18 +72,18 @@ To take one down, remove its line and merge that. The picture stays at its addre
 
 Once a place has a model, it uses the `photos.csv` in its own folder, and its page is the map. [`photos`](../AGENTS.md#choose-photographs) puts the ones in this list there first. They are at the same address already, so nothing has to be downloaded again.
 
-## Videos of places with no model yet
+## Videos of places
 
-The page of such a place can also show videos, under its photographs. [data/videos.csv](../data/videos.csv) lists them, with who to credit. They play without sound, and nothing but a picture loads until somebody presses play. `files.openheritage.uk/place/<slug>/video/` has each one as `<id>.webm`, that picture as `<id>.webp`, and 24 stills in the video's own size, from `<id>-01.webp`, for whoever draws the place. The place's `.json` has all the addresses.
+The page of a place can also show videos: under its photographs, or in the map's panel if it is drawn in 3D. [data/videos.csv](../data/videos.csv) lists them, with who to credit. They play without sound, and nothing but a picture loads until somebody presses play. `files.openheritage.uk/place/<slug>/video/` has each one as `<id>.webm`, that picture as `<id>.webp`, and 24 stills in the video's own size, from `<id>-01.webp`, for whoever draws the place. The place's `.json` has all the addresses.
 
 To add one, you need write access and [FFmpeg](https://ffmpeg.org/download.html):
 
-1. Get a WebM copy no wider than 1920 pixels, as `<slug>/<id>.webm`. Wikimedia Commons makes one of most videos. Leave its sound in. **Watch all of it**, and see that its licence was really given: many videos there were copied from YouTube, and the page says if somebody checked.
+1. Get a WebM copy no wider than 1920 pixels, as `<slug>/<id>.webm`. Wikimedia Commons makes one of most videos. Leave its sound in. If it is AV1, which most iPhones can't play, make it VP9. **Watch all of it**, and see that its licence was really given: many videos there were copied from YouTube, and the page says if somebody checked. If nobody did, leave it out, and also if it shows pictures that may be somebody else's.
 2. Add its line to `data/videos.csv`. `cover` is the second that shows the place best. Give the place the tag `video` in `data/places.geojson` too.
 3. Commit and push that to your branch, then run `python3 -m pipeline list-videos <folder> <slugs> --send`. It takes the sound out without touching the picture, makes the stills and leaves everything on GitHub, as `list-photos` does.
 4. Commit the list again, and open a pull request.
 
-Once a place has a model, its page is the map, which doesn't show videos yet. They stay at their addresses.
+A place drawn in the model of another, such as Glenfinnan Viaduct, has its own line, and they show when it is opened on the map.
 
 ## Photographs for whoever draws a place
 
@@ -111,7 +113,7 @@ To replace one, somebody has to delete it from the bucket first.
 
 - **A place** counts for whoever sent the pull request that added its `place.json`.
 - **A change** is any pull request that was merged into `main`, also one that is only about the site. Commits without one don't count.
-- **The models, the agents and the tokens** are what the pull requests say under "Built using", as for [the history of a place](#the-history-of-each-place), or what `data/history.json` says instead. Those that say nothing aren't guessed at, so both pages say how many changes a number is from if it isn't from all of them. For pull requests from before they began to say it, `people` in `data/history.json` can have one total for somebody. It is used in place of what those pull requests say about tokens. Someone's most used model is the one in most of their changes. `openheritage.uk/contributors/agents` is made from the same file.
+- **The models, the agents and the tokens** are what the pull requests say under "Built using", as for [the history of a place](#the-history-of-each-place), or what `data/history.json` says instead. Those that say nothing aren't guessed at, so both pages say how many changes a number is from if it isn't from all of them. For pull requests from before they began to say it, `people` in `data/history.json` can have one total for somebody. It is used in place of what those pull requests say about tokens. A change that two agents made counts for both, each with its own models, and its tokens are only in the person's total. Someone's most used model is the one in most of their changes. `openheritage.uk/contributors/agents` is made from the same file.
 - **Bots** are left out, and so are the accounts in `AGENTS`, which GitHub counts as people.
 
 It uses only names and pictures that GitHub shows everyone. The pictures are copied to `contributor/` on files.openheritage.uk, so that GitHub isn't told who looks at the page.
@@ -125,6 +127,8 @@ Whoever makes a place, maintainers too, opens one issue for it with [the form](.
 - **Merging** a pull request that says `Closes #` and the issue's number closes it.
 
 `python3 -m pipeline making` prints what it would do and changes nothing.
+
+When a place is on the map, what is left to put right goes in one issue called "Kinwarton Dovecote: what still looks wrong". Give it the labels [`improve model`](../../../issues?q=is%3Aopen+label%3A%22improve+model%22), `model` and `good first issue` by hand. `model` is also on the places that are still being made, so `improve model` is what tells the two apart. A fault in code or materials that every place shares gets an issue of its own, with `shared code` instead of `improve model` and `good first issue`.
 
 ## Undo a change
 
@@ -175,6 +179,8 @@ We keep a copy of the Environment Agency's laser surveys, cut out around each pl
 - **[site/worker/index.js](../site/worker/index.js)** answers for everything else: the page of each place with a model, with its name and description filled in, and the [data files](data.md).
 - **[site/worker/inside.js](../site/worker/inside.js)** puts the list of what is in a place in its page, for search engines, agents and anyone whose map doesn't load. The map's script then draws the same list with pictures. The words of both come from [site/public/js/guide.js](../site/public/js/guide.js).
 - **[site/worker/search.js](../site/worker/search.js)** is the search. What is inside each place comes from `things.json`, which [pipeline/things.py](../pipeline/things.py) makes from git whenever the lists are sent.
+- **[site/worker/mcp/](../site/worker/mcp)** is the MCP server at openheritage.uk/mcp, which AI assistants use. `tools.js` has the tools, and each says what it takes and gives as a JSON Schema, which the tests hold it to. `words.js` has what assistants are told. `views.js` has the pages that a chat can show, whose scripts are `chat.js`, `chat-map.js` and `chat-building.js` in `site/public/js/`. Programs remember the names of tools and what they take, so add to them, and don't rename any. It speaks the protocol itself, because the official library would make the whole Worker nearly three times as big. [server.json](../server.json) is what the [MCP Registry](https://registry.modelcontextprotocol.io) says about it. A maintainer publishes it again, with a new `version`, when it changes.
+- **[site/worker/building.js](../site/worker/building.js)** cuts one building out of a place's model, for `/place/<slug>/<thing>.glb`. It reads only as much of the file as it needs.
 - **[site/worker/pages.js](../site/worker/pages.js)** makes the front page, the search, the map of every place, and a page for each nation, organisation and place without a model. They come from the published `places.geojson`, `organisations.json` and `things.json`, so a change to any of them shows within about ten minutes of being published.
 - **[site/worker/place-file.js](../site/worker/place-file.js)** makes the pages of a place quicker. The lists are megabytes of JSON, so each place also has a small file with all that its own pages need from them: its facts and photographs, the bigger place it belongs to, those nearby and its picture for links. It is `place/<slug>/page.json` on files.openheritage.uk, for places with and without a model. [pipeline/place_files.py](../pipeline/place_files.py) makes them last whenever the lists are sent, with the site's own code, and sends only those that came out different, which `place-files.json` keeps count of. If a file isn't there, the site uses the lists. When a page needs something more from the lists, add it to `placeFile` and add one to `FORMAT`, so that the site doesn't use files from before. They are for our pages, and can change at any time. Other programs should use the place's `.json` address.
 - **[site/worker/schema-org.js](../site/worker/schema-org.js)** says what search engines are told about those pages, and what kind of place each one is. Schema.org has few types that suit us, so it goes by a place's tags and names the rest from Wikidata. A new tag for a kind of building may need a line there.

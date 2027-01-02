@@ -1,6 +1,6 @@
 # Bodiam Castle
 
-Picture-book moated castle built in 1385, now a roofless shell.
+Moated castle built in 1385, now a roofless shell.
 
 This page is written by `python3 -m pipeline tidy`. Edit the files it lists instead.
 

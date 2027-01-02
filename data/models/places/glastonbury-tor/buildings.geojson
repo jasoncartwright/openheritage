@@ -23200,26 +23200,7 @@
       "type": "Feature",
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[[-2.7170696, 51.14764877], [-2.71698998, 51.14766883], [-2.71709633, 51.14783577], [-2.71717595, 51.1478157], [-2.7170696, 51.14764877]]]
-      },
-      "properties": {
-        "osm": "w1082928684",
-        "building:part": "yes",
-        "ele": 20.92,
-        "height": 7.43,
-        "roof:shape": "gabled",
-        "roof:height": 2.57,
-        "building:material": "stone",
-        "windows": "yes",
-        "roof:material": "roof_tiles",
-        "door": "yes"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[[-2.71695546, 51.147663], [-2.71692229, 51.14767136], [-2.71715626, 51.14803862], [-2.71718943, 51.14803026], [-2.71695546, 51.147663]]]
+        "coordinates": [[[-2.7170854, 51.1478776], [-2.7170518, 51.1478859], [-2.7171564, 51.1480388], [-2.7171899, 51.1480306], [-2.7170854, 51.1478776]]]
       },
       "properties": {
         "osm": "w1082928684",
@@ -23236,7 +23217,7 @@
       "type": "Feature",
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[[-2.71703377, 51.14765296], [-2.71700059, 51.14766132], [-2.71724785, 51.14804944], [-2.71728103, 51.14804107], [-2.71703377, 51.14765296]]]
+        "coordinates": [[[-2.7171739, 51.1478631], [-2.7171404, 51.1478714], [-2.7172481, 51.1480498], [-2.7172812, 51.1480407], [-2.7171739, 51.1478631]]]
       },
       "properties": {
         "osm": "w1082928684",
@@ -23253,25 +23234,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[[-2.71700457, 51.14765547], [-2.71692495, 51.14767554], [-2.71698876, 51.1477757], [-2.71706838, 51.14775563], [-2.71700457, 51.14765547]]]
-      },
-      "properties": {
-        "osm": "w1082928684",
-        "building:part": "yes",
-        "ele": 21.06,
-        "height": 9.28,
-        "roof:shape": "gabled",
-        "roof:height": 4.47,
-        "roof:orientation": "across",
-        "building:material": "stone",
-        "windows": "yes",
-        "roof:material": "roof_tiles"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Polygon",
         "coordinates": [[[-2.71719341, 51.14802441], [-2.71716023, 51.14803277], [-2.7171815, 51.14806616], [-2.71721468, 51.1480578], [-2.71719341, 51.14802441]]]
       },
       "properties": {
@@ -23281,24 +23243,6 @@
         "height": 5.19,
         "roof:shape": "gabled",
         "roof:height": 0.51,
-        "building:material": "stone",
-        "windows": "yes",
-        "roof:material": "roof_tiles"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[[-2.71704852, 51.14780907], [-2.71700207, 51.14782078], [-2.71703664, 51.14787503], [-2.71708308, 51.14786332], [-2.71704852, 51.14780907]]]
-      },
-      "properties": {
-        "osm": "w1082928684",
-        "building:part": "yes",
-        "ele": 21.83,
-        "height": 5.63,
-        "roof:shape": "gabled",
-        "roof:height": 1.25,
         "building:material": "stone",
         "windows": "yes",
         "roof:material": "roof_tiles"
@@ -23339,36 +23283,6 @@
         "windows": "yes",
         "roof:material": "lead"
       }
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-2.71712846, 51.14775211]},
-      "properties": {"osm": "w1082928684", "building:part": "chimney", "ele": 20.92, "min_height": 4.36, "height": 8.18}
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-2.71714511, 51.14781659]},
-      "properties": {"osm": "w1082928684", "building:part": "chimney", "ele": 20.92, "min_height": 4.36, "height": 8.18}
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-2.71712337, 51.14774284]},
-      "properties": {"osm": "w1082928684", "building:part": "chimney", "ele": 20.92, "min_height": 4.36, "height": 8.18}
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-2.71694279, 51.14767914]},
-      "properties": {"osm": "w1082928684", "building:part": "chimney", "ele": 21.06, "min_height": 4.31, "height": 10.03}
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-2.71700056, 51.14776518]},
-      "properties": {"osm": "w1082928684", "building:part": "chimney", "ele": 21.06, "min_height": 4.31, "height": 10.03}
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-2.71703686, 51.1477257]},
-      "properties": {"osm": "w1082928684", "building:part": "chimney", "ele": 21.06, "min_height": 4.31, "height": 10.03}
     },
     {
       "type": "Feature",
@@ -83219,43 +83133,6 @@
         "roof:height": 2,
         "roof:material": "roof_tiles",
         "door": "yes",
-        "building:material": "stone",
-        "windows": "yes"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[[-2.71727807, 51.14760716], [-2.71718329, 51.14762264], [-2.71723001, 51.14773578], [-2.71732479, 51.1477203], [-2.71727807, 51.14760716]]]
-      },
-      "properties": {
-        "osm": "w177003627",
-        "building:part": "yes",
-        "ele": 20,
-        "height": 11.4,
-        "roof:shape": "gabled",
-        "roof:height": 2.4,
-        "roof:material": "roof_tiles",
-        "door": "yes",
-        "building:material": "stone",
-        "windows": "yes"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[[-2.71731441, 51.147722], [-2.717248, 51.14773284], [-2.71727495, 51.14779812], [-2.71734137, 51.14778727], [-2.71731441, 51.147722]]]
-      },
-      "properties": {
-        "osm": "w177003627",
-        "building:part": "yes",
-        "ele": 20.3,
-        "height": 8.4,
-        "roof:shape": "gabled",
-        "roof:height": 1.5,
-        "roof:material": "roof_tiles",
         "building:material": "stone",
         "windows": "yes"
       }

@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-terrace",
+  "geometry": {"type": "Point", "coordinates": [-0.14237734, 51.5011123]},
+  "properties": {
+    "name": "Garden Terrace",
+    "ele": 6.25,
+    "how": "The floor, the wall and the steps are where the laser survey finds them. The rail, the urns and the lamps follow a [close view from the steps](commons-152362903) and one [across the lawn](commons-199085452). Tents and seats that are put up for the summer are left out.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The urns and the lamps are judged from photographs"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How many urns there are is a guess"}
+    },
+    "photos": ["commons-152362903", "commons-199085452"]
+  },
+  "model": {"file": "garden-terrace.scad", "turn": 125, "holds_ground": true}
+}

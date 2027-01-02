@@ -1,0 +1,44 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "churchill-war-rooms",
+  "geometry": {"type": "Point", "coordinates": [-0.12925203, 51.50221105]},
+  "properties": {
+    "name": "Churchill War Rooms",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w197206542;w374962967",
+    "wikidata": "Q1024854",
+    "description": "Under the Treasury are the rooms where Churchill and the War Cabinet met in the Second World War. They were ready on 27 August 1939, a week before war was declared, and opened to visitors in 1984. Only the way in can be seen from outside: a bronze shell of 2012 beside the steps to King Charles Street. The statue on the steps is of Robert Clive, by John Tweed, of 1912. The rooms themselves aren't drawn.",
+    "how": "The outline of the entrance and the steps are from [OpenStreetMap](openstreetmap) and the [laser survey](environment-agency-lidar). The steps and the statue come from photographs of [Clive Steps](commons-114512036) and [the statue](commons-107216877).",
+    "photos": [
+      "commons-114512036",
+      "commons-107216877",
+      "commons-76810163",
+      "commons-83760603",
+      "commons-83760600",
+      "commons-30493157",
+      "commons-44905949",
+      "commons-114511615",
+      "commons-144867982"
+    ],
+    "ele": 3.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "We found no open photograph of the bronze entrance, so its door, its lettering and the slope of its roof are a guess from written descriptions of it."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.129221, 51.502262], "zoom": 19.3, "pitch": 60, "bearing": 75}
+  },
+  "model": {
+    "file": "churchill-war-rooms.scad",
+    "turn": 0,
+    "parts": [{"id": "entrance", "name": "Entrance"}, {"id": "steps", "name": "Clive Steps"}, {"id": "clive", "name": "Statue of Robert Clive"}]
+  }
+}

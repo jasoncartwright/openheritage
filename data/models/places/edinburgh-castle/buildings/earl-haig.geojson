@@ -19,11 +19,11 @@
       "details": {"basis": "guess", "note": "The side that the photograph does not show. The rest is from photographs", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
-      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+      "artist_name": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
     },
-    "description": "Field Marshal Haig on horseback, at one and a half times life size. Sir Dhunjibhoy Bomanji of Bombay gave this statue to the city. It stood on the Esplanade from 1923 until 2011, when it was moved during works for the Tattoo.",
+    "description": "Field Marshal Haig on horseback, at one and a half times life size. George Edward Wade made it. Sir Dhunjibhoy Bomanji of Bombay gave this statue to the city. It stood on the Esplanade from 1923 until 2011, when it was moved during works for the Tattoo.",
     "start_date": "1923",
-    "architect": "George Edward Wade",
+    "artist_name": "George Edward Wade",
     "photos": ["commons-56226460"]
   },
   "model": {"file": "earl-haig.scad", "turn": 0}

@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "kitchen-garden-walls",
+  "geometry": {"type": "Point", "coordinates": [-0.31460809, 51.44314076]},
+  "properties": {
+    "name": "Kitchen garden walls",
+    "osm": "w852418036",
+    "listing": ["NHLE 1080833"],
+    "barrier": "wall",
+    "ele": 6.05,
+    "how": "The lines and heights of the walls are from laser points.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["historic-england-list"], "note": "The gate into the kitchen garden"}
+    }
+  },
+  "model": {
+    "file": "kitchen-garden-walls.scad",
+    "turn": 24.1,
+    "parts": [{"id": "walls", "name": "Walls"}, {"id": "kitchen-gates", "name": "Kitchen garden gates"}]
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "cherry-garden",
+  "drawn_as_in": "[2017..2026]",
+  "how": "The beds and paths are traced from a photograph from straight above and the brightness of the laser survey. Lavender and cotton lavender fill them in every photograph, but which bed has which changes, and is a guess here.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "environment-agency-aerial"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "measured", "sources": ["environment-agency-lidar", "environment-agency-aerial"]},
+    "heights": {"basis": "typical"},
+    "plants": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Which beds have lavender and which cotton lavender"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.313644, 51.44432983], [-0.31303649, 51.44448925], [-0.3133256, 51.44491944], [-0.31393311, 51.44476001], [-0.313644, 51.44432983]]]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "grass-north",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31390805, 51.44472271], [-0.31330053, 51.44488214], [-0.3133256, 51.44491944], [-0.31393311, 51.44476001], [-0.31390805, 51.44472271]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "grass-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.313644, 51.44432983], [-0.31303649, 51.44448925], [-0.3130649, 51.44453153], [-0.31367241, 51.4443721], [-0.313644, 51.44432983]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "grass-west",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31367241, 51.4443721], [-0.31360476, 51.44438985], [-0.3138404, 51.44474046], [-0.31390805, 51.44472271], [-0.31367241, 51.4443721]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "grass-east-north",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31325634, 51.44470262], [-0.31319135, 51.44471968], [-0.31330053, 51.44488214], [-0.31336552, 51.44486508], [-0.31325634, 51.44470262]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "grass-east-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31312989, 51.44451447], [-0.3130649, 51.44453153], [-0.31317463, 51.44469481], [-0.31323963, 51.44467776], [-0.31312989, 51.44451447]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "gravel",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31360476, 51.44438985], [-0.31312989, 51.44451447], [-0.31336552, 51.44486508], [-0.3138404, 51.44474046], [-0.31360476, 51.44438985]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "gravel-east",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31323963, 51.44467776], [-0.31317198, 51.44469551], [-0.31318869, 51.44472038], [-0.31325634, 51.44470262], [-0.31323963, 51.44467776]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "diamond-west",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31366792, 51.44457901], [-0.31354934, 51.44454188], [-0.31350874, 51.44462079], [-0.31362732, 51.44465792], [-0.31366792, 51.44457901]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "santolina", "height": 0.4, "spread": 0.62}],
+        "layout": {"pattern": "rows", "spacing": 0.68, "row_spacing": 0.72, "bearing": 66}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "diamond-east",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31346099, 51.44463332], [-0.31334241, 51.44459618], [-0.31330181, 51.44467509], [-0.3134204, 51.44471222], [-0.31346099, 51.44463332]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "santolina", "height": 0.4, "spread": 0.62}],
+        "layout": {"pattern": "rows", "spacing": 0.68, "row_spacing": 0.72, "bearing": 66}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "diamond-north",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31361542, 51.44468201], [-0.31349684, 51.44464487], [-0.31345625, 51.44472378], [-0.31357483, 51.44476091], [-0.31361542, 51.44468201]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "santolina", "height": 0.4, "spread": 0.62}],
+        "layout": {"pattern": "rows", "spacing": 0.68, "row_spacing": 0.72, "bearing": 66}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "diamond-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31351348, 51.44453032], [-0.3133949, 51.44449319], [-0.31335431, 51.4445721], [-0.31347289, 51.44460923], [-0.31351348, 51.44453032]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "santolina", "height": 0.4, "spread": 0.62}],
+        "layout": {"pattern": "rows", "spacing": 0.68, "row_spacing": 0.72, "bearing": 66}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "half-south-west",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31355969, 51.44443191], [-0.31341643, 51.4444695], [-0.31352315, 51.44450292], [-0.31355969, 51.44443191]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "lavender", "height": 0.38, "spread": 0.62}],
+        "layout": {"pattern": "rows", "spacing": 0.68, "row_spacing": 0.72, "bearing": 66}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "end-west-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31359997, 51.44444425], [-0.31367239, 51.444552], [-0.31356455, 51.44451692], [-0.31359997, 51.44444425]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "santolina", "height": 0.4, "spread": 0.62}],
+        "layout": {"pattern": "rows", "spacing": 0.68, "row_spacing": 0.72, "bearing": 66}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "half-north-west",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31375967, 51.44472947], [-0.31361641, 51.44476707], [-0.31365295, 51.44469605], [-0.31375967, 51.44472947]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "lavender", "height": 0.38, "spread": 0.62}],
+        "layout": {"pattern": "rows", "spacing": 0.68, "row_spacing": 0.72, "bearing": 66}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "end-east-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31319607, 51.44455024], [-0.31326848, 51.444658], [-0.3133039, 51.44458532], [-0.31319607, 51.44455024]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "santolina", "height": 0.4, "spread": 0.62}],
+        "layout": {"pattern": "rows", "spacing": 0.68, "row_spacing": 0.72, "bearing": 66}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "half-south-east",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31335276, 51.44448621], [-0.3132095, 51.4445238], [-0.31331623, 51.44455723], [-0.31335276, 51.44448621]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "lavender", "height": 0.38, "spread": 0.62}],
+        "layout": {"pattern": "rows", "spacing": 0.68, "row_spacing": 0.72, "bearing": 66}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "end-west-north",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31370191, 51.44459593], [-0.31377433, 51.44470369], [-0.31366649, 51.44466861], [-0.31370191, 51.44459593]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "santolina", "height": 0.4, "spread": 0.62}],
+        "layout": {"pattern": "rows", "spacing": 0.68, "row_spacing": 0.72, "bearing": 66}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "half-north-east",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31355274, 51.44478377], [-0.31340949, 51.44482137], [-0.31344602, 51.44475035], [-0.31355274, 51.44478377]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "lavender", "height": 0.38, "spread": 0.62}],
+        "layout": {"pattern": "rows", "spacing": 0.68, "row_spacing": 0.72, "bearing": 66}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "end-east-north",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31329801, 51.44470193], [-0.31337042, 51.44480968], [-0.31340584, 51.44473701], [-0.31329801, 51.44470193]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "santolina", "height": 0.4, "spread": 0.62}],
+        "layout": {"pattern": "rows", "spacing": 0.68, "row_spacing": 0.72, "bearing": 66}
+      }
+    }
+  ]
+}

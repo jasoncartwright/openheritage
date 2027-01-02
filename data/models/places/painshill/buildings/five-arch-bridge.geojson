@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "five-arch-bridge",
+  "geometry": {"type": "Point", "coordinates": [-0.43392927, 51.32851336]},
+  "properties": {
+    "name": "Five Arch Bridge",
+    "group": "Buildings",
+    "osm": "w1004802056",
+    "bridge": "yes",
+    "start_date": "2013",
+    "ele": 17.7,
+    "description": "Five arches, the widest in the middle, carry the path across an arm of the lake. Charles Hamilton's bridge followed Palladio's drawing of the Roman bridge at Rimini. By the 1980s it had gone and a causeway stood in its place, so this one was built in 2013, in white concrete with copings of Portland stone.",
+    "how": "Its line, the slope of the path and the heights of the parapets are from the [laser survey](environment-agency-lidar), which sees only the top. The [five arches and the panels](commons-128992562) are measured from a photograph taken nearly straight on. The [pedestals and the curved walls at the ends](commons-131698750) are from a closer one. The fine joints between the blocks of the walls are left out.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The path and the parapets are measured. The arches are from photographs, and what is under the water is a guess"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": [
+      "commons-131698750",
+      "commons-128992562",
+      "commons-144620605",
+      "commons-128985789",
+      "commons-128946875",
+      "commons-161823866",
+      "commons-148508078",
+      "commons-168748028",
+      "commons-177408326"
+    ],
+    "view": {"center": [-0.43392927, 51.32851336], "zoom": 19, "pitch": 70, "bearing": 80}
+  },
+  "model": {"file": "five-arch-bridge.scad", "turn": -77.71}
+}

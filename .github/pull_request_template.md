@@ -12,7 +12,10 @@
 
 ## Built using
 
-<!-- What made this, for the history page. An AI agent fills this in: the program, the model and its version, such as "Claude Code", "Claude Opus" and "5.6". If several models did a real part of it, add a "Model:" and a "Version:" line for each, the one that drew the most first. "Tokens" is the number that all of them used for this, counted as AGENTS.md says. Leave empty what you don't know, and never guess. If a person made it without AI, write "By hand" instead. -->
+<!-- Check each model ID in the session or usage report for this work. Give the program, model name and full version separately.
+Examples only: Codex / GPT / 6.3, Claude Code / Claude Opus / 5.6. Keep every digit, including trailing zeros. Never guess a missing decimal.
+Give each model that did a real part of the work its own "Model:" and "Version:" lines under the "Agent:" that ran it, the main one first.
+"Tokens" is the total for all of them, counted as AGENTS.md says. Leave unknown fields empty. If a person made it without AI, write "By hand" instead. -->
 
 Agent:
 Model:
@@ -25,6 +28,7 @@ Tokens:
 
 ## Before you send it
 
+- [ ] If AI helped, I checked the full version of each model against the session that used it and included every part I could verify
 - [ ] `python3 -m pipeline check` says everything is fine
 - [ ] I looked at every screenshot, and the pull request shows the whole place and each building that I drew or changed
 - [ ] For a whole place: every line of [the list in the recipe](https://github.com/OpenCommonsUK/openheritage/blob/main/docs/recipe.md#8-see-whether-it-is-good-enough) is true, or I say above why it isn't

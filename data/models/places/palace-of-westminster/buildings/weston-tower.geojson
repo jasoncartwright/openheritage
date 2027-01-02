@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "weston-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.12732772, 51.49940087]},
+  "properties": {
+    "name": "Weston Tower",
+    "osm": "w979748251",
+    "building": "yes",
+    "ele": 4.7,
+    "how": "Its plan is OpenStreetMap's and its height is from the laser survey. The leaded windows and the star-shaped plan come from [this view](commons-182970270), which shows little of it.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The tip of the roof."},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The pattern of the metalwork is a simple version of the real one."},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "This glass and metal tower of 2018 hides in a corner between the Abbey and the Chapter House. Its stairs and lift go up to the galleries, high above the floor of the church.",
+    "photos": ["commons-182970270"],
+    "view": {"center": [-0.1269691, 51.49920431], "zoom": 18.9, "pitch": 42, "bearing": 285}
+  },
+  "model": {"file": "weston-tower.scad", "turn": -4.1}
+}

@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "gothic-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.44408218, 51.32677273]},
+  "properties": {
+    "name": "Gothic Tower",
+    "group": "Buildings",
+    "osm": "w58431066",
+    "listing": ["NHLE 1191694"],
+    "ele": 51.0,
+    "description": "A brick tower of four storeys at the far western end of the garden, with battlements and a stair that winds up a round turret. Its bricks were once covered in limewash. Fire gutted it in the early 1970s, and it was restored between 1986 and 1989.",
+    "how": "The width, the flat roof, the battlements and the turret's cap are from the [laser survey](environment-agency-lidar). The storeys, the windows and the brickwork were measured on [a photograph of 2025](commons-168748325), checked against [one from further down the valley](commons-168748296), with closer details from [one](commons-4611735) and [another of 2007](commons-4613279). The south-west windows are from [one of 2020](commons-148508053), and the door on the roof and the turret's crown from [one taken up there in 2013](commons-116201312).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "No photograph shows the north-west side or the door at the foot, so its windows and the door are left out, and its battlements are a guess. The patches in the brick are only like the real ones."
+      }
+    },
+    "photos": [
+      "commons-168748325",
+      "commons-4613279",
+      "commons-4611735",
+      "commons-168748296",
+      "commons-144652030",
+      "commons-74685679",
+      "commons-148508053",
+      "commons-116201312"
+    ],
+    "view": {"center": [-0.44408218, 51.32677273], "zoom": 18.3, "pitch": 74, "bearing": -62}
+  },
+  "model": {"file": "gothic-tower.scad", "turn": 57.1}
+}

@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "mausoleum",
+  "geometry": {"type": "Point", "coordinates": [-0.4342571, 51.32737989]},
+  "properties": {
+    "name": "Mausoleum",
+    "group": "Buildings",
+    "osm": "n5322069123",
+    "listing": ["NHLE 1030125"],
+    "ele": 16.65,
+    "description": "A Roman triumphal arch that was built as a ruin. Its two sides still stand, with niches in their walls and a paved way between them, but the great arch that joined them over your head has gone and was never put back. What is left was made safe in the late 1980s.",
+    "how": "Trees hide it from the laser survey, so its sizes are a guess: courses of brick were counted in [a photograph from the lawn](commons-122771072), and the other lengths follow from that in [a view from further away](commons-168747946). [The far side](commons-107713466) is from a third photograph.",
+    "evidence": {
+      "position": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The older [laser survey](environment-agency-lidar) of 2016 shows both sides roughly. The place may be a metre out, and the direction 15 degrees"
+      },
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Worked out from the size of its bricks in [a photograph](commons-122771072)"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Worked out from the size of its bricks in [a photograph](commons-122771072)"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-4613285", "commons-122761285", "commons-122771072", "commons-168747946", "commons-107713466"],
+    "view": {"center": [-0.4342571, 51.32737989], "zoom": 20, "pitch": 74, "bearing": -95}
+  },
+  "model": {"file": "mausoleum.scad", "turn": 16}
+}

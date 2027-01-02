@@ -35,6 +35,7 @@ These fill the gaps in the rules above. They were used to choose the first place
 | Eilean Donan | No | The family who own it still stay there |
 | Mount Stuart | No | Still the seat of the Marquess of Bute |
 | Windsor Castle, Buckingham Palace, Holyrood Palace, Balmoral, Sandringham, the Castle of Mey | Yes | Royal homes that open to visitors for all or part of the year |
+| Downing Street | Yes | Government offices as well as the home of the Prime Minister. Visitors see it through its gates |
 | Lighthouses that nobody can visit, such as the Eddystone, Bell Rock and Beachy Head | Yes | Lighthouses don't have to be open to visitors |
 | A lighthouse with a home near it, such as Girdle Ness | Yes | The tower itself is nobody's home, and its page is only about the tower |
 | A lighthouse that is a home, or is joined to one, such as Point Lynas, Lowestoft and Rua Reidh | No | It is, or may be, somebody's private home |
@@ -43,10 +44,24 @@ These fill the gaps in the rules above. They were used to choose the first place
 | Small modern lights on posts and frames, and lightships | No | The list is for lighthouse buildings |
 | Leeds Town Hall, Auchindrain, Newport Transporter Bridge | Not yet | Closed to visitors when checked in December 2026 |
 
+## Writing its description
+
+The `description` is one sentence about the place, shown on its page and in lists. **Keep it to facts.** Friendly and interesting is good, and opinion isn't.
+
+- **Leave out praise**, such as superb, fine, grand, beautiful, dramatic, impressive or "one of the finest". People can judge that for themselves from the photographs.
+- **Say what is interesting instead**: who built it and why, how old or how big it is, what happened there, or what is odd about it.
+- **Look up anything you add**, as for any other fact. If you can't find it, leave it out.
+- **A superlative is fine if it can be checked**, such as the tallest, the oldest or the only one.
+
+| Instead of | Write |
+| --- | --- |
+| Superb castle with eight great towers, built for Edward I between 1283 and 1287. | Castle with eight huge towers, built for Edward I in just four years, between 1283 and 1287. |
+| Spectacular 60-metre waterfall in the hills near Moffat. | Waterfall that drops 60 metres in the hills near Moffat. |
+
 ## Before adding one
 
 Check each of these on the website of whoever runs the place, not from memory:
 
-- who runs it now, for `organisations`. If they aren't in `data/organisations.json`, add them with a `description`: one or two short sentences on what they are and do, in your own words
+- who runs it now, for `organisations`. If they aren't in `data/organisations.json`, add them with a `description`: one or two short sentences on what they are and do, in your own words. Add `founded`, the year that they began, if a source that can be checked says so
 - that visitors can go, and that it hasn't closed, unless it is a lighthouse
 - that nobody has it as their home

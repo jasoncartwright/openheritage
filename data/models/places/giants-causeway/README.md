@@ -34,7 +34,9 @@ These are in [guide.geojson](guide.geojson).
 These are in [guide.geojson](guide.geojson).
 
 - On the Grand Causeway (`on-the-grand-causeway`)
+- West from the Grand Causeway (`west-from-the-grand-causeway`)
+- The Grand Causeway from the side (`the-grand-causeway-from-the-side`)
 - The Grand Causeway from above (`the-grand-causeway-from-above`)
-- Back from the Organ (`back-from-the-organ`)
+- The Amphitheatre from the cliffs (`the-amphitheatre-from-the-cliffs`)
 
 Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): Grand Causeway, Middle Causeway, Little Causeway, Giant's Gate, chimney-tops-red-band, port-reostan-red-band, organ-columns, cliffs, runkerry-cliffs, portnaboe-cliffs, eastern-headland, portnaboe-headland, eastern-cliffs.

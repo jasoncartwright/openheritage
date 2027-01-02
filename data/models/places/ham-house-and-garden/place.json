@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [517300, 173000],
+  "extent": [516900, 172600, 517700, 173400],
+  "core": [517000, 172800, 517500, 173200],
+  "sentinel": {
+    "spring": "S2B_30UXC_20240520_0_L2A",
+    "summer": "S2A_30UXC_20230707_0_L2A",
+    "autumn": "S2A_30UXC_20261031_0_L2A",
+    "winter": "S2A_30UXC_20240126_0_L2A"
+  },
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "brick", "roof": "roof_tiles"},
+  "view": {"center": [-0.31390426, 51.44407626], "zoom": 17.65, "pitch": 59, "bearing": -2},
+  "laser": {"survey": 2022, "fine": 2014, "flights": [2023, 2021, 2018]},
+  "guide": [
+    "ham-house",
+    "river-god",
+    "forecourt",
+    "entrance-gates",
+    "cherry-garden",
+    "bacchus",
+    "south-terrace",
+    "plats",
+    "wilderness",
+    "mercury",
+    "venus-marina",
+    "kitchen-garden",
+    "orangery"
+  ],
+  "photos": {"most": 64},
+  "no_tree": [[-0.313469, 51.443371], [-0.3135119, 51.4433806], [-0.3134981, 51.4433624], [-0.313541, 51.443372]],
+  "water": ["r318374"],
+  "water_colour": "#46555d"
+}

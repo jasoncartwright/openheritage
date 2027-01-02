@@ -1,0 +1,89 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "churchyard",
+  "keeps_trees": true,
+  "drawn_as_in": "2026",
+  "how": "The churchyard is mown grass in [photographs](commons-109935149). The path is drawn from [the photograph of the church from the east](commons-124817881), whose camera was placed from the size of the church. Two trees stand close to the burial aisle in [this photograph](commons-109935210).",
+  "evidence": {
+    "outline": {"basis": "recorded", "sources": ["openstreetmap"], "note": "The edge is the churchyard wall"},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The far end of the path, by the gate, is a guess"},
+    "plants": {
+      "basis": "photographs",
+      "sources": ["wikimedia-commons"],
+      "note": "The two trees beside the burial aisle are placed by eye, and nobody has said what kind they are"
+    },
+    "heights": {"basis": "guess", "note": "The heights of the two trees"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.21786463, 56.0081115], [-5.21735735, 56.00822454], [-5.21701651, 56.00812017], [-5.21664882, 56.00815584], [-5.21659695, 56.00838105],
+            [-5.21670505, 56.00838811], [-5.2166789, 56.00855601], [-5.21666938, 56.00863447], [-5.21754006, 56.00858835], [-5.21787083, 56.00857162],
+            [-5.21786463, 56.0081115]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "grass",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.21786463, 56.0081115], [-5.21735735, 56.00822454], [-5.21701651, 56.00812017], [-5.21664882, 56.00815584], [-5.21659695, 56.00838105],
+            [-5.21670505, 56.00838811], [-5.2166789, 56.00855601], [-5.21666938, 56.00863447], [-5.21754006, 56.00858835], [-5.21787083, 56.00857162],
+            [-5.21786463, 56.0081115]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "path",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.21727326, 56.00853067], [-5.21727593, 56.00851728], [-5.21723313, 56.00851475], [-5.21716635, 56.0084964], [-5.21711149, 56.00849541],
+            [-5.21705537, 56.00851216], [-5.21698197, 56.00852804], [-5.21689305, 56.00853657], [-5.21679671, 56.00854101],
+            [-5.21673266, 56.00855153], [-5.21666973, 56.00855918], [-5.21667483, 56.00857235], [-5.21673861, 56.00856458],
+            [-5.21680065, 56.00855429], [-5.21689604, 56.00854993], [-5.21698821, 56.00854105], [-5.21706523, 56.00852444],
+            [-5.21711773, 56.00850842], [-5.21715947, 56.00850931], [-5.21722544, 56.00852751], [-5.21727326, 56.00853067]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "asphalt"}
+    },
+    {
+      "type": "Feature",
+      "id": "aisle-floor",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-5.21783494, 56.00818269], [-5.21777083, 56.00818292], [-5.21777125, 56.00821974], [-5.21783537, 56.0082195], [-5.21783494, 56.00818269]]]
+      },
+      "properties": {"kind": "path", "name": "Floor of the burial aisle", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "tree-south-of-aisle",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-5.2178289, 56.0081259]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 7.5, "spread": 6.5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "tree-north-west-of-aisle",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-5.2178804, 56.0082621]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 8.5, "spread": 8}]}
+    }
+  ]
+}

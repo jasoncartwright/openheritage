@@ -2,28 +2,32 @@
   "type": "Feature",
   "format": 2,
   "id": "tribunal",
-  "geometry": {"type": "Point", "coordinates": [-2.71712615, 51.14762941]},
+  "geometry": {"type": "Point", "coordinates": [-2.71712975, 51.14763811]},
   "properties": {
     "name": "Glastonbury Tribunal",
     "osm": "n691442310",
     "wikidata": "Q7770190",
     "building": "house",
     "ele": 20,
-    "how": "Heights and width from the [laser survey](environment-agency-lidar). The front is from [this photograph](commons-134033358).",
+    "how": "The widths, heights, roofs and chimneys are measured from the [laser survey](environment-agency-lidar). The front was drawn over [a photograph taken straight on](commons-134033358), made level to fit the survey, and the carvings over the door from [a closer one](commons-7400972).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back and the roof"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The front is from photographs. The stone, doors and windows round the courtyard are a guess, because no open photograph shows them, though [English Heritage](https://www.english-heritage.org.uk/visit/places/glastonbury-tribunal/history/) says that the back has an old window of four lights. So is which of the buildings there is the kitchen"
+      },
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     },
     "group": "Buildings",
     "listing": ["NHLE 1345457"],
     "start_date": "14XX",
-    "description": "This was the house of a 15th-century merchant, and its stone front was added in the 16th century. It was once thought to be the abbey's courthouse, which is how it got its name. It is now a museum. Over the door are a Tudor rose and the royal arms.",
-    "photos": ["commons-134033358", "commons-68496797", "commons-27492507"],
-    "view": {"center": [-2.71712631, 51.14763975], "zoom": 20.6, "pitch": 52, "bearing": 312}
+    "description": "This was the house of a 15th-century merchant, and its stone front was added in the 16th century. It was once thought to be the abbey's courthouse, which is how it got its name. It is now a museum. Over the door are a Tudor rose and the royal arms. Behind it, across a small courtyard, is a separate kitchen from the time of Elizabeth I.",
+    "photos": ["commons-134033358", "commons-68496798", "commons-7361162", "commons-7400972", "commons-27492507", "commons-117486318"],
+    "view": {"center": [-2.7171443, 51.147684], "zoom": 20.9, "pitch": 50, "bearing": 338}
   },
   "model": {"file": "tribunal.scad", "turn": 14}
 }

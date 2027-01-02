@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "house",
+  "geometry": {"type": "Point", "coordinates": [-4.22727416, 50.38526307]},
+  "properties": {
+    "name": "Antony House",
+    "osm": "w195034779",
+    "building": "yes",
+    "ele": 29.65,
+    "group": "Buildings",
+    "description": "A carriage drive passes under the front porch. The steps to the front door are inside it. On the garden side the steps lead up to a smaller canopy.",
+    "how": "The outline and ridge follow the Environment Agency’s one-metre survey. The windows are spaced by eye from [the entrance](commons-54857826) and [the garden front](commons-4441257). The [front view](commons-148090688) shows steps between stone bases. The [side view](commons-117444016) shows the drive running through the porch. The [oblique entrance view](commons-8397892) shows the rounded and triangular caps over the attic windows. Their curvature and the flagpole height are estimates.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The mapped house lies slightly south of the roof returns. The model follows the survey."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The main ridge and the top of the portico follow the surface model. Sills and steps are estimated."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The front steps rise behind the carriage drive. Six risers and their depth are estimates. The ends, rear stacks, portico depth and window divisions are approximate."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-54857826", "commons-4441257", "commons-43856121", "commons-148090688", "commons-117444016", "commons-8397892"],
+    "view": {"center": [-4.22727416, 50.38526307], "zoom": 19.5, "pitch": 68, "bearing": -43}
+  },
+  "model": {"file": "house.glb", "turn": 45}
+}

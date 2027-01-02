@@ -1,0 +1,55 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "churchyard",
+      "geometry": {"type": "Point", "coordinates": [-5.2173, 56.0083]},
+      "properties": {
+        "name": "Churchyard",
+        "group": "Landscape",
+        "osm": "w256940460",
+        "description": "The church and the carved stones share one churchyard, on the flat floor of Glendaruel beside the River Ruel. A path leads from the gate to the church, and from there it is a short walk over the grass to the stones.",
+        "how": "The edge of the churchyard is OpenStreetMap's. The path is placed from [a photograph taken on it](commons-124817881).",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "photos": ["commons-124817881", "commons-141790703", "commons-109935149"],
+        "view": {"center": [-5.2173, 56.0083], "zoom": 18.5, "pitch": 60, "bearing": -30}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "among-the-stones",
+      "geometry": {"type": "Point", "coordinates": [-5.2177771, 56.0082013]},
+      "properties": {
+        "name": "Among the stones",
+        "group": "Viewpoints",
+        "photos": ["commons-109935314", "commons-13538304"],
+        "description": "From the door of the burial aisle, the carved stones stand round the walls. The one in the middle has hunting scenes above and below a panel of interlace.",
+        "how": "This is about where [the photograph of the far wall](commons-109935314) was taken from. That photograph was fitted to the room to find the spot.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-5.2177771, 56.0082013], "height": 1.5, "to": [-5.2178263, 56.0082011], "to_height": 1.0, "inside": "carved-stones"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-church-from-the-stones",
+      "geometry": {"type": "Point", "coordinates": [-5.21769, 56.00819]},
+      "properties": {
+        "name": "The church from the stones",
+        "group": "Viewpoints",
+        "photos": ["commons-141790703"],
+        "description": "Turn round at the door of the burial aisle and the church stands across the grass, past a row of tall pillars inside iron railings.",
+        "how": "The spot was worked out from [the photograph taken there](commons-141790703).",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-5.21769, 56.00819], "to": [-5.2174, 56.00849]}
+      }
+    }
+  ]
+}

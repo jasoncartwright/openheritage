@@ -178,6 +178,30 @@ test('the front page names the eight organisations with the most places, and the
   assert.doesNotMatch(all, /site-icon/); // neither has one
 });
 
+test('the organisations can be sorted by type, name, number of places and age', async () => {
+  const files = structuredClone(listed);
+  const [a, b] = files['organisations.json'].organisations;
+  Object.assign(a, { name: 'A Trust', places: 1, type: 'council', founded: '1974' });
+  Object.assign(b, { name: 'B Trust', places: 5, type: 'charity', founded: '1096~' });
+  files['organisations.json'].organisations.push({ id: 'c-trust', name: 'C Trust', places: 2, type: 'charity' });
+  const text = async (query) => (await ask(`/organisations${query}`, files)).text();
+  const order = async (query) => [...(await text(query)).matchAll(/<li>.*?\/organisation\/(\w)-trust"/g)].map(([, id]) => id).join('');
+  assert.equal(await order(''), 'bca');
+  assert.equal(await order('?sort=constructor'), 'bca');
+  assert.equal(await order('?sort=name'), 'abc');
+  assert.equal(await order('?sort=places'), 'bca');
+  assert.equal(await order('?sort=oldest'), 'bac'); // the one with no year is last both ways
+  assert.equal(await order('?sort=newest'), 'abc');
+  const type = await text('');
+  assert.match(type, /<option value="" selected>Type<\/option>/);
+  assert.match(type, /<h2>Charities/);
+  const oldest = await text('?sort=oldest');
+  assert.match(oldest, /<option value="oldest" selected>Oldest first<\/option>/);
+  assert.match(oldest, /B Trust<\/a><span class="muted">about 1096<[^]*C Trust<\/a><span class="muted">Year not certain</);
+  assert.doesNotMatch(oldest, /<h2>Charities/);
+  assert.match(oldest, /rel="canonical" href="https:\/\/openheritage.uk\/organisations"/);
+});
+
 test('the front page has a few of the places with a model, at random, and a link to them all', async () => {
   const many = structuredClone(listed);
   const [one] = many['places.geojson'].features;
@@ -400,6 +424,7 @@ test('a place with more photos than its page has room for has a page for them al
   assert.equal(seen(every), 7);
   assert.doesNotMatch(every, /all-photos|<template/);
   assert.match(every, /<link rel="canonical" href="https:\/\/openheritage.uk\/place\/c-place\/photos"/);
+  assert.match(every, /<a href="\/nations">Nations<\/a><\/li>\s*<li><a href="\/nation\//);
   assert.match(every, /"@type":"ImageGallery"/);
   assert.match(await (await ask('/sitemap-pages.xml', some(7))).text(), /place\/c-place\/photos</);
   assert.equal((await ask('/place/c-place/photos.json', some(7))).headers.get('location'), '/place/c-place.json');
@@ -429,7 +454,24 @@ test('a place with no model shows its videos, which load nothing but a picture u
   assert.ok(!('stills' in videos[0]));
   assert.ok(!('videos' in (await (await ask('/search.json?q=mill', files)).json()).results[0]));
   forget();
+  assert.ok(text.includes('<figure class="video">'));
+  const upright = { ...listed, 'videos.json': { 'c-place': [{ ...video, width: 1080, height: 1920 }] } };
+  assert.ok((await (await ask('/place/c-place', upright)).text()).includes('<figure class="video tall">'));
+  forget();
   assert.doesNotMatch(await (await ask('/place/c-place', listed)).text(), /<video/);
+});
+
+test("a place on the map shows its videos in the panel, and so does one in another's model", async () => {
+  const video = { title: 'A mill', creator: 'Sam', license: 'CC-BY-4.0', url: 'https://p.example/', width: 1920, height: 1080, seconds: 65, stills: 2 };
+  const files = { ...structuredClone(listed), 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
+  files['videos.json'] = { 'a-place': [{ id: 'its-own', ...video }], 'c-place': [{ id: 'of-the-mill', ...video }] };
+  files['places.geojson'].features[2].properties.model_in = { place: 'a-place', name: 'Abbey', thing: 'the-barn' };
+  const shown = async (path) => (await (await ask(path, files)).text()).match(/(?<=\/video\/)[a-z-]+(?=\.webm" type)/g);
+  forget();
+  assert.deepEqual(await shown('/place/a-place'), ['its-own']);
+  assert.deepEqual(await shown('/place/c-place'), ['of-the-mill']);
+  assert.equal(await shown('/place/a-place/walk/the-lake'), null); // what is inside a place has none
+  forget();
 });
 
 test('each nation and organisation lists its places, and can be narrowed down by the other', async () => {
@@ -474,8 +516,8 @@ test('each county has a page and a file, and every list of places links to it', 
   const text = async (path) => (await ask(path, files)).text();
   const newry = '/nation/northern-ireland/newry-mourne-down';
   const tyrone = await text('/nation/northern-ireland/tyrone');
-  assert.match(tyrone, /<a href="\/nations">Nations and islands<\/a>[^]*<a href="\/nation\/northern-ireland">Northern Ireland<\/a>[^]*<h1>Tyrone<\/h1>/);
-  assert.match(tyrone, /1 place\. <a href="\/places\?nation=northern-ireland&#38;county=tyrone">See it on the map</);
+  assert.match(tyrone, /<a href="\/nations">Nations<\/a>[^]*<a href="\/nation\/northern-ireland">Northern Ireland<\/a>[^]*<h1>Tyrone<\/h1>/);
+  assert.match(tyrone, /<a class="small-map" href="\/places\?nation=northern-ireland&#38;county=tyrone">[^]*<span>See it on the map<[^]*<p>1 place<\/p>/);
   assert.match(tyrone, /\/place\/c-place/);
   assert.doesNotMatch(tyrone, /\/place\/[ab]-place|undefined/);
   const castles = await text(`${newry}?organisation=b-trust`);
@@ -483,7 +525,7 @@ test('each county has a page and a file, and every list of places links to it', 
   assert.match(castles, new RegExp(`<a href="${newry}" ?>All`));
   assert.doesNotMatch(castles, /value="county"/); // they are all in the same one
   const nation = await text('/nation/northern-ireland');
-  assert.match(nation, /<summary>2 counties and council areas<\/summary>/);
+  assert.match(nation, /<aside class="beside">\s*<a class="small-map" href="\/places\?nation=northern-ireland">[^]*<summary>2 counties and council areas<\/summary>[^]*<\/aside>/);
   assert.ok(nation.includes(`<li><a href="${newry}">Newry, Mourne &#38; Down</a> <span class="muted">1</span></li>`));
   assert.match(nation, /<span><a href="\/nation\/northern-ireland\/tyrone">Tyrone<\/a><\/span><span><a href="\/organisation\/b-trust">b-trust</); // not the nation again
   assert.match(await text('/search?q=mill'), /<span><a href="\/nation\/northern-ireland\/tyrone">Tyrone<\/a>, <a href="\/nation\/northern-ireland">Northern Ireland<\/a><\/span><span><a href="\/organisation\/b-trust">/);
@@ -508,7 +550,7 @@ test('the islands that are not in the UK are on the page of nations, and not on 
   assert.doesNotMatch(await text('/'), /<ul class="nations">[^]*\/nation\/isle-of-man[^]*<h2>Organisations/);
   const nations = await text('/nations');
   assert.match(nations, /<h1>Nations and islands<\/h1>[^]*<h2>United Kingdom<\/h2>[^]*\/nation\/wales[^]*<h2>Isle of Man and Channel Islands<\/h2>[^]*<a href="\/nation\/isle-of-man">Isle of Man<\/a><span class="muted">1 place</);
-  assert.match(await text('/nation/isle-of-man'), /<a href="\/nations">Nations and islands<\/a>[^]*<h1>Isle of Man<\/h1>/);
+  assert.match(await text('/nation/isle-of-man'), /<a href="\/nations">Nations<\/a>[^]*<h1>Isle of Man<\/h1>/);
   forget();
   assert.doesNotMatch(await (await ask('/nations', listed)).text(), /Channel Islands<\/h2>/);
 });
@@ -587,7 +629,7 @@ test('every tag is in the cloud, and has a page of the places with it', async ()
 test('the tags of a place with a model are on its map, from the list', async () => {
   const files = { ...listed, 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
   const text = await (await ask('/place/a-place', files)).text();
-  assert.match(text, /^#tags <a href="\/tag\/church">church<\/a>, <a href="\/tag\/hadrians-wall">Hadrian's Wall<\/a>$/m);
+  assert.match(text, /^#tags <h2>More places like this<\/h2><p><a href="\/tag\/church">church<\/a>, <a href="\/tag\/hadrians-wall">Hadrian's Wall<\/a><\/p>$/m);
 });
 
 test('long lists are in pages', async () => {
@@ -615,7 +657,7 @@ const told = async (path, files = listed) =>
 test('search engines are told all that the list says about a place', async () => {
   const [page, castle] = (await told('/place/b-place'))['@graph'];
   assert.deepEqual(page.mainEntity, { '@id': castle['@id'] });
-  assert.deepEqual(page.breadcrumb.itemListElement.map((step) => step.name), ['OpenHeritage', 'Wales', 'Bryn Castle']);
+  assert.deepEqual(page.breadcrumb.itemListElement.map((step) => step.name), ['OpenHeritage', 'Nations', 'Wales', 'Bryn Castle']);
   assert.deepEqual(castle['@type'], ['LandmarksOrHistoricalBuildings', 'Church']);
   assert.deepEqual(castle.alternateName, [{ '@language': 'cy', '@value': 'Castell y Brŷn' }]);
   assert.deepEqual(castle.sameAs, ['https://historicengland.org.uk/12', 'https://www.openstreetmap.org/way/34']);
@@ -810,7 +852,7 @@ const changes = {
       date: '2026-12-28',
       title: 'Drew the <script>',
       by: 'someone',
-      built_using: { agent: 'Claude <Code>', models: [{ model: 'Claude Sonnet', version: '5.6' }, { model: 'Claude Opus' }], tokens: 1584032 },
+      built_using: { agent: 'Claude <Code>', models: [{ model: 'Claude Sonnet', version: '5.6' }, { model: 'Claude Opus' }], tokens: 1584032, also: [{ agent: 'Codex', models: [{ model: 'GPT', version: '6' }] }] },
       url: 'https://x.example/1',
       pictures: [1, 2, 3].map((n) => ({
         title: `Picture ${n}`,
@@ -831,7 +873,7 @@ test('a place has a page of every change to its model', async () => {
     text,
     /<h2>Drew the &#60;script&#62;<\/h2>[^]*28 December 2026<\/time> · By <a href="https:\/\/github\.com\/someone">/,
   );
-  assert.match(text, / · Built using Claude Sonnet 5\.6 and Claude Opus in Claude &#60;Code&#62;, with 1\.6 million tokens · /);
+  assert.match(text, / · Built using Claude Sonnet 5\.6 and Claude Opus in Claude &#60;Code&#62; and GPT 6 in Codex, with 1\.6 million tokens · /);
   assert.match(text, /<a href="https:\/\/x\.example\/2">Moss &#38; lichen<\/a>/);
   assert.match(text, /2 more pictures/);
   assert.equal(text.match(/<img /g).length, 3);
@@ -861,6 +903,7 @@ const people = {
       picture: 'https://files.example/someone.webp',
       models: [{ model: 'Claude Opus', version: '5.6', changes: 3 }],
       by_hand: 1,
+      changes_with_models: 3,
       tokens: 29730000,
       changes_with_tokens: 1,
     }),
@@ -870,7 +913,7 @@ const people = {
     {
       agent: 'Claude Code',
       people: 1,
-      changes: 3,
+      changes: 5,
       changes_with_several_models: 1,
       changes_with_models: 3,
       tokens: 29730000,
@@ -909,11 +952,12 @@ test('the contributors are listed with their places and changes', async () => {
 
 test('the agents are listed with their models, and changes made by hand', async () => {
   const text = await (await ask('/contributors/agents', { ...listed, 'contributors.json': people })).text();
-  assert.match(text, /claude-code\.svg[^]*<h2>Claude Code<\/h2><p class="muted">3 changes · 1 person · 29\.7 million tokens in 1 change<\/p>/);
+  assert.match(text, /claude-code\.svg[^]*<h2>Claude Code<\/h2><p class="muted">5 changes · 1 person · 29\.7 million tokens in 1 change<\/p>/);
   assert.match(text, /<b>Claude Opus 5\.6<\/b><p class="muted"><a href="\/place\/a" data-no-prefetch>The &#60;a&#62;<\/a><\/p>/);
   assert.match(text, /agents\/other\.svg"[^>]*><div><b>My &#60;Model&#62;<\/b><\/div>/);
   assert.match(text, /by-hand\.svg[^]*<h2>By hand<\/h2><p class="muted">1 change · 1 person<\/p>/);
   assert.match(text, /<dd>3 of 1,201<\/dd>/);
+  assert.match(text, /2 changes don't say which model\. 1 change had more than one model, and counts for each\./);
 });
 
 test('the sitemaps list every page once, at the address it says is its own', async () => {
@@ -1148,19 +1192,20 @@ test('a place lists what is in it before the map starts', async () => {
     ],
   };
   const list = async (path = '') => (await (await ask(`/place/a-place${path}`, files)).text()).match(/^#lists .*$/m)?.[0];
-  const text = await list();
+  const text = await list(),
+    model = (await (await ask('/place/a-place', files)).text()).match(/^#model <h2.*$/m)[0];
   assert.match(text, /Buildings and gates.*href="\/place\/a-place\/the-barn".*Barn &#60;1&#62;<\/b><small>1772, Grade II\*</);
   assert.match(text, /the-barn.*Former buildings.*old-hall.*<small>Demolished in 1938</); // what has gone is last
   assert.match(text, /href="\/place\/a-place\/walk\/the-lake".*3\.2 km<.*href="\/place\/a-place\/r2".*1 km, 2 laps</);
-  for (const path of ['.json', '/sources', '/history']) assert.ok(text.includes(`href="/place/a-place${path}"`), path);
-  assert.doesNotMatch(text, /undefined|\[object/);
-  assert.doesNotMatch(text, /class="tabs"| hidden/); // it has too little in it for tabs
+  for (const path of ['.json', '/sources', '/history']) assert.ok(model.includes(`href="/place/a-place${path}"`), path);
+  assert.doesNotMatch(text + model, /undefined|\[object/);
+  assert.doesNotMatch(text, /class="tiles"|class="back"| hidden/); // it has too little in it for contents
   assert.equal(await list('/the-barn'), undefined); // it is hidden there
   delete files['place/a-place/landscape/walks.json'];
   assert.doesNotMatch(await list(), /Walks/);
 });
 
-test('a place with a lot in it has tabs, and its address says which is open', async () => {
+test('a place with a lot in it starts with its contents, and its address says which list is open', async () => {
   const thing = (group, n) => ({ id: `${group}-${n}`, name: `${group} ${n}`, group });
   const files = {
     'place/a-place/latest.json': all,
@@ -1172,16 +1217,17 @@ test('a place with a lot in it has tabs, and its address says which is open', as
     'place/a-place/landscape/walks.json': [{ id: 'r1', name: 'The Lake', km: 3.2 }],
   };
   const list = async (query) => (await (await ask(`/place/a-place${query}`, files)).text()).match(/^#lists .*$/m)[0];
-  const seen = (text) => [...text.matchAll(/<section><h2>(.*?)</g)].map((m) => m[1]);
-  const on = (text) => [...text.matchAll(/aria-current="true">(.*?)</g)].map((m) => m[1]);
+  const seen = (text) => [...text.matchAll(/<section><h1>(.*?)</g)].map((m) => m[1]);
+  const tiles = (text) => [...text.matchAll(/href="\/place\/a-place\?list=(.*?)".*?<b>(.*?)<\/b> <small>(\d+)</g)].map((m) => m.slice(1).join(' '));
   const first = await list('');
-  assert.deepEqual([seen(first), on(first)], [['Gardens'], ['Explore', 'Gardens']]);
+  assert.deepEqual(seen(first), []);
+  assert.deepEqual(tiles(first), ['gardens Gardens 4', 'buildings Buildings 4', 'walks Walks 1', 'photos Photos 1', 'wildlife Wildlife 1']);
   assert.match(first, /<section hidden><h2>Walks<.*The Lake/); // still in the page, for search engines
-  for (const id of ['buildings', 'walks', 'photos', 'wildlife', 'about'])
-    assert.ok(first.includes(`href="/place/a-place?list=${id}"`), id);
-  assert.deepEqual(on(await list('?list=buildings')), ['Explore', 'Buildings']);
+  assert.deepEqual(seen(await list('?list=buildings')), ['Buildings and gates']);
   const walks = await list('?list=walks');
-  assert.deepEqual([seen(walks), on(walks)], [['Walks'], ['Walks']]);
+  assert.deepEqual([seen(walks), tiles(walks)], [['Walks'], []]);
+  assert.match(walks, /<a class="back" href="\/place\/a-place">Back to /);
+  assert.equal(await list('?list=about'), first); // it was a tab until January 2027
   assert.equal(await list('?list=nothing'), first);
 });
 

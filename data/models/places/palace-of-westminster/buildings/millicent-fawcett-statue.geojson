@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "millicent-fawcett-statue",
+  "geometry": {"type": "Point", "coordinates": [-0.12721623, 51.50066149]},
+  "properties": {
+    "name": "Statue of Millicent Fawcett",
+    "artist_name": "Gillian Wearing",
+    "osm": "n5577635992",
+    "wikidata": "Q52157841",
+    "historic": "memorial",
+    "ele": 4.72,
+    "how": "A program made the figure from simple rounded shapes. The [coat and the banner](commons-84947183) come from photographs. The small portraits round the plinth are plain shapes. Its place is from OpenStreetMap.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sizes of the plinth are estimates"},
+      "heights": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The height of the figure is an estimate. The height of the plinth is an estimate."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The face and the folds of the clothes are simple, and not a close likeness"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "Millicent Fawcett, who campaigned for votes for women, was the first woman to have a statue in this square. Gillian Wearing made it, and it was unveiled in 2018. Portraits of other campaigners go round the plinth.",
+    "photos": ["commons-84947183", "commons-149060895", "commons-153352429", "commons-160701788", "commons-84947390"],
+    "view": {"center": [-0.12721623, 51.50066149], "zoom": 20.1, "pitch": 72, "bearing": 270}
+  },
+  "model": {"file": "millicent-fawcett-statue.glb", "turn": 90}
+}

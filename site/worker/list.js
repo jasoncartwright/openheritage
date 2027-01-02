@@ -5,7 +5,7 @@ import { tagId } from '../public/js/tags.js';
 export const PAGE = 100; // places in one page of a list
 const MINUTE = 60_000;
 const FILES = ['places.geojson', 'organisations.json'];
-// The rest works without these: photos and videos of places with no model yet and what is inside those with one, both by place, and the
+// The rest works without these: photos of places with no model yet, videos, what is inside those with one, both by place, and the
 // pictures for links that are shared. Last is how many photos there are with those that no page shows
 const EXTRAS = ['photos.json', 'things.json', 'share.json', 'videos.json', 'photo-count.json'];
 export const byName = new Intl.Collator('en', { numeric: true }).compare;

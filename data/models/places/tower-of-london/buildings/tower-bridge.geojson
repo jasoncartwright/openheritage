@@ -23,7 +23,7 @@
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "architect": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "description": "London's most famous bridge, opened on 30 June 1894 after eight years of work. Two halves of the road, more than 1,000 tons each, swing up to let ships through. The towers are steel inside, dressed in Cornish granite and Portland stone to go with the castle next door. Horace Jones designed it, and John Wolfe Barry finished it.",
+    "description": "This bridge opened on 30 June 1894 after eight years of work. Two halves of the road, more than 1,000 tons each, swing up to let ships through. The towers are steel inside, dressed in Cornish granite and Portland stone to go with the castle next door. Horace Jones designed it, and John Wolfe Barry finished it.",
     "architect": "Horace Jones and John Wolfe Barry",
     "view": {"center": [-0.07535205, 51.50554474], "zoom": 16.9, "pitch": 68, "bearing": -35}
   },

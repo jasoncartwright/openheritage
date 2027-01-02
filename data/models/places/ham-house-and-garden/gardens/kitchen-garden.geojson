@@ -1,0 +1,464 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "kitchen-garden",
+  "drawn_as_in": "2023",
+  "how": "The beds, walks and young fruit trees are traced from the brightness of the laser survey of 2023, which shows even the rows. What is grown in each bed is a guess.",
+  "keeps_trees": true,
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "environment-agency-aerial"]},
+    "surface": {"basis": "guess", "sources": ["environment-agency-aerial"], "note": "The gravel looks yellow from straight above"},
+    "layout": {"basis": "measured", "sources": ["environment-agency-lidar", "environment-agency-aerial"]},
+    "heights": {"basis": "typical"},
+    "plants": {"basis": "guess", "note": "Everything that grows in the beds, and that the young trees are apples"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.31586466, 51.44369633], [-0.31508473, 51.44390102], [-0.31489273, 51.44358284], [-0.31459616, 51.44309514],
+            [-0.31544758, 51.44286681], [-0.3156846, 51.44327751], [-0.31576869, 51.44346995], [-0.31586466, 51.44369633]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-by-the-orangery",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31584814, 51.44362532], [-0.31503602, 51.44382096], [-0.31507741, 51.44388806], [-0.31587353, 51.44369146], [-0.31584814, 51.44362532]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-long-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31543311, 51.44294006], [-0.31538613, 51.44295138], [-0.31580787, 51.44363502], [-0.31585486, 51.4436237], [-0.31543311, 51.44294006]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-long-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31523713, 51.44298727], [-0.31521162, 51.44299342], [-0.31563337, 51.44367706], [-0.31565887, 51.44367091], [-0.31523713, 51.44298727]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-long-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31504383, 51.44303384], [-0.31500759, 51.44304257], [-0.31542933, 51.44372621], [-0.31546557, 51.44371748], [-0.31504383, 51.44303384]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-long-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31484516, 51.4430817], [-0.31482369, 51.44308687], [-0.31524542, 51.44377051], [-0.3152669, 51.44376534], [-0.31484516, 51.4430817]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-long-5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31465858, 51.44312664], [-0.31461428, 51.44313731], [-0.31503602, 51.44382096], [-0.31508031, 51.44381029], [-0.31465858, 51.44312664]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-1-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31570334, 51.44346558], [-0.31555434, 51.44350147], [-0.31556469, 51.44351825], [-0.31571369, 51.44348235], [-0.31570334, 51.44346558]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-1-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31552884, 51.44350761], [-0.31536104, 51.44354804], [-0.31537139, 51.44356481], [-0.31553919, 51.44352439], [-0.31552884, 51.44350761]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-1-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.3153248, 51.44355677], [-0.31516237, 51.4435959], [-0.31517272, 51.44361267], [-0.31533515, 51.44357354], [-0.3153248, 51.44355677]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-1-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31514089, 51.44360107], [-0.31497578, 51.44364084], [-0.31498613, 51.44365762], [-0.31515124, 51.44361785], [-0.31514089, 51.44360107]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-2-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31559157, 51.44328439], [-0.31544257, 51.44332028], [-0.31546119, 51.44335048], [-0.3156102, 51.44331459], [-0.31559157, 51.44328439]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-2-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31541706, 51.44332643], [-0.31524927, 51.44336685], [-0.3152679, 51.44339705], [-0.31543569, 51.44335663], [-0.31541706, 51.44332643]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-2-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31521302, 51.44337558], [-0.3150506, 51.44341471], [-0.31506923, 51.44344491], [-0.31523165, 51.44340578], [-0.31521302, 51.44337558]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-2-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31502912, 51.44341988], [-0.31486401, 51.44345966], [-0.31488264, 51.44348986], [-0.31504775, 51.44345008], [-0.31502912, 51.44341988]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-3-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31548807, 51.44311663], [-0.31533907, 51.44315252], [-0.31534683, 51.4431651], [-0.31549583, 51.44312921], [-0.31548807, 51.44311663]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-3-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31531357, 51.44315866], [-0.31514577, 51.44319909], [-0.31515353, 51.44321167], [-0.31532133, 51.44317125], [-0.31531357, 51.44315866]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-3-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31510953, 51.44320782], [-0.3149471, 51.44324694], [-0.31495487, 51.44325953], [-0.31511729, 51.4432204], [-0.31510953, 51.44320782]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-3-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31492563, 51.44325212], [-0.31476052, 51.44329189], [-0.31476828, 51.44330447], [-0.31493339, 51.4432647], [-0.31492563, 51.44325212]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-4-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31536284, 51.44291363], [-0.31521384, 51.44294952], [-0.31523713, 51.44298727], [-0.31538613, 51.44295138], [-0.31536284, 51.44291363]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-4-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31518834, 51.44295567], [-0.31502054, 51.44299609], [-0.31504383, 51.44303384], [-0.31521162, 51.44299342], [-0.31518834, 51.44295567]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-4-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.3149843, 51.44300482], [-0.31482188, 51.44304395], [-0.31484516, 51.4430817], [-0.31500759, 51.44304257], [-0.3149843, 51.44300482]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-cross-4-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.3148004, 51.44304912], [-0.31463529, 51.4430889], [-0.31465858, 51.44312664], [-0.31482369, 51.44308687], [-0.3148004, 51.44304912]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-1-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31571369, 51.44348235], [-0.31556469, 51.44351825], [-0.31565525, 51.44366504], [-0.31580425, 51.44362915], [-0.31571369, 51.44348235]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "lavender"}, {"plant": "salvia"}, {"plant": "catmint"}],
+        "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.95, "bearing": 68}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-1-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31553919, 51.44352439], [-0.31537139, 51.44356481], [-0.31546195, 51.44371161], [-0.31562975, 51.44367119], [-0.31553919, 51.44352439]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "cabbage"}, {"plant": "kale"}, {"plant": "leek"}],
+        "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.95, "bearing": 158}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-1-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31533515, 51.44357354], [-0.31517272, 51.44361267], [-0.31526328, 51.44375947], [-0.31542571, 51.44372034], [-0.31533515, 51.44357354]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "dahlia"}, {"plant": "cosmos"}, {"plant": "rudbeckia"}],
+        "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.95, "bearing": 68}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-1-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31515124, 51.44361785], [-0.31498613, 51.44365762], [-0.31507669, 51.44380442], [-0.3152418, 51.44376464], [-0.31515124, 51.44361785]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "sage"}, {"plant": "catmint"}, {"plant": "achillea"}],
+        "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.95, "bearing": 158}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-2-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.3156102, 51.44331459], [-0.31546119, 51.44335048], [-0.31555434, 51.44350147], [-0.31570334, 51.44346558], [-0.3156102, 51.44331459]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "leek"}, {"plant": "beetroot"}, {"plant": "chard"}],
+        "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.95, "bearing": 158}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-2-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31543569, 51.44335663], [-0.3152679, 51.44339705], [-0.31536104, 51.44354804], [-0.31552884, 51.44350761], [-0.31543569, 51.44335663]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "dahlia"}, {"plant": "cosmos"}, {"plant": "salvia"}],
+        "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.95, "bearing": 68}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-2-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31523165, 51.44340578], [-0.31506923, 51.44344491], [-0.31516237, 51.4435959], [-0.3153248, 51.44355677], [-0.31523165, 51.44340578]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "lettuce"}, {"plant": "chard"}, {"plant": "cabbage"}],
+        "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.95, "bearing": 158}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-2-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31504775, 51.44345008], [-0.31488264, 51.44348986], [-0.31497578, 51.44364084], [-0.31514089, 51.44360107], [-0.31504775, 51.44345008]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "strawberry", "height": 0.3}, {"plant": "rhubarb"}, {"plant": "sage"}],
+        "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.95, "bearing": 68}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "grass-3-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31549583, 51.44312921], [-0.31534683, 51.4431651], [-0.31544257, 51.44332028], [-0.31559157, 51.44328439], [-0.31549583, 51.44312921]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-3-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31532133, 51.44317125], [-0.31515353, 51.44321167], [-0.31524927, 51.44336685], [-0.31541706, 51.44332643], [-0.31532133, 51.44317125]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "beans"}, {"plant": "squash"}, {"plant": "kale"}],
+        "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.95, "bearing": 158}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-3-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31511729, 51.4432204], [-0.31495487, 51.44325953], [-0.3150506, 51.44341471], [-0.31521302, 51.44337558], [-0.31511729, 51.4432204]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "currant"}, {"plant": "raspberry", "height": 1.5}, {"plant": "currant"}],
+        "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.95, "bearing": 68}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "grass-3-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31493339, 51.4432647], [-0.31476828, 51.44330447], [-0.31486401, 51.44345966], [-0.31502912, 51.44341988], [-0.31493339, 51.4432647]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "fruit-grass-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31538613, 51.44295138], [-0.31523713, 51.44298727], [-0.31533907, 51.44315252], [-0.31548807, 51.44311663], [-0.31538613, 51.44295138]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "fruit-1",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [-0.31544978, 51.4431008], [-0.31540012, 51.44311276], [-0.31535045, 51.44312473], [-0.31542443, 51.4430597], [-0.31537476, 51.44307166],
+          [-0.31532509, 51.44308363], [-0.31539907, 51.44301859], [-0.3153494, 51.44303056], [-0.31529974, 51.44304252], [-0.31537371, 51.44297749],
+          [-0.31532405, 51.44298946], [-0.31527438, 51.44300142]
+        ]
+      },
+      "properties": {"kind": "plants", "plants": [{"plant": "apple", "height": 2.6, "spread": 2.2}]}
+    },
+    {
+      "type": "Feature",
+      "id": "fruit-grass-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31521162, 51.44299342], [-0.31504383, 51.44303384], [-0.31514577, 51.44319909], [-0.31531357, 51.44315866], [-0.31521162, 51.44299342]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "fruit-2",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [-0.31527215, 51.44314359], [-0.31521621, 51.44315707], [-0.31516028, 51.44317054], [-0.31524679, 51.44310249], [-0.31519086, 51.44311596],
+          [-0.31513493, 51.44312944], [-0.31522143, 51.44306139], [-0.3151655, 51.44307486], [-0.31510957, 51.44308833], [-0.31519608, 51.44302028],
+          [-0.31514015, 51.44303376], [-0.31508422, 51.44304723]
+        ]
+      },
+      "properties": {"kind": "plants", "plants": [{"plant": "apple", "height": 2.6, "spread": 2.2}]}
+    },
+    {
+      "type": "Feature",
+      "id": "fruit-grass-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31500759, 51.44304257], [-0.31484516, 51.4430817], [-0.3149471, 51.44324694], [-0.31510953, 51.44320782], [-0.31500759, 51.44304257]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "fruit-3",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [-0.315069, 51.44319253], [-0.31501486, 51.44320557], [-0.31496072, 51.44321861], [-0.31504365, 51.44315143], [-0.31498951, 51.44316447],
+          [-0.31493536, 51.44317751], [-0.31501829, 51.44311032], [-0.31496415, 51.44312337], [-0.31491001, 51.44313641], [-0.31499294, 51.44306922],
+          [-0.31493879, 51.44308226], [-0.31488465, 51.44309531]
+        ]
+      },
+      "properties": {"kind": "plants", "plants": [{"plant": "apple", "height": 2.6, "spread": 2.2}]}
+    },
+    {
+      "type": "Feature",
+      "id": "fruit-grass-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31482369, 51.44308687], [-0.31465858, 51.44312664], [-0.31476052, 51.44329189], [-0.31492563, 51.44325212], [-0.31482369, 51.44308687]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "fruit-4",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [-0.31488465, 51.44323694], [-0.31482962, 51.4432502], [-0.31477458, 51.44326345], [-0.3148593, 51.44319584], [-0.31480426, 51.44320909],
+          [-0.31474922, 51.44322235]
+        ]
+      },
+      "properties": {"kind": "plants", "plants": [{"plant": "apple", "height": 2.6, "spread": 2.2}]}
+    }
+  ]
+}

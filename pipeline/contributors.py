@@ -74,6 +74,7 @@ def made_with(used, totals):
     models = _models(used)
     found = {
         "models": [{key: value for key, value in model.items() if key != "places_added"} for model in models],
+        "changes_with_models": sum(bool(_named(each)) for each in used),
         "by_hand": sum("by_hand" in each for each in used),
         **_tokens(used, totals),
     }
@@ -81,10 +82,13 @@ def made_with(used, totals):
 
 
 def agents(used, totals):
-    """Every agent, the one in most changes first, with its models. Changes made by hand are together, as if by an agent."""
+    """Every agent, the one in most changes first, with its models. Changes made by hand are together, as if by an agent.
+
+    A change that several agents made counts for each, with only the models that it ran itself."""
     groups = {}
     for each in used:
-        groups.setdefault((each.get("agent", "").casefold(), "by_hand" in each), []).append(each)
+        for part in _parts(each):
+            groups.setdefault((part.get("agent", "").casefold(), "by_hand" in part), []).append(part)
     found = []
     for (name, by_hand), changes in groups.items():
         about = {
@@ -101,6 +105,16 @@ def agents(used, totals):
     return sorted(found, key=lambda agent: agent["changes"], reverse=True)
 
 
+def _parts(each):
+    """A change as one for each of its agents. Nobody knows how many of its tokens each used, so then neither gets them."""
+    if "also" not in each:
+        return [each]
+    shared = {"by": each["by"], "places_added": each["places_added"]}
+    before = {} if each.get("tokens", 1) else {"tokens": 0}  # in a total, which is all of the first agent's
+    main, *also = history.parts(each)
+    return [{**shared, **before, **main}, *({**shared, **part} for part in also)]
+
+
 def _tokens(used, totals):
     """The tokens in these changes, and how many of them that is. A change with 0 is in the total for all that somebody did before."""
     counted = [each for each in used if "tokens" in each]
@@ -111,8 +125,10 @@ def _tokens(used, totals):
 
 def _named(each):
     """The models of a change, each once, by what tells them apart. People don't all write a name with the same capitals."""
-    models = each.get("models", [])
-    return {(model["model"].casefold(), model.get("version", "").casefold()): model for model in reversed(models)}
+    found = {}
+    for model in (model for part in history.parts(each) for model in part.get("models", [])):
+        found.setdefault((model["model"].casefold(), model.get("version", "").casefold()), model)
+    return found
 
 
 def _models(used):
@@ -128,10 +144,12 @@ def _models(used):
 
 def _said():
     """What data/history.json says that pull requests were made with, by their numbers. It wins over what they say themselves."""
-    entries = [entry for place in read(HISTORY)["places"].values() for entry in place.items()]
-    return {
+    corrections = read(HISTORY)
+    other = {int(number): built for number, built in corrections.get("other_pulls", {}).items()}
+    return other | {
         int(name.removeprefix("pull-")): said["built_using"]
-        for name, said in entries
+        for place in corrections["places"].values()
+        for name, said in place.items()
         if name.startswith("pull-") and "built_using" in said
     }
 

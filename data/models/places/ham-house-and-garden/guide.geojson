@@ -1,0 +1,101 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "forecourt",
+      "geometry": {"type": "Point", "coordinates": [-0.3141901, 51.44464089]},
+      "properties": {
+        "name": "Forecourt",
+        "group": "Gardens",
+        "osm": "w141113788",
+        "description": "Lead busts look out of oval niches in the brick walls on both sides, in the gaps between clipped evergreen drums. The busts go on across the front of the house. The 6th Earl of Dysart opened the court to the river in about 1800, when he took down its north wall.",
+        "how": "The circle, the paved ways, the walls and every clipped drum are measured. The busts are from [photographs of the walls](commons-175191333).",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "parks-and-gardens-uk"]}
+        },
+        "photos": ["commons-175191333", "commons-175194588", "commons-175191390"],
+        "view": {"center": [-0.3142706, 51.44457491], "zoom": 18.9, "pitch": 60, "bearing": 156}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cherry-garden",
+      "geometry": {"type": "Point", "coordinates": [-0.31352553, 51.44468756]},
+      "properties": {
+        "name": "Cherry Garden",
+        "group": "Gardens",
+        "osm": "w1481422966",
+        "start_date": "1975",
+        "description": "Lavender and cotton lavender fill a lattice of diamond beds, edged with box and marked by clipped yew cones, between two tunnels of hornbeam. It was laid out in 1975. It was meant to follow a plan of 1671, which was probably never carried out here, but the National Trust has kept it.",
+        "how": "The pattern is traced from a photograph from straight above and laser points.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "start_date": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]},
+          "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "wikipedia"]}
+        },
+        "photos": ["commons-203538069", "commons-123002749", "commons-137365398", "commons-135792187", "commons-113993724"],
+        "view": {"center": [-0.31347818, 51.44461711], "zoom": 18.9, "pitch": 56, "bearing": -12}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plats",
+      "geometry": {"type": "Point", "coordinates": [-0.31354295, 51.44395657]},
+      "properties": {
+        "name": "The Plats",
+        "group": "Gardens",
+        "osm": "w576808134",
+        "start_date": "1975",
+        "description": "Eight squares of grass, which were called plats, fill the space between the terrace and the Wilderness. A plan of 1671 shows them, and they were laid out again in 1975.",
+        "how": "The lawns and the gravel are traced from the brightness of the laser survey.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "start_date": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]},
+          "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}
+        },
+        "photos": ["commons-109038517", "commons-55775169", "commons-95314669"],
+        "view": {"center": [-0.31371911, 51.44375433], "zoom": 18, "pitch": 56, "bearing": -4}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wilderness",
+      "geometry": {"type": "Point", "coordinates": [-0.31363584, 51.44315215]},
+      "properties": {
+        "name": "The Wilderness",
+        "group": "Gardens",
+        "osm": "w617620272",
+        "start_date": "1975",
+        "description": "Not wild at all: grass walks run like the spokes of a wheel between hornbeam hedges, to a clearing in the middle. In the 17th century it was fashionable to have one, for walking and quiet thought. It was planted again in 1975 from the plan of 1671, with four small round huts.",
+        "how": "The hedges and huts are fitted to laser points, and the trees are where the laser found them. The maples are known from a description.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "start_date": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]},
+          "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "national-trust-garden"]}
+        },
+        "photos": ["commons-28275353", "commons-28297794", "commons-105683525"],
+        "view": {"center": [-0.31326021, 51.44309472], "zoom": 17.9, "pitch": 52, "bearing": -9}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kitchen-garden",
+      "geometry": {"type": "Point", "coordinates": [-0.31520969, 51.44339045]},
+      "properties": {
+        "name": "Kitchen garden",
+        "group": "Gardens",
+        "osm": "w141113789",
+        "description": "Vegetables, herbs and flowers for the house grow in square plots inside high brick walls. There was a garden for the kitchen here in the 17th century, and for part of the 20th it was a rose garden.",
+        "how": "The beds are traced from the brightness of the laser survey. What grows in them is a guess.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "national-trust-garden"]}
+        },
+        "view": {"center": [-0.31527367, 51.44344386], "zoom": 18.3, "pitch": 54, "bearing": -39}
+      }
+    }
+  ]
+}

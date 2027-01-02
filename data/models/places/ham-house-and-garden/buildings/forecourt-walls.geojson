@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "forecourt-walls",
+  "geometry": {"type": "Point", "coordinates": [-0.31429622, 51.44461304]},
+  "properties": {
+    "name": "Forecourt walls",
+    "barrier": "wall",
+    "ele": 7.4,
+    "how": "The walls, their curves and every drum are measured from laser points. The busts are from [photographs of the walls](commons-175191333).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The features of the busts, which are drawn alike"}
+    },
+    "photos": ["commons-175191333", "commons-175191524", "commons-175191390", "commons-95984363"]
+  },
+  "model": {
+    "file": "forecourt-walls.scad",
+    "turn": 24.1,
+    "parts": [
+      {"id": "walls", "name": "Walls"},
+      {"id": "busts", "name": "Busts"},
+      {"id": "steps", "name": "Steps"},
+      {"id": "drums", "name": "Drums, cones and low hedges"}
+    ]
+  }
+}

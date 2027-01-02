@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "summerhouse",
+  "geometry": {"type": "Point", "coordinates": [-5.11740768, 50.10707443]},
+  "properties": {
+    "name": "Maze summerhouse",
+    "osm": "w943611418",
+    "ele": 33.77,
+    "group": "Buildings",
+    "description": "Timber posts support the pointed thatched roof at the centre of the hedge maze.",
+    "how": "The [first photograph](commons-136261283) and [another view](commons-125044975) show the form and materials. The roof courses, posts and seat are estimated from the elevated views.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The roof courses, posts and seat are estimated from the elevated views."},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The roof courses, posts and seat are estimated from the elevated views."},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-136261283", "commons-125044975", "commons-115796692", "commons-150700201"],
+    "view": {"center": [-5.11740768, 50.10707443], "zoom": 20, "pitch": 56, "bearing": -25}
+  },
+  "model": {"file": "summerhouse.glb", "turn": 0}
+}

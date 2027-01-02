@@ -24,7 +24,7 @@
     "group": "Buildings",
     "listing": ["NHLE 1176543", "NHLE 1055122", "NHLE 1055123"],
     "start_date": "1807",
-    "description": "John Nash's grand way into the park from Atcham, a tall stone arch between two lodges.",
+    "description": "John Nash's way into the park from Atcham, a tall stone arch between two lodges.",
     "photos": ["commons-196865112", "commons-148906122"],
     "view": {"center": [-2.67918701, 52.67994962], "zoom": 18.6, "pitch": 72, "bearing": 14}
   },

@@ -1,0 +1,38 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cape-cornwall-chimney",
+  "geometry": {"type": "Point", "coordinates": [-5.70877965, 50.12722897]},
+  "properties": {
+    "name": "Cape Cornwall Chimney",
+    "osm": "n2488777281;w1002036647",
+    "ele": 63.53,
+    "group": "Buildings",
+    "description": "Round-headed panels run up the eight faces of the base. Above the projecting brick courses the shaft draws in towards a narrow rim.",
+    "how": "The [close view](commons-174097300) shows the opening in the stone foot, the tablet and the brick arches. The [view uphill](commons-158874242) shows the taper. The 2020 and 2023 surveys put the shoulder near 69 m and the rim near 74.6 m above sea level.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The radii and orientation of the eight faces are estimated between returns."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Laser returns locate the cornice and lip. The step heights are estimates."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The jambs, ring courses, panel depth, tablet and low rocks alongside the foot are scaled from the photograph. The tablet is left blank. Individual stones and the precise direction of the opening are uncertain. The rock faces around the plinth are estimated. The bench is omitted because its position is uncertain. The exposed ridges follow the local survey slope. The individual outcrop edges and heights are estimates from the uphill photographs."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-174097300", "commons-158874242", "commons-199520912", "commons-171601187", "commons-195710458"],
+    "view": {"center": [-5.70877965, 50.12722897], "zoom": 19.48, "pitch": 67, "bearing": -70},
+    "wikidata": "Q26613191",
+    "listing": ["NHLE 1327826"]
+  },
+  "model": {"file": "cape-cornwall-chimney.scad", "turn": 58}
+}

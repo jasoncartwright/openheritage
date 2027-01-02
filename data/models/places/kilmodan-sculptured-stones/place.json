@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [199500, 684100],
+  "extent": [199300, 683900, 199700, 684300],
+  "core": [199300, 683900, 199700, 684300],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "plaster", "roof": "slate"},
+  "view": {"center": [-5.21779, 56.00821], "zoom": 21, "pitch": 68, "bearing": -62},
+  "sentinel": {
+    "spring": "S2B_30VUH_20260429_0_L2A",
+    "summer": "S2B_30VUH_20260715_0_L2A",
+    "autumn": "S2A_30VUH_20261109_0_L2A",
+    "winter": "S2C_30VUH_20260213_0_L2A"
+  },
+  "photos": {"left_out": ["commons-97158638", "commons-97158632", "commons-203101872", "commons-203101870"]},
+  "guide": ["carved-stones", "burial-aisle", "church", "churchyard", "churchyard-wall", "among-the-stones", "the-church-from-the-stones"],
+  "no_tree": [[-5.2177547, 56.0081593], [-5.217802, 56.0081491], [-5.2178269, 56.0082563], [-5.2179215, 56.0082359]]
+}

@@ -9,26 +9,26 @@
     "wikidata": "Q1858077",
     "building": "tower",
     "ele": 4.3,
-    "how": "The [Royal Entrance](commons-131450750) and [upper windows](commons-72310352) show the arch and stone panels. The [view across the river](commons-173044049) gives the outline of the crown.",
+    "how": "The storeys are scaled from photos taken [across the river](commons-150464407) and [from the gardens](commons-170897759). The [top of the tower](commons-201877867) gives the turrets, the gilt gallery and the iron legs of the flagstaff, and the [Royal Entrance](commons-112946281) the arch and the row of statues.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-aerial-photo", "environment-agency-lidar"]},
       "heights": {
         "basis": "measured",
         "sources": ["environment-agency-lidar", "wikipedia"],
-        "note": "The 2012 survey puts the lower roof at about 75 m and its raised centre at about 87 m. The [tower and flagstaff](https://en.wikipedia.org/wiki/Victoria_Tower) rise 98.5 and a further 22.3 metres. The heights of the window heads are estimates."
+        "note": "The 2012 survey gives the roof at about 75 m and its raised centre at about 83 to 88 m. The [tower and flagstaff](https://en.wikipedia.org/wiki/Victoria_Tower) rise 98.5 and a further 22.3 metres. The levels of the storeys are scaled from photographs, so they can be some tens of centimetres out."
       },
       "details": {
         "basis": "photographs",
         "sources": ["wikimedia-commons"],
-        "note": "The depths of the mouldings and the sizes of individual pinnacles are estimates."
+        "note": "The depths of the mouldings are estimates. The statues, shields and carved panels are simple shapes, and the two sides that the Palace stands against are drawn like the others."
       },
       "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
     },
     "group": "Buildings",
     "description": "The Sovereign enters the palace through the great arch at the foot of Victoria Tower. Its square roof carries a flagstaff high above the four corner turrets.",
-    "photos": ["commons-131450750", "commons-72310352", "commons-173044049", "commons-35141392"],
-    "view": {"center": [-0.12535366, 51.49832465], "zoom": 18.05, "pitch": 54, "bearing": 57},
+    "photos": ["commons-170897759", "commons-201877867", "commons-112946281", "commons-150464407", "commons-131450750", "commons-72310352", "commons-173044049"],
+    "view": {"center": [-0.122825, 51.499349], "zoom": 17.1, "pitch": 74, "bearing": 57},
     "listing": ["NHLE 1226284"]
   },
   "model": {"file": "victoria-tower.scad", "turn": -6}

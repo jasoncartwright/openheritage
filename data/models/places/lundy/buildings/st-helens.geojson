@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-helens",
+  "geometry": {"type": "Point", "coordinates": [-4.66476945, 51.16441019]},
+  "properties": {
+    "name": "St Helen’s Church",
+    "group": "Buildings",
+    "osm": "w34178421",
+    "listing": ["NHLE 1104955"],
+    "wikidata": "Q7593325",
+    "start_date": "1896",
+    "architect": "J. Norton",
+    "description": "The porch is under the bell tower, with a clock above the entrance. A smaller stair turret rises beside the battlements.",
+    "how": "The [survey](environment-agency-lidar) gives the roof slopes and the position of the turret. The [north side from above](commons-107127762) shows the vestry, steps and clock. A [second view](commons-117846938) shows the clock surround, and the [west end](commons-171255196) shows the rose window. The [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1104955) describes the windows.",
+    "photos": ["commons-107127762", "commons-117846938", "commons-171255196", "commons-168824752", "commons-11123620"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The tracery, depth of the window mouldings and clock surround, depth of the porch, number of louvres and arrangement of the windows on the far side are approximate."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "view": {"basis": "guess", "note": "Camera positions for commons-171255196 and commons-168824752 are estimated from the visible walls and ground."}
+    },
+    "ele": 114,
+    "view": {"center": [-4.66469802, 51.16441182], "zoom": 18, "pitch": 61, "bearing": -146}
+  },
+  "model": {"file": "st-helens.scad", "turn": -35.6}
+}

@@ -18,7 +18,7 @@ Every file follows a published standard where there is one that fits. Each also 
 | `data/history.json` | Our own: what to say instead, or leave out, on the history page of a place, and how many tokens somebody used before pull requests said so | [history](../schemas/history.schema.json) |
 | `data/sources.json` | Our own, with the same fields as a source in a Data Package | [sources](../schemas/sources.schema.json) |
 | `datapackage.json` | [Data Package 2.0](https://datapackage.org) | [datapackage](../schemas/datapackage.schema.json) |
-| `photos.csv`, `wildlife.csv`, `data/photos.csv` and `data/videos.csv` for places with no model, and `data/aerial.csv` | CSV, with columns described in `datapackage.json`. Wildlife uses [Darwin Core](https://dwc.tdwg.org/terms/) names | [Table Schema](https://datapackage.org/standard/table-schema/) |
+| `photos.csv`, `wildlife.csv`, `data/photos.csv` for places with no model, `data/videos.csv` and `data/aerial.csv` | CSV, with columns described in `datapackage.json`. Wildlife uses [Darwin Core](https://dwc.tdwg.org/terms/) names | [Table Schema](https://datapackage.org/standard/table-schema/) |
 | `material.gltf`, `*.glb` | [glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) | [material](../schemas/material.schema.json) |
 | `plant.json` | Our own, with Darwin Core names | [plant](../schemas/plant.schema.json) |
 | `place.json`, `part.json` | Our own | [place](../schemas/place.schema.json), [part](../schemas/part.schema.json) |
@@ -33,7 +33,7 @@ Every file follows a published standard where there is one that fits. Each also 
 - **Outlines** have one home each. If a building has a shape file, its outline is that shape seen from above, and `geometry` is only the shape's zero point. If it doesn't, `geometry` is the outline, or a point.
 - **Photo ids** begin with where the photo is from: `commons-`, `geograph-`, `inaturalist-`, or `own-` for one that a contributor gave us.
 - **Views** use MapLibre's names: `center`, `zoom`, `pitch` and `bearing`. The camera stands further back in a taller window.
-- **Viewpoints** are the entries in `guide.geojson` with the group `Viewpoints`. Each is a point where somebody stands, and its `view` is of another kind: `from` is the same point again, `to` is what they look at, and `height` is how many metres their eyes are above the ground there, 1.6 if it isn't given. The camera is on that spot in every window. The published files give `group` and `view` for viewpoints only.
+- **Viewpoints** are the entries in `guide.geojson` with the group `Viewpoints`. Each is a point where somebody stands, and its `view` is of another kind: `from` is the same point again, `to` is what they look at, and `height` is how many metres their eyes are above the ground there, 1.6 if it isn't given. `to_height`, which most don't need, is how many metres above the ground at `to` the middle of the picture is, and the camera looks up if it has to. `inside` is for one in a room: the `id` of the building whose room it is, which the map then shows as "See inside" does. The camera is on that spot in every window. The published files give `group` and `view` for viewpoints only.
 - **Ids of buildings** say which building a file is about. `osm` is its OpenStreetMap id, with semicolons between them if it is mapped as several things. A building that isn't mapped there has `openmap_local` instead, if `buildings.geojson` has a shape for it from Ordnance Survey's open map, such as `os-436777-322603`. `listing` holds official list entries, written the same way for all four nations: `NHLE 1045032`, `HES LB4715`, `Cadw 5959`, `Cadw PGW(Gm)78(CAE)` for a Welsh park or garden, and for Northern Ireland `NISMR ANT001:002` for a monument or `DfC HB26/50/001` for a listed building. OpenStreetMap has a well-used tag only for England's list, so we don't use its tags for these. `wikidata` is a Wikidata id.
 - **Ids of places** are in one list, `identifiers`, in `data/places.geojson`: `{"scheme": "nhle", "id": "1201161", "type": "listed building"}`. `scheme` is `nhle`, `hes`, `cadw`, `nismr`, `dfc`, `wikidata` or `osm`. `type` is only for official lists, and only where the list says what kind of entry it is. An OpenStreetMap id is written `way/135475998`. The published files add a `url` to each one that has a lasting address, from [pipeline/identifiers.py](../pipeline/identifiers.py). In git, buildings, gardens and walks keep `osm`, `listing` and `wikidata`, because `osm` says which shape on the map they are, and can be several. The published JSON has `identifiers` for them too, where `scheme` can also be `openmap_local`.
 - **Ids of organisations** are in the same kind of list in `data/organisations.json`: `{"scheme": "GB-CHC", "id": "205846"}`. `scheme` is `wikidata` or a register's code from [org-id.guide](https://org-id.guide): `GB-CHC`, `GB-SC` or `GB-NIC` for charities, and `GB-COH` for companies. Put a hyphen between the two to make an org-id, `GB-CHC-205846`. The published file adds a `url` to each: OpenCharities, OpenCompanies or Wikidata.
@@ -66,6 +66,7 @@ OpenSCAD files say which version of our library they use in their first line, `u
 | `scans.glb`, `scan-*.jpg` | [Scans by other people](scans.md), each under its own licence, and the pictures wrapped round them |
 | `place.json`, `credits.json`, `*.geojson` | The [data files](data.md) that anyone can download |
 | `map-model.json`, `map-model.bin` | The models again, as small as they go, for the map. The first has the names, what to say about each building and what the numbers mean. The second has [the triangles](#the-maps-own-copy-of-the-models) |
+| `near-model.json`, `near-model.bin` | [A simpler copy](#the-copy-for-places-close-by), in the same form, which the maps of places close by show |
 | `latest.json` | Which folder holds each kind of file. On the public map it also has [a version for each, and a fingerprint of what it was made from](publishing.md) |
 | `landscape/` | The ground, trees, water and paths. Made by [`landscape`](landscape.md) |
 | `photos/` | Small copies of the photographs, made the same way |
@@ -82,6 +83,12 @@ It has no header. `map-model.json` says how many `triangles` and `corners` there
 In every list, all the lowest bytes come first, then all the next. This makes long runs of zeros, which gzip squeezes to almost nothing.
 
 `frames` has five numbers for each feature: its middle in metres from `origin`, how many steps of x, y and z there are in a metre, and how many of the pattern. A corner is kept once for all the triangles in one plane that meet there, and again for each side of a sharp edge.
+
+### The copy for places close by
+
+The map of a place also shows the buildings of other places whose edges are within a kilometre, such as Wellington Arch from Buckingham Palace. It would take too long to send all of them whole, so [pipeline/nearby.py](../pipeline/nearby.py) makes a simpler copy: corners within 40 cm of each other become one, and loose pieces under 70 cm are left out. Former buildings, rooms and scans aren't in it. `near-model.json` also has the place's `name`, `extent`, `frame` and `view`, and the `osm` ids of its buildings, so nothing else has to be read.
+
+[site/public/js/beside.js](../site/public/js/beside.js) chooses which places to show. Nobody has to list them. Where two places have drawn the same building, the one that is open wins, and after that the nearer one. Each place's own ground, rivers and lakes show too, from its `landscape/` folder, cut off where the ground of the one that wins begins. Its trees and its sea don't.
 
 ### Clocks
 

@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-walls",
+  "geometry": {"type": "Point", "coordinates": [-0.31300677, 51.44271758]},
+  "properties": {
+    "name": "East and south garden walls",
+    "osm": "w852418034;w852418037",
+    "listing": ["NHLE 1080833"],
+    "barrier": "wall",
+    "ele": 6.95,
+    "how": "The lines and heights of the walls and the places of the piers are from laser points. The [south gates and their crest](commons-109038664) and the [east gates](commons-175194241) are from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The finer ironwork of the gates"}
+    },
+    "photos": ["commons-109038664", "commons-175194267", "commons-175194319", "commons-175194289", "commons-109038611", "commons-175194241"]
+  },
+  "model": {
+    "file": "garden-walls.scad",
+    "turn": 24.1,
+    "parts": [
+      {"id": "walls", "name": "Walls"},
+      {"id": "south-gates", "name": "South gates"},
+      {"id": "east-gates", "name": "East gates"},
+      {"id": "terrace-grille", "name": "Railings at the east end of the terrace"}
+    ]
+  }
+}

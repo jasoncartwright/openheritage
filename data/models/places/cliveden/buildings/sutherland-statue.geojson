@@ -8,7 +8,7 @@
     "group": "Buildings",
     "osm": "n2370363318",
     "listing": ["NHLE 1165759"],
-    "architect": "Matthew Noble",
+    "artist_name": "Matthew Noble",
     "wikidata": "Q26459240",
     "start_date": "1866",
     "ele": 72,
@@ -24,7 +24,7 @@
         "note": "The figure and the mouldings, because no open photograph shows them from close by"
       },
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
-      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+      "artist_name": {"basis": "recorded", "sources": ["historic-england-list"]}
     },
     "photos": ["commons-118111153"],
     "view": {"center": [-0.6890586, 51.5526499], "zoom": 19.4, "pitch": 64, "bearing": 180}

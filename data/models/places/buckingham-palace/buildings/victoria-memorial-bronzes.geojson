@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "victoria-memorial-bronzes",
+  "geometry": {"type": "Point", "coordinates": [-0.14058954, 51.50184773]},
+  "properties": {
+    "name": "Lions and fountain figures",
+    "listing": ["NHLE 1273864"],
+    "artwork_type": "statue",
+    "artist_name": "Sir Thomas Brock",
+    "ele": 7.65,
+    "description": "Four bronze lions walk beside Peace, Progress, Agriculture and Manufacture. They were New Zealand's gift. Above the two fountains lie figures for science and art, and for the army and the navy. Sir Thomas Brock designed them.",
+    "how": "Modelled by program from photographs of [Peace](commons-192760453), [Progress](commons-138047694), [Agriculture](commons-163850619), [Manufacture](commons-38518135) and [a fountain](commons-138047668). Which corner each has comes from where the photographers stood.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The heights of the groups are measured, and the parts of each figure are judged by eye"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The faces, the hands and the folds are simple, and not a close likeness"}
+    },
+    "photos": ["commons-38518135", "commons-163850619", "commons-192760453", "commons-138047694", "commons-138047668"]
+  },
+  "model": {"file": "victoria-memorial-bronzes.glb", "turn": 125}
+}

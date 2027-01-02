@@ -1,6 +1,6 @@
 # Wellington Arch
 
-Grand arch at Hyde Park Corner topped by the largest bronze sculpture in Britain.
+Arch at Hyde Park Corner topped by the largest bronze sculpture in Britain.
 
 This page is written by `python3 -m pipeline tidy`. Edit the files it lists instead.
 

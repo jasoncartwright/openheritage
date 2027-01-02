@@ -1,0 +1,52 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "post-office",
+  "geometry": {"type": "Point", "coordinates": [-4.75179799, 50.66336573]},
+  "properties": {
+    "name": "Tintagel Old Post Office",
+    "osm": "w169999064",
+    "building": "yes",
+    "ele": 89.1,
+    "group": "Buildings",
+    "description": "The slate roof dips towards the red letter box and rises over the entrance. A tall stepped chimney stands beside the stone porch.",
+    "how": "The [front photograph](commons-7361180) shows the changing roof line. The [older photograph](commons-186068587) shows the projecting gable. The [porch](commons-137181461) and [garden side](commons-114211543) give the positions of the smaller roofs. The [garden photograph](commons-14124575) shows the little casement breaking the eaves. The [side view](commons-9215129) shows the sloping slate cap over the projecting stonework.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The main roof and the attached lower range share one mapped outline. The porch and projecting gable follow the laser returns."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The ridge dips and rises along the street. The principal heights follow the one-metre surface survey. The top of each chimney is estimated."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The eaves, window positions, letter box, chimney steps and depth of the porch are estimates. The rear extensions and the adjoining lower range are simplified."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": [
+      "commons-152926809",
+      "commons-152926819",
+      "commons-137181461",
+      "commons-186068587",
+      "commons-55184114",
+      "commons-89375262",
+      "commons-7361180",
+      "commons-114211543",
+      "commons-9215129",
+      "commons-14124575",
+      "commons-105590779",
+      "commons-113862656",
+      "commons-14216081",
+      "commons-114261792"
+    ],
+    "view": {"center": [-4.75179799, 50.66336573], "zoom": 20.2, "pitch": 70, "bearing": -141.5}
+  },
+  "model": {"file": "post-office.glb", "turn": 141.5}
+}

@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "earl-of-derby-statue",
+  "geometry": {"type": "Point", "coordinates": [-0.12730916, 51.50078437]},
+  "properties": {
+    "name": "Statue of Earl of Derby",
+    "artist_name": "Matthew Noble",
+    "osm": "n347143584",
+    "wikidata": "Q18116483",
+    "historic": "memorial",
+    "ele": 5.26,
+    "how": "A program made the figure from simple rounded shapes. The [robe and the outstretched hand](commons-160703284) come from photographs. The bronze pictures on the plinth are only suggested, with rows of plain heads. Its place is from OpenStreetMap.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sizes of the plinth are estimates"},
+      "heights": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The height of the figure is an estimate. The height of the plinth is an estimate."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The face and the folds of the clothes are simple, and not a close likeness"},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "The 14th Earl of Derby was prime minister three times. Matthew Noble shows him in the robes of a university chancellor. Bronze pictures of his life go round the plinth. It was unveiled in 1874.",
+    "photos": ["commons-160703284", "commons-79179763", "commons-127917916"],
+    "view": {"center": [-0.12730916, 51.50078437], "zoom": 20.1, "pitch": 72, "bearing": 290},
+    "listing": ["NHLE 1226372"]
+  },
+  "model": {"file": "earl-of-derby-statue.glb", "turn": 70}
+}

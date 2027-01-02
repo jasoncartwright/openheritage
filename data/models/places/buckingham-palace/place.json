@@ -2,17 +2,29 @@
   "format": 1,
   "crs": "EPSG:27700",
   "origin": [529100, 179600],
-  "extent": [528800, 179300, 529400, 179900],
-  "core": [528900, 179400, 529300, 179800],
+  "extent": [528400, 179300, 529400, 179900],
+  "core": [528560, 179400, 529300, 179800],
   "sentinel": {
-    "spring": "S2C_30UXC_20260525_0_L2A",
-    "summer": "S2B_30UXC_20260729_0_L2A",
+    "spring": "S2B_30UXC_20210423_0_L2A",
+    "summer": "S2A_30UXC_20240731_0_L2A",
     "autumn": "S2C_30UXC_20251024_0_L2A",
     "winter": "S2A_30UXC_20251225_0_L2A"
   },
   "sun": {"azimuth": 106, "altitude": 40},
   "materials": {"walls": "stone", "roof": "slate"},
   "view": {"center": [-0.14237734, 51.5011123], "zoom": 17.12, "pitch": 55, "bearing": -112},
+  "water": ["r904752"],
   "laser": {"survey": 2022, "fine": 2012, "flights": [2020, 2018]},
-  "guide": ["palace", "victoria-memorial", "from-the-victoria-memorial", "across-the-flower-beds"]
+  "guide": [
+    "palace",
+    "victoria-memorial",
+    "palace-garden",
+    "waterloo-vase",
+    "garden-summer-house",
+    "memorial-gardens-north",
+    "memorial-gardens-east",
+    "from-the-victoria-memorial",
+    "across-the-flower-beds",
+    "across-the-main-lawn"
+  ]
 }

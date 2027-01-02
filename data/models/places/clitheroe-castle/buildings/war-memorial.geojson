@@ -31,11 +31,11 @@
       },
       "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
-      "architect": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+      "artist_name": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
     },
     "description": "A bronze soldier stands with his head bowed and his rifle upside down, in mourning for the townspeople who died in the First World War. Louis Frederick Roslyn made him, and the same figure stands in Slaidburn. The names of the dead of the Second World War were added below.",
     "start_date": "1923-08-18",
-    "architect": "Louis Frederick Roslyn",
+    "artist_name": "Louis Frederick Roslyn",
     "photos": ["commons-199886331", "commons-43683558", "commons-43683004", "commons-43683551", "commons-43683548", "commons-11146487"],
     "view": {"center": [-2.39279, 53.87057], "zoom": 21, "pitch": 68, "bearing": -40}
   },

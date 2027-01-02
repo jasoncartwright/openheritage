@@ -154,27 +154,35 @@ def sentence(text):
 
 
 def built_using(text):
-    """The agent, the models and the tokens that a pull request says it was made with, or None if it doesn't say.
+    """The agents, the models and the tokens that a pull request says it was made with, or None if it doesn't say.
 
-    Each version belongs to the model above it. Anything that isn't a plain name, or a plain number of tokens, is left out.
+    Each model belongs to the agent above it, and each version to the model above it. Anything that isn't a plain name, or a
+    plain number of tokens, is left out.
     """
-    agent, models, tokens = None, [], None
+    parts, tokens = [{"models": []}], None
     lines = _under(TOOLS, text).replace("**", "").replace("`", "").splitlines()
     for kind, value in (found.groups() for line in lines if (found := TOOL.fullmatch(line))):
         kind, value = kind.lower(), " ".join(value.split())
-        plain = NAME_OF_TOOL.fullmatch(value)
-        if kind == "model":  # also one without a plain name, so that its version doesn't go to the model before it
+        plain, models = NAME_OF_TOOL.fullmatch(value), parts[-1]["models"]
+        if kind == "agent":  # also one without a plain name, so that its models don't go to the agent before it
+            parts.append({"agent": value if plain else None, "models": []})
+        elif kind == "model":  # and the same for a model and its version
             models.append({"model": value} if plain else {})
         elif kind == "tokens":
             tokens = tokens or (int(value.replace(",", "")) if NUMBER.fullmatch(value) else None)
-        elif plain and kind == "agent":
-            agent = agent or value
-        elif plain and kind == "version" and models:
+        elif plain and models:
             models[-1].setdefault("version", value)
-    models = [each for each in models if "model" in each][:MOST_MODELS]
-    if built := tidied({"agent": agent, "models": models, "tokens": tokens}):
+    for part in parts:
+        part["models"] = [each for each in part["models"] if "model" in each]
+    if built := tidied({"tokens": tokens, "also": parts}):
         return built
     return {"by_hand": True} if any(BY_HAND.match(line.strip()) for line in lines) else None
+
+
+def parts(built):
+    """Each agent of a change with its own models, the one that did most first. Nearly every change has only one."""
+    main = {key: built[key] for key in ("agent", "models") if key in built}
+    return [*([main] if main else []), *built.get("also", [])]
 
 
 def tidied(built):
@@ -184,11 +192,18 @@ def tidied(built):
     """
     if "by_hand" in built:
         return built
-    agent = built.get("agent") or ""
-    agent = None if VAGUE.fullmatch(agent) else SAME_AGENT.get(agent.casefold(), agent)
-    models = [each for each in built.get("models", []) if not VAGUE.fullmatch(each["model"])]
-    said = {"agent": agent, "models": models, "tokens": built.get("tokens")}
-    return {key: value for key, value in said.items() if value} if agent or models else None
+    by_agent, room = {}, MOST_MODELS
+    for part in parts(built):
+        agent = part.get("agent") or ""
+        agent = "" if VAGUE.fullmatch(agent) else SAME_AGENT.get(agent.casefold(), agent)
+        models = [each for each in part.get("models", []) if not VAGUE.fullmatch(each["model"])][:room]
+        room -= len(models)
+        if agent or models:
+            by_agent.setdefault(agent.casefold(), {"agent": agent, "models": []})["models"] += models
+    if not by_agent:
+        return None
+    main, *also = [{key: value for key, value in part.items() if value} for part in by_agent.values()][:MOST_MODELS]
+    return main | {key: value for key, value in (("tokens", built.get("tokens")), ("also", also)) if value}
 
 
 def _under(heading, text):

@@ -78,13 +78,13 @@
         "name": "From the memorial garden",
         "group": "Viewpoints",
         "photos": ["commons-156139626"],
-        "description": "The garden below the castle has a good view of the broken walls of the great tower and the hall.",
+        "description": "The garden below the castle has a view of the broken walls of the great tower and the hall.",
         "how": "The spot is close to where [the ruins above the garden](commons-156139626) was photographed.",
         "evidence": {
           "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
           "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
         },
-        "view": {"from": [-2.71692, 51.81205], "to": [-2.71705, 51.8124]}
+        "view": {"from": [-2.71692, 51.81205], "to": [-2.71705, 51.8124], "to_height": 2}
       }
     }
   ]

@@ -1,4 +1,5 @@
 import { BUILT } from '../../build/site-version.js';
+import { building } from './building.js';
 import { csv } from './csv.js';
 import { contribute } from './contribute.js';
 import { agents, contributors } from './contributors.js';
@@ -7,12 +8,14 @@ import { NEEDS, chosen, dataPage } from './data-page.js';
 import { keptFile, siteFile, versioned } from './files.js';
 import { history } from './history.js';
 import { REPOSITORY, SITE, about, escaped, inScript, photoOf, position, schema, shared, videoOf } from './layout.js';
-import { alone, inside, itself } from './inside.js';
+import { aboutModel, alone, inside, itself } from './inside.js';
 import { addGrades } from '../public/js/guide.js';
 import { SHOWN, hasOwn, lists, within } from './list.js';
+import { mcp } from './mcp/index.js';
 import { openapi } from './openapi.js';
 import * as pages from './pages.js';
 import { listsOf } from './place-file.js';
+import { DATA, current, placeFacts, read } from './published.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
 import { withCreators, withPlace } from './schema-org.js';
 import { nearest } from './search.js';
@@ -22,19 +25,6 @@ import { upload } from './upload.js';
 
 // Answers for openheritage.uk. Files in site/public/ are served without this, except for site/public/index.html, which is the 3D map.
 const BAR = 'https://opencommons.uk/shared/bar'; // links to the other OpenCommons sites, which every one of them shows
-const KINDS = ['model', 'landscape', 'photo']; // a place can be shown once all of these have been published
-// Data files for other people, and the folder that each one is in. The page at /data describes them.
-const DATA = {
-  'buildings.geojson': 'model',
-  'former-buildings.geojson': 'model',
-  'guide.geojson': 'model',
-  'plants.geojson': 'landscape',
-  'credits.json': 'model',
-  'history.json': 'history',
-  'buildings.glb': 'model',
-  'former-buildings.glb': 'model',
-  'scans.glb': 'model',
-};
 const UNNAMED = /^([nwr]\d+|os-\d+-\d+)$/; // anything else on the map can be opened by its OpenStreetMap id, or ours
 const HOUR = 'public, max-age=3600';
 const PICKED = 4; // places with a model on the front page
@@ -69,6 +59,8 @@ async function respond(request, env) {
   const url = new URL(request.url);
   const taken = request.method === 'PUT' && (await upload(request, env, url));
   if (taken) return taken;
+  const spoken = await mcp(request, env, url, (path) => respond(new Request(SITE + path), env));
+  if (spoken) return spoken;
   if (request.method !== 'GET' && request.method !== 'HEAD')
     return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
   if (url.pathname.startsWith('/v/')) {
@@ -97,7 +89,7 @@ async function respond(request, env) {
     const album = /^\/photos(\.json)?$/.test(rest);
     if (!place || (rest && rest !== '.json' && !album)) return missing(env, url);
     if (rest === '/photos.json') return moved(url, `/place/${slug}.json`, 301); // which has the photos too
-    if (rest === '.json') return json(data.withSurvey(data.facts(all, place), await survey(env, slug)));
+    if (rest === '.json') return json(await placeFacts(env, slug));
     const { place: home, thing } = place.model_in || {}; // it can be drawn in the model of another place
     const there = home && (await current(env, home));
     if (album && (there || place.photos.length <= SHOWN)) return moved(url, `/place/${slug}`, 301); // they are all there
@@ -114,8 +106,8 @@ async function respond(request, env) {
   if (!env.FILES && /^\/(model|landscape|photo)\/./.test(rest)) return stored(request, env, url.pathname.slice(1));
   if (!rest) return page(request, env, await listsOf(env, slug), slug, latest);
   if (rest === '.json') {
-    const [about, laser] = await Promise.all([read(env, `${latest.model}/place.json`), survey(env, slug)]);
-    return about ? json(data.withSurvey(about, laser), HOUR) : missing(env, url);
+    const about = await placeFacts(env, slug, latest);
+    return about ? json(about, HOUR) : missing(env, url);
   }
   const name = rest.slice(1);
   // Where every photo was before it had a model. Now the map shows some, and the page of sources lists them all.
@@ -135,6 +127,14 @@ async function respond(request, env) {
   // Every page has its data at the same address with .json after it.
   if (name === 'sources.json') return stored(request, env, `${latest.model}/credits.json`, HOUR, 'credits');
   if (/^walk\/[a-z0-9-]+\.json$/.test(name)) return stored(request, env, `${latest.landscape}/${name}`, HOUR, 'feature');
+  const [, alone] = name.match(/^([a-z0-9-]+)\.glb$/) || [];
+  if (alone) {
+    const thing = await read(env, `${latest.model}/thing/${alone}.json`);
+    const model = thing && (await building(env, latest.model, thing));
+    if (!model) return missing(env, url);
+    const headers = { 'content-type': 'model/gltf-binary', 'content-encoding': 'gzip', 'cache-control': HOUR, 'access-control-allow-origin': '*' };
+    return new Response(new Blob([model]).stream().pipeThrough(new CompressionStream('gzip')), { headers, encodeBody: 'manual' });
+  }
   if (/^[a-z0-9-]+\.json$/.test(name)) return stored(request, env, `${latest.model}/thing/${name}`, HOUR, 'feature');
   return missing(env, url);
 }
@@ -216,7 +216,7 @@ async function listed(request, env, url) {
   if (path === '/sources') return words(listSources(links));
   if (path === '/tags') return words(pages.tags(all, links));
   if (path === '/nations') return words(pages.nations(all, links));
-  if (path === '/organisations') return words(pages.organisations(all, links));
+  if (path === '/organisations') return words(pages.organisations(all, links, url));
   const page = pages.group(all, links, url, kind, id, await thumbnails(env, url, all));
   return page ? words(page) : missing(env, url);
 }
@@ -272,23 +272,6 @@ const json = (value, cache = MINUTES) =>
   });
 const schemaOf = (name) =>
   name.endsWith('.geojson') ? 'features' : ['credits.json', 'history.json'].includes(name) ? name.split('.')[0] : null;
-
-// The folders that hold a place's files, and the version of each, or nothing if some haven't been sent.
-async function current(env, slug) {
-  const latest = await read(env, `place/${slug}/latest.json`);
-  if (!KINDS.every((kind) => latest?.[kind])) return null;
-  // A place that was published before there were histories has none yet, and can still be shown.
-  const folders = [...KINDS, 'history'].filter((kind) => latest[kind]).map((kind) => [kind, `place/${slug}/${latest[kind]}`]);
-  return { ...Object.fromEntries(folders), versions: latest.versions };
-}
-
-async function read(env, key) {
-  return (await env.BUILDS.get(key))?.json();
-}
-
-// What our copy of the laser survey of a place has, if there is one. pipeline/landscape/england.py makes them, and not every time that a
-// place is published, so this is read when somebody asks.
-const survey = (env, slug) => read(env, `place/${slug}/laser/index.json`);
 
 // The map's page, with the name and description of the place, or of one thing or walk in it, already there for search engines and
 // link previews. The map opens whatever is in the address. `all` is what the lists say, or at least what they say of this place. `own` is the
@@ -362,16 +345,20 @@ async function page(request, env, all, slug, latest, id, own) {
     answer.on('#names', { element: (e) => void e.removeAttribute('hidden').setInnerContent(lines, { html: true }) });
   }
   if (tags)
-    answer.on('#tags', { element: (e) => void e.removeAttribute('hidden').setInnerContent(pages.tagLinks(tags), { html: true }) });
-  const here = own || (!thing && !id && all?.byId.get(slug)); // the places around it are only on a place's own page
+    answer.on('#tags', { element: (e) => void e.removeAttribute('hidden').setInnerContent(pages.tagsOnMap(tags), { html: true }) });
+  const here = own || (!thing && !id && all?.byId.get(slug)); // its videos and the places around it are only on a place's own page
   if (here) {
     const around = pages.nearbyOnMap(all, here, await thumbnails(env, request.url, all, nearest(all, here)));
-    answer.on('#nearby', {
-      element: (e) => {
-        e.setAttribute('data-of', here.id);
-        if (around) e.removeAttribute('hidden').setInnerContent(around, { html: true });
-      },
-    });
+    for (const [box, says] of [
+      ['#videos', pages.videosOnMap(here, env.FILES)],
+      ['#nearby', around],
+    ])
+      answer.on(box, {
+        element: (e) => {
+          e.setAttribute('data-of', here.id);
+          if (says) e.removeAttribute('hidden').setInnerContent(says, { html: true });
+        },
+      });
   }
   if (thing) {
     const says = own ? itself(`/place/${slug}`, place.name, thing, pages.onMap(all, own)) : alone(`/place/${slug}`, place.name, thing);
@@ -389,8 +376,11 @@ async function page(request, env, all, slug, latest, id, own) {
     if (about?.guide) {
       addGrades(about.guide, listed || []);
       const to = (id) => `/place/${all?.elsewhere.get(`${slug}/${id}`)?.id || `${slug}/${id}`}`;
-      const list = inside(`/place/${slug}`, about, walks || [], !!latest.history, new URL(request.url).searchParams.get('list'), to);
-      answer.on('#lists', { element: (e) => void e.setInnerContent(list, { html: true }) });
+      const list = inside(`/place/${slug}`, place.name, about, walks || [], new URL(request.url).searchParams.get('list'), to);
+      const model = aboutModel(`/place/${slug}`, !!latest.history);
+      answer
+        .on('#lists', { element: (e) => void e.setInnerContent(list, { html: true }) })
+        .on('#model', { element: (e) => void e.removeAttribute('hidden').setInnerContent(model, { html: true }) });
     }
   }
   return drawn(request, env, answer, headers);

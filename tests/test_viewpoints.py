@@ -66,6 +66,7 @@ def said(folder, feature):
 def test_a_good_one_passes(folder):
     assert said(folder, viewpoint(Place(folder))) == ""
     assert said(folder, viewpoint(Place(folder), height=12)) == ""
+    assert said(folder, viewpoint(Place(folder), to_height=5)) == ""
 
 
 @pytest.mark.parametrize("end", ["from", "to"])
@@ -121,6 +122,12 @@ def test_the_published_files_say_where_it_stands(place, tmp_path):
     assert problems(top, "published-place") == [] and problems(spot, "published-feature") == []
 
 
+def test_the_published_files_say_how_high_it_looks_if_it_does(folder):
+    assert "to_height" not in downloads.viewpoint(viewpoint(Place(folder))["properties"]["view"])
+    view = downloads.viewpoint(viewpoint(Place(folder), to_height=5)["properties"]["view"])
+    assert view["to_height"] == 5 and view["height"] == 1.6
+
+
 def test_a_place_without_any_is_published_as_before(folder):
     (folder / "place.json").write_text(json.dumps(json.loads((folder / "place.json").read_text()) | {"guide": ["sundial"]}))
     assert "viewpoints" not in downloads.about(Place(folder))
@@ -143,3 +150,27 @@ def test_the_readme_lists_it_apart(place):
     page = place_index(place)
     assert f"## Viewpoints\n\nThese are in [guide.geojson](guide.geojson).\n\n- The sundial from the lawn (`{SPOT}`)" in page
     assert "Gardens and landscape" not in page
+
+
+def give_a_room(folder):
+    """Makes the sundial a room, as far as its file says."""
+    path = folder / "buildings/sundial.geojson"
+    dial = json.loads(path.read_text())
+    dial["model"] = {**dial["model"], "parts": [{"id": "room", "name": "Room", "where": "inside"}]}
+    path.write_text(json.dumps(dial))
+    shape = folder / "buildings/sundial.scad"
+    shape.write_text('use <openheritage-1.scad>\npart("room") material("old-plaster") translate([-3, -3, 0]) cube([6, 6, 3]);\n')
+
+
+def test_one_in_a_room_says_which(folder):
+    give_a_room(folder)
+    spot = viewpoint(Place(folder), away=(0, -2), to_height=1, inside="sundial")
+    assert "viewpoint" not in said(folder, spot) and SPOT not in said(folder, spot)
+    assert downloads.viewpoint(spot["properties"]["view"])["inside"] == "sundial"
+
+
+def test_a_room_has_to_be_there_and_around_it(folder):
+    assert "isn't a building in the guide" in said(folder, viewpoint(Place(folder), inside="sundial"))  # which has no room
+    assert "isn't a building in the guide" in said(folder, viewpoint(Place(folder), inside="chapel"))
+    give_a_room(folder)
+    assert "stands outside sundial" in said(folder, viewpoint(Place(folder), inside="sundial"))

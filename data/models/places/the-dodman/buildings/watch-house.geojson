@@ -1,0 +1,46 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "watch-house",
+  "geometry": {"type": "Point", "coordinates": [-4.80244315, 50.2205999]},
+  "properties": {
+    "name": "The Watch House",
+    "osm": "w912691662;w912691663;n8560543448;w912691664",
+    "ele": 113.73,
+    "group": "Buildings",
+    "description": "A white round lookout stands beside the stone hut. The chimney rises at the rendered end of the roof. Outside the railings, a concrete survey pillar tapers towards a metal fitting.",
+    "how": "The [door](commons-94546082) and [window](commons-129028381) face opposite ways. The [end wall](commons-129028403) is rendered. The [lookout](commons-94546078) sits inside the [railings](commons-144594929). Three [laser surveys](environment-agency-lidar) put the ridge at about 116.3 m above sea level. They also pick out the chimney, lookout and pillar.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The ridge lies about 0.4 m to the south-east of the mapped centre. The walls follow that offset. The lookout radius is estimated from scattered returns. Seven high returns and lower points on either side set the extent of the chimney cap."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The roof slopes fitted to the 2019, 2023 and 2024 flights give ridge levels of 116.33, 116.28 and 116.35 m. The tops of the chimney, lookout and pillar are near 117.1, 115.8 and 114.9 m."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "openstreetmap"],
+        "note": "Rubble pattern, opening sizes, slate courses, lookout masonry, metal fittings and the spacing and height of the railings are estimated. The gate is at the mapped entrance."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": [
+      "commons-94546078",
+      "commons-129028381",
+      "commons-94546082",
+      "commons-129028403",
+      "commons-144594929",
+      "commons-94546079",
+      "commons-94546081",
+      "commons-154272700",
+      "commons-129028375"
+    ],
+    "view": {"center": [-4.8024328, 50.22060752], "zoom": 20.4, "pitch": 62, "bearing": 145}
+  },
+  "model": {"file": "watch-house.glb", "turn": 45}
+}

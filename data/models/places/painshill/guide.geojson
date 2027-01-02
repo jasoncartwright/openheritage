@@ -1,0 +1,69 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "lake",
+      "geometry": {"type": "Point", "coordinates": [-0.4280569, 51.3272835]},
+      "properties": {
+        "name": "The Lake",
+        "group": "Landscape",
+        "osm": "r2683117",
+        "photos": ["commons-127945562", "commons-148507966", "commons-129613754"],
+        "description": "The long, winding lake lies at the centre of the garden, and Hamilton gave it bays and islands so that nobody could see all of it at once. It grew from a pond or gravel pit in several stages, and the last part, in front of the Ruined Abbey, was finished in the early 1770s. Its water stands about 3 metres above the River Mole, which runs just beyond the bank.",
+        "how": "The height of the water and the shape of the banks are from the [laser survey](environment-agency-lidar), and the shore is from [OpenStreetMap](openstreetmap). The bed of the lake is made up.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "view": {"center": [-0.4280569, 51.3272835], "zoom": 16.3, "pitch": 62, "bearing": -20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "amphitheatre",
+      "geometry": {"type": "Point", "coordinates": [-0.4259188, 51.3289454]},
+      "properties": {
+        "name": "The Amphitheatre",
+        "group": "Gardens",
+        "photos": [],
+        "description": "A formal oval lawn with evergreen trees and shrubs rising round it, one of the first parts of the garden to be made. It was replanted in the late 1980s. A cork oak grows here, and a bronze group of 1992 by Ivor Abrahams stands at the east end.",
+        "how": "The ground and the trees are from the [laser survey](environment-agency-lidar). The bronze group and the clipped edges of the planting aren't drawn.",
+        "evidence": {"position": {"basis": "measured", "sources": ["environment-agency-lidar"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "view": {"center": [-0.4259188, 51.3289454], "zoom": 17.9, "pitch": 60, "bearing": -90}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-turkish-tent",
+      "geometry": {"type": "Point", "coordinates": [-0.4358192, 51.3286372]},
+      "properties": {
+        "name": "The view from the Turkish Tent",
+        "group": "Viewpoints",
+        "photos": ["commons-161823866", "commons-128946875"],
+        "description": "From the slope below the tent you look down on the Five Arch Bridge and along the lake, with the Gothic Temple white on its hill beyond.",
+        "how": "The spot is close to where [several](commons-161823866) [photographs](commons-128946875) were taken.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.4358192, 51.3286372], "to": [-0.430739, 51.3286053], "height": 1.8, "to_height": 3}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "across-to-the-grotto",
+      "geometry": {"type": "Point", "coordinates": [-0.431022, 51.3283034]},
+      "properties": {
+        "name": "The Grotto across the water",
+        "group": "Viewpoints",
+        "photos": ["commons-112789832", "commons-112790878"],
+        "description": "From the lawn on the western side of Grotto Island, the jagged front of the Grotto rises straight out of a narrow arm of the lake, with its dark openings at the edge of the water.",
+        "how": "Photographs such as [this one](commons-112789832) were taken from about here. Where exactly is a guess.",
+        "evidence": {
+          "position": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The spot on the lawn"},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.431022, 51.3283034], "to": [-0.4305486, 51.328297], "height": 1.7, "to_height": 3}
+      }
+    }
+  ]
+}

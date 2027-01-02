@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "river-god",
+  "geometry": {"type": "Point", "coordinates": [-0.31430285, 51.4446113]},
+  "properties": {
+    "name": "River God",
+    "group": "Buildings",
+    "listing": ["NHLE 1192685"],
+    "historic": "memorial",
+    "start_date": "1775~",
+    "artist_name": "John Bacon",
+    "ele": 7.54,
+    "description": "Father Thames leans on an urn from which the river pours. John Bacon modelled him, and he was made of Coade stone, an artificial stone fired like pottery. The 6th Earl of Dysart put him here in about 1800.",
+    "how": "Where he lies, how high he is and the size of the steps are from laser points and [a photograph of his front](commons-158662880). The figure was modelled by a program from that photograph and [one of his back](commons-175194551). He is drawn pale, as he was in 2025.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The features of the figure, and the folds of the rock"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "artist_name": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": ["commons-158662880", "commons-175194551", "commons-175194518"],
+    "view": {"center": [-0.31430285, 51.4446113], "zoom": 20.2, "pitch": 60, "bearing": 141}
+  },
+  "model": {
+    "file": "river-god.glb",
+    "turn": 24.1,
+    "parts": [{"id": "steps", "name": "Steps"}, {"id": "plinth", "name": "Plinth"}, {"id": "figure", "name": "Father Thames"}]
+  }
+}

@@ -4,11 +4,20 @@ import { text } from 'node:stream/consumers';
 import worker from '../site/worker/index.js';
 
 const { files, paths } = JSON.parse(await text(process.stdin));
+// A real model, as small as one can be, with a chapel in it
+const model = () => {
+  const words = JSON.stringify({ asset: { version: '2.0' }, scenes: [{ nodes: [0] }], nodes: [{ name: 'chapel', mesh: 0 }], meshes: [{ primitives: [] }] });
+  const padded = Buffer.from(words.padEnd(Math.ceil(words.length / 4) * 4));
+  const head = Buffer.alloc(20);
+  const rest = Buffer.from([0, 0, 0, 0, 0x42, 0x49, 0x4e, 0]); // no numbers, because it has no shape
+  [0x46546c67, 2, 28 + padded.length, padded.length, 0x4e4f534a].forEach((n, i) => head.writeUInt32LE(n, i * 4));
+  return new Blob([head, padded, rest]).stream();
+};
 const get = async (key) =>
   key in files
     ? {
         httpEtag: '"tag"',
-        body: JSON.stringify(files[key]),
+        body: key.endsWith('.glb') ? model() : JSON.stringify(files[key]),
         json: async () => files[key],
         writeHttpMetadata: (headers) => headers.set('content-type', 'application/json'),
       }

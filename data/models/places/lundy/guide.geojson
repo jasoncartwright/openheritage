@@ -1,0 +1,101 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rat-island",
+      "geometry": {"type": "Point", "coordinates": [-4.65239097, 51.16295957]},
+      "properties": {
+        "name": "Rat Island",
+        "group": "Landscape",
+        "osm": "r3226229",
+        "description": "The little rocky island shelters the landing place. The jetty reaches out towards it from the foot of the cliffs.",
+        "how": "The [laser survey](environment-agency-lidar) gives the shape of the rocks by the [landing place](commons-2765591). The sea is shown at a fixed level, so the stretch of rock on show does not change with the tide.",
+        "photos": ["commons-2765591"],
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-4.65239097, 51.16295957], "zoom": 16.3, "pitch": 58, "bearing": 20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "acklands-moor",
+      "geometry": {"type": "Point", "coordinates": [-4.6728974, 51.1708246]},
+      "properties": {
+        "name": "Ackland’s Moor",
+        "group": "Landscape",
+        "osm": "n2336976773",
+        "description": "An open stretch of rough grazing north of the Old Light, crossed by low stone walls.",
+        "how": "The colour of the [moor](commons-14072406) comes from [satellite pictures](sentinel-2). Walls follow OpenStreetMap, with heights from the survey where it picks them out. The wire fences are left out.",
+        "photos": ["commons-14072406", "commons-170505225"],
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-4.6728974, 51.1708246], "zoom": 15.7, "pitch": 65, "bearing": 166}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "quarry-beach",
+      "geometry": {"type": "Point", "coordinates": [-4.66294364, 51.174916]},
+      "properties": {
+        "name": "Quarry Beach",
+        "group": "Landscape",
+        "osm": "w185626892",
+        "description": "Look up the eastern slopes from Quarry Beach to see the ledges left by quarrying and the path across them.",
+        "how": "The ledges in the [view from the sea](commons-117838927) follow the [surveyed ground](environment-agency-lidar). Narrow cuts and individual blocks at the foot of the cliff are lost at this scale.",
+        "photos": ["commons-141637840", "commons-117838927", "commons-73047721", "commons-117839593", "commons-117839548"],
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-4.66294364, 51.174916], "zoom": 16.3, "pitch": 62, "bearing": -89}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "earthquake",
+      "geometry": {"type": "Point", "coordinates": [-4.67604862, 51.17753061]},
+      "properties": {
+        "name": "Earthquake",
+        "group": "Landscape",
+        "osm": "w372070082",
+        "description": "A jumble of broken rock on the west coast. The path threads between outcrops above the sea.",
+        "how": "The [laser survey](environment-agency-lidar) gives the slopes. Narrow cracks between the [blocks of rock](commons-11123564) are too small to show on this ground.",
+        "photos": ["commons-11123564", "commons-170505311", "commons-170505370"],
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-4.67604862, 51.17753061], "zoom": 16.1, "pitch": 57, "bearing": 68}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "jennys-cove",
+      "geometry": {"type": "Point", "coordinates": [-4.6744195, 51.1809796]},
+      "properties": {
+        "name": "Jenny’s Cove",
+        "group": "Landscape",
+        "osm": "n1904305063",
+        "description": "Steep ribs of rock run down from the turf to narrow ledges just above the water.",
+        "how": "The ground follows the [laser survey](environment-agency-lidar). It rounds off the [rock faces](commons-141638436) and leaves out the overhangs and small ledges where the birds perch.",
+        "photos": ["commons-141638457", "commons-141638436", "commons-141638430", "commons-141638412"],
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-4.6744195, 51.1809796], "zoom": 15.9, "pitch": 66, "bearing": 86}
+      }
+    }
+  ]
+}

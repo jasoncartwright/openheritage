@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "winston-churchill-statue",
+  "geometry": {"type": "Point", "coordinates": [-0.1264367, 51.50083788]},
+  "properties": {
+    "name": "Statue of Winston Churchill",
+    "artist_name": "Ivor Roberts-Jones",
+    "osm": "n347142989",
+    "wikidata": "Q7604505",
+    "historic": "memorial",
+    "ele": 5.24,
+    "how": "A program made the figure from simple rounded shapes. The [coat, stick and stance](commons-42197095) come from photographs taken from the front and the side. The laser survey and OpenStreetMap give its place.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sizes of the plinth are estimates"},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "OpenStreetMap says the figure is 3.7 m high. The laser survey saw the top of the plinth."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The face and the folds of the clothes are simple, and not a close likeness"},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "Churchill leans on his stick in an army greatcoat and looks towards Parliament. He had pointed to this corner as the place for his statue. Ivor Roberts-Jones made it, and it was unveiled in 1973.",
+    "photos": ["commons-42197095", "commons-140426240"],
+    "view": {"center": [-0.1264367, 51.50083788], "zoom": 20.1, "pitch": 72, "bearing": 318},
+    "listing": ["NHLE 1392374"]
+  },
+  "model": {"file": "winston-churchill-statue.glb", "turn": 42}
+}

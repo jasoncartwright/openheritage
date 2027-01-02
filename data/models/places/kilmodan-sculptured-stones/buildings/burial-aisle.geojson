@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "burial-aisle",
+  "geometry": {"type": "Point", "coordinates": [-5.2178031, 56.00820121]},
+  "properties": {
+    "name": "Burial aisle",
+    "group": "Buildings",
+    "listing": ["HES SM90318"],
+    "start_date": "[..1783]",
+    "ele": 10.32,
+    "description": "This small square building was put up in the 1700s as a private burial place, and is said to have belonged to the Campbells of Auchenbreck. It was given a new roof with skylights in 1970, so that the carved stones could be kept out of the rain. The two stone balls by the door once stood on top of its walls.",
+    "how": "The walls, the roof, the door and the skylights are measured in three photographs of the front, [this one](commons-137370670), [this one](commons-13539875) and [this one](commons-202553950), which were fitted together. The room inside is recorded as 3 m square, which gives the scale. The same skylight is drawn on all four slopes. No photograph shows the back.",
+    "evidence": {
+      "position": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "openstreetmap"],
+        "note": "Three ways of working it out agree to within about 4 metres: a sight line from a photograph taken by the churchyard gate, a pillar that two photographs share, and the point that Historic Environment Scotland gives. Which way it faces is judged from the edge of the churchyard"
+      },
+      "outline": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "hes-kilmodan-stones"],
+        "note": "The thickness of the walls is from the photographs and the recorded size of the room"
+      },
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "To about 10 cm"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back and the north side are guesses"},
+      "start_date": {"basis": "recorded", "sources": ["hes-kilmodan-statement"], "note": "Built in the 18th century, before the church of 1783"},
+      "description": {"basis": "recorded", "sources": ["hes-kilmodan-stones", "hes-kilmodan-statement"]}
+    },
+    "photos": ["commons-137370670", "commons-109935210", "commons-141790699", "commons-13539875", "commons-202553950", "commons-137370741"],
+    "view": {"center": [-5.2178031, 56.00820121], "zoom": 21, "pitch": 68, "bearing": -70}
+  },
+  "model": {"file": "burial-aisle.scad", "turn": -2.3}
+}

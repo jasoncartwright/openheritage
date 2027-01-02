@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "shops-west-of-the-tribunal",
+  "geometry": {"type": "Point", "coordinates": [-2.71722799, 51.14762206]},
+  "properties": {
+    "name": "Shops on the left of the Tribunal",
+    "building": "retail",
+    "ele": 20,
+    "how": "Heights, roofs and chimneys from the [laser survey](environment-agency-lidar). The windows, the shopfront and the brick gable are from [this photograph](commons-68496797) of the Tribunal.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The left third of the front, and the back"}
+    },
+    "photos": ["commons-68496797", "commons-117486318"]
+  },
+  "model": {"file": "shops-west-of-the-tribunal.scad", "turn": 14}
+}

@@ -20,6 +20,9 @@
     "description": {
       "$ref": "organisations.json#/properties/organisations/items/properties/description"
     },
+    "founded": {
+      "$ref": "organisations.json#/properties/organisations/items/properties/founded"
+    },
     "website": {
       "$ref": "organisations.json#/properties/organisations/items/properties/website"
     },

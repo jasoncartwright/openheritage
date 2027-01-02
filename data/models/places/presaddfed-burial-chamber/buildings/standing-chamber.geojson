@@ -1,0 +1,48 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "standing-chamber",
+  "geometry": {"type": "Point", "coordinates": [-4.48100603, 53.29911303]},
+  "properties": {
+    "name": "Standing chamber",
+    "group": "Buildings",
+    "osm": "n5396189184",
+    "listing": ["Cadw AN010"],
+    "description": "A capstone about 4 metres long still rests on upright stones, as it has for more than 5,000 years. It touches them at only a few points, and its northern end is higher than its southern one. Archaeologists who dug beside it in 2013 think that the stone was lifted out of the ground right here. In the early 1800s a family who had been evicted is said to have sheltered in the tombs.",
+    "start_date": "-35XX~",
+    "how": "A program worked out where eight photographers stood, from the stones in their pictures and the [archaeologists' measured plan](uclan-excavation). Each stone was then cut to its outline in every photograph that shows it, such as [this one from the south](commons-93922702), [this one from the west](commons-93922708) and [this one from below](commons-42011845). The height of the capstone agrees with the laser survey to about 10 cm.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": ["welsh-lidar"],
+        "note": "The plan was turned 16 degrees until its stones lay over those in the [laser survey](welsh-lidar)"
+      },
+      "outline": {"basis": "measured", "sources": ["uclan-excavation", "wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons", "welsh-lidar"], "note": "The top is within about 10 cm of the laser survey"},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The sides of the stones that no photograph shows, and the small bumps and cracks, are a guess"
+      },
+      "start_date": {
+        "basis": "guess",
+        "sources": ["cadw-page"],
+        "note": "Cadw says only that it is Neolithic. The excavation found nothing that had been dated by 2013"
+      },
+      "description": {"basis": "recorded", "sources": ["cadw-page", "uclan-excavation"]}
+    },
+    "photos": [
+      "commons-93922702",
+      "commons-93922701",
+      "commons-42011845",
+      "commons-93922708",
+      "commons-93922706",
+      "commons-13110930",
+      "commons-9206820",
+      "commons-93922709"
+    ],
+    "view": {"center": [-4.48100603, 53.29911303], "zoom": 21.3, "pitch": 74, "bearing": 20},
+    "ele": 36.6
+  },
+  "model": {"file": "standing-chamber.glb", "turn": 0}
+}
