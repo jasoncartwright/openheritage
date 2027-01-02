@@ -17,7 +17,8 @@ export async function loadGround(extent, address, packs, around) {
   streets = have.has('roads') && ext ? unpacked(await (await fetch(file('roads.json'))).json()) : null;
 }
 // The streets, from pipeline/landscape/roads.py: shapes in centimetres on the place's grid, each point as the step from the one
-// before. Landscapes made before there was one have only the painted ground.
+// before, and the lines of the rails and sleepers, each with the gauge of its track in millimetres. Landscapes made before there
+// was one have only the painted ground, and some have streets without railways.
 function unpacked(found) {
   const points = (steps) => {
       const all = new Float64Array(steps.length);
@@ -40,17 +41,51 @@ function unpacked(found) {
       return { path, box };
     };
   return {
-    ...Object.fromEntries(['pavement', 'sett', 'asphalt'].map((kind) => [kind, found[kind].map((rings) => piece(rings, true))])),
+    ...Object.fromEntries(SURFACES.map((kind) => [kind, (found[kind] ?? []).map((rings) => piece(rings, true))])),
     lines: found.lines.map((line) => piece([line], false)),
+    sleepers: (found.sleepers ?? []).map(([wide, line]) => ({ ...piece([line], false), wide: wide / 1000 })),
+    rails: (found.rails ?? []).map(([wide, line]) => railsOf(points(line), wide / 1000)),
   };
 }
-// Draws the streets over a tile of the painted ground, which already has the light and the shadows on them. So each surface
+// The two rails of a track, from the line down its middle
+function railsOf(line, wide) {
+  const path = new Path2D(),
+    box = [1e9, 1e9, -1e9, -1e9],
+    n = line.length / 2;
+  for (const side of [-wide / 2, wide / 2])
+    for (let i = 0; i < n; i++) {
+      // Square to the line halfway between its two directions here, as the lines bend very little at a point
+      const a = Math.max(0, i - 1) * 2,
+        b = Math.min(n - 1, i + 1) * 2,
+        long = Math.hypot(line[b] - line[a], line[b + 1] - line[a + 1]) || 1,
+        x = line[i * 2] - ((line[b + 1] - line[a + 1]) / long) * side,
+        y = line[i * 2 + 1] + ((line[b] - line[a]) / long) * side;
+      path[i ? 'lineTo' : 'moveTo'](x, y);
+      box[0] = Math.min(box[0], x);
+      box[1] = Math.min(box[1], y);
+      box[2] = Math.max(box[2], x);
+      box[3] = Math.max(box[3], y);
+    }
+  return { path, box };
+}
+// Draws the streets and the railways over a tile of the painted ground, which already has the light and the shadows on them. So each surface
 // is as light as what was there, but all of one grey, up to a clear edge.
 const KERB = 0.16, // metres
   LINE = 0.1,
   DASH = [2, 4], // metres of paint, and of road before the next
-  TONES = { pavement: 1.22, kerb: 1.42, sett: 1.02, asphalt: 0.93, line: 1.75 }, // how light each is, next to the painted road
-  WARM = { pavement: [1.02, 1, 0.95], kerb: [1.01, 1, 0.96], sett: [1.01, 1, 0.97], asphalt: [0.99, 1, 1.01], line: [1, 1, 0.96] };
+  SLEEPERS = [0.26, 0.39], // metres of a sleeper, and of ballast before the next
+  ENDS = 1.16, // metres that a sleeper is longer than the rails are apart
+  RAIL = { foot: 0.18, rail: 0.08 }, // the rusty foot of a rail with its shadow, and the top of it, which the wheels keep bright
+  STONES = { sett: [0.3, 0.18, 0.26], ballast: [0.13, 0.1, 0.5] }, // how long and wide each is in metres, and how much they differ
+  SURFACES = ['pavement', 'ballast', 'sett', 'asphalt'],
+  // How light each is, next to the painted road
+  TONES = { pavement: 1.22, kerb: 1.42, ballast: 0.98, sett: 1.02, asphalt: 0.93, line: 1.75, sleeper: 0.66, foot: 0.45, rail: 2.1 },
+  WARM = {
+    ballast: [1.1, 1, 0.93],
+    sleeper: [1.1, 1, 0.9],
+    foot: [1.1, 0.98, 0.9],
+    rail: [0.98, 1, 1.03],
+     pavement: [1.02, 1, 0.95], kerb: [1.01, 1, 0.96], sett: [1.01, 1, 0.97], asphalt: [0.99, 1, 1.01], line: [1, 1, 0.96] };
 function pave(g, px, z, x, y) {
   const o = gridAt(z, x, y),
     a = gridAt(z, x + 1, y),
@@ -60,8 +95,8 @@ function pave(g, px, z, x, y) {
     [west, south] = [0, 1].map((k) => Math.min(...ends.map((e) => e[k])) - 1),
     [east, north] = [0, 1].map((k) => Math.max(...ends.map((e) => e[k])) + 1),
     here = ({ box }) => box[0] < east && box[2] > west && box[1] < north && box[3] > south,
-    kinds = ['pavement', 'sett', 'asphalt'].map((kind) => [kind, streets[kind].filter(here)]);
-  if (!kinds.some(([, pieces]) => pieces.length)) return;
+    kinds = SURFACES.map((kind) => [kind, streets[kind].filter(here)]);
+  if (!kinds.some(([, pieces]) => pieces.length) && !streets.rails.some(here)) return;
   const D = g.getImageData(0, 0, px, px),
     d = D.data,
     q = canvas(px),
@@ -80,15 +115,16 @@ function pave(g, px, z, x, y) {
       }
     },
     was = new Float32Array(px * px);
-  // Each stone of a street of setts is a little lighter or darker than the next, where they are big enough to see
+  // Each stone of a street of setts or of ballast is a little lighter or darker than the next, where they are big enough to see
   const stone = (kind, i) => {
-    if (kind !== 'sett' || z < 18) return 1;
+    const size = STONES[kind];
+    if (!size || z < 18) return 1;
     const c = i % px,
       r = (i - c) / px,
-      row = Math.floor((o[1] + ((a[1] - o[1]) * c + (b[1] - o[1]) * r) / px) / 0.18),
-      along = Math.floor((o[0] + ((a[0] - o[0]) * c + (b[0] - o[0]) * r) / px) / 0.3 + (row & 1) / 2),
+      row = Math.floor((o[1] + ((a[1] - o[1]) * c + (b[1] - o[1]) * r) / px) / size[1]),
+      along = Math.floor((o[0] + ((a[0] - o[0]) * c + (b[0] - o[0]) * r) / px) / size[0] + (row & 1) / 2),
       n = Math.sin(row * 127.1 + along * 311.7) * 43758.5453;
-    return 0.86 + 0.26 * (n - Math.floor(n));
+    return 1 + size[2] * (n - Math.floor(n) - 0.5);
   };
   for (let i = 0; i < was.length; i++) was[i] = 0.3 * d[i * 4] + 0.5 * d[i * 4 + 1] + 0.2 * d[i * 4 + 2];
   for (const [kind, pieces] of kinds) {
@@ -98,11 +134,11 @@ function pave(g, px, z, x, y) {
     });
     if (kind === 'pavement' && z > 16)
       lay('kerb', () => {
-        // Where the edge of the road lies on a pavement
+        // Where the edge of the road lies on a pavement, or that of the track on a platform
         for (const { path } of pieces) q.fill(path, 'evenodd');
         q.globalCompositeOperation = 'source-in';
         const edge = new Path2D();
-        for (const { path } of [...kinds[1][1], ...kinds[2][1]]) edge.addPath(path);
+        for (const [kind, pieces] of kinds) if (kind !== 'pavement') for (const { path } of pieces) edge.addPath(path);
         q.lineWidth = KERB * 2;
         q.stroke(edge);
         q.globalCompositeOperation = 'source-over';
@@ -116,6 +152,23 @@ function pave(g, px, z, x, y) {
       for (const { path } of lines) q.stroke(path);
       q.setLineDash([]);
     });
+  const sleepers = z > 16 ? streets.sleepers.filter(here) : [];
+  if (sleepers.length)
+    lay('sleeper', () => {
+      q.setLineDash(SLEEPERS);
+      for (const { path, wide } of sleepers) {
+        q.lineWidth = wide + ENDS;
+        q.stroke(path);
+      }
+      q.setLineDash([]);
+    });
+  const rails = streets.rails.filter(here);
+  if (rails.length)
+    for (const kind of ['foot', 'rail'])
+      lay(kind, () => {
+        q.lineWidth = RAIL[kind];
+        for (const { path } of rails) q.stroke(path);
+      });
   g.putImageData(D, 0, 0);
 }
 async function bitmap(name) {

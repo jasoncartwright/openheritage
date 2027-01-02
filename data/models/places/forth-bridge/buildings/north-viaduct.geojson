@@ -10,7 +10,7 @@
     "start_date": "1882/1890",
     "architect": "John Fowler and Benjamin Baker",
     "description": "A line of stone piers carries the railway from the Fife cantilever towards North Queensferry.",
-    "how": "The approach runs from the outer cantilever to the end of the bridge outline on OpenStreetMap. The stone piers are visible in the [view from the water](commons-119477176). The track level and width are from cross-sections through the 2021 Scottish laser survey. The [southern approach](commons-189355855) shows the crossed lattice and bands of stone near the water. The same pattern is assumed on the north side.",
+    "how": "The approach runs from the outer cantilever to the end of the bridge outline on OpenStreetMap. The stone piers are visible in the [view from the water](commons-119477176). The track level and width are from cross-sections through the 2021 Scottish laser survey. The [southern approach](commons-189355855) shows the crossed lattice and bands of stone near the water. The same pattern is assumed on the north side. The track goes on for 24 m over the bank, whose level is from the survey, to meet the one on the ground.",
     "photos": ["commons-72914249", "commons-119477176", "commons-119477273", "commons-38450687", "commons-189355855"],
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap", "scottish-lidar"]},
@@ -19,7 +19,7 @@
       "details": {
         "basis": "photographs",
         "sources": ["wikimedia-commons"],
-        "note": "The span spacing, pier profiles and height of the girders are estimates. The end abutment and finer bracing are omitted."
+        "note": "The span spacing, pier profiles and height of the girders are estimates. The plain end abutment is a guess. Finer bracing is omitted."
       },
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
       "architect": {"basis": "recorded", "sources": ["wikipedia"]},

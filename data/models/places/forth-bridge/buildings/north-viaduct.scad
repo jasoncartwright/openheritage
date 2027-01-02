@@ -38,3 +38,30 @@ translate([-HALF,0,RAIL]) {
     bar([0,y,-2],[length,y,-2],1.6);
   }
 }
+
+// Two tracks on ballast that bend from the straight line of the viaduct to where the
+// map draws them on the bank, and sink to the level of the ground there.
+// `ends` are the middles of the two tracks at the far end, and `drop` how far they sink.
+module run_on(from, to, ends, drop) {
+  STEPS = 12;
+  step = (to-from)/STEPS;
+  function ease(t) = t*t*(3-2*t);
+  function at(i,k) = let (t = ease(i/STEPS)) [from+i*step,(k*4-2)*(1-t)+ends[k]*t,RAIL-drop*t];
+  for (i = [0:STEPS-1]) {
+    a = [at(i,0),at(i,1)];
+    b = [at(i+1,0),at(i+1,1)];
+    material("ballast") hull() for (p = [a,b])
+      translate([p[0].x,p[0].y-1.72,p[0].z-0.65]) cube([0.01,p[1].y-p[0].y+3.44,0.65]);
+    material("dark-timber") for (k = [0,1], s = [0.35:0.65:step-0.25])
+      translate(a[k]+(b[k]-a[k])*s/step) cube([0.24,2.65,0.12],center=true);
+    material("iron") for (k = [0,1], y = [-0.72,0.72]) hull() for (p = [a[k],b[k]])
+      translate([p.x,p.y+y-0.09,p.z]) cube([0.01,0.18,0.2]);
+  }
+}
+
+// The bank begins just before the end of the steel, and is near 50.2 m there (2021 survey).
+// A plain granite abutment holds it, and the tracks go on over it. Its shape is a guess.
+translate([HALF,0,0]) {
+  material("granite-courses") translate([-2.5,-4.2,38]) cube([3.5,8.4,RAIL-0.65-38]);
+  run_on(0,24,[-0.3,2.9],0.3);
+}
