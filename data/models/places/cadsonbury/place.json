@@ -14,5 +14,5 @@
     "autumn": "S2A_30UUA_20261017_0_L2A",
     "winter": "S2B_30UVB_20260103_0_L2A"
   },
-  "guide": ["hillfort", "west-entrance", "east-entrance"]
+  "guide": ["hillfort", "west-entrance", "east-entrance", "outer-ditch"]
 }
