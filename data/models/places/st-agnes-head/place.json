@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [170000, 51400],
+  "extent": [169300, 50700, 170700, 52100],
+  "core": [169600, 51000, 170400, 51800],
+  "laser": {"survey": 2022},
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "sentinel": {
+    "spring": "S2B_29UQR_20260526_0_L2A",
+    "summer": "S2C_30UUA_20260710_0_L2A",
+    "autumn": "S2B_29UQR_20261013_0_L2A",
+    "winter": "S2B_30UUA_20240107_0_L2A"
+  },
+  "sea": 0.0,
+  "view": {"center": [-5.23242294, 50.31752076], "zoom": 17.03, "pitch": 51, "bearing": -51}
+}
