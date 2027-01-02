@@ -71,6 +71,15 @@ def test_they_are_listed_after_those_on_the_page(leave):
     assert [row["shown"] for row in listed] == ["yes", "", ""]
 
 
+def test_a_photograph_of_another_building_leaves_the_table(leave, monkeypatch):
+    bucket = Bucket()
+    for_agents.publish(bucket, leave(bucket, ROW), "", "")
+    monkeypatch.setitem(for_agents.OTHERS, "clumber-park", {"commons-1"})
+    for_agents.publish(bucket, leave(bucket, ROW | {"id": "commons-2"}), "", "")
+    listed = list(csv.DictReader(io.StringIO(bucket["place/clumber-park/photo/photos.csv"].decode())))
+    assert [row["id"] for row in listed] == ["commons-9", "commons-2"]
+
+
 @pytest.mark.parametrize(
     "wrong",
     [{"place": "../model"}, {"license": "CC-BY-NC-4.0"}, {"creator": ""}, {"source": "https://example.org/"}, {"rank": "x"}],
