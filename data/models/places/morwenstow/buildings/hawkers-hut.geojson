@@ -26,7 +26,11 @@
         "sources": ["environment-agency-lidar", "wikimedia-commons"],
         "note": "The survey gives the slope. The door and ridge heights are scaled from photographs."
       },
-      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Board widths, fastenings, stones and the extent of the turf are estimates."},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The turf returns and worn ends of the timbers follow the views from the path. The board widths, sloping straps, two latches, short chain and the extent of the turf are estimates."
+      },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
     "photos": ["commons-90401985", "commons-178845545", "commons-169213698", "commons-6021829", "commons-56279484", "commons-16439291", "commons-145014491"],
