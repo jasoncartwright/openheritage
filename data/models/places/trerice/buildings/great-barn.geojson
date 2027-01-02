@@ -29,7 +29,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons", "environment-agency-lidar"],
-        "note": "The door leaves, grilles, stone piers and roof edges are approximate. The service elevations are partly unseen. The wall slopes down towards the drive. Its profile and the painted panels are estimates. Lettering and individual cobbles are left out."
+        "note": "The door leaves, grilles, stone piers and roof edges are approximate. The service elevations are partly unseen. The wall slopes down towards the drive. Its profile, the ramp, rails and painted panels are estimates. Lettering and individual cobbles are left out."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },

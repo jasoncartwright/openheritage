@@ -66,7 +66,13 @@ translate([0,-28.55,0]) {
   for(x=[-5.01,.328])vent(x,20.15,-1.051,.788,.904);
   opening(.374,20.15,1.657,.704,.887,4);
   opening(10.318,24.37,.64,1.456,2.993,4);
-  for(j=[0:3])mass(9.46,24.31-(j+1)*.321,.504-j*.144,1.743,.371,.167,C);
+  // Narrow paved ramp and its two rails beside the cart entrance.
+  translate([9.64,20.18,.03]) rotate([8.11,0,0]) {
+    mass(0,0,-.75,1.414,4.35,.75,"grey-sandstone");
+    for(j=[0:6])mass(0,j*.611,-.091,1.413,.607,.123,C);
+    for(z=[.57,.96])mass(1.34,.04,z,.056,4.17,.052,"pale-sage-paint");
+    for(i=[0:3])mass(1.34,.057+i*1.35,0,.057,.058,.978,"pale-sage-paint");
+  }
   translate([11.922,8.21,0])rotate([0,0,-90]) {
     for(x=[-3.1,-8.4,-12.1])opening(x,.005,.939,1.24,2.131,3);
   }

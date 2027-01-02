@@ -137,7 +137,16 @@ translate([0,24.95,0]) {
   }
   translate([0,-17.625,0]) rotate([0,0,180]) {
     for(x=[-13.07,-7.77,-1.44,2.4,6.3]) pane(x,0,3.11,1.63,1.12,3);
-    for(x=[-11.31,-8.79,-7.09,.39,1.99,3.59,5.19]) pane(x,0,.37,1.43,1.81,2);
+    // The lower openings have segmental heads and much paler frames than the mullions above them.
+    for(x=[-11.31,-8.79,-5.76,-1.92,-.27,1.38,3.03]) translate([x,0,.21])
+      sash_window(1.31,1.97,[3,3],kind="segmental",rise=.299,ring_width=.129,
+        glass=x<0?"window-glass":"glass-wall",sides=D,ring=D,sill=C);
+    translate([-7.26,0,-.52]) {
+      material(D) translate([0,-.03,0]) rotate([90,0,0]) linear_extrude(.123) arch("segmental",1.513,2.88,.337);
+      material("pale-sage-paint") translate([0,-.15,0]) rotate([90,0,0]) linear_extrude(.07) arch("segmental",1.263,2.74,.284);
+      for(i=[-3:3])block(.17*i-.018,-.226,.06,.021,.027,2.31,"sage-paint");
+      block(.42,-.266,1.03,.095,.074,.15,"black-iron");
+    }
     translate([-3.87,0,0]) door(1.92,2.07);
   }
   translate([-5.34,-17.29,0]) {
@@ -157,7 +166,13 @@ translate([0,24.95,0]) {
       block(l-.183,-1.883,v,.355,.072,.336,G);
     for(l=[-.243,.243]) block(l-.18,-1.872,-.49,.353,.054,.89,"dark-green-paint");
     for(j=[0:4]) block(-.86,-2.03-j*.31,-2.42,1.72,.462,1.817-j*.162,D);
-    for(x=[-10.24,-6.17,-3.11,3.68])for(z=[-.33,3.1])translate([x,-.26,z])
+    // Small casements and an attic light at the service end of the garden front.
+    translate([-10.24,-.26,5.91]) casement_window(.91,.514,3,panes=[1,2],frame="white-paint");
+    for(x=[-10.24,-6.17]) {
+      translate([x,-.26,3.26]) casement_window(.84,1.087,2,panes=[2,4],frame="white-paint",glass="glass-wall");
+      translate([x,-.26,.235]) casement_window(.96,.883,2,panes=[2,3],frame="white-paint");
+    }
+    for(x=[-3.11,3.68])for(z=[-.33,3.1])translate([x,-.26,z])
       sash_window(1.17,z<1?1.79:2.31,[3,3],frame="white-paint",glass="window-glass");
   }
   // At the inner angle the passage opens immediately beside the stair turret.
