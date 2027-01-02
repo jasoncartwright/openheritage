@@ -13,7 +13,7 @@ from shapely.geometry import LineString, Point, mapping
 from shapely.geometry import box as rectangle
 from shapely.ops import transform, unary_union
 
-from . import gardens
+from . import beyond, gardens
 from .grids import burn, grown
 from .osm import Osm, _named, metres
 from .trees import footprints
@@ -62,7 +62,7 @@ def run(job):
     _write(job, "buildings.json", facts)
     _write(job, "walks.json", [_walk(job, osm, walk) for walk in job.settings.get("walks", [])])
     _write(job, "listed.json", _listed(job, osm))
-    _write(job, "water.json", _water(job, osm, ground["ground"]))
+    _write(job, "water.json", {**_water(job, osm, ground["ground"]), "beyond": beyond.water(job, osm)})
 
 
 def _write(job, name, content):

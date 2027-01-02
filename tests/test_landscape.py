@@ -836,6 +836,28 @@ def test_a_place_can_say_that_its_river_is_brown(tmp_path):
     assert _water(job, osm, ground)["colour"] == "#42351f"
 
 
+def test_rivers_go_on_past_the_edge(tmp_path):
+    from pipeline.landscape.beyond import water
+
+    job, osm, _ = _river(tmp_path)
+    (tmp_path / "rivers.json").write_bytes((tmp_path / "osm.json").read_bytes())
+    job.grid, job.downloads = SimpleNamespace(to_grid=lambda points: np.array(points, float)), tmp_path
+    job.extent = (-100, 0, 200, 100)  # which the river runs on from, as far as 300
+    (river,) = [shape for shape in water(job, osm) if max(shape[0][::2]) > 200]
+    assert max(river[0][::2]) == 300 and min(river[0][::2]) == 0  # with all of what is drawn inside
+    job.settings["water"] = "w1"  # a pond that doesn't reach the edge
+    assert water(job, osm) == []
+    job.settings.update(water=["w1", "w3"], sea=1)
+    assert water(job, osm) == []
+
+
+def test_the_thames_is_one_colour():
+    places = [json.loads(path.read_text()) for path in PLACES.glob("*/place.json")]
+    thames = {"r28934", "r318374", "r70347", "r18100494", "r308126", "r2110237"}
+    drawn = [place for place in places if thames & {each for each in place.get("water", []) if isinstance(each, str)}]
+    assert len(drawn) >= 7 and {place.get("water_colour") for place in drawn} == {"#46555d"}
+
+
 def test_water_can_be_one_id_or_a_list(tmp_path):
     job, osm, _ = _river(tmp_path)
     assert [round(shape.area) for shape in osm.drawn_water({"water": "w1"}, job.extent)] == [2000]

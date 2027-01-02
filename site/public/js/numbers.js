@@ -12,6 +12,8 @@ const NAMES = {
   WATER: 'still-water',
   POND: 'pale-water',
   METAL: 'polishedmetal',
+  TARMAC: '#525256', // its colour in the library of materials, where it has no picture
+  WORNTAR: 'worntarmac',
 };
 
 // The number goes in brackets, because a shader can't read `vMat--1.`, and then nothing at all is drawn.

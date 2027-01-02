@@ -30,7 +30,7 @@ export async function loadScene(opt, place, step) {
   const az = (place.sun.azimuth * Math.PI) / 180,
     al = (place.sun.altitude * Math.PI) / 180;
   U.uSun.value.set(Math.sin(az) * Math.cos(al), Math.cos(az) * Math.cos(al), Math.sin(al)).normalize();
-  const water = await loadWater();
+  const water = await loadWater(place.extent);
   scene.add(water);
   step();
   built = await loadBuilt(opt.texture);
