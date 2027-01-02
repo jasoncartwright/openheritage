@@ -1,0 +1,68 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "barn-yard",
+  "drawn_as_in": "2023",
+  "keeps_trees": true,
+  "how": "The [court](commons-133425677) slopes down from the [cart door](commons-175372057). The darker strip across the entrance is drawn as a drive. The division between cobbles and gravel is approximate. The low walls and steps are not drawn.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {
+      "basis": "measured",
+      "sources": ["environment-agency-lidar", "wikimedia-commons"],
+      "note": "The light and dark edges in the return intensities of the two flights locate the main surfaces. Widths at doorways and beneath vegetation are approximate."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "properties": {"kind": "outline"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.03864756, 50.38653736], [-5.03856162, 50.38652099], [-5.03849068, 50.38658773], [-5.03846009, 50.38662138],
+            [-5.03837283, 50.38671234], [-5.03836622, 50.38675786], [-5.03840143, 50.38680017], [-5.03848579, 50.38683504],
+            [-5.03855591, 50.38677821], [-5.03875356, 50.38685199], [-5.03888726, 50.38670738], [-5.03879344, 50.38667144],
+            [-5.03883279, 50.38663024], [-5.03872445, 50.38658527], [-5.0387411, 50.38655858], [-5.03864756, 50.38653736]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "drive",
+      "properties": {"kind": "path", "surface": "asphalt"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.03868259, 50.38653054], [-5.03863389, 50.38658292], [-5.03854645, 50.38657685], [-5.03848726, 50.38661212],
+            [-5.03837829, 50.38672588], [-5.03843481, 50.38680964], [-5.03848793, 50.38683167], [-5.03873632, 50.38654873],
+            [-5.03868259, 50.38653054]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cart-approach",
+      "properties": {"kind": "path", "surface": "pebblestone"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-5.03867211, 50.38662533], [-5.03853856, 50.38676853], [-5.03875368, 50.38685256], [-5.03888781, 50.38670696], [-5.03867211, 50.38662533]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lower-court",
+      "properties": {"kind": "path", "surface": "gravel"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-5.03868912, 50.3866329], [-5.03864578, 50.38668991], [-5.03877746, 50.3867462], [-5.03883573, 50.38668876], [-5.03868912, 50.3866329]]]
+      }
+    }
+  ]
+}

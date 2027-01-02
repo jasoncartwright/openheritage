@@ -1,0 +1,41 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "great-barn",
+  "geometry": {"type": "Point", "coordinates": [-5.03888771, 50.38677602]},
+  "properties": {
+    "name": "The Great Barn",
+    "osm": "w184352836",
+    "ele": 37.42,
+    "group": "Buildings",
+    "description": "The cart entrance projects into the yard. To its left the long slate roof drops towards the lower doors. Look for the small grille above the entrance.",
+    "how": "The [approach across the yard](commons-175372057) shows the tall doorway, stone piers and small side room. The [view across the court](commons-133425677) shows the change in ground level. The widths of the wings and the projection on the far side come from the laser survey.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "Located the centre of the main ridge using both laser flights. The map outline is offset from the roof and serves only to identify the building."
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "Measured the long ridge, two opposing wings and cross gables from both point clouds. The small lean-to, openings and exact projection of the piers are estimated."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The main ridge is about 46 m above sea level. The eastern range reaches about 45 m. The floor drops on the lower side. The thresholds are estimated."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The door leaves, grilles, stone piers and roof edges are approximate. The service elevations are partly unseen. The yard wall, signs and individual cobbles are left out."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-175372057", "commons-131208202", "commons-133425677", "commons-175371976"],
+    "view": {"center": [-5.03888771, 50.38677602], "zoom": 18.84, "pitch": 62, "bearing": -58},
+    "listing": ["NHLE 1137409"]
+  },
+  "model": {"file": "great-barn.scad", "turn": 57.1}
+}

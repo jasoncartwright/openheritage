@@ -5,6 +5,14 @@
   "extent": [183700, 58100, 184500, 58900],
   "core": [183900, 58300, 184300, 58700],
   "laser": {"survey": 2022},
-  "sun": {"azimuth": 218, "altitude": 40},
-  "materials": {"walls": "stone", "roof": "slate"}
+  "sun": {"altitude": 38, "azimuth": 153},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "sentinel": {
+    "spring": "S2B_30UUA_20260526_0_L2A",
+    "summer": "S2C_30UUA_20260710_0_L2A",
+    "autumn": "S2A_30UUA_20261017_0_L2A",
+    "winter": "S2B_30UUA_20240107_0_L2A"
+  },
+  "view": {"center": [-5.038415, 50.386618], "zoom": 17.77, "pitch": 53, "bearing": -40},
+  "guide": ["manor-house", "front-walk", "great-barn", "barn-yard"]
 }
