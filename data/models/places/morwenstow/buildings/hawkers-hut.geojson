@@ -1,0 +1,42 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "hawkers-hut",
+  "geometry": {"type": "Point", "coordinates": [-4.56326, 50.90699053]},
+  "properties": {
+    "name": "Hawker’s Hut",
+    "osm": "n1298693794",
+    "ele": 105.68,
+    "group": "Buildings",
+    "description": "A low timber doorway faces the Atlantic. A bank of turf comes down to the roof and each half of the door has its own latch.",
+    "how": "The [closed door](commons-90401985) shows four iron straps and a crooked lintel. The [open door](commons-169213698) shows the split between the leaves. The turf and the depth of the stone cheeks follow the [view along the coast](commons-178845545). The bank hides most of the hut from the laser. Only the entrance is drawn.",
+    "evidence": {
+      "position": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The door follows the edge between the path and the higher returns on the slope below the mapped point. It is too small to position precisely."
+      },
+      "outline": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The depth of the entrance and the angle at which it meets the slope are estimates."
+      },
+      "heights": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The reference level is 105.68 m. The sill is estimated 0.58 m below it, between path returns near 105.0 m and the lip of turf near 107 m. The two-metre map smooths the bank across the door, so the model holds back the ground."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The bank follows the 2021 and 2024 laser returns and slopes down to the edge of the map cut. The turf near the roof, landing, planks, straps, latches and short chain are estimated from photos. The extent of the tufts, bare earth and grain of the boards are estimates. The weathered boards at the eaves are estimated from the frontal view. Each weathered bargeboard meets its partner at the ridge. The bearer projecting over the stones on the left is estimated from the oblique view. The lower leaf tilts out a little. The muted pale colour on the two roof boards approximates grey weathering, not a documented coat of paint. The irregular outer edge and tufts at the lower margin are illustrative."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-90401985", "commons-178845545", "commons-169213698", "commons-6021829", "commons-56279484", "commons-16439291", "commons-145014491"],
+    "view": {"center": [-4.56326, 50.90699053], "zoom": 21.8, "pitch": 64, "bearing": 90},
+    "wikidata": "Q12059684",
+    "listing": ["NHLE 1328568"]
+  },
+  "model": {"file": "hawkers-hut.scad", "turn": -110, "holds_ground": true}
+}
