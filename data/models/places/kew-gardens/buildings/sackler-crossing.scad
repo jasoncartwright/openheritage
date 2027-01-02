@@ -19,7 +19,7 @@ function edge(i, off) = LINE[i] + left(i) * (SHIFT + off);
 
 module ribbon(a, b, z, h) translate([0, 0, z]) linear_extrude(h) polygon(concat([for (i = [0 : N - 1]) edge(i, a)], [for (i = [N - 1 : -1 : 0]) edge(i, b)]));
 
-material("pale-granite") ribbon(-HALF, HALF, DECK - 0.12, 0.12);
+material("granite") ribbon(-HALF, HALF, DECK - 0.12, 0.12);
 material("dark-bronze") {
   for (s = [-1, 1]) ribbon(s * (HALF + 0.05) - 0.06, s * (HALF + 0.05) + 0.06, DECK - 0.32, 0.3);
   // what carries it, mostly in shadow
@@ -27,7 +27,7 @@ material("dark-bronze") {
   for (i = [2 : 5 : N - 2]) translate(concat(edge(i, 0), DECK - 0.3)) rotate(atan2(left(i)[1], left(i)[0])) cube([2 * HALF, 0.25, 0.3], center = true);
 }
 // dark gaps between the planks of the deck
-material("shadow") for (i = [0 : N - 2], k = [0 : 6]) let (a = edge(i, 0) + (edge(i + 1, 0) - edge(i, 0)) * k / 7) translate(concat(a, DECK + 0.003)) rotate(atan2(left(i)[1], left(i)[0])) cube([2 * HALF, 0.012, 0.01], center = true);
+material("shadow") for (i = [0 : N - 2], k = [0 : 13]) let (a = edge(i, 0) + (edge(i + 1, 0) - edge(i, 0)) * k / 14) translate(concat(a, DECK + 0.003)) rotate(atan2(left(i)[1], left(i)[0])) cube([2 * HALF, 0.007, 0.01], center = true);
 // The uprights are flat bars of bronze set edge on, so they close up when seen along the bridge and open when seen across it
 module upright() translate([-0.02, -0.055, DECK - 0.25]) cube([0.04, 0.11, TOP - DECK + 0.25]);
 material("brown-bronze") for (i = [0 : N - 2], s = [-1, 1]) let (a = edge(i, s * (HALF + 0.06)), b = edge(i + 1, s * (HALF + 0.06)), d = b - a, n = round(norm(d) / GAP))

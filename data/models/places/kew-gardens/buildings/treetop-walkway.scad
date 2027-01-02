@@ -9,7 +9,7 @@ RAIL = 1.25;              // above the deck
 WIDE = 1.9;
 PLATFORM = 2.35;          // from the middle of a round platform to its rail
 FORK = 12.2;              // where a pylon parts into three arms
-PYLON = "clay-pot";
+PYLON = "rail";
 RUST = "rail";            // weathering steel in the shade. The broad faces of the pylons are a brighter orange
 // The corners. Ten of them are round platforms, joined by twelve lengths of walkway, as the architects say. The fourth is a joint
 // in a straight run with a pylon under it and no platform, and the first and last are the landing at the stairs and lift
@@ -126,4 +126,14 @@ module link(a, b) let (d = b - a) translate([a[0], a[1], DECK]) rotate(atan2(d[1
   material(RUST) for (s = [-1, 1]) { translate([0, s * 0.8 - 0.04, RAIL - 0.08]) cube([norm(d), 0.08, 0.08]); for (k = [0 : 4]) translate([k * norm(d) / 4 - 0.02, s * 0.8 - 0.03, 0]) cube([0.05, 0.05, RAIL]); translate([0, s * 0.8 - 0.05, -0.3]) cube([norm(d), 0.1, 0.25]); }
 }
 link([-27.3, -11.2], [-25.1, -10.9]);
-link([-29.9, -11.9], [-27, -11.9]);
+// from the round landing at the top of the stairs, where the sixth flight ends
+translate([-32.7, -13.75, DECK]) {
+  material("cladding") translate([0, 0, -0.06]) cylinder(r = 1.15, h = 0.07, $fn = 20);
+  material(RUST) difference() {
+    translate([0, 0, -0.3]) cylinder(r = 1.2, h = RAIL + 0.3, $fn = 20);
+    translate([0, 0, -0.35]) cylinder(r = 1.12, h = RAIL + 0.5, $fn = 20);
+    rotate(18) translate([0, -0.75, -0.02]) cube([2, 1.5, 3]);
+    translate([-0.9, 0, -0.02]) cube([1.8, 2, 3]);
+  }
+}
+link([-31.65, -13.4], [-27, -11.9]);

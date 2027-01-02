@@ -11,7 +11,7 @@ WOOD = "maroon-paint";
 CARVED = "dark-timber";
 BRASS = "brown-bronze";
 TIPS = "warm-cream-paint";
-PENDANT = "carriage-maroon";
+PENDANT = "maroon-paint";
 
 // Half of each roof, as [distance from its middle, height]. Laser points.
 WAVE = [[0, 5.82], [0.3, 5.8], [0.6, 5.74], [0.9, 5.66], [1.2, 5.55], [1.5, 5.41], [1.8, 5.25], [2.1, 5.08], [2.4, 4.92], [2.7, 4.79], [3, 4.69], [3.35, 4.59], [3.7, 4.51], [4.05, 4.45]];

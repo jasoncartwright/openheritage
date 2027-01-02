@@ -10,7 +10,7 @@ RED = "brick";
 COPPER = "verdigris";
 
 SHAFT = 2.55;        // from the middle to a wall. OpenStreetMap has 2.45
-RECESS = 0.12;
+RECESS = 0.2;
 PANELS = [-1.07, 0, 1.07];
 PANEL = 0.73;        // how wide each tall panel is
 PANEL_TOP = 19.8;

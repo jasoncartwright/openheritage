@@ -22,7 +22,7 @@
       "details": {
         "basis": "photographs",
         "sources": ["wikimedia-commons"],
-        "note": "The statues and urns are simplified, and the sides that no photograph shows are drawn like the others. The plants inside are not drawn"
+        "note": "The statues and urns are simplified, and the sides that no photograph shows are drawn like the others. The plants inside are simple shapes, and a guess"
       },
       "start_date": {"basis": "recorded", "sources": ["apollo"]},
       "architect": {"basis": "recorded", "sources": ["wikipedia", "apollo"]},

@@ -158,3 +158,16 @@ material("old-rubble") for (side = [-1, 1]) {
 }
 // Terracotta pots at the foot of the steps and on the wall
 material("clay-pot") for (side = [-1, 1], p = [[0.95, FLIGHT[0] - 0.9 * DEEP * 3, FLIGHT[2] - 2.2 * HIGH], [1.55, -18.8, -0.2]]) translate([side * p[0], p[1], p[2]]) cylinder(r1 = 0.15, r2 = 0.22, h = 0.34, $fn = 12);
+
+// The paving from the porch to the steps, and the flagstones below them, which end in half a circle of crazy paving: photographs.
+// They lie just above the ground of the map, [along y, its height]
+LOWER = [[-29, -2.18], [-27, -2.13], [-26, -2.08], [-25, -2.0], [-24, -1.94], [-23, -1.89], [-22, -1.84], [-21, -1.78], [-20, -1.7], [-19.5, -1.68]];
+function odd(i, j) = let (v = sin(i * 127.1 + j * 311.7) * 43758.5453) v - floor(v);
+FLAGS = ["paving", "worn-flagstone", "weathered-concrete"];
+for (i = [0 : 8], j = [0 : 1]) let (y = -19.95 - i * 0.78, s = 0.15 * (odd(i, 3) - 0.5), a = j == 0 ? -1.2 : s + 0.02, b = j == 0 ? s - 0.02 : 1.2, z = lookup(y - 0.38, LOWER))
+  material(FLAGS[floor(odd(i, j) * 2.99)]) box([a, y - 0.75, z - 0.3], [b, y, z]);
+for (r = [0 : 2], k = [0 : 6]) let (in = r * 0.85 + 0.02, out = in + 0.81, a = 180 + k * 180 / 7 + 1.5, b = 180 + (k + 1) * 180 / 7 - 1.5, z = lookup(-27.2 - in, LOWER) + 0.02)
+  material(FLAGS[floor(odd(k, r + 5) * 2.99)]) translate([0, -27.05, z - 0.3]) linear_extrude(0.3)
+    polygon([[in * cos(a), in * sin(a)], [out * cos(a), out * sin(a)], [out * 1.02 * cos((a + b) / 2), out * 1.02 * sin((a + b) / 2)], [out * cos(b), out * sin(b)], [in * cos(b), in * sin(b)]]);  // crazy paving
+for (i = [0 : 4], j = [0 : 1]) let (s = 0.2 * (odd(i, 8) - 0.5)) material(FLAGS[floor(odd(i, j + 11) * 2.99)])
+  box([j == 0 ? -1.15 : s + 0.02, -7.35 - i * 0.66, -0.4], [j == 0 ? s - 0.02 : 1.15, -6.58 - i * 0.66 - 0.13, 0.13 - i * 0.012]);

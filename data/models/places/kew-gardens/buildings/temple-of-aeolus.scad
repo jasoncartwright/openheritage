@@ -15,7 +15,7 @@ COLUMN = 0.2;         // radius of a column at its foot
 HEAD = 3.25;          // top of the columns
 TOP = 3.96;           // top of the cornice
 DOME = 1.66;          // radius of the dome
-CROWN = 5.55;         // top of the dome
+CROWN = 5.38;         // top of the dome
 BEAM = [1.56, 1.97];  // the inside and outside of the ring over the columns
 FIRST = -4;           // the turn of one column from the east, from a photograph taken on the path, which comes from the west
 
@@ -44,5 +44,5 @@ material(STONE) difference() {
 // The dome
 material(DOME_STONE) {
   turned([[CORNICE - 0.02, TOP - 0.02], [DOME + 0.05, TOP + 0.06]], 48);
-  translate([0, 0, TOP]) dome(DOME, CROWN - TOP, sides = 40, rings = 9);
+  translate([0, 0, TOP]) dome(DOME, CROWN - TOP, sides = 64, rings = 14);
 }

@@ -82,7 +82,7 @@ module body(n) {
       } else if (n == 10) {
         if (k % 2) translate([0, 0, 0.1]) opening("flat", 1.0, 1.55, depth = 0.25, fill = "dark-brick", sides = "dark-brick");
         else translate([0, 0, 0.1]) opening("flat", 1.0, 1.55, depth = 0.15, fill = "window-glass", sides = "warm-cream-paint");
-      } else if (k % 2) opening("round", w, top, depth = 0.35, fill = "dark-brick", sides = "dark-brick");
+      } else if (k % 2) opening("round", w, top, depth = 0.35, fill = "brown-brick", sides = "brown-brick");
       else opening("round", w * 0.85, top * 0.97, depth = 0.22, fill = "window-glass", sides = "dark-brown-brick");
     }
   }

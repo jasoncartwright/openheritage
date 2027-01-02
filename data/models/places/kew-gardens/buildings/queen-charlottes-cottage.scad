@@ -71,8 +71,8 @@ module ridge_cap(half, y0, y1, w = 0.85, tooth = 0.55) {
 // Thatch over a door, on the +x side and the +y side: three slopes that run up under the main eaves
 function porch_z(x, y, edge) = min(PORCH_TOP - 0.25 * abs(y - 4) / 2, PORCH[2] + 0.88 * (edge - x), PORCH[2] + 0.98 * (PORCH[1] - y), PORCH[2] + 1.3 * (y - PORCH[0]));
 module porch_roof(edge) {
-  xs = [edge, edge - 0.14, edge - 0.6, edge - 1.1, edge - 1.6, edge - 2.1, edge - 2.45, edge - 2.8, 2.1];
-  ys = [PORCH[0], PORCH[0] + 0.14, 1.9, 2.3, 2.7, 3.1, 3.6, 4.2, 4.8, 5.3, 5.8, 6.3, PORCH[1] - 0.14, PORCH[1]];
+  xs = concat([edge, edge - 0.14], [for (x = [0.3 : 0.17 : 2.75]) edge - x], [2.1]);
+  ys = concat([PORCH[0], PORCH[0] + 0.14], [for (y = [PORCH[0] + 0.3 : 0.17 : PORCH[1] - 0.25]) y], [PORCH[1] - 0.14, PORCH[1]]);
   function drop(x, y) = (x == edge ? 0.1 : 0) + (y == ys[0] || y == PORCH[1] ? 0.1 : 0);
   material(THATCH) skin([for (x = xs) [for (y = ys) [x, y, porch_z(x, y, edge) - drop(x, y)]]], 0.3);
   // the small cap at its top, cut in points
@@ -104,7 +104,7 @@ module hood(w, deep = 0.3) {
   }
 }
 // Three lights with a cross bar, and small square panes in lead
-module big_window(w, h, bar) casement_window(w, h, lights = 3, panes = [4, 7], transom = bar, top = [4, bar / h > 0.6 ? 3 : 7], frame = FRAME, depth = 0.07);
+module big_window(w, h, bar) casement_window(w, h, lights = 3, panes = [2, 4], transom = bar, top = [4, bar / h > 0.6 ? 2 : 4], frame = FRAME, depth = 0.07);
 
 module door() {
   translate([0, 0, 0.27]) {
@@ -174,7 +174,7 @@ gable_side();
 ground_window();
 for (y = DOORS) stand([DOOR_X, y - 2], [DOOR_X, y + 2]) translate([2, 0, 0]) door();
 // the side window of the left hand door's room
-stand([2, -DOOR_Y], [5, -DOOR_Y]) translate([1.25, 0, 0.85]) casement_window(0.95, 2.0, lights = 2, panes = [3, 9], frame = FRAME, depth = 0.06);
+stand([2, -DOOR_Y], [5, -DOOR_Y]) translate([1.25, 0, 0.85]) casement_window(0.95, 2.0, lights = 2, panes = [2, 5], frame = FRAME, depth = 0.06);
 
 stand([WALL, WALL_END[0]], [WALL, -DOOR_Y]) framing(-DOOR_Y - WALL_END[0]);
 stand([WALL, DOOR_Y], [WALL, WALL_END[1]]) translate([WALL_END[1] - DOOR_Y, 0, 0]) mirror([1, 0, 0]) framing(WALL_END[1] - DOOR_Y);
