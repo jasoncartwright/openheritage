@@ -22,7 +22,7 @@
       "description": {"basis": "recorded", "sources": ["camra-clarence"]},
       "start_date": {"basis": "recorded", "sources": ["camra-clarence"]}
     },
-    "view": {"center": [-0.126827, 51.506171], "zoom": 18.9, "pitch": 58, "bearing": 75}
+    "view": {"center": [-0.126827, 51.506171], "zoom": 18.9, "pitch": 45, "bearing": 50}
   },
   "model": {"file": "the-clarence.scad", "turn": 25, "parts": [{"id": "pub", "name": "The pub"}]}
 }
