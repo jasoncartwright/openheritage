@@ -1,0 +1,175 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "summit",
+      "geometry": {"type": "Point", "coordinates": [-4.633113, 56.190309]},
+      "properties": {
+        "name": "Summit of Ben Lomond",
+        "group": "Landscape",
+        "osm": "n25697071",
+        "wikidata": "Q816556",
+        "label_height": 14,
+        "photos": ["commons-114373646", "commons-104183962", "commons-139078537", "commons-148160935"],
+        "description": "Scotland's most southerly Munro, 974 metres above the sea. Its Gaelic name, Beinn Laomainn, is usually taken to mean beacon hill. The top is a narrow ridge of bare schist, with the loch on one side and crags on the other. Look for ptarmigan, which live high on the hill and turn white in winter.",
+        "how": "The ground is from Ordnance Survey's contours, its colour is from satellite pictures, and its small bumps are made up. No laser survey of the hill is open, and [the jagged edge of the ridge](commons-104183962) is smoother here than it really is.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "recorded", "sources": ["os-terrain-50"], "note": "From contours 10 metres apart"},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "openstreetmap"]}
+        },
+        "view": {"center": [-4.633113, 56.190309], "zoom": 15.6, "pitch": 68, "bearing": -60}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coire-a-bhathaich",
+      "geometry": {"type": "Point", "coordinates": [-4.623265, 56.19097]},
+      "properties": {
+        "name": "Coire a' Bhathaich",
+        "group": "Landscape",
+        "osm": "n1299665611",
+        "label_height": 14,
+        "photos": ["commons-148160928", "commons-105595318", "commons-13099614", "commons-150281415"],
+        "description": "The hollow under the north-east side of the summit, with a wall of crags round its head. Snow lies in the gullies here after the rest of the hill is clear.",
+        "how": "The line of the cliffs is from OpenStreetMap, and their shape from Ordnance Survey's contours. The cracks and ledges are made up to look like [photographs](commons-105595318), and the real faces are steeper.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "recorded", "sources": ["os-terrain-50"], "note": "From contours 10 metres apart"},
+          "description": {"basis": "recorded", "sources": ["openstreetmap", "wikimedia-commons"]}
+        },
+        "view": {"center": [-4.623265, 56.19097], "zoom": 15.2, "pitch": 62, "bearing": 215}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ptarmigan",
+      "geometry": {"type": "Point", "coordinates": [-4.647013, 56.184304]},
+      "properties": {
+        "name": "Ptarmigan",
+        "group": "Landscape",
+        "osm": "n25706521",
+        "label_height": 14,
+        "photos": ["commons-46202236", "commons-105599267", "commons-117770962", "commons-192229352"],
+        "description": "The shoulder of Ben Lomond above the loch, 731 metres high and named after the bird. A steeper, rockier way to the top runs along its ridge, past small lochans.",
+        "how": "The ground is from Ordnance Survey's contours, its colour is from satellite pictures, and its small bumps are made up.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "recorded", "sources": ["os-terrain-50"], "note": "From contours 10 metres apart"},
+          "description": {"basis": "recorded", "sources": ["openstreetmap", "wikipedia"]}
+        },
+        "view": {"center": [-4.647013, 56.184304], "zoom": 14.9, "pitch": 66, "bearing": 35}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sithean",
+      "geometry": {"type": "Point", "coordinates": [-4.620243, 56.181936]},
+      "properties": {
+        "name": "Sìthean",
+        "group": "Landscape",
+        "osm": "n1307161757",
+        "label_height": 12,
+        "photos": ["commons-148160984", "commons-122062448", "commons-149298869"],
+        "description": "A low rocky top beside the main path, where the long climb up the broad south ridge meets the last steep slope.",
+        "how": "The ground is from Ordnance Survey's contours, its colour is from satellite pictures, and its small bumps are made up.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "recorded", "sources": ["os-terrain-50"], "note": "From contours 10 metres apart"},
+          "description": {"basis": "recorded", "sources": ["openstreetmap", "wikimedia-commons"]}
+        },
+        "view": {"center": [-4.620243, 56.181936], "zoom": 15.3, "pitch": 64, "bearing": -40}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sron-aonaich",
+      "geometry": {"type": "Point", "coordinates": [-4.618034, 56.169382]},
+      "properties": {
+        "name": "Sròn Aonaich",
+        "group": "Landscape",
+        "osm": "n1301238089",
+        "label_height": 12,
+        "photos": ["commons-117779074", "commons-127411179"],
+        "description": "The top of the first climb on the main path, at 577 metres. From here a broad, grassy ridge leads north to the summit.",
+        "how": "The ground is from Ordnance Survey's contours, its colour is from satellite pictures, and its small bumps are made up.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "recorded", "sources": ["os-terrain-50"], "note": "From contours 10 metres apart"},
+          "description": {"basis": "recorded", "sources": ["openstreetmap", "wikipedia"]}
+        },
+        "view": {"center": [-4.618034, 56.169382], "zoom": 14.8, "pitch": 66, "bearing": -15}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "loch-lomond",
+      "geometry": {"type": "Point", "coordinates": [-4.656068, 56.16048]},
+      "properties": {
+        "name": "Loch Lomond",
+        "group": "Landscape",
+        "osm": "r11015",
+        "wikidata": "Q208926",
+        "label_height": 6,
+        "photos": ["commons-45427680", "commons-46088931", "commons-125413585"],
+        "description": "The largest lake in Great Britain by area. This is where it narrows: wide and full of islands to the south, and deep between steep hills to the north.",
+        "how": "The shore is from OpenStreetMap. The floor of the loch isn't drawn.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "view": {"center": [-4.656068, 56.16048], "zoom": 13.6, "pitch": 62, "bearing": -25}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "down-the-loch-from-the-summit",
+      "geometry": {"type": "Point", "coordinates": [-4.632945, 56.190214]},
+      "properties": {
+        "name": "Down the loch from the summit",
+        "group": "Viewpoints",
+        "photos": ["commons-46088932", "commons-150281398"],
+        "description": "Loch Lomond lies below you, with its islands where it widens to the south.",
+        "how": "Several people took this view from the summit, such as [this one](commons-46088932).",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-4.632945, 56.190214], "to": [-4.668431, 56.141339], "height": 8}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "along-the-summit-ridge",
+      "geometry": {"type": "Point", "coordinates": [-4.625609, 56.188302]},
+      "properties": {
+        "name": "Along the summit ridge",
+        "group": "Viewpoints",
+        "photos": ["commons-104183962"],
+        "description": "The last stretch of the main path, with the crags of Coire a' Bhathaich falling away to the right.",
+        "how": "This is the spot where [the summit and its crags](commons-104183962) were photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-4.625609, 56.188302], "to": [-4.632814, 56.190189], "height": 3.5}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "up-the-loch-from-the-memorial",
+      "geometry": {"type": "Point", "coordinates": [-4.643214, 56.153269]},
+      "properties": {
+        "name": "Up the loch from the memorial",
+        "group": "Viewpoints",
+        "photos": ["commons-157088949", "commons-157088909"],
+        "description": "Stand in front of the ring and look through it, to the hills at the head of the loch.",
+        "how": "Worked out from [the view through the ring](commons-157088949).",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-4.643214, 56.153269], "to": [-4.64559, 56.155672]}
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "trig-pillar",
+  "geometry": {"type": "Point", "coordinates": [-4.6331127, 56.1903088]},
+  "properties": {
+    "name": "Trig pillar",
+    "group": "Landscape",
+    "man_made": "survey_point",
+    "description": "The concrete pillar on the summit, 974 metres above the sea. The Ordnance Survey measured Britain from pillars like this one. The number of this one is on a small metal plate near its foot.",
+    "how": "The shape is from [a photograph from close by](commons-117771186) and [one from a few steps back](commons-9149223). The size is the usual one for a pillar of this kind. It stands on the highest point of the contours, about 12 metres from where OpenStreetMap has the summit.",
+    "evidence": {
+      "position": {"basis": "guess", "sources": ["os-terrain-50", "openstreetmap"], "note": "The highest point of the ground in the model"},
+      "heights": {"basis": "typical"},
+      "outline": {"basis": "typical"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Which way it faces is a guess"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap", "wikimedia-commons"]}
+    },
+    "photos": ["commons-117771186", "commons-9149223", "commons-163432579"],
+    "ele": 974.5,
+    "view": {"center": [-4.633113, 56.190309], "zoom": 21.3, "pitch": 62, "bearing": -20}
+  },
+  "model": {"file": "trig-pillar.scad", "turn": 10}
+}

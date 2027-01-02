@@ -7,6 +7,7 @@ const NEAR = /^(.*?)\b(?:near|around|close to) +(.+)$/i;
 const FAR = 50; // miles. Anything further away isn't near
 const SMALL = new Set('a an at by for in near of on the to with'.split(' ')); // these say nothing about what is wanted
 const IN_3D = '3d';
+const IN_FACTS = 3; // the rank from which the words aren't all in the name
 const GROUPS = 5; // the most nations, counties, organisations and tags to offer
 
 // What somebody asked for:
@@ -67,6 +68,12 @@ const placed = (one) => one.at || one.place.at; // we don't say where a walk is
 // Only places, by their words. The page about contributing asks for these.
 export const searchPlaces = (all, query) => look(all.places, query).map(({ one }) => one);
 
+// For suggestions while somebody types: only places with the words in one of their names, the best first.
+export const named = (all, query) =>
+  look(all.places, query)
+    .filter(({ rank }) => rank < IN_FACTS)
+    .map(({ one }) => one);
+
 // Looks for the words as they are and, if nothing has them all, for the most similar ones that we know, which are in any of `known`.
 function words(all, query, known = all) {
   const found = (text) => ({ places: look(all.places, text), things: look(all.things, text) });
@@ -107,7 +114,7 @@ function look(some, query) {
           : names.some(has)
             ? 2 + Math.min(...names.filter(has).map(whole))
             : has(facts)
-              ? 3 + whole(facts)
+              ? IN_FACTS + whole(facts)
               : has(everything)
                 ? 4 + whole(everything)
                 : null;
@@ -229,7 +236,7 @@ async function whereIs(all, where) {
 
 const best = (all, where) => {
   const [found] = look(all.places, where);
-  return found?.rank < 3 ? found.one : null;
+  return found?.rank < IN_FACTS ? found.one : null;
 };
 
 async function postcode(asked) {
@@ -250,18 +257,27 @@ async function postcode(asked) {
 const NEARBY = 5; // how many places a place's own page names, and how many miles away they can be
 // The places closest to one, as { one, miles }. Those that we only know roughly are left out, because the distance would be wrong.
 // `near` has the answer already if this comes from the place's own file.
-export function nearest({ places, near }, place) {
+export function nearest({ places, byId, near }, place) {
   if (near) return near.of === place.id ? near.places : [];
   const known = (one) => one.location_accuracy !== 'approximate';
   if (!known(place)) return [];
   return places
-    .filter((one) => one !== place && known(one))
+    .filter((one) => one !== place && known(one) && !standsIn(byId, one, place) && !standsIn(byId, place, one))
     .map((one) => ({ one, miles: distance(place.at, one.at) }))
     .filter(({ miles }) => miles <= NEARBY)
     .sort((a, b) => a.miles - b.miles)
     .slice(0, NEARBY)
     .map(({ one, miles }) => ({ one, miles: Math.round(miles * 10000) / 10000 }));
 }
+
+// Whether a place is part of another, or of something that is, as the Old Light is part of Lundy.
+function standsIn(byId, one, whole) {
+  for (let above = byId.get(one.part_of); above; above = byId.get(above.part_of)) if (above === whole) return true;
+  return false;
+}
+
+// The places that are part of one and aren't drawn on its map, which lists those that are.
+export const partsOf = ({ places }, place) => places.filter((one) => one.part_of === place.id && one.model_in?.place !== place.id);
 
 const RADIUS = 3958.8; // of the Earth, in miles
 function distance([west, south], [east, north]) {

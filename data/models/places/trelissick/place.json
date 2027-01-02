@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [183900, 39600],
+  "extent": [183200, 38900, 184600, 40300],
+  "core": [183500, 39200, 184300, 40000],
+  "laser": {"survey": 2022, "flights": [2019, 2023]},
+  "sentinel": {
+    "spring": "S2B_30UUA_20260526_0_L2A",
+    "summer": "S2C_30UUA_20260710_0_L2A",
+    "autumn": "S2A_30UUA_20261017_0_L2A",
+    "winter": "S2A_30UUA_20240119_0_L2A"
+  },
+  "guide": ["trelissick-house", "water-tower"],
+  "materials": {"walls": "stone", "roof": "slate"},
+  "sun": {"azimuth": 150, "altitude": 39},
+  "view": {"center": [-5.0331, 50.21648], "zoom": 16.78, "pitch": 49, "bearing": -13},
+  "sea": 0.9
+}

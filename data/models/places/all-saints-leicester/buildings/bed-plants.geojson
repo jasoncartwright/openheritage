@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "bed-plants",
+  "geometry": {"type": "Point", "coordinates": [-1.14022277, 52.63822825]},
+  "properties": {
+    "name": "Plants of the bed by the south door",
+    "ele": 58.0,
+    "how": "Modelled by program from [a photograph of the south side](commons-38353460), taken in winter: low evergreen bushes in green and gold, ivy with pale edges over the corner of the wall, and bare twigs with red berries. The turf behind the bed follows the [laser survey](environment-agency-lidar).",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The side that the photograph doesn't show"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Each leaf, twig and berry is made up to look like the photograph, and the kinds of plant are not recorded"
+      }
+    },
+    "photos": ["commons-38353460"],
+    "view": {"center": [-1.1403573, 52.6380218], "zoom": 21.5, "pitch": 60, "bearing": 38}
+  },
+  "model": {"file": "bed-plants.glb", "turn": 15, "lies_on_ground": true}
+}

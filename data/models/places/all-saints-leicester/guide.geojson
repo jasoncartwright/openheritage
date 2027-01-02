@@ -1,0 +1,28 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "churchyard",
+      "geometry": {"type": "Point", "coordinates": [-1.13975, 52.63826]},
+      "properties": {
+        "name": "Churchyard",
+        "group": "Landscape",
+        "osm": "w320458586",
+        "description": "Slate gravestones stand in the grass behind the church. The railed tomb by the chancel is taken to be that of Gabriel Newton, who founded a charity school in Leicester and died in 1762.",
+        "how": "The edge and the paths are on OpenStreetMap, and the trees are where the [laser survey](environment-agency-lidar) found them. The grass and the stones follow photographs [towards the church](commons-136094695) and [away from it](commons-141967138). There are more gravestones than are drawn.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {
+            "basis": "guess",
+            "sources": ["wikipedia", "wikimedia-commons"],
+            "note": "Wikipedia says that the tomb of Gabriel Newton is here. That it is this one is worked out from its being the only railed tomb in the photographs."
+          }
+        },
+        "view": {"center": [-1.13993, 52.6382], "zoom": 20, "bearing": 222, "pitch": 60},
+        "photos": ["commons-136094695", "commons-139485572", "commons-39898984", "commons-57855772", "commons-141967138", "commons-139906881"]
+      }
+    }
+  ]
+}

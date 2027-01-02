@@ -1,7 +1,7 @@
 // The same lists as pages.js, for programs. The page at /data describes them.
 import { IN, PAGE, findGroup, pathOf } from './list.js';
 import { FILES, SITE, photoOf, schema, stillOf, videoOf } from './layout.js';
-import { search } from './search.js';
+import { named, search } from './search.js';
 
 const addresses = (path) => ({ url: SITE + path, json_url: `${SITE}${path}.json` });
 
@@ -102,6 +102,13 @@ const inside = ({ id, name, kind, former, description, at, place }) => ({
   place: { id: place.id, name: place.name, ...addresses(`/place/${place.id}`) },
 });
 const away = (miles) => miles != null && { miles: Math.round(miles * 10) / 10 };
+
+// For the search boxes on our own pages, which ask at every key. Programs have /search.json, which says much more.
+const SUGGESTED = 8;
+export const suggestions = (all, url) =>
+  named(all, (url.searchParams.get('q') || '').trim().slice(0, 200))
+    .slice(0, SUGGESTED)
+    .map(({ id, name, council, country, modelled }) => ({ id, name, where: council || country, has_model: modelled }));
 
 export async function results(all, url) {
   const query = (url.searchParams.get('q') || '').trim().slice(0, 200),

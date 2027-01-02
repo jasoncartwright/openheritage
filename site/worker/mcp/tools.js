@@ -7,7 +7,7 @@ import { GUIDE, prompt } from '../contribute.js';
 import { REPOSITORY as GIT, SITE, photoOf } from '../layout.js';
 import { belongs, groupsOf, hasOwn, inNation, lookedAfterBy, near, otherNames, pathOf, plain, tagged } from '../list.js';
 import { DATA, current, placeFacts, read, survey } from '../published.js';
-import { find, nearest, splitNear } from '../search.js';
+import { find, nearest, partsOf, splitNear } from '../search.js';
 import { LAST_READ } from '../sources.js';
 import { Problem } from './rpc.js';
 import {
@@ -250,11 +250,12 @@ export const TOOLS = [
         area_square_metres: object({ site: number('Inside the official boundary'), building: number('The main building'), model: number('All that the 3D model covers') }, ['site', 'building', 'model']),
         model: MODEL,
         inside: list(object({ id: THING.properties.id, name: text(), kind: THING.properties.kind, former: THING.properties.former }, ['kind', 'former']), 'What is drawn there. get_thing has more about each'),
-        nearby: list(SHORT, 'The places closest to it, within 5 miles'),
+        parts: list(SHORT, 'Places in the list that are part of it and not drawn in its model'),
+        nearby: list(SHORT, 'The places closest to it, within 5 miles, without those that are part of it'),
         photographs: whole('How many get_photos has'),
         not_held: text(),
       },
-      ['other_names', 'official_websites', 'wikipedia_url', 'official_lists', 'position_is_approximate', 'part_of', 'area_square_metres', 'inside', 'nearby'],
+      ['other_names', 'official_websites', 'wikipedia_url', 'official_lists', 'position_is_approximate', 'part_of', 'area_square_metres', 'inside', 'parts', 'nearby'],
     ),
     async run(ctx, { place: asked }) {
       const { all, env } = ctx;
@@ -274,7 +275,8 @@ export const TOOLS = [
           part_of: whole && short(whole),
           area_square_metres: one.area,
           inside: hasOwn(one) ? insideOf(all, one.id).map(({ id, name, kind, former }) => filled({ id, name, kind, former })) : null,
-          nearby: nearest({ places: all.places }, one).map(({ one, miles }) => short(one, miles)),
+          parts: partsOf(all, one).map((part) => short(part)),
+          nearby: nearest({ places: all.places, byId: all.byId }, one).map(({ one, miles }) => short(one, miles)),
         }),
         model: model(all, one),
         photographs: (credits || one).photos.length,
