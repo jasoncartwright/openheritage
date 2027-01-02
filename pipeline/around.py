@@ -112,11 +112,12 @@ def views(place, ground, space, extent):
             (f"the shore at {_words(place, land)}, from the land", look(_towards(land, sea, -AHEAD), land, 20))
             for land, sea in coast
         ]
-    groups["steepest"] = [
-        # From as high as its top, because the map can't look up
-        (f"the steepest ground, at {_words(place, at)}", look(eye, at, max(10, height(*at) + 20 - height(*eye))))
-        for at, eye in _steepest(ground, extent)
-    ]
+    if steepest := _steepest(ground, extent):  # there is none in a flat place, such as a fen
+        groups["steepest"] = [
+            # From as high as its top, because the map can't look up
+            (f"the steepest ground, at {_words(place, at)}", look(eye, at, max(10, height(*at) + 20 - height(*eye))))
+            for at, eye in steepest
+        ]
     return groups
 
 
