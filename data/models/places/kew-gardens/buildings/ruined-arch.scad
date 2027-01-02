@@ -4,9 +4,9 @@
 
 use <openheritage-1.scad>
 
-BRICK = "old-brick";
+BRICK = "worn-brick";
 CORNICE = "lichened-stone";
-STONES = ["lichened-sandstone", "pale-granite", "smooth-buff-stone", "bare-sarsen", "worn-flagstone", "pale-granite"];
+STONES = ["rock-faced-stone", "lichened-sandstone", "rock-faced-stone", "pale-granite", "rock-faced-stone", "lichened-sandstone"];
 
 HALF = 3.4;                // half the width between the banks, laser
 NORTH = 3.4;               // the two faces, laser
@@ -28,8 +28,8 @@ SOUTH_TOP = [[-3.4, 4.6], [-2.9, 5.1], [-2.5, 5.5], [-2.15, 5.6], [-1.8, 5.3], [
 function chance(a, b) = let (v = sin(a * 127.1 + b * 311.7) * 43758.5453) v - floor(v);
 
 // The ragged top of a broken brick wall, in steps of a brick or two
-function ragged(line, seed, step = 0.2) = [for (i = [0 : round((line[len(line) - 1][0] - line[0][0]) / step) - 1])
-  let (x = line[0][0] + i * step, z = round((lookup(x + step / 2, line) + 0.1 * chance(i, seed) - 0.05) / 0.075) * 0.075)
+function ragged(line, seed, step = 0.13) = [for (i = [0 : round((line[len(line) - 1][0] - line[0][0]) / step) - 1])
+  let (x = line[0][0] + i * step, z = round((lookup(x + step / 2, line) + 0.26 * chance(floor(i / 2 + chance(i, seed + 9)), seed) - 0.2) / 0.07) * 0.07)
   each [[x, z], [x + step, z]]];
 module broken(line, seed, foot) polygon(concat([[line[len(line) - 1][0], foot], [line[0][0], foot]], ragged(line, seed)));
 
@@ -44,8 +44,11 @@ module holes(more = 0) {
 }
 module rounds(more = 0) for (side = [-1, 1]) translate([side * ROUND[0], ROUND[1]]) circle(r = ROUND[2] + more, $fn = 20);
 
-// One rough stone of the front
-module stone(seed, course, out) material(STONES[floor(chance(seed + 3, course) * 5.99)]) slab(0.05, out) children();
+// One rough stone of the front, which bulges in two steps
+module stone(seed, course, out) material(STONES[floor(chance(seed + 3, course) * 5.99)]) {
+  slab(0.05, out) children();
+  slab(0.05, out + 0.035 + 0.03 * chance(seed, course + 7)) offset(delta = -0.035) children();
+}
 // The wedge-shaped stones round an arch, [radius, spring], `count` of them. They come out by turns to `short` and `long`, and
 // with a `top`, those near the middle go right up to it
 module wedges(at, ring, count, short, long, seed, top = 0) for (i = [0 : count - 1]) let (
@@ -87,7 +90,7 @@ module front(seed) {
   }
   wedges(0, ARCH, 13, 1.4, 1.52, seed * 31, top = 4.15);
   // rings of brick round the hollows
-  material("old-red-brick") slab(0.05, 0.05) difference() {
+  material("old-brick") slab(0.05, 0.05) difference() {
     rounds(0.12);
     rounds();
   }
@@ -158,7 +161,7 @@ module court_wall(top, seed, flip) {  // in stand(), which goes along the wall w
     slab(0.5) broken(top, seed, 2.5);
     slab(0.05, 0.07) polygon([[0, 2.45], [long, 2.45], [long, 2.58], [0, 2.58]]);
   }
-  material("old-red-brick") for (n = NICHES) translate([at(n[0]), 0, 0]) slab(0.03, 0.02) difference() {
+  material("old-brick") for (n = NICHES) translate([at(n[0]), 0, 0]) slab(0.03, 0.02) difference() {
     translate([0, 1.225]) circle(r = 0.68, $fn = 24);
     translate([0, 1.225]) circle(r = 0.475, $fn = 24);
     translate([-1, 0]) square([2, 1.225]);

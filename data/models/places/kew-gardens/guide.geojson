@@ -60,6 +60,25 @@
     },
     {
       "type": "Feature",
+      "id": "japanese-landscape",
+      "geometry": {"type": "Point", "coordinates": [-0.29776, 51.4717]},
+      "properties": {
+        "name": "Japanese Landscape",
+        "group": "Gardens",
+        "description": "A garden round the Japanese Gateway, with rocks set in raked gravel and a walk that climbs through clipped shrubs to the gate.",
+        "how": "The walk is from [OpenStreetMap](openstreetmap), and the edge of the gravel is traced from [a photograph from above](environment-agency-aerial-photo) of 2008. The rocks and shrubs are like those in [a photograph](commons-27956734), and where each one stands is a guess.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-aerial-photo", "openstreetmap"]},
+          "outline": {"basis": "measured", "sources": ["environment-agency-aerial-photo", "openstreetmap"]},
+          "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where each rock and shrub stands"},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"center": [-0.297497, 51.471795], "zoom": 19.3, "pitch": 66, "bearing": 345},
+        "photos": ["commons-27956734", "commons-164563244"]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "pagoda-vista",
       "geometry": {"type": "Point", "coordinates": [-0.29465, 51.4743]},
       "properties": {
@@ -95,6 +114,23 @@
         },
         "view": {"center": [-0.2998, 51.4767], "zoom": 16.9, "pitch": 62, "bearing": 60},
         "photos": ["commons-172698764", "commons-195984883"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-gateway-across-the-dry-garden",
+      "geometry": {"type": "Point", "coordinates": [-0.297738, 51.471511]},
+      "properties": {
+        "name": "The gateway across the dry garden",
+        "group": "Viewpoints",
+        "photos": ["commons-27956734"],
+        "description": "Rocks in raked gravel, with the Japanese Gateway above them on its hill.",
+        "how": "[A photograph](commons-27956734) was taken near here.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.297738, 51.471511], "to": [-0.297465, 51.471875]}
       }
     },
     {

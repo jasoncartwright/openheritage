@@ -20,6 +20,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Palm House Pond | [palm-house-pond](buildings/palm-house-pond.geojson) | [NHLE 1262671](https://historicengland.org.uk/listing/the-list/list-entry/1262671) |
 | Queen Charlotte's Cottage | [queen-charlottes-cottage](buildings/queen-charlottes-cottage.geojson) | [w55462671](https://www.openstreetmap.org/way/55462671), [NHLE 1262486](https://historicengland.org.uk/listing/the-list/list-entry/1262486), [Q17531131](https://www.wikidata.org/wiki/Q17531131) |
 | Queen's Beasts | [queens-beasts](buildings/queens-beasts.geojson) |  |
+| Rocks of the Japanese Landscape | [japanese-landscape-rocks](buildings/japanese-landscape-rocks.geojson) |  |
 | Ruined Arch | [ruined-arch](buildings/ruined-arch.geojson) | [n30442330](https://www.openstreetmap.org/node/30442330), [NHLE 1251956](https://historicengland.org.uk/listing/the-list/list-entry/1251956), [Q17530962](https://www.wikidata.org/wiki/Q17530962) |
 | Temperate House | [temperate-house](buildings/temperate-house.geojson) | [w4804904](https://www.openstreetmap.org/way/4804904), [NHLE 1262590](https://historicengland.org.uk/listing/the-list/list-entry/1262590), [Q7698324](https://www.wikidata.org/wiki/Q7698324) |
 | Temple of Aeolus | [temple-of-aeolus](buildings/temple-of-aeolus.geojson) | [w555456346](https://www.openstreetmap.org/way/555456346), [NHLE 1262669](https://historicengland.org.uk/listing/the-list/list-entry/1262669), [Q27082937](https://www.wikidata.org/wiki/Q27082937) |
@@ -40,6 +41,7 @@ These are in [guide.geojson](guide.geojson).
 - Palm House Parterre (`palm-house-parterre`)
 - Mediterranean Garden (`mediterranean-garden`)
 - Lawn of Queen Charlotte's Cottage (`queen-charlottes-cottage-path`)
+- Japanese Landscape (`japanese-landscape`)
 - Pagoda Vista (`pagoda-vista`)
 - The Lake (`lake`)
 
@@ -47,6 +49,7 @@ These are in [guide.geojson](guide.geojson).
 
 These are in [guide.geojson](guide.geojson).
 
+- The gateway across the dry garden (`the-gateway-across-the-dry-garden`)
 - The Palm House across its pond (`the-palm-house-across-its-pond`)
 - The bridge from the lake shore (`the-bridge-from-the-lake-shore`)
 
@@ -54,6 +57,7 @@ These are in [guide.geojson](guide.geojson).
 
 Every bed, path and plant in these gardens has been drawn by hand.
 
+- Japanese Landscape ([japanese-landscape](gardens/japanese-landscape.geojson))
 - Mediterranean Garden ([mediterranean-garden](gardens/mediterranean-garden.geojson))
 - Palm House Parterre ([palm-house-parterre](gardens/palm-house-parterre.geojson))
 - Lawn of Queen Charlotte's Cottage ([queen-charlottes-cottage-path](gardens/queen-charlottes-cottage-path.geojson))

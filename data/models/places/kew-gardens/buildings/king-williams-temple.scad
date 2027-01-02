@@ -137,15 +137,24 @@ material("rail") {
   bar([-HALF - 0.1, ROOM - 0.45, 4.28], [-ROOF_HALF, ROOM - 0.45, EAVES - 0.05], 0.06);
 }
 
-// The steps down to the garden, in two flights through a low stone wall. Heights and places are from the laser
-FLIGHT = [-15.1, -18.15, -0.43, -1.78];  // the top and the foot along y, and their heights
+// The steps down to the garden, in two flights through a rough stone wall. Their heights are from the laser. They stand 1.3 m further
+// out than it has them, because the ground of the map is smoother than the real one and would bury them
+FLIGHT = [-16.6, -19.9, -0.38, -1.72];  // the top and the foot along y, and their heights
 WIDE = 1.3;
+COUNT = 9;
+DEEP = (FLIGHT[0] - FLIGHT[1]) / COUNT;
+HIGH = (FLIGHT[2] - FLIGHT[3]) / COUNT;
+for (i = [0 : COUNT - 1]) {
+  material("dark-rubble") box([-WIDE - 0.02, FLIGHT[0] - (i + 1) * DEEP + 0.05, FLIGHT[3] - 0.6], [WIDE + 0.02, FLIGHT[0] + 0.3 - i * DEEP, FLIGHT[2] - i * HIGH]);
+  material("weathered-concrete") box([-WIDE - 0.02, FLIGHT[0] - (i + 1) * DEEP, FLIGHT[2] - i * HIGH - 0.01], [WIDE + 0.02, FLIGHT[0] + 0.3 - i * DEEP, FLIGHT[2] + 0.06 - i * HIGH]);
+}
 material("weathered-concrete") {
-  for (i = [0 : 8]) let (deep = (FLIGHT[0] - FLIGHT[1]) / 9, high = (FLIGHT[2] - FLIGHT[3]) / 9)
-    box([-WIDE - 0.02, FLIGHT[0] - (i + 1) * deep, FLIGHT[3] - 0.6], [WIDE + 0.02, FLIGHT[0] + 0.3 - i * deep, FLIGHT[2] + 0.04 - i * high]);
-  for (i = [0 : 2]) box([-1, -11.3 - i * 0.35, -1], [1, -10.6 - i * 0.35, 0.03 - i * 0.145]);
+  box([-1.15, FLIGHT[0], -1.2], [1.15, -11.9, -0.3]);
+  for (i = [0 : 2]) box([-1.15, -11.3 - i * 0.35, -1], [1.15, -10.6 - i * 0.35, 0.03 - i * 0.145]);
 }
-material("lichened-stone") for (side = [-1, 1]) {
-  box([min(side * WIDE, side * (WIDE + 0.45)), -17.45, -2.3], [max(side * WIDE, side * (WIDE + 0.45)), -14.9, -0.33]);
-  box([min(side * WIDE, side * 7.5), -17.45, -2.3], [max(side * WIDE, side * 7.5), -17, -0.35]);
+material("old-rubble") for (side = [-1, 1]) {
+  box([min(side * WIDE, side * (WIDE + 0.5)), -19.0, -2.5], [max(side * WIDE, side * (WIDE + 0.5)), -16.5, -0.2]);
+  box([min(side * WIDE, side * 8), -19.0, -2.5], [max(side * WIDE, side * 8), -18.55, -0.2]);
 }
+// Terracotta pots at the foot of the steps and on the wall
+material("clay-pot") for (side = [-1, 1], p = [[0.95, FLIGHT[0] - 0.9 * DEEP * 3, FLIGHT[2] - 2.2 * HIGH], [1.55, -18.8, -0.2]]) translate([side * p[0], p[1], p[2]]) cylinder(r1 = 0.15, r2 = 0.22, h = 0.34, $fn = 12);

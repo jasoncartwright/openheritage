@@ -46,6 +46,15 @@
       "accessed": "2027-01-01"
     },
     {
+      "name": "wikipedia-queens-beasts",
+      "title": "Wikipedia: The Queen's Beasts",
+      "path": "https://en.wikipedia.org/wiki/The_Queen%27s_Beasts",
+      "publisher": "Wikipedia",
+      "license": "CC-BY-SA-4.0",
+      "used_for": "The height of the Queen's Beasts, and their order in 1953",
+      "accessed": "2027-01-01"
+    },
+    {
       "name": "apollo",
       "title": "The contradictory career of Decimus Burton",
       "path": "https://apollo-magazine.com/decimus-burton-at-kew-gardens/",

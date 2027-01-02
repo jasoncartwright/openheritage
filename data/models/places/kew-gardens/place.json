@@ -32,6 +32,7 @@
     "ruined-arch",
     "pagoda",
     "japanese-gateway",
+    "japanese-landscape",
     "pagoda-vista",
     "queen-charlottes-cottage",
     "queen-charlottes-cottage-path",
@@ -39,6 +40,7 @@
     "sackler-crossing",
     "minka-house",
     "the-palm-house-across-its-pond",
+    "the-gateway-across-the-dry-garden",
     "the-bridge-from-the-lake-shore"
   ],
   "no_tree": [[-0.292959, 51.473972], [-0.292968, 51.473739]]
