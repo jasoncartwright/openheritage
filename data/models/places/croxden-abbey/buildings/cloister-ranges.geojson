@@ -1,0 +1,43 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cloister-ranges",
+  "geometry": {"type": "Point", "coordinates": [-1.90369535, 52.95485191]},
+  "properties": {
+    "name": "Cloister and monks' rooms",
+    "osm": "w419045930;w419045931;w419045932;w419045937;w419045939;w419045945",
+    "listing": ["NHLE 1230576", "NHLE 1011448"],
+    "ele": 127.0,
+    "how": "The walls stand where the [laser survey](environment-agency-lidar) found them, and are as high. Windows, doors and arches were scaled between those heights from photographs of [the east side](commons-156138729), [the inside of the chapter house](commons-144898280), [the dining hall](commons-156138748) and [the undercroft](commons-156138652).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Sizes of openings are read from photographs, and can be a few tenths of a metre out. The bases of the pillars in the chapter house are placed evenly, which is a guess, and so are the openings at the south end of the east side. The vaults of [the sacristy](commons-156138690) and the parlour are simpler than the real ones"
+      },
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons"]}
+    },
+    "group": "Buildings",
+    "description": "The monks lived round this square of grass. On the east side are the doors to the sacristy, the chapter house, where they met, with a window on each side of its door, and the parlour. At the south end is the undercroft that was below their sleeping room. Along the south side stood the stairs to that room, a warming house, the dining hall and the kitchen. One long wall of them is left, with a fireplace that was put in later. Only a short piece of the west side is left.",
+    "photos": [
+      "commons-156138729",
+      "commons-144898280",
+      "commons-144898339",
+      "commons-156138748",
+      "commons-156138652",
+      "commons-144898297",
+      "commons-163120196",
+      "commons-156138601",
+      "commons-163118566",
+      "commons-163120168",
+      "commons-156138690",
+      "commons-168931849",
+      "commons-156138573"
+    ],
+    "view": {"center": [-1.90365, 52.95482], "zoom": 18.9, "pitch": 60, "bearing": 62}
+  },
+  "model": {"file": "cloister-ranges.scad", "turn": 10.4}
+}

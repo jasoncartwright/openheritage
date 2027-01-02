@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-giles-church",
+  "geometry": {"type": "Point", "coordinates": [-1.90496579, 52.95616361]},
+  "properties": {
+    "name": "St Giles' Church",
+    "osm": "w419045944",
+    "listing": ["NHLE 1278522"],
+    "wikidata": "Q26567838",
+    "building": "church",
+    "amenity": "place_of_worship",
+    "ele": 133.24,
+    "how": "The outline, the roofs and the top of the bell gable are from the [laser survey](environment-agency-lidar). Windows and doors are from photographs of [the south-west side](commons-163120280) and [the north side](commons-163151440).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "No photograph shows the east end, so its window is a guess. So is the south end of the vestry, which a tree hides from the survey. The stone is smoother here than the real blocks"
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "group": "Buildings",
+    "description": "The parish church, in red-brown sandstone with a tall, narrow gable for a bell at its west end. It stands beside the lane north-west of the abbey.",
+    "photos": ["commons-163120280", "commons-163151440", "commons-141156788"],
+    "view": {"center": [-1.90492, 52.95618], "zoom": 19.3, "pitch": 60, "bearing": 80}
+  },
+  "model": {"file": "st-giles-church.scad", "turn": 6.16}
+}

@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [406600, 339700],
+  "extent": [406400, 339500, 406800, 339900],
+  "core": [406400, 339500, 406800, 339900],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "roof_tiles"},
+  "view": {"center": [-1.90355, 52.95487], "zoom": 18.2, "pitch": 58, "bearing": -22},
+  "laser": {"survey": 2022, "flights": [2022]},
+  "sentinel": {
+    "spring": "S2C_30UWD_20260525_0_L2A",
+    "summer": "S2C_30UWD_20260624_0_L2A",
+    "autumn": "S2A_30UWD_20261017_1_L2A",
+    "winter": "S2A_30UWD_20261203_0_L2A"
+  },
+  "guide": ["abbey-church", "east-end", "cloister-ranges", "abbots-lodging", "display-shelter", "st-giles-church", "abbey-farm"],
+  "no_tree": [[-1.903986, 52.954992]],
+  "planting": [{"at": [[-1.904653, 52.956116]], "plant": "copper-beech"}, {"at": [[-1.90507, 52.956017]], "plant": "cedar"}]
+}

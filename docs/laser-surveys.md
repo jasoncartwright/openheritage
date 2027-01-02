@@ -33,7 +33,7 @@ curl -fO https://files.openheritage.uk/place/whitby-abbey/laser/surface.tif
 
 - **The area** is the place and what is around it: about 250 metres around a house or a church, and up to 1 km around a large estate. `box` in `index.json` is its west, south, east and north on the British National Grid.
 - **Look at `empty` first**, which is how much of a file has no heights. A later flight can also stop short of the edges.
-- **To open them**: GDAL, QGIS and rasterio read the `.tif` files, and can take a part of one straight from its address. `laspy` reads the `.laz` files, after `pip install -r requirements-landscape.txt`.
+- **To open them**: GDAL, QGIS and rasterio read the `.tif` files, and can take a part of one straight from its address. `laspy` reads the `.laz` files, after `pip install -r requirements-landscape.txt`. If it stops with `len(scales) (3) is not the same as the number of elements (13)`, as it did at Croxden Abbey with laspy 2.7.0, read the points from the Agency's own zip instead, which `landscape <slug> fetch` leaves in `build/downloads/<slug>/laser/`.
 - **All of them** are listed in [laser.json](https://files.openheritage.uk/laser.json), and you can [look through the folders](https://browse.files.openheritage.uk/place/). The licence and credit are [England's](#england), below.
 
 A place that was added since the copy was made has none yet. The rest of this page is for those, for a wider area, for older flights and for the other countries.
