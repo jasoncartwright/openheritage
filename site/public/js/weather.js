@@ -13,7 +13,7 @@ const OLD = [1, 1, 1], // looks new in paint.js, and is mostly old walls
   BRICK = [0.6, 0.7, 0.35];
 const AGES = [
   [OLD, 'stone limerubble goldenrubble ragstone buffrag roundrubble steetley granitecourses vermic flint greyflint chalkflint'],
-  [WORN, 'brownsandstone buffsandstone brownrubble warmrubble warmcourses pinkrubble oldrubble mixedrubble mixedstone patchedstone'],
+  [WORN, 'brownsandstone buffsandstone brownrubble warmrubble warmcourses pinkrubble oldrubble mixedrubble mixedstone patchedstone septaria'],
   [WORN, 'tawnystone worngreystone stainedrubble basaltrubble basaltblocks whinstone granite graniterubble warmgranite oldstone'],
   [WORN, 'greysandstone redstone wornred pinkstone goldenstone lichenedcoping'],
   [DARK, 'darkrubble darkstone darkenedstone darkred dampstone sootyrubble sootystone blackstone lichenedstone stainedgrey'],

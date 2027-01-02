@@ -600,6 +600,7 @@ One plain hand for `clock_hands()`, pointing at twelve. `length` is from the mid
 | `sash-window` | White sash window. Stretched once over the opening |
 | `sea-turf` | Thin olive and straw-coloured grass on a rock in the sea, dried by the salt |
 | `sedum` | A roof planted with sedum, between its green and its red seasons |
+| `septaria-and-brick` | Rough lumps of brown septaria with broken courses of thin red Roman brick, as in Colchester Castle |
 | `setts` | Dark grey stone setts, as in a Scottish street |
 | `shadow` | Near black, for the inside of dark openings |
 | `short-grass` | Grass that is grazed or mown, for a mound in a field |
