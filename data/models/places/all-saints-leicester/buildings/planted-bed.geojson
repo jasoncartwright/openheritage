@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "planted-bed",
+  "geometry": {"type": "Point", "coordinates": [-1.14022277, 52.63822825]},
+  "properties": {
+    "name": "Planted bed and steps",
+    "ele": 58.0,
+    "how": "The low wall, its slabs and the steps are from [a photograph of the south side](commons-38353460). Where they stand was worked out from it and the [laser survey](environment-agency-lidar), which has the grass behind them.",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The sides that the photograph doesn't show, and how wide the steps are"
+      },
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Each stone of the wall is made up to look like the photograph"}
+    },
+    "photos": ["commons-38353460"],
+    "view": {"center": [-1.1403501, 52.6380229], "zoom": 21, "pitch": 60, "bearing": 38}
+  },
+  "model": {"file": "planted-bed.scad", "turn": 15, "holds_ground": true}
+}

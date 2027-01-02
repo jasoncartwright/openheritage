@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [220600, 115200],
+  "extent": [219700, 114300, 221500, 116100],
+  "core": [219800, 114700, 220800, 115700],
+  "laser": {"survey": 2022},
+  "guide": ["hawkers-hut"],
+  "sentinel": {
+    "spring": "S2A_30UUB_20250518_1_L2A",
+    "summer": "S2A_30UUB_20260709_0_L2A",
+    "autumn": "S2B_30UUB_20261102_0_L2A",
+    "winter": "S2B_30UUB_20251227_0_L2A"
+  },
+  "sun": {"azimuth": 243, "altitude": 34},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "sea": 5.0,
+  "view": {"center": [-4.563258, 50.9069908], "zoom": 22.17, "pitch": 69, "bearing": 106}
+}

@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "corner-shop",
+  "geometry": {"type": "Point", "coordinates": [-1.14060156, 52.6383602]},
+  "properties": {
+    "name": "107-109 Highcross Street",
+    "osm": "w89689596",
+    "building": "retail",
+    "ele": 57.69,
+    "how": "Walls, ridges and eaves follow the laser survey. The shopfront follows [a photograph from the street](commons-159582268), and the long outbuilding follows one [from the churchyard](commons-39898984).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The left half of the front is drawn like the right half, which is all that the photograph shows. The wings behind have no windows drawn."
+      }
+    },
+    "photos": ["commons-159582268", "commons-39898984", "commons-136094695"],
+    "view": {"center": [-1.1405109, 52.6384062], "zoom": 20.3, "pitch": 60, "bearing": 90}
+  },
+  "model": {"file": "corner-shop.scad", "turn": -64.16}
+}

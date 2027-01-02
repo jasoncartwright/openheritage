@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "clock-figures",
+  "geometry": {"type": "Point", "coordinates": [-1.14022277, 52.63822825]},
+  "properties": {
+    "name": "Figures of the clock",
+    "ele": 63.0,
+    "how": "Modelled by program from [a photograph of the clock from close by](commons-57855742) and [another](commons-139485743). Father Time, seated on the globe with his hourglass and his scythe, was traced from the first. Under him is the motto tempus edax rerum, time, devourer of things.",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The two men are about 0.29 metres high, to within a tenth"},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Their faces, hands and backs are simple, and the colours of Father Time are judged by eye"
+      }
+    },
+    "photos": ["commons-57855742", "commons-139485743"]
+  },
+  "model": {"file": "clock-figures.glb", "turn": 15}
+}

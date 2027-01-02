@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [236000, 701300],
+  "extent": [233400, 698300, 238600, 704300],
+  "contours": true,
+  "core": [236300, 702400, 237300, 703300],
+  "crags": "schist",
+  "sun": {"azimuth": 215, "altitude": 40},
+  "view": {"center": [-4.64, 56.179], "zoom": 13.2, "pitch": 66, "bearing": 5},
+  "photos": {
+    "most": 115,
+    "left_out": [
+      "commons-126559255",
+      "commons-126559272",
+      "commons-126559462",
+      "commons-126559568",
+      "commons-126559633",
+      "commons-126559683",
+      "commons-126561402",
+      "commons-13614265",
+      "commons-149206075",
+      "commons-46088933",
+      "commons-53580174"
+    ]
+  },
+  "materials": {"walls": "plaster", "roof": "slate"},
+  "sentinel": {
+    "spring": "S2B_30VUH_20260429_0_L2A",
+    "summer": "S2B_30VUH_20260715_0_L2A",
+    "autumn": "S2C_30VUH_20261018_0_L2A",
+    "winter": "S2A_30VUH_20231226_0_L2A"
+  },
+  "jumps": "The summit ridge is only about 100 metres across, too sharp for the heights from space, which have its top at 909 m. Ordnance Survey's contours, which the ground is made from here, close round it at 970 m, and its maps give the summit as 974 m",
+  "water": [
+    "r11015",
+    "w115790733",
+    "w115790756",
+    "w115790758",
+    "w115790762",
+    "w115790887",
+    {"osm": "w828915711", "width": 2.5},
+    {"osm": "w278781579", "width": 3}
+  ],
+  "walks": [
+    {"id": "ben-lomond-trail", "name": "Main path from Rowardennan", "osm": "w115601236;w115601235;w115601198"},
+    {"id": "ptarmigan-ridge", "name": "Ptarmigan Ridge", "osm": "w164857410;w164855039"}
+  ],
+  "levels": [
+    {"outline": [[-4.644147, 56.157802], [-4.6432969, 56.1577629], [-4.6432467, 56.1581031], [-4.6440968, 56.1581421]], "height": 10},
+    {"outline": [[-4.6418342, 56.1523728], [-4.6419914, 56.1521661], [-4.6417248, 56.1521029], [-4.6415675, 56.1523096]], "height": 12.5}
+  ],
+  "guide": [
+    "summit",
+    "trig-pillar",
+    "coire-a-bhathaich",
+    "ptarmigan",
+    "sithean",
+    "sron-aonaich",
+    "national-memorial",
+    "rowardennan-lodge",
+    "rowardennan-pier",
+    "rowardennan-toilets",
+    "loch-lomond",
+    "down-the-loch-from-the-summit",
+    "along-the-summit-ridge",
+    "up-the-loch-from-the-memorial"
+  ],
+  "water_colour": "#48616b",
+  "planting": [{"at": [[-4.643117, 56.153433], [-4.643458, 56.153237], [-4.643069, 56.153209], [-4.642949, 56.153571]], "plant": "scots-pine", "every": true}]
+}

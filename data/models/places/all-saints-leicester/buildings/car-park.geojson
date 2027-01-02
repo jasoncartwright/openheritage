@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "car-park",
+  "geometry": {"type": "Point", "coordinates": [-1.1388016, 52.63802985]},
+  "properties": {
+    "name": "Car park and The Loom",
+    "osm": "w89627749",
+    "building": "parking",
+    "ele": 60.2,
+    "how": "The outline is the one on OpenStreetMap, and the height is from the laser survey. The flats follow [a photograph from the churchyard](commons-139485572), and the car park [one along Vaughan Way](commons-144595184).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "How many balconies there are, and which colour each one is. The north side of the car park is in none of the photographs."
+      }
+    },
+    "photos": ["commons-144595184", "commons-139485572"]
+  },
+  "model": {"file": "car-park.scad", "turn": 0, "parts": [{"id": "car-park", "name": "Car park"}, {"id": "the-loom", "name": "The Loom"}]}
+}

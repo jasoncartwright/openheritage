@@ -8,6 +8,22 @@ const WALLS = '#96303a',
   WORKS = '#454c57',
   WATER = '#0d6e80',
   LAND = '#2d6b3c';
+// What each colour says, for the key of the map.
+export const COLOURS = [
+  [WALLS, 'Castles and forts'],
+  [WORSHIP, 'Churches and abbeys'],
+  [ANCIENT, 'Ancient sites and ruins'],
+  [HOUSES, 'Houses and monuments'],
+  [WORKS, 'Mills, bridges and lighthouses'],
+  [WATER, 'Coast and water'],
+  [LAND, 'Gardens and countryside'],
+];
+// The tags that the menu of the map offers. Any other works too, from its address: /places?tag=harry-potter.
+export const OFFERED = [
+  ...['abbey or priory', 'bridge', 'burial site', 'castle', 'cathedral', 'chapel', 'church', 'coast', 'country house', 'fort', 'garden'],
+  ...['hill or mountain', 'historic house', 'island', 'lighthouse', 'museum', 'palace', 'prehistoric site', 'roman site', 'ruin'],
+  ...['stone circle', 'windmill', 'woodland'],
+];
 
 // Its name, colour, box and drawing, the tags that mean it, and those that only do when no other tag of the place says more: a museum
 // in a windmill is a windmill.
