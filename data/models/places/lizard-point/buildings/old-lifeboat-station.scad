@@ -1,5 +1,22 @@
 use <openheritage-1.scad>
 
+module hillside(levels, start, spacing, bottom) {
+  nx = len(levels[0]);
+  ny = len(levels);
+  count = nx*ny;
+  rim = concat([for (i=[0:nx-2]) i], [for (j=[0:ny-2]) j*nx+nx-1],
+               [for (i=[nx-1:-1:1]) (ny-1)*nx+i], [for (j=[ny-1:-1:1]) j*nx]);
+  points = [for (j=[0:ny-1], i=[0:nx-1])
+              [start[0]+i*spacing[0],start[1]+j*spacing[1],levels[j][i]]];
+  triangles = [for (j=[0:ny-2], i=[0:nx-2]) let(k=j*nx+i)
+                 each [[k,k+nx,k+nx+1],[k,k+nx+1,k+1]]];
+  skirt = [for (i=[0:len(rim)-1]) let(next=(i+1)%len(rim))
+             [rim[i],rim[next],count+next,count+i]];
+  polyhedron(concat(points,[for (k=rim) [points[k].x,points[k].y,bottom]]),
+             concat(triangles,skirt,[[for (i=[0:len(rim)-1]) count+i]]),convexity=6);
+}
+
+
 // Local X points towards the yard. Datum is the landward threshold.
 // Roof and slipway gradients fitted independently to both laser flights.
 HALF = 7.87;
@@ -7,9 +24,9 @@ W = 3.47;
 EAVES = 3.83;
 RIDGE = 7.32;
 IRON = "black-iron";
-WALL = "cream-render";
+WALL = "stained-concrete";
 WOOD = "dark-timber";
-BASE = "stained-concrete";
+BASE = "weathered-concrete";
 
 module block(x, y, z, a, b, h, finish) {
   material(finish) translate([x,y,z]) cube([a,b,h]);
@@ -25,7 +42,7 @@ module shell() {
   material(WALL) difference() {
     translate([-HALF,-W,-1.48]) cube([2*HALF,2*W,5.31]);
     for (s=[-1,1], x=[-5.27,.09,5.35])
-      translate([x-.61,s*W-.35,deck(x)+.54]) cube([1.22,.70,2.13]);
+      translate([x-.61,s*W-.474,deck(x)+.54]) cube([1.22,.948,2.13]);
   }
   // The beach view looking along the slipway shows a pair of tall
   // recessed lights over the perforated blocking in the seaward end.
@@ -61,9 +78,17 @@ module shell() {
     translate([0,0,RIDGE-.09]) rotate([-44*s,0,0])
       for (i=[0:25]) {
         x=-7.91+i*.61;
-        block(x,min(0,s*5.17),-.085,.613,5.17,.119,"grey-paint");
+        // Faded panels and the shadow of each corrugation.
+        block(x,min(0,s*5.17),-.085,.612,5.17,.119,i%9==2?"weathered-lead":"weathered-concrete");
         for (r=[0:3]) block(x+r*.1525,min(0,s*5.17),.026,.041,5.17,.026,"grey-bronze");
-        block(x,min(0,s*2.64),.034,.611,.032,.035,"grey-bronze");
+        block(x,s*2.64,.034,.611,.032,.035,"grey-bronze");
+        // Patchy green edge growth below the last rib.
+        if (i%6!=2)
+          for (k=[0:3]) {
+            d=.139+.081*sin(41*i+91*k);
+            block(x+.147*k,s*5.041-d/2,.048,.161,d,.065+.019*cos(41*k+i*31),
+                  (k+i)%5==0?"dry-grass":"rough-turf");
+          }
       }
     translate([0,s*W,EAVES-.31]) rotate([0,90,0])
       material(IRON) cylinder(2*HALF,r=.079,center=true,$fn=12);
@@ -72,12 +97,19 @@ module shell() {
         block(-.084,min(0,s*5.21),-.24,.168,5.21,.25,"warm-granite");
     for (x=[-5.27,.09,5.35]) {
       z=deck(x)+.54;
-      block(x-.59,s*(W-.318)-.033,z,1.18,.066,2.13,"shadow");
-      for (i=[0:4]) block(x-.51+i*.205,s*(W-.249)-.059,z+.095,.188,.12,1.94,WOOD);
+      block(x-.59,s*(W-.424)-.033,z,1.18,.066,2.13,"shadow");
+      for (j=[-1,1]) block(x+j*.509-.049,s*(W-.311)-.031,z+.074,.098,.062,1.995,"rail");
+      block(x-.522,s*(W-.308)-.033,z+1.94,1.044,.066,.094,"rail");
+      for (i=[0:4]) block(x-.51+i*.205,s*(W-.378)-.059,z+.095,.188,.12,1.94,WOOD);
       block(x-.67,s*W-.114,z-.105,1.34,.23,.12,BASE);
     }
   }
-  block(-HALF,-.115,RIDGE-.12,2*HALF,.23,.17,"warm-granite");
+  block(-HALF,-.115,RIDGE-.12,2*HALF,.23,.17,"weathered-lead");
+  for (i=[0:34]) {
+    x=-7.862+i*.448;
+    if (i%7!=4)
+      block(x,-.141,RIDGE+.034,.419+.091*sin(17*i),.281,.087+.043*sin(51*i),i%4?"rough-turf":"dry-grass");
+  }
   for (s=[1]) {
     // Boarded doors in broad dark reveals.
     x=s*HALF;
@@ -95,12 +127,12 @@ module shell() {
     for (j=[0:5]) block(x-.119,-.445,4.21+j*.253,.236,.89,.068,WOOD);
   }
   // A weatherboard above the doors and mismatched replacement boards.
-  block(7.99,-3.39,3.33,.18,6.78,.15,"silvered-timber");
+  block(7.99,-3.46,3.33,.326,6.92,.17,"dark-timber");
   for (j=[0:4]) block(8.008,.78+j*.24,.82,.038,.17,1.93,"black-boards");
   for (s=[-1,1]) {
     block(7.78,s*3.41-.06,-1.42,.12,.12,5.14,IRON);
     block(-7.84,s*3.41-.06,-1.42,.12,.12,5.14,IRON);
-    block(-7.89,s*3.54-.068,-1.81,15.8,.136,.21,"weathered-concrete");
+    block(-7.89,s*3.566-.075,-1.81,15.8,.15,.21,"dark-rock");
   }
   for (i=[0:2]) block(8.149,-2.45+.625*i,1.05,.047,.541,.727,i==1?"ochre-limewash":"white-paint");
 }
@@ -108,20 +140,38 @@ module shell() {
 // Silt-darkened lower concrete and a narrow tide line. Their
 // limits follow the lower part of the beach view approximately.
 for (s=[-1,1],i=[0:32]) {
-  h=5.982+.083*sin(19*i)+.066*sin(47*i);
-  block(-7.88+i*.48,s*3.559-.017,-8.12,.481,.034,h,"darkened-stone");
+  h=5.863+.124*sin(19*i)+.064*sin(47*i);
+  block(-7.88+i*.48,s*3.559-.017,-8.12,.481,.034,h,"wet-rock");
   block(-7.88+i*.48,s*3.566-.028,-8.72,.481,.056,1.74+.11*cos(i*27),"crag");
 }
 for (k=[0:3]) block(8.15,.42+.513*k,.83,.051,.461,.347,k==2?"ochre-limewash":"white-paint");
+
+// Thin runoff marks down the face, most visible below the gallery.
+// The position of each stain is illustrative.
+for (s=[-1,1],i=[0:16]) {
+  x=-7.625+.912*i+.135*cos(i*67);
+  z=-2.098+.141*cos(67*i);
+  if (i==2 || i==10 || i==11) translate([x,s*3.613,z])
+    material("stained-concrete") slab(.042)
+      polygon([[-.089,.36],[.136,.398],[.071,-.151],[.029,-.628],
+               [.017,-1.34+.481*sin(93*i)],[-.03,-.497],[-.045,-.181]]);
+  if (i%4!=3) translate([x,s*3.487,3.664])
+    material("stained-concrete") slab(.042)
+      polygon([[-.084,0],[.083,0],[.042,-.17],[.026,-.283+.105*cos(67*i)],[-.032,-.133]]);
+}
+
+// A few unlettered notices on the doors and at the gable.
+for (i=[0:2]) block(8.149,-2.36+.56*i,1.899,.047,.441,.204,i==1?"ochre-limewash":"white-paint");
+block(8.014,-.337,4.541,.027,.674,.229,"dark-red-paint");
 
 module gallery() {
   // Timber boards and three thin iron rails on the north-west side.
   for (i=[0:25]) {
     x=-7.84+.606*i;
-    block(x,3.39,deck(x)-.16,.594,1.05,.18,"silvered-timber");
-    if (i%3==0) block(x,4.36,deck(x),.055,.055,1.03,IRON);
+    block(x,3.39,deck(x-.606*(i%3))-.12,.594,1.05,.18,"dark-timber");
+    if (i%3==0) block(x,4.36,deck(x),.036,.036,1.03,"rail");
   }
-  for (h=[.36,.7,1.02]) ramp_beam(-7.89,7.87,4.36,h,.046,.047,IRON);
+  for (h=[.36,.7,1.02]) ramp_beam(-7.89,7.87,4.36,h,.026,.027,"rail");
   for (i=[0:8]) {
     x=-7.84+1.82*i;
     block(x,3.31,deck(x)-.35,.11,1.22,.185,IRON);
@@ -129,15 +179,18 @@ module gallery() {
 }
 
 module foundation() {
-  block(-7.88,-3.56,-10.25,15.85,7.12,8.81,"darkened-stone");
-  for (s=[-1,1]) ramp_beam(-7.87,7.9,s*3.53-.075,-2.06,.15,2.04,BASE);
+  block(-7.88,-3.56,-10.25,15.85,7.12,8.81,"wet-rock");
+  for (s=[-1,1]) ramp_beam(-7.87,7.9,s*3.53-.075,-2.06,.15,2.04,"wet-rock");
   for (i=[0:4]) {
     x=-18.25+i*2.08;
-    block(x,-2.99,-10.3,2.1,5.98,10.04+deck(x),"darkened-stone");
-    for (s=[-1,1]) block(x,s*3.05-.18,-10.3,.37,.36,10.14+deck(x),BASE);
+    block(x,-2.99,-10.3,2.1,5.98,10.04+deck(x),"wet-rock");
+    for (s=[-1,1]) block(x,s*3.05-.18,-10.3,.37,.36,10.14+deck(x),"wet-rock");
   }
   for (s=[-1,1]) {
-    ramp_beam(-18.25,-7.87,s*3.02-.19,-.23,.38,.38,BASE);
+    // Thick cheeks below the rail deck. The dark lower face
+    // continues from the foot of the boathouse to the first trestle.
+    ramp_beam(-18.25,-7.87,s*3.053-.107,-3.39,.214,3.41,"wet-rock");
+    ramp_beam(-18.25,-7.87,s*3.02-.19,-.23,.38,.38,"stained-concrete");
     ramp_beam(-18.25,-7.87,s*3.02-.03,.91,.06,.06,IRON);
     for (x=[-18.15:1.7:-7.9]) block(x,s*3.02-.03,deck(x),.06,.06,.94,IRON);
   }
@@ -145,8 +198,8 @@ module foundation() {
 
 module slipway() {
   for (y=[-2.08,-1.31,-.65,.48,1.16,1.92]) {
-    ramp_beam(-44.38,-7.8,y,-.42,.17,.43,WOOD);
-    ramp_beam(-44.38,-7.8,y,.01,.17,.064,"dark-brick");
+    ramp_beam(-44.38,-7.8,y+.012,-.42,.146,.43,WOOD);
+    ramp_beam(-44.38,-7.8,y+.025,.01,.121,.064,"rail");
   }
   for (i=[0:44]) {
     x=-44.29+i*.811;
@@ -156,8 +209,16 @@ module slipway() {
     x=-43.64+3.98*i;
     block(x,-2.32,deck(x)-.73,.36,4.64,.34,WOOD);
     for (s=[-1,1]) {
-      block(x-.07,s*1.81-.19,-11.52,.47,.38,10.91+deck(x),BASE);
-      block(x-.31,s*1.81-.4,-11.52,.96,.8,5.9,"crag");
+      block(x-.07,s*1.81-.19,-11.52,.47,.38,10.91+deck(x),"wet-rock");
+      // Robert Lamb’s view between the piers shows a broad concrete
+      // cap over horizontal courses of dressed stone. At ordinary
+      // tides most of these courses are below the water.
+      t=min(-5.864, deck(x)-.992);
+      block(x-.49,s*1.81-.484,-11.62,1.357,.968,t+11.6,"wet-rock");
+      for (k=[-6:7])
+        block(x-.511,s*1.81-.505,t-2.082+.179*k,1.401,1.01,.167,
+              k%4?"blackened-stone":"wet-rock");
+      block(x-.492,s*1.81-.497,t-.627,1.382,.994,.638,"wet-rock");
       // Braces between neighbouring bents.
       translate([x+.15,s*1.81,deck(x)-.62]) rotate([0,41,0])
         block(0,-.12,-.15,5.15,.24,.29,WOOD);
@@ -382,8 +443,8 @@ LEDGES = [
 for (j=[0:len(LEDGES)-1]) {
   b=LEDGES[j];
   translate([b.x,b.y,b.z]) rotate([0,0,17+11*sin(j*59)])
-    material(j%7==1 ? "blackened-stone" : "crag")
-      rough_stone([2.81+.47*sin(j*72),2.76,b[3]],73+j,.132,.259,1.08);
+    material(j%7==1 ? "wet-rock" : "crag")
+      rough_stone([2.421+.378*sin(j*72),2.212,b[3]],73+j,.123,.123,.362);
 }
 
 // Low bedding planes visible beneath the retaining wall in the
@@ -393,5 +454,31 @@ for (s=[-1,1], i=[0:14]) {
   x=-24.65+1.473*i;
   for (j=[0:2]) translate([x,s*(3.74+.28*sin(67*i)),h+.198*j])
     rotate([0,2.4*sin(73*i),-16+7*sin(51*i)])
-      material("crag") rough_stone([4.22,3.343-.241*j,.298],618+i*5+j,.085,.141,1.14);
+      material("crag") rough_stone([5.47,3.922-.263*j,.349],618+i*5+j,.085,.141,1.14);
+}
+
+// The intertidal shelf along and below the outer trestles. Heights
+// come from the two flights on a two-metre grid. Beneath the rails,
+// interpolate from either side. Rock seams and pools are approximate.
+SHELF = [
+  [-10.745, -10.672, -10.577, -10.519, -10.42, -10.279, -10.19, -10.131, -10.048, -9.874, -9.8, -9.698, -9.584, -9.636, -9.999, -10.128, -10.165, -10.084, -9.975, -9.803, -9.623, -9.437, -9.292, -9.041, -8.826, -8.676],
+  [-10.917, -10.56, -10.358, -10.341, -10.152, -9.989, -9.991, -9.897, -9.877, -9.611, -9.601, -9.276, -9.21, -9.534, -9.834, -8.258, -9.544, -9.537, -9.517, -9.449, -9.29, -9.144, -9.001, -8.852, -8.607, -8.629],
+  [-10.854, -10.383, -10.075, -10.156, -10.087, -9.955, -9.925, -9.851, -9.742, -9.617, -9.505, -9.452, -9.256, -9.357, -7.479, -6.601, -9.582, -7.095, -7.061, -9.015, -8.748, -8.673, -8.735, -8.705, -8.536, -8.591],
+  [-10.822, -10.41, -10.093, -10.065, -10.112, -10.133, -10.13, -9.694, -9.704, -9.525, -9.432, -9.417, -9.677, -9.659, -7.466, -6.641, -9.627, -9.49, -9.292, -6.445, -6.99, -7.238, -6.573, -7.209, -7.919, -8.526],
+  [-10.879, -10.48, -10.298, -10.195, -10.195, -10.165, -10.125, -9.988, -9.875, -9.883, -9.639, -9.66, -9.748, -9.695, -9.183, -7.208, -6.997, -6.732, -7.335, -7.464, -7.394, -7.228, -7.112, -8.006, -8.48, -8.388],
+  [-10.89, -10.443, -10.284, -10.195, -10.195, -10.165, -10.125, -9.988, -9.875, -9.883, -9.639, -9.66, -9.748, -9.695, -9.183, -7.208, -6.997, -6.732, -7.335, -7.464, -7.394, -7.228, -7.112, -7.96, -8.429, -8.277],
+  [-10.88, -10.435, -10.284, -10.195, -10.195, -10.165, -10.125, -9.988, -9.875, -9.883, -9.639, -9.66, -9.748, -9.695, -9.183, -7.208, -6.997, -6.732, -7.335, -7.464, -7.394, -7.228, -7.112, -7.96, -8.374, -8.186],
+  [-10.996, -10.613, -10.323, -10.235, -10.215, -10.157, -10.058, -10.035, -10.017, -9.939, -9.807, -9.793, -9.801, -9.657, -9.299, -9.342, -6.893, -6.578, -7.246, -7.438, -7.282, -8.511, -8.38, -8.28, -8.185, -8.079],
+  [-11.06, -10.704, -10.305, -10.228, -10.135, -10.109, -10.149, -10.022, -9.813, -9.867, -9.815, -9.682, -9.756, -9.785, -9.557, -9.286, -9.445, -9.083, -8.016, -7.816, -7.561, -8.351, -8.12, -7.892, -7.979, -8.04],
+  [-11.178, -10.861, -10.74, -10.513, -10.23, -10.192, -10.21, -10.18, -10.008, -10.056, -10.112, -9.988, -9.996, -10.01, -9.946, -9.863, -9.757, -9.603, -9.322, -9.031, -8.807, -8.575, -8.328, -8.13, -7.819, -8.058],
+  [-11.031, -11.119, -11.167, -11.094, -10.993, -10.83, -10.596, -10.515, -10.452, -10.37, -10.421, -10.291, -10.188, -10.05, -9.958, -9.962, -9.903, -9.851, -9.765, -9.481, -9.117, -8.903, -8.72, -8.616, -8.304, -8.069]
+];
+material("wet-rock") hillside(SHELF,[-49,-10],[2,2],-12.914);
+for (i=[1:2:23], j=[1:2:9]) {
+  k=31*i+53*j;
+  if (i<15 || abs(j-5)>2)
+    translate([-49+2*i+.331*sin(51*k),-10+2*j,SHELF[j][i]-.387])
+      rotate([3*cos(k),-4,-23+7*sin(51*k)])
+        material(k%4==0?"dark-rock":"wet-rock")
+          rough_stone([6.19+.66*sin(k*53),2.422,.584+.134*sin(51*k)],k,.125,.129,.421);
 }
