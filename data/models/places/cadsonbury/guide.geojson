@@ -30,8 +30,8 @@
         "name": "West entrance",
         "group": "Landscape",
         "photos": ["commons-13384614"],
-        "description": "On the west side the bank turns in towards the summit on either side of the entrance. A second entrance faces east.",
-        "how": "The [ground survey](environment-agency-lidar) shows a break in the bank where the path crosses it. Its ends are less distinct than those at the east entrance. The [view towards Cadson](commons-13384614) looks out from this slope. It does not show the shape of the opening.",
+        "description": "The path crosses the bank under the trees. Historic England records that both ends of the bank turn in towards the summit here.",
+        "how": "The [ground survey](environment-agency-lidar) shows a break in the bank where the path crosses it. Its ends are less distinct than those at the east entrance. The [view towards Cadson](commons-13384614) looks out from this slope. It does not show the shape of the opening. The [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1004494) describes the inward turns.",
         "evidence": {
           "position": {
             "basis": "measured",
@@ -72,7 +72,7 @@
         "name": "The outer ditch",
         "group": "Landscape",
         "photos": ["commons-13384619", "commons-13384615"],
-        "description": "Just north of the east entrance the ditch follows the hillside. The bank rises sharply above it on the uphill side. Look for the faint lip on the downhill edge.",
+        "description": "Just north of the east entrance the bank rises sharply above the ditch. Trees hide much of the lower edge. The ground survey shows a faint lip on the downhill side.",
         "how": "The [photograph of the ditch](commons-13384619) shows the bank to the left. The [ground survey](environment-agency-lidar) puts the crest about five metres above the bottom here. That difference includes the natural fall of the hill.",
         "evidence": {
           "position": {
