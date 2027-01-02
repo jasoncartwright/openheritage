@@ -134,7 +134,7 @@
           {"plant": "evergreen-shrub", "share": 4, "height": 0.45},
           {"plant": "evergreen-shrub", "share": 1, "height": 0.9},
           {"plant": "shrub", "share": 2, "height": 0.55},
-          {"plant": "sedum", "share": 2},
+          {"plant": "rough-grass", "share": 2, "height": 0.35},
           {"plant": "grass", "share": 2, "height": 0.35}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.8}
