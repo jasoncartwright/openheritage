@@ -14,21 +14,25 @@ BASE = -1.6;        // the ground falls to about -1.1 m on the south and north s
 WALL_TOP = 13.0;    // the tops of the walls and the flat roof between them, 13.0 to 13.1 m in the survey
 
 SW_TURRET = [-4.0, 1.9, 4.0, 15.5];    // staircase turret
-SW_TOP = 14.3;         // 14.3 to 14.6 m on its western part in the survey, a little above the wall top as in commons-178892878
+SW_TOP = 14.2;         // 14.3 to 14.6 m on its western part in the survey, a little above the wall top as in commons-178892878
 SW_SOUTH = [1.0, -1.8, 5.5, 2.5];      // the tall mass beside the doorway (commons-178892878), top 15.6 to 16.6
 SW_SOUTH_TOP = 13.8;   // the survey has 15.6 to 16.6 here, but that is a small tree growing on the wall beside it
 DRUM = [0.5, 6.3];  // centre of the round 18th-century top on it
 DRUM_R = 3.0;       // laser points above 18.8 m span about 6 m
-DRUM_TOP = 18.6;
-DOME_H = 2.8;       // the highest point is 21.4 m, under the weathervane
+DRUM_TOP = 19.4;    // the survey has the edge of the dome at 19.5 m
+DOME_H = 1.9;       // the highest point is 21.4 m, under the weathervane
+SW_ROOF = [-3.8, 9.4, 2.2, 15.3];      // tiled lean-to against its north side, from 15.3 m down to 12.8 (commons-28352432)
 
-NW_TURRET = [-1.5, 41.5, 5.0, 50.5];   // ruined, standing 2 to 3 m above the walls: 15.6 to 16.3 in the survey
-NW_TOP = 15.7;
-NE_TURRET = [29.5, 43.0, 37.2, 51.2];  // about 14.2, with an 18th-century roofed room on it to 16.7
-NE_ROOM = [31.0, 45.0, 36.0, 50.0];
+NW_TURRET = [-1.8, 41.3, 4.5, 50.5];   // ruined. Its west and north sides stand 2 to 3 m above the walls: 15.0 to 16.4 in the survey
+NW_BACK = [2.2, 45.2];                 // its inner corner, south-east of this, is level with the flat roof
+NW_TOP = 15.1;
+NE_TURRET = [29.5, 43.0, 37.2, 51.2];  // about 13, with an 18th-century roofed room on it to 17.0
+NE_TOP = 12.9;
+NE_ROOM = [30.4, 43.4, 35.8, 49.8];
 
 SE_BLOCK = [22.0, S, 35.0, 16.3];      // the chapel block, walls to 15.0 under a tiled roof to 17.1
-SE_SOUTH = [28.5, -1.0, 37.0, 4.0];     // the turret on the south side of the apse, flat top 14.6 to 15.2
+SE_SOUTH = [28.5, -1.9, 36.5, 4.0];     // the turret on the south side of the apse. Its front is one flat face (commons-163502150)
+SE_SOUTH_TOP = 14.5;                   // eaves, under a hipped roof whose ridge is 16.7 m at x = 32.4
 APSE_C = [36.2, 10.0];                 // the apse projects to 42.7 m and spans 3.7 to 16.3 m
 APSE_R = 6.4;
 SE_EAVES = 14.6;
@@ -44,10 +48,9 @@ UPPER = 6.5;        // where the upper storey's quoins of Roman brick begin, and
 // Windows and the doorway. Sizes are read from photographs, with the wall's height as the ruler
 UP_SILL = 8.0;  UP_W = 1.6;  UP_H = 2.9;     // the round-headed windows of the upper storey
 LOW_SILL = 4.5; LOW_W = 1.0; LOW_H = 1.5;    // the smaller ones of the lower storey
-SLIT_W = 0.6;                                // narrow loops on the north and west
 DOOR_X = 6.6; DOOR_SILL = 1.4; DOOR_W = 2.0; DOOR_H = 3.3;   // the Norman doorway, with three orders round it
 
-WALLS = "golden-rubble";          // septaria with Roman brick all through it: warm orange-red-brown in photographs
+WALLS = "septaria-and-brick";     // septaria with broken courses of Roman brick all through it
 QUOIN_LOW = "ashlar";              // Barnack and Caen stone in the lower storey
 QUOIN_UP = "old-red-brick";        // Roman brick above
 ROOF = "clay-tile";                // orange-red in photographs
@@ -78,14 +81,8 @@ module quoins(r, top) {
 // A flat pilaster buttress on a wall, standing in a stand()
 module pilaster_buttress(along, width = 2.4, top = WALL_TOP, out = 0.45) {
   material(WALLS) translate([along - width / 2, -out, BASE]) cube([width, out + 0.1, top - BASE]);
-  for (side = [-1, 1]) material("faded-brick") translate([along + side * (width / 2 - 0.25) - 0.25, -out - 0.03, UPPER]) cube([0.5, 0.5, top - UPPER]);
+  for (side = [-1, 1]) material(QUOIN_UP) translate([along + side * (width / 2 - 0.25) - 0.25, -out - 0.03, UPPER]) cube([0.5, 0.5, top - UPPER]);
 }
-
-module brick_course(from, to) stand(from, to) material(QUOIN_UP) translate([0, -0.03, UPPER]) cube([norm(to - from), 0.1, 0.25]);
-
-// Thin courses of Roman brick across a face
-module brick_lines(from, to, top = WALL_TOP - 0.6) stand(from, to) material("old-red-brick")
-  for (z = [PLINTH + 0.9 : 1.15 : top]) translate([0, -0.03, z]) cube([norm(to - from), 0.06, 0.14]);
 
 module apse(top) {
   intersection() {
@@ -102,7 +99,8 @@ module apse_window(angle, sill, w, h) translate([APSE_C[0], APSE_C[1], 0]) rotat
 // glazed in the 1930s with grey frames of two lights (commons-163502150, commons-906072)
 module up_window(x) translate([x, 0, UP_SILL]) casement_window(UP_W, UP_H, lights = 2, panes = [1, 4], kind = "round", depth = 0.5, frame = "grey-paint", sides = QUOIN_UP);
 module low_window(x, w = LOW_W, h = LOW_H) translate([x, 0, LOW_SILL]) casement_window(w, h, lights = 2, panes = [1, 3], kind = "round", depth = 0.5, frame = "grey-paint", sides = QUOIN_LOW);
-module slit(x, sill, h = 1.8) translate([x, 0, sill]) opening("round", SLIT_W, h, depth = 0.6, fill = "shadow", sides = QUOIN_UP);
+// Narrow loops with pale stone edges, as in commons-150405523 and commons-112707240
+module slit(x, sill, h = 1.6, w = 0.35) translate([x, 0, sill]) opening("round", w, h, depth = 0.5, fill = "shadow", sides = "caen-stone", ring = "caen-stone", ring_width = 0.15, proud = 0.02);
 
 // ---- The keep ----
 part("keep") {
@@ -110,28 +108,17 @@ openings() {
   union() {
     material(WALLS) {
       block([W, S, E, N], WALL_TOP);
-      block(SW_TURRET, SW_TOP);
+      block([SW_TURRET[0], SW_TURRET[1], SW_TURRET[2], SW_ROOF[1]], SW_TOP);
+      block(SW_TURRET, 12.6);
       block(SW_SOUTH, SW_SOUTH_TOP);
-      block(NW_TURRET, NW_TOP);
-      block(NE_TURRET, 14.2);
+      block(NW_TURRET, WALL_TOP);
+      block([NW_TURRET[0], NW_TURRET[1], NW_BACK[0], NW_TURRET[3]], NW_TOP);
+      block([NW_TURRET[0], NW_BACK[1], NW_TURRET[2], NW_TURRET[3]], NW_TOP);
+      block(NE_TURRET, NE_TOP);
       block(SE_BLOCK, WALL_TOP + 0.3);   // at wall height in front; only the roof rises behind (commons-163502150)
-      block(SE_SOUTH, 15.1);
-      block([28.0, -2.0, 31.5, -0.9], 14.6);   // a broad pilaster at its west corner, in the laser points
+      block(SE_SOUTH, SE_SOUTH_TOP);
       apse(SE_EAVES);
     }
-    // Thin courses of Roman brick across the north, east and west faces every metre or so, and round the apse
-    // (own photographs). The south front was refaced and shows few. Inside openings(), so the windows cut them
-brick_lines([E, N], [W, N]);
-brick_lines([W, N], [W, S]);
-brick_lines([E, 16.3], [E, N]);
-brick_lines([NE_TURRET[2], NE_TURRET[1]], [NE_TURRET[2], NE_TURRET[3]], 13.6);
-brick_lines([NE_TURRET[2], NE_TURRET[3]], [NE_TURRET[0], NE_TURRET[3]], 13.6);
-brick_lines([NW_TURRET[2], NW_TURRET[3]], [NW_TURRET[0], NW_TURRET[3]], NW_TOP - 0.6);
-brick_lines([NW_TURRET[0], NW_TURRET[3]], [NW_TURRET[0], NW_TURRET[1]], NW_TOP - 0.6);
-material("old-red-brick") for (z = [PLINTH + 0.9 : 1.15 : SE_EAVES - 0.8]) translate([APSE_C[0], APSE_C[1], z]) intersection() {
-  difference() { cylinder(r = APSE_R + 0.03, h = 0.14, $fn = 36); translate([0, 0, -1]) cylinder(r = APSE_R - 0.2, h = 2, $fn = 36); }
-  translate([E - APSE_C[0], -APSE_R - 1, -1]) cube([APSE_R + 10, 2 * APSE_R + 2, 3]);
-}
   }
   // South front, west to east (photographs commons-163502150, commons-31876377, commons-178892878)
   stand([W, S], [E, S]) {
@@ -142,34 +129,38 @@ material("old-red-brick") for (z = [PLINTH + 0.9 : 1.15 : SE_EAVES - 0.8]) trans
     translate([DOOR_X, 0, DOOR_SILL]) opening("round", DOOR_W, DOOR_H, depth = 3.5, sides = QUOIN_LOW, fill = "shadow");
     // placed along the wall from where the photographer of commons-163502150 stood
     for (x = [10.1, 18.1, 25.6]) up_window(x);
-    low_window(10.6);
+    low_window(10.6, 1.4);
     low_window(25.7, 1.2, 1.7);
   }
-  stand([SE_SOUTH[0], SE_SOUTH[1]], [SE_SOUTH[2], SE_SOUTH[1]]) translate([32.4 - SE_SOUTH[0], 0, 0]) up_window(0);  // the tall block beside the apse
-  // East face, north of the apse: four windows above and three below (RCHME)
-  stand([E, 16.3], [E, 43.0]) {
-    // a small door at the top of the plinth, reached by a timber stair, and a round window beside it (own photographs)
-    translate([13.2, 0, PLINTH - 0.2]) opening("round", 1.1, 2.2, depth = 0.4, fill = "door", sides = QUOIN_LOW);
-    translate([8.6, 0, PLINTH + 0.5]) round_window(0.9, bars = "cross", frame = "grey-paint", sides = QUOIN_LOW);
-    for (y = [4, 10, 16, 22]) up_window(y);
-    for (y = [6, 14, 22]) low_window(y);
+  stand([SE_SOUTH[0], SE_SOUTH[1]], [SE_SOUTH[2], SE_SOUTH[1]]) translate([32.7 - SE_SOUTH[0], 0, 0]) up_window(0);  // the tall block beside the apse
+  // East face, north of the apse: narrow loops, like those on the north and west (RCHME). Where they are is worked out from
+  // commons-112707240, apart from the northernmost, which a tree hides. The southernmost upper one is blocked
+  stand([E, 0], [E, 43.0]) {
+    // a small door at the top of the plinth, reached by a timber stair
+    translate([29.5, 0, PLINTH - 0.2]) opening("round", 1.1, 2.2, depth = 0.4, fill = "door", sides = QUOIN_LOW);
+    for (y = [30.0, 36.2, 39.5]) slit(y, 9.2, 1.5);
+    for (z = [6.5, 8.8]) slit(27.6, z, 0.6, 0.25);
+    for (y = [20.5, 36.8]) slit(y, 4.5, 1.2);
   }
   apse_window(0, UP_SILL, 1.6, 2.6);     // one above the other on its axis, in an own photograph from the east
   apse_window(0, LOW_SILL, 1.5, 1.9);
-  apse_window(-50, UP_SILL, 1.3, 2.6);
   apse_window(-75, UP_SILL + 0.5, 0.45, 1.6);
-  // North face, east to west: five narrow windows above and three below, seen small from outside
+  // North face: five narrow loops above and three below (RCHME), one upper and one lower of them east of the buttress. Where
+  // they are on this side and the west is worked out from commons-150405523
   stand([E, N], [W, N]) {
-    for (x = [8, 12, 18, 22, 27]) slit(x, 8.5, 2.0);
-    for (x = [9, 17, 26]) slit(x, 3.5);
+    for (x = [28.1, 22.0, 14.4, 11.4, 8.3]) slit(E - x, 8.6);
+    for (x = [28.3, 22.1, 12.5]) slit(E - x, 4.0, 1.2);
   }
   // West face, north to south: three pairs above and three single ones below
-  stand([W, 41.5], [W, 14.5]) {
-    for (y = [4.5, 12.5, 20.5]) { slit(y - 1, 8.5, 2.0); slit(y + 1, 8.5, 2.0); }
-    for (y = [5.5, 13.5, 21.5]) slit(y, 3.5);
+  stand([W, 41.3], [W, 15.5]) {
+    for (y = [38.6, 36.1, 29.6, 26.1, 19.6, 17.2]) slit(41.3 - y, 8.6);
+    for (y = [37.3, 27.8, 18.0]) slit(41.3 - y, 4.0, 1.2);
   }
-  // A small window in the round top of the south-west turret
-  translate([DRUM[0], DRUM[1] - DRUM_R, 15.6]) opening("round", 0.6, 1.0, depth = 0.4, fill = "shadow", sides = QUOIN_UP);
+  // Loops in the west face of the north-west turret
+  stand([NW_TURRET[0], NW_TURRET[3]], [NW_TURRET[0], NW_TURRET[1]]) {
+    slit(4.3, 11.0, 1.5);
+    for (x = [2.7, 6.2]) slit(x, 7.2, 0.6, 0.3);
+  }
 }
 
 // The battered plinth round everything, and the corner stones
@@ -179,12 +170,14 @@ material(PLINTH_STONE) intersection() {
   translate([E, APSE_C[1] - APSE_R - 2, BASE]) cube([APSE_R + 3, 2 * APSE_R + 4, PLINTH - BASE]);
 }
 // The pale freestone at the foot of the turret beside the doorway (commons-163502150, commons-178892878)
-quoins(SW_TURRET, SW_TOP); quoins(SW_SOUTH, SW_SOUTH_TOP); quoins(NW_TURRET, NW_TOP); quoins(NE_TURRET, 14.2); quoins(SE_SOUTH, 15.1);
+quoins(SW_TURRET, 12.6); quoins(SW_SOUTH, SW_SOUTH_TOP); quoins([NW_TURRET[0], NW_BACK[1], NW_TURRET[2], NW_TURRET[3]], NW_TOP);
+quoin(NW_TURRET[0], NW_TURRET[1], -1, -1, NW_TOP); quoins(NE_TURRET, NE_TOP); quoins(SE_SOUTH, SE_SOUTH_TOP);
 
-// Pilaster buttresses: two bays on the north, three on the east and west (RCHME), and five round the apse
-stand([E, N], [W, N]) for (x = [10, 17, 24]) pilaster_buttress(x, 3.0, out = 0.7);   // three broad buttresses in commons-150405523; where they stand is a guess
-stand([W, N], [W, S]) for (y = [15.5, 28]) pilaster_buttress(y, 3.0, out = 0.7);
-stand([E, S], [E, N]) for (y = [24.5, 34.5]) pilaster_buttress(y);
+// Pilaster buttresses: one on the north, which has two bays, two on the east and west, which have three, and four round the
+// apse (RCHME). Where they stand is worked out from commons-150405523 and commons-112707240, and the laser points
+stand([E, N], [W, N]) pilaster_buttress(E - 19.2, 3.0, out = 0.7);
+stand([W, N], [W, S]) for (y = [32.2, 22.1]) pilaster_buttress(N - y, 2.6, out = 0.7);
+stand([E, S], [E, N]) for (y = [24.7, 33.4]) pilaster_buttress(y - S);
 for (a = [-60, -20, 20, 60]) translate([APSE_C[0], APSE_C[1], 0]) rotate(a) translate([APSE_R - 0.1, -0.9, BASE]) {
   material(WALLS) cube([0.45, 1.8, SE_EAVES - BASE]);
   material(QUOIN_UP) translate([0.1, 0.55, UPPER]) cube([0.4, 0.7, SE_EAVES - UPPER]);
@@ -197,7 +190,7 @@ for (a = [-60, -20, 20, 60]) translate([APSE_C[0], APSE_C[1], 0]) rotate(a) tran
 part("keep") material("caen-stone") translate([SW_SOUTH[0] - 0.04, SW_SOUTH[1] - 0.04, PLINTH]) cube([SW_SOUTH[2] - SW_SOUTH[0] + 0.08, 0.3, 3.2]);
 
 // ---- Broken tops ----
-// The north and west walls and the north-west and north-east turrets were left ragged after 1683
+// The north and west walls and the north-west turret were left ragged after 1683
 // (commons-150405523, commons-28352432, commons-178892878). The south front was made good in the 18th century.
 // Which stones stand higher is made up; the heights stay within the survey's 13.0 to 14 m
 function rough(i) = 0.1 + 1.9 * pow(rands(0, 1, 1, i * 7 + 3)[0], 2);
@@ -228,10 +221,8 @@ part("keep") material(WALLS) {
   level_top([W, N - 7], [W, 16], 2.5, WALL_TOP + 0.2, 0.7);
   crest([NW_TURRET[2], NW_TURRET[3]], [NW_TURRET[0], NW_TURRET[3]], 1.8, NW_TOP, 1.0, 1.0);
   crest([NW_TURRET[0], NW_TURRET[3]], [NW_TURRET[0], NW_TURRET[1]], 1.8, NW_TOP, 1.0, 1.0);
-  crest([NW_TURRET[2], NW_TURRET[1]], [NW_TURRET[2], NW_TURRET[3]], 1.5, NW_TOP, 1.0, 0.8);
-  crest([NE_TURRET[2], NE_TURRET[3]], [NE_TURRET[0], NE_TURRET[3]], 1.0, 14.2, 1.1, 0.8);
-  crest([NE_TURRET[2], NE_TURRET[1]], [NE_TURRET[2], NE_TURRET[3]], 1.0, 14.2, 1.1, 0.8);
-  crest([SW_TURRET[0], SW_TURRET[3]], [SW_TURRET[0], SW_TURRET[1]], 1.2, SW_TOP, 1.0, 1.2);
+  crest([NW_TURRET[2], NW_BACK[1]], [NW_TURRET[2], NW_TURRET[3]], 1.5, NW_TOP, 1.0, 0.8);
+  crest([SW_TURRET[0], SW_ROOF[1]], [SW_TURRET[0], SW_TURRET[1]], 1.2, SW_TOP, 1.0, 1.2);
   // the broken top of the block beside the doorway, with a small tree growing on it (commons-163502150, commons-178892878)
   crest([SW_SOUTH[0], SW_SOUTH[1]], [SW_SOUTH[2], SW_SOUTH[1]], 1.5, SW_SOUTH_TOP, 0.9, 1.2);
   crest([SW_TURRET[0], SW_TURRET[1]], [SW_SOUTH[0], SW_TURRET[1]], 1.5, SW_TOP, 0.9, 1.2);
@@ -252,12 +243,21 @@ material(ROOF) intersection() {
   translate([APSE_C[0], APSE_C[1], SE_EAVES - 0.05]) cylinder(r1 = APSE_R + 0.6, r2 = 0.2, h = (SE_RIDGE - SE_EAVES) * (APSE_R + 0.6) / 6.4, $fn = 36);   // eaves standing out over the wall (commons-906072)
   translate([APSE_C[0], APSE_C[1] - APSE_R - 1, SE_EAVES - 1]) cube([APSE_R + 2, 2 * APSE_R + 2, 5]);
 }
-house([SE_SOUTH[0], SE_SOUTH[1]], [SE_SOUTH[2], SE_SOUTH[3] + 2], 15.1, 16.9, walls = WALLS, roof = ROOF, along = "x", hip = 1.8, overhang = 0.3, base = 14.9);
+house([SE_SOUTH[0], SE_SOUTH[1]], [SE_SOUTH[2], 9.0], SE_SOUTH_TOP, 16.8, walls = WALLS, roof = ROOF, along = "y", hip = 4, overhang = 0.3, base = SE_SOUTH_TOP - 0.2);
+// The lean-to on the south-west turret, north of its round top
+lean_to([SW_ROOF[0], SW_ROOF[1]], [SW_ROOF[2], SW_ROOF[3]], 12.8, 15.3, walls = WALLS, roof = ROOF, up = "-y", base = 12.4);
+// A flagpole behind the turret beside the apse
+material("white-paint") translate([30.3, 5.7, 15.0]) cylinder(r1 = 0.07, r2 = 0.04, h = 7.5, $fn = 8);
 }
 
 // The round top of the south-west turret, with its dome and weathervane
 part("cupola") {
-material(WALLS) translate([DRUM[0], DRUM[1], SW_TOP - 0.2]) cylinder(r = DRUM_R, h = DRUM_TOP - SW_TOP + 0.2, $fn = 32);
+openings() {
+  material(WALLS) translate([DRUM[0], DRUM[1], SW_TOP - 0.2]) cylinder(r1 = DRUM_R + 0.5, r2 = DRUM_R, h = DRUM_TOP - SW_TOP + 0.2, $fn = 32);   // wider at its foot
+  // small windows on the south and north sides (commons-171640350, commons-28352432)
+  for (a = [0, 180]) translate([DRUM[0], DRUM[1], 16.8]) rotate(a) translate([0, -DRUM_R - 0.15, 0])
+    opening("round", 0.6, 1.1, depth = 0.6, fill = "shadow", sides = "caen-stone", ring = "caen-stone", ring_width = 0.12, proud = 0.1);
+}
 material("ashlar") translate([DRUM[0], DRUM[1], DRUM_TOP - 0.25]) cylinder(r = DRUM_R + 0.12, h = 0.25, $fn = 32);
 material("red-brown-clay-tile") translate([DRUM[0], DRUM[1], DRUM_TOP]) dome(DRUM_R + 0.05, DOME_H, sides = 32, rings = 6);
 material("black-iron") translate([DRUM[0], DRUM[1], DRUM_TOP + DOME_H - 0.1]) {
@@ -269,7 +269,11 @@ material("black-iron") translate([DRUM[0], DRUM[1], DRUM_TOP + DOME_H - 0.1]) {
 // The little roofed room on the north-east turret
 part("turret-room") {
 material(WALLS) block(NE_ROOM, 15.4);
-house([NE_ROOM[0], NE_ROOM[1]], [NE_ROOM[2], NE_ROOM[3]], 15.4, 16.7, walls = WALLS, roof = ROOF, along = "x", hip = 2.5, overhang = 0.3, base = 15.2);
+house([NE_ROOM[0], NE_ROOM[1]], [NE_ROOM[2], NE_ROOM[3]], 15.4, 17.0, walls = WALLS, roof = ROOF, along = "x", hip = 2.5, overhang = 0.3, base = 15.2);
+// tiled skirts below it on the north and west, and the stump at the corner (commons-150405523)
+lean_to([NE_TURRET[0], NE_ROOM[3]], [NE_TURRET[2] - 1.5, NE_TURRET[3]], NE_TOP - 0.1, 13.8, walls = WALLS, roof = ROOF, up = "-y", base = 12.5);
+lean_to([NE_TURRET[0], NE_ROOM[1]], [NE_ROOM[0], NE_ROOM[3]], NE_TOP - 0.1, 13.6, walls = WALLS, roof = ROOF, up = "x", base = 12.5);
+material(WALLS) block([NE_TURRET[2] - 1.5, NE_ROOM[3], NE_TURRET[2], NE_TURRET[3]], 14.2);
 }
 
 // ---- The timber bridge to the doorway ----
