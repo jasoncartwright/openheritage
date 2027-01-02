@@ -3,18 +3,18 @@
 // the same shape as what `lists` gives, but with only this place and those that its pages name. The same code then makes the page from
 // either, and tests/test_place_files.py sees that they come out the same.
 import { belongings, byName, drawnElsewhere, lists } from './list.js';
-import { nearest } from './search.js';
+import { nearest, partsOf } from './search.js';
 
 // Add one to this when a page needs something that the files don't have yet. The Worker leaves files with another number alone and uses the
 // lists, until all of them have been made again.
-export const FORMAT = 1;
+export const FORMAT = 2;
 const addressOf = (slug) => `place/${slug}/page.json`;
 
 export function placeFile(all, place) {
   const near = nearest(all, place);
   const bigger = ({ model_in, part_of }) => [all.byId.get(model_in?.place), all.byId.get(part_of)];
   const inside = [...all.elsewhere.values()].filter((one) => one.model_in.place === place.id);
-  const others = new Set([bigger(place), inside, near.flatMap(({ one }) => [one, ...bigger(one)])].flat());
+  const others = new Set([bigger(place), inside, partsOf(all, place), near.flatMap(({ one }) => [one, ...bigger(one)])].flat());
   const pictures = Object.entries(all.shared).filter(([page]) => page.split('/')[0] === place.id);
   return {
     format: FORMAT,
@@ -24,7 +24,7 @@ export function placeFile(all, place) {
       .filter(({ id }) => place.organisations.includes(id))
       .map(({ id, name, website }) => ({ id, name, website })),
     nearby: near.map(({ one, miles }) => ({ id: one.id, miles })),
-    others: [...others].filter((one) => one && one !== place).map(brief), // the bigger place, those in its model, and those nearby
+    others: [...others].filter((one) => one && one !== place).map(brief), // the bigger place, those in its model or part of it, and those nearby
     share: Object.fromEntries(pictures),
   };
 }

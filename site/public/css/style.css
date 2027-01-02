@@ -236,6 +236,9 @@ a.btn:hover {
   border-radius: 4px;
   background: #000;
 }
+#nearby ul + h2 {
+  margin-top: 16px;
+}
 #videos figcaption {
   padding: 4px 0 0;
 }

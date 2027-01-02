@@ -1097,6 +1097,22 @@ test('the page of a place names the places closest to it', async () => {
   assert.deepEqual((await near('two')).filter((_, i) => i % 2 === 0), ['MORE-1', 'MORE-0', 'BESIDE', 'HERE', 'FOUR']); // on the map
   assert.deepEqual([await near('rough'), await near('alone')], [null, null]);
 
+  // what is part of a place isn't near it, and neither is what it is part of. Two parts can be near each other
+  const places = Object.fromEntries(files['places.geojson'].features.map((f) => [f.id, f.properties]));
+  Object.assign(places.beside, { part_of: 'here' });
+  Object.assign(places['more-0'], { part_of: 'beside' });
+  forget();
+  const names = async (id) => (await near(id)).filter((_, i) => i % 2 === 0);
+  assert.deepEqual(await names('here'), ['MORE-1', 'TWO', 'FOUR', 'MORE-2']);
+  assert.deepEqual(await names('more-0'), ['MORE-1', 'TWO', 'FOUR', 'MORE-2', 'SIX']);
+  const also = async (id) => (await (await ask(`/place/${id}`, files)).text()).split('<h2>Also here</h2>')[1]?.split('</ul>')[0];
+  assert.match(await also('here'), /BESIDE/);
+  assert.doesNotMatch(await also('here'), /miles|MORE-0/);
+  assert.equal(await also('two'), undefined);
+  places.beside.part_of = 'two'; // one with a map
+  forget();
+  assert.match(await also('two'), /BESIDE<\/b><small>A Trust</);
+
   // a page of something inside a place has none
   assert.doesNotMatch(await (await ask('/place/two/the-barn', files)).text(), /Nearby/);
 });
