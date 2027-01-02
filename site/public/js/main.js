@@ -360,6 +360,7 @@ async function bring(slug) {
   await whereItIs(); // it can have been chosen while this was loading
   if (other()) return;
   W = w;
+  layRivers(w.water.userData.beyond);
   forget(slug); // the simple copy of it
   layGround();
   FE = fe;
@@ -452,6 +453,13 @@ function liftBeside(but) {
   GROUNDS = GROUNDS.filter((id) => id === but);
   THANKS = [];
 }
+// The rivers of a place go on past its edge in the same colour, over the country's own water and under its roads.
+function layRivers(beyond) {
+  if (!beyond) return;
+  map.addSource('beyond', { type: 'geojson', data: beyond.data, tolerance: 0.2 });
+  const paint = { 'fill-color': beyond.colour, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11, 0, 12.5, 1] };
+  map.addLayer({ id: 'beyond', type: 'fill', source: 'beyond', minzoom: 11, paint }, 'open-sea');
+}
 // The ground and hills of a place, which replace those of the place before.
 let hills;
 const hillsOf = (slug) => `hills://${slug}/{z}/{x}/{y}`;
@@ -468,6 +476,7 @@ function lay(slug) {
   map.addSource('ground', { ...picture, minzoom: phone ? COUNTRY : COUNTRY + 1, maxzoom: 19 });
   map.addLayer({ id: 'under', type: 'raster', source: 'under', paint }, 'water'); // seen until sharper ground is ready
   map.addLayer({ id: 'ground', type: 'raster', source: 'ground', paint }, 'water');
+  if (map.getLayer('beyond')) map.removeLayer('beyond'), map.removeSource('beyond');
   liftBeside(slug);
   for (const id of GROUNDS) map.moveLayer(`beside-${id}`, 'water');
   const before = hills;
