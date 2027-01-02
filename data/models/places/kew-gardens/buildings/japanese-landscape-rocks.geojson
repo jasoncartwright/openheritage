@@ -12,8 +12,7 @@
       "outline": {"basis": "guess", "sources": ["wikimedia-commons"]},
       "heights": {"basis": "guess", "sources": ["wikimedia-commons"]},
       "details": {"basis": "guess", "sources": ["wikimedia-commons"]}
-    },
-    "view": {"center": [-0.297661, 51.471635], "zoom": 19.9, "pitch": 60, "bearing": 345}
+    }
   },
   "model": {"file": "japanese-landscape-rocks.scad"}
 }
