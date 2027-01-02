@@ -1,0 +1,80 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "church",
+  "geometry": {"type": "Point", "coordinates": [-1.14022277, 52.63822825]},
+  "properties": {
+    "name": "All Saints' Church",
+    "building": "church",
+    "start_date": "11XX",
+    "ele": 58.0,
+    "listing": ["NHLE 1074012"],
+    "osm": "w89627791",
+    "wikidata": "Q4729489",
+    "group": "Buildings",
+    "description": "A medieval church beside what was Leicester's main street. The round-arched west doorway is from the 1100s, and so is the foot of the tower. Above the south door, a clock from about 1620 has two gilded figures that were made to strike the hours. The brick chancel was built in 1829. The church closed in the 1980s and is looked after by the Churches Conservation Trust.",
+    "how": "Roofs, walls and tower are fitted to the laser points of 2018 and 2022. Doors, windows and bands were measured on photographs of [the west front](commons-159582268), [the south side](commons-38353460) and [the east end](commons-39898984), once the survey had shown where each camera stood. The clock and the door below it follow [a photograph from close by](commons-139485743), and the panels of the west door [another](commons-112801550). The sizes of the doors and the clock can be out by about a tenth. The sills of the south windows are level with the middle rail of the door beside them, which puts them to within about 0.1 metres.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The weathercock, the sills and the tops of the windows are from photographs."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "british-listed-buildings"],
+        "note": "The west, south and east sides and the clock are from photographs. No open photograph shows the north aisle from straight on, so its three windows repeat those of the south side, as the official list says that both have three lights. The clerestory windows, which the list gives three lights, show in only one photograph, in part. The sides of the chancel are from [a photograph at dusk](commons-106508454) and [one of a corner](commons-139906881). Single blackened and pale blocks are laid in patches to look like the photographs, and where each one is was not taken from them."
+      },
+      "start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings", "britain-express", "churches-conservation-trust"]}
+    },
+    "events": [
+      {"date": "1300~", "what": "extended", "sources": ["british-listed-buildings"]},
+      {"date": "1829", "what": "rebuilt", "sources": ["british-listed-buildings"]},
+      {"date": "1874/1876", "what": "restored", "sources": ["british-listed-buildings"]},
+      {"date": "1894/1895", "what": "restored", "sources": ["british-listed-buildings"]}
+    ],
+    "photos": [
+      "commons-159582268",
+      "commons-38353460",
+      "commons-136094695",
+      "commons-39898984",
+      "commons-139485743",
+      "commons-57855738",
+      "commons-125552144",
+      "commons-112801550",
+      "commons-57855763",
+      "commons-106508454",
+      "commons-139906881"
+    ],
+    "view": {"center": [-1.14022277, 52.63822825], "zoom": 19.2, "bearing": 55, "pitch": 62}
+  },
+  "model": {
+    "file": "church.scad",
+    "turn": 15,
+    "parts": [
+      {"id": "nave", "name": "Nave"},
+      {
+        "id": "aisles",
+        "name": "Aisles",
+        "start_date": "1300~",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]}}
+      },
+      {
+        "id": "chancel",
+        "name": "Chancel",
+        "start_date": "1829",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]}}
+      },
+      {"id": "tower", "name": "Tower"},
+      {
+        "id": "clock",
+        "name": "Clock",
+        "start_date": "1620~",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["british-listed-buildings", "britain-express"]}}
+      }
+    ]
+  }
+}

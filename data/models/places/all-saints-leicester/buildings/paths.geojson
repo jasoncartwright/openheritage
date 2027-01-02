@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "paths",
+  "geometry": {"type": "Point", "coordinates": [-1.14022277, 52.63822825]},
+  "properties": {
+    "name": "Flagged paths",
+    "ele": 58.0,
+    "how": "The lines of the two paths and the height of the ground are from the [laser survey](environment-agency-lidar), in which the stone is darker than the grass. That puts the northern one about 2 metres south of where OpenStreetMap has it. How the flags lie is from photographs of [the tomb](commons-136094695) and [the eastern side](commons-136094653).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The flags are laid as in the photographs, but each one isn't copied. That the whole northern path is flagged is a guess, because photographs show only its eastern end."
+      }
+    },
+    "photos": ["commons-136094695", "commons-136094653", "commons-139485572", "commons-39898984"],
+    "view": {"center": [-1.1398005, 52.6383124], "zoom": 18.7, "pitch": 50, "bearing": 175}
+  },
+  "model": {"file": "paths.scad", "turn": 15, "lies_on_ground": true}
+}

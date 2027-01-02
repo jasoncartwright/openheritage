@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "novotel",
+  "geometry": {"type": "Point", "coordinates": [-1.1405556, 52.63735664]},
+  "properties": {
+    "name": "Novotel and Adagio",
+    "osm": "w775382155;w775382156",
+    "building": "hotel",
+    "ele": 60.0,
+    "how": "The outlines are the ones on OpenStreetMap. Both hotels are newer than the laser survey, so the heights come from photographs of [the two from Highcross Street](commons-163442227) and of [the Novotel close by](commons-163422481).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {
+        "basis": "guess",
+        "sources": ["openstreetmap", "wikimedia-commons"],
+        "note": "Three metres for each storey, and the Adagio in proportion to the Novotel."
+      },
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The backs of both are drawn like their fronts."}
+    },
+    "photos": ["commons-163422481", "commons-163442227"]
+  },
+  "model": {"file": "novotel.scad", "turn": 0, "parts": [{"id": "novotel", "name": "Novotel"}, {"id": "adagio", "name": "Adagio"}]}
+}

@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "highcross",
+  "geometry": {"type": "Point", "coordinates": [-1.13899382, 52.63726978]},
+  "properties": {
+    "name": "Highcross",
+    "osm": "w320674420;w320674421",
+    "building": "retail",
+    "wikidata": "Q5757925",
+    "ele": 60.9,
+    "how": "The outlines are the ones on OpenStreetMap, with the south wall of the cinema and the north and east sides of the shop moved to where the laser survey has it. The heights are from the survey. The patterned glass and the metal of the cinema are from photographs [across the churchyard](commons-57855772) and [along Vaughan Way](commons-148129895).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The slanting ends of the cinema are drawn upright, and the pattern on the glass is a plain lattice."
+      }
+    },
+    "photos": ["commons-148129895"]
+  },
+  "model": {"file": "highcross.scad", "turn": 0, "parts": [{"id": "shop", "name": "John Lewis"}, {"id": "cinema", "name": "Cinema"}]}
+}
