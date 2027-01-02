@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "the-barn",
+  "geometry": {"type": "Point", "coordinates": [-4.66600581, 51.1661705]},
+  "properties": {
+    "name": "The Barn",
+    "group": "Buildings",
+    "osm": "w34178500",
+    "start_date": "1839~",
+    "description": "A new barn on Lundy is mentioned in 1839. A horse or donkey walked in circles in the round house on its side to drive a threshing machine. A gale lifted off the roof in 1944. It reopened as a hostel in August 1975.",
+    "how": "The [laser survey](environment-agency-lidar) gives the barn, the half-round house and the low buildings behind. The [view up the track](commons-128782620) shows the south gable, with its high slot and the boarded opening below it.",
+    "photos": ["commons-128782620", "commons-124883255", "commons-153135839"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "No open photograph shows the west, north or east sides closely. Their doors and windows are guesses, and so are the coverings of the low roofs behind."
+      },
+      "description": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "start_date": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]}
+    },
+    "ele": 121.88,
+    "view": {"center": [-4.66600581, 51.1661705], "zoom": 18.8, "pitch": 62, "bearing": -25}
+  },
+  "model": {"file": "the-barn.scad", "turn": 11.3}
+}

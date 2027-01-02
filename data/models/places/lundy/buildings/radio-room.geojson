@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "radio-room",
+  "geometry": {"type": "Point", "coordinates": [-4.66536663, 51.16513365]},
+  "properties": {
+    "name": "Radio Room",
+    "group": "Buildings",
+    "osm": "w296302000",
+    "description": "Two granite store rooms stood here by 1926. The smaller held the hotel’s generator, and then, from the 1950s, the radio that was Lundy’s only link with the mainland. They became one cottage in 1990.",
+    "how": "The [laser survey](environment-agency-lidar) gives the walls, the two roofs and the terrace. The [front](commons-168683701) and the [south end](commons-168683697) show the doors, the windows, the stone edges of the roofs and their red ridges.",
+    "photos": ["commons-168683701", "commons-168683697", "commons-168683695", "commons-168683696"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The sizes of the door and windows are estimates from photographs. No photograph shows the back."
+      },
+      "description": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]}
+    },
+    "ele": 111.71,
+    "view": {"center": [-4.66536663, 51.16513365], "zoom": 20, "pitch": 62, "bearing": -80}
+  },
+  "model": {"file": "radio-room.scad", "turn": 19.3}
+}

@@ -66,6 +66,8 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Find the height of a statue on a roof from several cameras, not from one side view.** At Wellington Arch, heights read from a photograph of the side made the winged figure a metre too low, because she stands further back than the edge she was measured against. `stood` gave four camera positions from the corners of the arch, and lines from them to her head and wings crossed at the right height.
 - **The map draws an edge sharper than 50 degrees as a crease, and the preview doesn't.** The first rock of Painshill's grotto looked right in `preview` and like crumpled foil on the map. Rounder stones and fewer sharp edges cured it. Materials with a pattern, such as `grey-flint`, look like camouflage on a surface like that, and plain rock doesn't.
 - **A cave mouth needs black behind it, and the ground kept out.** At Painshill green turf filled the openings at first. `holds_ground`, with a lining of `shadow` about 2 metres behind the face, made them dark.
+- **Get the photos of every listed place inside the area, and not only those of the place itself.** Each has its own list, at `openheritage.uk/place/<id>.json`. The Radio Room on Lundy was first drawn with guessed windows, and its own page had four clear photographs of it.
+- **Look for the Landmark Trust's history albums.** Each is a PDF on its website about one of its places, often with a date and a builder for every building. They are under copyright, so take facts from them and not words or pictures. The album for Lundy covers almost every building on the island.
 
 ## Ground, trees and water
 
@@ -147,6 +149,8 @@ Give a reader only pictures that were made after your last change. After about t
 - **If `laser` stops with "CRS mismatch", look for a tile that has no grid written in it.** One of 69 finer tiles at Painshill had none. Giving it EPSG:27700, like its neighbours, with rasterio was enough.
 - **Name only the newest year in `flights` if it covers the whole place.** `basic` names every year, and reading three took several times as long.
 - **If Wikimedia's API refuses you, read the category's page.** It lists every file by name, and `from_commons` in `pipeline/landscape/photos.py` needs only the names.
+- **Delete an empty `build/<place>/landscape` folder before you open the map.** `compare` and `landscape` can leave one behind, so don't run them while pictures are being taken. At Lundy the map then used it instead of the ground on the public site, and every picture waited for ever.
+- **Give a place its OpenStreetMap id in `data/places.geojson` if it's drawn inside another place.** Its own page opens in 3D only when it shares an id with a building on the larger map. Fourteen cottages on Lundy had none.
 
 ## Websites
 

@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "the-quarters",
+  "geometry": {"type": "Point", "coordinates": [-4.66651399, 51.16550683]},
+  "properties": {
+    "name": "The Quarters",
+    "group": "Buildings",
+    "osm": "w34178661",
+    "start_date": "1972",
+    "description": "This long wooden building came to Lundy in parts and was put up in 1972 for the people repairing the island. Staff still live in most of it, and visitors stay at one end.",
+    "how": "The length, the roof and the bend at the north-eastern end follow the [laser survey](environment-agency-lidar). The [view from the church tower](commons-124883255) and another [from the same place](commons-124884764) show the row of windows, the piers and the porch.",
+    "photos": ["commons-124883255", "commons-124884764", "commons-153135839"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The photographs are from far off, so the places and sizes of the windows are estimates. The back is hidden in them, and its windows are guesses."
+      },
+      "description": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "start_date": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]}
+    },
+    "ele": 120.22,
+    "view": {"center": [-4.66651399, 51.16550683], "zoom": 18.3, "pitch": 62, "bearing": 30}
+  },
+  "model": {"file": "the-quarters.scad", "turn": 37.5}
+}

@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "castle",
+  "geometry": {"type": "Point", "coordinates": [-4.6595307, 51.16295683]},
+  "properties": {
+    "name": "Castle and Keep Cottages",
+    "group": "Buildings",
+    "osm": "w165491426;w296332065;w296332653;w296332654;w296332656",
+    "listing": ["NHLE 1104957", "NHLE 1016034"],
+    "start_date": "1243",
+    "description": "Henry III ordered a castle here in 1243. The Landmark Trust’s history says that what stands now may date from the Civil War of the 1640s. The ruined cottages inside it were roofed again between 1979 and 1981. Castle Cottage, against the north wall, began as a telegraph hut in 1894.",
+    "how": "The walls, roofs, turrets and the open courtyard follow the [laser survey](environment-agency-lidar). The [side towards the sea](commons-73047599) and the [south-eastern corner](commons-124938207) show the square bays, the small windows and the sloping feet of the walls. The [side towards the land](commons-116045597) shows the entrance and the battlements, and the [north side](commons-21921127) shows Castle Cottage. The door and windows in the courtyard come from [one photograph](commons-21921105). The [island’s history](landmark-trust-lundy-album) says the roofs are corrugated iron.",
+    "photos": ["commons-73047599", "commons-124938207", "commons-116045597", "commons-21921127", "commons-21921105", "commons-114952710", "commons-157802463"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "One photograph shows a door between two windows in the courtyard, and which wall they are in is a guess. The others there are copies of them. The number and places of the battlements, the slope of the walls and the sizes of the chimneys are estimates. The south side has no close photograph and is plain."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "landmark-trust-lundy-album"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "ele": 95.28,
+    "view": {"center": [-4.6595307, 51.16295683], "zoom": 18.6, "pitch": 64, "bearing": -60}
+  },
+  "model": {"file": "castle.scad", "turn": -10.8}
+}

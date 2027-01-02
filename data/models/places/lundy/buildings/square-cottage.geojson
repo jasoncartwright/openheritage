@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "square-cottage",
+  "geometry": {"type": "Point", "coordinates": [-4.66527696, 51.16504215]},
+  "properties": {
+    "name": "Square Cottage",
+    "group": "Buildings",
+    "osm": "w34179026",
+    "start_date": "1983",
+    "architect": "Philip Jebb",
+    "description": "This was the kitchen of a much larger house that was pulled down in 1982 and 1983. Its pyramid roof, drawn by Philip Jebb, recalls the towers the farmhouse next door had in 1838.",
+    "how": "The walls, the roof and the chimney follow the [laser survey](environment-agency-lidar). The [south front](commons-168421154) and the [view from the track](commons-157800996) show the windows. A [closer view](commons-153145118) shows how the small ones open.",
+    "photos": ["commons-168421154", "commons-157800996", "commons-153145118", "commons-153145172"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "No open photograph shows the north side. Its door and window are guesses. The west side is drawn plain."
+      },
+      "description": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "start_date": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]},
+      "architect": {"basis": "recorded", "sources": ["landmark-trust-lundy-album"]}
+    },
+    "ele": 111.41,
+    "view": {"center": [-4.66527696, 51.16504215], "zoom": 19.3, "pitch": 62, "bearing": 20}
+  },
+  "model": {"file": "square-cottage.scad", "turn": 18.4}
+}
