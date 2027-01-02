@@ -1,28 +1,11 @@
 use <openheritage-1.scad>
 
-module hillside(levels, start, spacing, bottom) {
-  nx = len(levels[0]);
-  ny = len(levels);
-  count = nx*ny;
-  rim = concat([for (i=[0:nx-2]) i], [for (j=[0:ny-2]) j*nx+nx-1],
-               [for (i=[nx-1:-1:1]) (ny-1)*nx+i], [for (j=[ny-1:-1:1]) j*nx]);
-  points = [for (j=[0:ny-1], i=[0:nx-1])
-              [start[0]+i*spacing[0],start[1]+j*spacing[1],levels[j][i]]];
-  triangles = [for (j=[0:ny-2], i=[0:nx-2]) let(k=j*nx+i)
-                 each [[k,k+nx,k+nx+1],[k,k+nx+1,k+1]]];
-  skirt = [for (i=[0:len(rim)-1]) let(next=(i+1)%len(rim))
-             [rim[i],rim[next],count+next,count+i]];
-  polyhedron(concat(points,[for (k=rim) [points[k].x,points[k].y,bottom]]),
-             concat(triangles,skirt,[[for (i=[0:len(rim)-1]) count+i]]),convexity=6);
-}
-
-
 // Metres above the lawn. Local north is up the garden towards the lane.
-$fn = 56;
+$fn = 44;
 R = 2.61;
 EAVES = 10.51;
 SECOND = 3.10;
-STONE = "granite";
+STONE = "carved-grey-stone";
 EDGE = "carved-grey-stone";
 ROOF = "slate";
 IRON = "black-iron";
@@ -31,9 +14,9 @@ module ring(z, radius, h, finish) {
   material(finish) translate([0,0,z]) cylinder(h,r=radius);
 }
 
-// Pointed lights to the main room and round-headed slits to the stair.
+// Pointed lights to the main room and narrow pointed slits to the stair.
 module light(direction, z, r, width, h, pointed=false) {
-  kind = pointed ? "pointed" : "round";
+  kind = "pointed";
   rotate([0,0,direction]) translate([0,-r,z]) {
     material(pointed?EDGE:"brown-granite") translate([0,-.034,-.08]) slab(.18) arch(kind,width+.17,h+.16);
     material("shadow") translate([0,-.051,0]) slab(.04) arch(kind,width,h);
@@ -74,9 +57,9 @@ module dormer(dir) {
 // is illustrative. Bearings run anticlockwise from the east.
 module facing(r, count, east) {
   function edge(j, n, k) = (360/n)*(j+.235*sin(360*j/n*13+127*k))+k*71;
-  function level(k) = .04+.164*k+.026*sin(114*k)+.009*cos(82*k);
+  function level(k) = .04+.167*k+.026*sin(114*k)+.009*cos(82*k);
   function point(a,r,z) = [r*cos(a),r*sin(a),z];
-  for (k=[0:60]) {
+  for (k=[0:59]) {
     n=count + round(5*sin(k*61));
     for (j=[0:n-1]) {
       seed=73*k+17*j;
@@ -85,8 +68,8 @@ module facing(r, count, east) {
       if (east ? cos((a+b)/2)>-.59 : cos((a+b)/2)<.9) {
         z=level(k)+.007;
         h=level(k+1)-.005;
-        front=r+.014+.009*sin(47*seed);
-        mat=seed%10<3?"granite":seed%10<6?"granite-rubble":"granite-courses";
+        front=r+.018+.006*sin(47*seed);
+        mat=seed%9<2?"carved-grey-stone":"granite";
         material(mat) polyhedron(
           [for (top=[0,1], at=[0:3]) let(
             u=at==0 || at==3 ? a : b,
@@ -101,11 +84,33 @@ module facing(r, count, east) {
   }
 }
 
+// Short overlapping courses follow the fall of the two slate roofs.
+// The survey fixes the pitch. The joints and laps are estimates.
+module slate_cone(r, top, height, rows) {
+  function radius(z) = r - z*(r-top)/height;
+      function pt(a,k,inner,z,h,tip,seed) =
+        let(up=k?z+h:tip,dist=radius(up)+(inner?-.061:(k?-.002:.028+.006*cos(seed))))
+          [dist*cos(a),dist*sin(a),up];
+  material("slate") cylinder(height,r-.02,top-.02);
+  for (j=[0:rows-1]) {
+    z=height*j/rows;
+    h=height/rows;
+    n=max(9,round(6.283*radius(z)/.388));
+    for (i=[0:n-1]) rotate([0,0,(360*i/n)+j*61]) {
+      seed=43*i+137*j;
+      tip=z-.012+.009*sin(73*seed);
+      material((i+7*j)%7 ? ROOF : "green-slate")
+        polyhedron([for (k=[0,1], u=[0:3]) pt(u==0||u==3?.026:360/n-.026,k,u>=2,z,h,tip,seed)],
+                   [[0,1,2,3],[7,6,5,4],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]]);
+    }
+  }
+}
+
 module main_tower() {
-  facing(R,39,false);
+  facing(R,29,false);
   ring(-.85,R,11.36,STONE);
   ring(0,R+.04,.37,"stained-rubble");
-  ring(3.42,R+.068,.105,"carved-grey-stone");
+  ring(3.42,R+.095,.117,"granite");
   for (a=[0,-90,180]) light(a,1.747,R,.78,1.572,true);
   for (a=[-49,-139,132]) light(a,4.38,R,.84,2.03,true);
   light(-2,4.8,R,.15,.68);
@@ -113,7 +118,7 @@ module main_tower() {
   ring(10.19,R+.096,.16,"carved-stone");
   ring(10.35,R+.175,.16,"carved-grey-stone");
   ring(10.477,R+.203,.055,"brown-granite");
-  material(ROOF) translate([0,0,EAVES]) cylinder(5.69,2.85,.22);
+  translate([0,0,EAVES]) slate_cone(2.85,.22,5.69,24);
 
   for (a=[-56,24,134,211]) dormer(a);
   material(IRON) translate([0,0,16.08]) {
@@ -131,12 +136,12 @@ module main_tower() {
 }
 
 module stair() {
-  facing(1.75,26,true);
+  facing(1.75,19,true);
   ring(-.68,1.75,11.95,STONE);
   ring(10.17,1.8,.15,EDGE);
   ring(10.32,1.88,.19,"carved-grey-stone");
   ring(10.477,1.918,.055,"brown-granite");
-  material(ROOF) translate([0,0,10.51]) cylinder(3.66,1.92,.18);
+  translate([0,0,10.51]) slate_cone(1.92,.18,3.66,16);
   for (z=[1.08,4.04,7.03,9.67]) light(87,z,1.75,.267,.933);
   material(IRON) translate([0,0,14.11]) cylinder(.48,.05,.017,$fn=8);
   material("brown-granite") translate([-1.872,-.091,14.2]) cube([2.026,.182,.145]);
@@ -156,12 +161,18 @@ translate([2.33,-1.90,0]) rotate([0,0,22]) {
 }
 
 // The clipped bow round the lawn side meets the hedge that is
-// already on the map beside the lane. The porch stands inside.
+// mapped beside the lane. The porch stands inside.
 // Local ground and hedge tops follow the survey. Ends are estimates.
 hedge([[-10.37,1.18,.68],[-4.7,1.06,.53],[-3.73,.26,.56],
        [-3.59,-1.25,.62],[-3.04,-2.62,.63],[-2.06,-3.54,.56],
        [-.73,-4.13,.48],[.66,-4.36,.41],[2.12,-4.4,.31],[3.58,-4.4,.19],[4.82,-4.21,.03],[5.385,-4.156,-.198]],
-      1.477,1.238,narrow=.06,round=.139,plant="yew-hedge",base=-.76);
+      1.758,1.482,narrow=.055,round=.214,plant="yew-hedge",base=-.76);
+
+// Side and return of the clipped hedge. The map gives the line
+// of the planting. Its height between the photographs is estimated.
+hedge([[5.79,-.65,-.32],[5.69,-4.48,-.41],[5.53,-10.65,-.38],[5.32,-17.36,.05],
+       [-1.62,-17.79,.54],[-8.75,-18.21,.85],[-11.34,-18.36,1.05]],
+       1.64,1.79,narrow=.083,round=.228,plant="yew-hedge",base=-.594);
 
 // Garden wall to the east of the stair, broken by the arched opening.
 material("sooty-rubble") translate([4.91,.146,-.91]) difference() {
@@ -179,32 +190,3 @@ translate([6.944,.089,-.373]) rotate([0,0,-66]) {
   material("black-iron")
     for (h=[.28,1.3]) translate([0,-.024,h]) cube([1.028,.04,.06]);
 }
-// The gate opens onto the lane marked w1533826154.
-// Follow the surveyed ground to the junction at the end of the hedge.
-// Use the higher of the two terrain resolutions beneath the lane.
-rotate([0,0,4.125]) material("worn-tarmac") hillside([
-  [-0.556, -0.544, -0.508, -0.528, -0.598],
-  [-0.349, -0.331, -0.303, -0.327, -0.408],
-  [-0.356, -0.34, -0.315, -0.348, -0.414],
-  [-0.363, -0.345, -0.321, -0.356, -0.422],
-  [-0.37, -0.346, -0.333, -0.352, -0.417],
-  [-0.378, -0.353, -0.331, -0.35, -0.422],
-  [-0.391, -0.364, -0.336, -0.351, -0.431],
-  [-0.404, -0.372, -0.352, -0.363, -0.441],
-  [-0.41, -0.379, -0.363, -0.384, -0.45],
-  [-0.408, -0.381, -0.37, -0.399, -0.471],
-  [-0.414, -0.384, -0.379, -0.398, -0.487],
-  [-0.422, -0.39, -0.388, -0.424, -0.504],
-  [-0.426, -0.387, -0.372, -0.427, -0.511],
-  [-0.423, -0.375, -0.369, -0.418, -0.499],
-  [-0.436, -0.364, -0.358, -0.395, -0.456],
-  [-0.441, -0.357, -0.333, -0.36, -0.411],
-  [-0.406, -0.343, -0.326, -0.338, -0.353],
-  [-0.36, -0.326, -0.305, -0.308, -0.307],
-  [-0.323, -0.302, -0.275, -0.265, -0.261],
-  [-0.288, -0.273, -0.259, -0.256, -0.251],
-  [-0.26, -0.251, -0.244, -0.241, -0.232],
-  [-0.232, -0.23, -0.225, -0.222, -0.221],
-  [-0.186, -0.191, -0.189, -0.194, -0.202],
-  [-0.355, -0.367, -0.368, -0.37, -0.387]
-], [7.082,-22.57], [1,1], -1.19);

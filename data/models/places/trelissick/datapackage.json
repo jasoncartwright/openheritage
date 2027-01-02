@@ -11,7 +11,7 @@
       "used_for": "Ground and roof heights from the 2022 composite and 2019, 2023 and 2024 laser surveys",
       "accessed": "2027-01-02"
     },
-    {"name": "wikimedia-commons", "used_for": "Views of the water tower from the lawn, lane and courtyard", "accessed": "2027-01-02"}
+    {"name": "wikimedia-commons", "used_for": "Views of the house, conservatory and water tower", "accessed": "2027-01-02"}
   ],
   "resources": [
     {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},

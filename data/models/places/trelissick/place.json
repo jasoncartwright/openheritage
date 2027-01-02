@@ -11,8 +11,9 @@
     "autumn": "S2A_30UUA_20261017_0_L2A",
     "winter": "S2A_30UUA_20240119_0_L2A"
   },
-  "guide": ["water-tower"],
+  "guide": ["trelissick-house", "water-tower"],
   "materials": {"walls": "stone", "roof": "slate"},
   "sun": {"azimuth": 150, "altitude": 39},
-  "view": {"center": [-5.03378687, 50.21714674], "zoom": 18.47, "pitch": 56, "bearing": 14}
+  "view": {"center": [-5.0331, 50.21648], "zoom": 16.78, "pitch": 49, "bearing": -13},
+  "sea": 0.9
 }
