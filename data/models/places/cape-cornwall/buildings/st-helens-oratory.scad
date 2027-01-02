@@ -5,12 +5,12 @@ use <openheritage-1.scad>
 X = 2.04;
 Y = 3.23;
 T = 0.69;
-RUBBLE = "granite-rubble";
-STONE = "lichened-sarsen";
+RUBBLE = "whinstone";
+STONE = "granite";
 
 module stone(x, y, z, w, d, h, lean=0, colour=STONE) {
-  material(colour) translate([x,y,z]) rotate([0,lean,0])
-    translate([-w/2,-d/2,0]) linear_extrude(h, scale = 0.964)
+  material(colour) translate([x,y,z]) rotate([4*cos(173*x+61*z),lean,5*sin(97*y+77*z)])
+    translate([-w/2,-d/2,0]) linear_extrude(h, scale = 0.84)
       polygon([[0.04,0],[w-0.04,0],[w,0.03],[w,d-0.03],
                [w-0.04,d],[0.03,d],[0,d-0.04],[0,0.04]]);
 }
@@ -27,22 +27,22 @@ material(RUBBLE) {
   ruined_wall([-X,Y-0.6], [-X,-Y+0.6], T,
     [[0,1.93],[0.71,1.83],[1.15,1.9],[1.77,1.91],[2.62,1.81],
      [3.31,1.91],[3.92,1.95],[4.56,1.87],[5.26,1.95]],base=-0.88);
-  ruined_wall([X,-1.65], [X,Y-0.6], T,
-    [[0,1.8],[0.7,1.73],[1.31,1.74],[1.73,1.66],[2.43,1.72],
-     [3.02,1.65],[3.63,1.74],[4.28,1.77]],base=-0.81);
+  ruined_wall([X,-1.39], [X,Y-0.6], T,
+    [[0,1.764],[0.41,1.646],[1.02,1.633],[1.39,1.569],[2.21,1.628],
+     [3.02,1.65],[3.63,1.74],[4.02,1.77]],base=-0.81);
 }
 
 // The jamb stones are taller and smoother than the infill.
-for (y = [-2.817,-1.468,2.846])
+for (y = [-2.95,-1.277,2.846])
   stone(X - 0.184,y,-0.66,0.48,0.47, y > 0 ? 2.66 : 2.479,0.9,"pale-granite");
 // Larger coursed blocks alongside the upright at each end of the east wall.
 for (j = [0:3], i = [0:4]) {
-  y = -1.187 + 0.732*i + 0.167*(j%2);
+  y = -1.022 + 0.732*i + 0.167*(j%2);
   stone(1.944,y,0.396 + j*0.312,0.274,0.699,0.303,(i+j)%3-1,
         (i+j)%3 == 1 ? "pale-granite" : "granite-rubble");
 }
 for (i = [0:5])
-  stone(1.81,-1.01+i*0.64,1.641,0.56,0.617,0.133+(i%2)*0.042,1,
+  stone(1.81,-1.01+i*0.64,1.589+0.07*cos(i*83),0.586,0.61,0.174+0.06*cos(i*104),7*cos(i*75),
         i%2 ? "warm-granite" : STONE);
 
 // A few large blocks interrupt the courses around the cross.
@@ -57,10 +57,10 @@ for (i = [-4:4]) {
   stone(i*0.418, -2.91, z, 0.459, 0.641, 0.122+0.019*(i%3), i*6, i%2 ? "warm-granite" : STONE);
 }
 stone(-0.055,-2.921,2.873,0.61,0.42,0.129,-3);
-material("granite") translate([-0.05,-3.054,2.951]) slab(0.254)
-  polygon([[-0.133,0],[-0.092,0.225],[-0.209,0.271],[-0.208,0.394],
-           [-0.108,0.416],[-0.082,0.555],[0.054,0.568],[0.104,0.43],
-           [0.206,0.39],[0.188,0.241],[0.109,0.223],[0.142,0]]);
+material("granite") translate([-0.05,-3.054,2.951]) rotate([0,-4,0]) scale([.92,.86,1.05]) slab(0.254)
+  polygon([[-0.133,0],[-0.092,0.225],[-0.209,0.271],[-.229,.323],[-0.208,0.394],
+           [-0.108,0.416],[-0.099,0.483],[-0.065,0.546],[-.012,.573],[0.054,0.553],[.093,.501],[0.104,0.43],
+           [0.196,0.39],[.221,.323],[0.188,0.241],[0.109,0.223],[0.142,0]]);
 
 // Low outer line, seen particularly clearly in the 2026 photograph.
 // Approximate course on the rising ground beyond the door.
@@ -69,10 +69,10 @@ GROUND = [0.99,1.05,1.12,1.20,1.25,1.28,1.28,1.26,1.23,
 for (i = [0:16]) {
   a = -166 + i*8.2;
   translate([-0.5,-3.26,0]) rotate(a)
-    stone(2.824,0,GROUND[i]-0.51,0.35,0.39,0.669+0.116*(i%3)/3,(i%5-2)*4,
+    stone(2.824+.08*cos(i*99),.02,GROUND[i]-.446,.334,.38,.57+.14*sin(i*57),14*sin(23*i),
           i%3 == 0 ? STONE : "pale-granite");
 }
-stone(1.979,-3.934,0.21,0.341,0.39,1.216,-5);
+stone(1.979,-3.934,0.21,0.381,0.423,1.317,-5);
 translate([0.564,-4.768,1.261]) rotate([-26,0,12])
   stone(0,0,-0.34,0.69,0.167,0.58,0,"pale-granite");
 stone(-1.772,-4.492,0.52,0.94,0.68,0.812,-8);
@@ -90,7 +90,7 @@ for (k=[0:9]) {
   stone(-1.737,y,1.817,0.586,0.531,0.122+0.028*(k%3),k%3-1);
 }
 for (k=[0:3])
-  stone(1.982,-1.194,0.302+k*0.35,0.256,0.413,0.337,2-k,"lichened-sarsen");
+  stone(1.982,-1.061,0.302+k*0.35,0.256,0.413,0.337,2-k,"lichened-sarsen");
 // Outer enclosure and spur. Local ground level in column 3. The
 // surviving foot is much lower than a complete field wall.
 ENCLOSURE = [
@@ -165,11 +165,56 @@ ENCLOSURE = [
   [-6.15, -1.57, 0.36, -96],
   [-6.2, -2.11, 0.436, -96]
 ];
+
+// Angular footings with two staggered sizes of rubble. The joints do
+// not run up the wall and there are gaps in the top course.
 for (i=[0:len(ENCLOSURE)-1]) {
   p=ENCLOSURE[i];
-  translate([p.x,p.y,p.z]) rotate([0,0,p[3]+(i%5-2)*4]) {
-    stone(0,0,-.24,.548,.512,.495+.043*(i%4),i%3-2,i%2 ? STONE : RUBBLE);
-    if ((p.y>1 || i>61) && i%8!=0)
-      stone(.04,-.03,.19+.04*(i%4),.48,.41,.22+.032*(i%3),3-i%5,"granite");
+  translate([p.x,p.y,p.z+.091]) rotate([0,0,p[3]+sin(79*i)*8]) {
+    material(i%4 ? STONE : "lichened-sarsen")
+      rough_stone([.72,.572,.352+.084*sin(53*i)],142+i,.21,.091,.48);
+    if ((p.y>1 || i>61) && i%5!=0)
+      material(i%3 ? RUBBLE : "pale-granite")
+        translate([.115,-.04,.214+.056*sin(53*i)])
+          rough_stone([.443,.461,.17+.066*sin(i*67)],245+i,.17,.061,.142);
   }
+}
+// Irregular blocks over the east windowless wall, in both gables and
+// in the triangular infill flanking the upright slabs below the cross.
+for (i=[0:14]) {
+  x=-1.85+i*.263;
+  for (side=[-1,1]) {
+    h=(side<0 ? 2.91 : 3.04)-abs(x)*.52;
+    translate([x+.032*cos(83*i),side*3.017,h-.046])
+      material(i%4 ? STONE : "pale-granite")
+        rough_stone([.378,.56,.09+.072*(1+sin(93*i))],102+i+20*side,.19,.04,.194);
+  }
+}
+for (i=[0:9]) {
+  translate([1.768,-.986+.373*i,1.64+.052*sin(47*i)])
+    material(i%4 ? "bare-sarsen" : STONE)
+      rough_stone([.583,.446,.113+.067*(1+cos(101*i))],142+i,.16,.053,.18);
+}
+for (j=[0:3], i=[0:7]) {
+  x=-1.759+i*.495+.17*(j%2);
+  h=1.38+j*.336+.06*sin(31*i+j);
+  if (h < 2.68-.51*abs(x) && (abs(x)>.57 || h>1.91))
+    translate([x,-3.206,h])
+      material((i+j)%3 ? STONE : "lichened-sarsen")
+        rough_stone([.57,.289,.241+.046*cos(83*j+33*i)],i+32*j+19,.13,.06,.133);
+}
+
+
+// Small facing stones in the back gable and down the western wall.
+for (j=[0:11], i=[0:10]) {
+  x=-1.928+i*.39+.141*(j%2);
+  z=.377+j*.226+.041*sin(61*i+32*j);
+  if (z<2.92-abs(x)*.51 && abs(x)<1.94 && (5*i+2*j)%9!=0)
+    stone(x,3.184+.027*sin(i*93+j),z,.362+.083*sin(141*i+31*j),.164,.202+.032*cos(59*j+71*i),
+          6*sin(i*39+j*67),(i+j)%3==0?"bare-sarsen":"granite");
+}
+for (j=[0:5], i=[0:13]) {
+  y=-2.72+i*.39+.13*(j%2);
+  if ((i+2*j)%5!=1)
+    stone(-1.986,y,.322+j*.23,.192,.431+.084*sin(i*59),.221+.031*cos(i*83),3*sin(47*i),i%4?"granite":STONE);
 }

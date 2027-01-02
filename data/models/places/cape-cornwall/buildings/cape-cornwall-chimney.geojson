@@ -24,8 +24,8 @@
       },
       "details": {
         "basis": "guess",
-        "sources": ["wikimedia-commons"],
-        "note": "The jambs, ring courses, panel depth, tablet and low rocks alongside the foot are scaled from the photograph. The tablet is left blank. Individual stones and the precise direction of the opening are uncertain. The rock faces around the plinth are estimated. The bench is omitted because its position is uncertain."
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The jambs, ring courses, panel depth, tablet and low rocks alongside the foot are scaled from the photograph. The tablet is left blank. Individual stones and the precise direction of the opening are uncertain. The rock faces around the plinth are estimated. The bench is omitted because its position is uncertain. The exposed ridges follow the local survey slope. The individual outcrop edges and heights are estimates from the uphill photographs."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
