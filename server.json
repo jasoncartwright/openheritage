@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "uk.openheritage/openheritage",
+  "title": "OpenHeritage",
+  "description": "Castles, houses, gardens and ancient sites across the UK, with maps, photos and 3D models.",
+  "version": "1.0.0",
+  "websiteUrl": "https://openheritage.uk/data#mcp",
+  "repository": {
+    "url": "https://github.com/OpenCommonsUK/openheritage",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://openheritage.uk/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://openheritage.uk/mcp"
+    }
+  ]
+}
