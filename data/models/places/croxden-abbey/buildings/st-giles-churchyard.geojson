@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-giles-churchyard",
+  "geometry": {"type": "Point", "coordinates": [-1.90496579, 52.95616361]},
+  "properties": {
+    "name": "Churchyard of St Giles' Church",
+    "ele": 133.24,
+    "how": "The walls, the war memorial and four of the gravestones stand where the [laser survey](environment-agency-lidar) found them. The other graves are from photographs of [the south side](commons-141156788) and [the north side](commons-163151440).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Trees hide the south end of the west wall from the survey, so its last 9 metres are a guess. The rest of it, and the south side, are left out"
+      },
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The walls and the war memorial. Most of the graves are a guess"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Graves other than the four in the survey can be a few metres out, and some are missing. The top of the war memorial is from one photograph"
+      }
+    },
+    "group": "Buildings",
+    "description": "Low stone walls stand round the parish church and its graves. South-west of the porch is the war memorial, a tall, thin shaft of stone on a square block.",
+    "photos": ["commons-141156788", "commons-163120280", "commons-163151440"]
+  },
+  "model": {"file": "st-giles-churchyard.scad", "turn": 6.16}
+}

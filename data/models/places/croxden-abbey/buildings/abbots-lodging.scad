@@ -101,13 +101,27 @@ translate([-32, 66, 2]) {  // zero is in the middle of the group, on the grass
   // ---- The abbot's lodging ----
   wall([35, -62.5], [30, -71.3], 1, [[0, -1.1], [1, 0.7], [2, 0.6], [3, 0.3], [4, 0.4], [5, 0], [6, 0], [7, 0.7], [8, 0.7], [9, 0.2], [10.1, -0.5]], foot = -2.8, seed = 269);
   wall([30, -71.3], [50, -82], 1,
-    [[0, -0.3], [1, 0.1], [2, -0.4], [3, -0.8], [4, -1.6], [5, -0.5], [6, -0.1], [7, -1], [9, -1], [11, -0.8], [12, -1], [13, 0], [14, 1.6], [15, 2.4], [15.8, 2.9],
+    [[0, -0.3], [1, 0.1], [2, -0.3], [2.1, -0.75], [3.3, -0.8], [3.4, -1.2], [4.6, -1.2], [4.7, -0.5], [6, -0.1], [7, -1], [9, -1], [11, -0.8], [12, -1], [13, 0], [14, 1.6], [15, 2.4], [15.8, 2.9],
      [16.7, 3.25], [17.5, 3], [18.2, 2.9], [19, 2.3], [20, 1.1], [21, -0.6], [22.7, -0.3]],
     [[16.6, -1, 1.6, 3.6, 1.15, 0.22]], foot = -2.8, seed = 271);
   for (s = [14.6, 18.6]) let (p = [30, -71.3] + s * [20, -10.7] / 22.68 + 0.52 * [10.7, 20] / 22.68) shaft(p, 0.16, 0.2, 1.7);   // where ribs began, inside
   footing([[36.5, -65, -1.5], [37, -69, -1.5]], 0.9, 277);
   footing([[41, -67, -1.5], [51, -72, -1.6]], 0.9, 281);
 
-  // ---- The drain, lined with stone, that carried water under these buildings ----
-  for (s = [-0.55, 0.55]) footing([[52.3 + s * 0.77, -58.7 + s * 0.64, -1.75], [58.1 + s * 0.77, -65.6 + s * 0.64, -1.85]], 0.35, 283 + s * 2);
+  // ---- The drain, lined with stone, that carried water past the latrine and under these buildings ----
+  // The ground can't be cut so narrowly, so the water is drawn just above it, and its walls a little too high.
+  drain([7, -59.9, -1.72], [28, -60, -1.68], 0.28, 0.14, 401);
+  drain([51.4, -61, -1.42], [56.9, -68, -1.76], 0.14, 0.1, 431);
+}
+
+// A length of drain between two points of [x, y, height of the water], and how far its walls on the left and the right rise above that
+module drain(from, to, left, right, seed) {
+  long = norm([to[0] - from[0], to[1] - from[1]]);
+  n = round(long / 0.8);
+  r = rands(-1, 1, 2 * n, seed);
+  translate([from[0], from[1], 0]) rotate(atan2(to[1] - from[1], to[0] - from[0])) {
+    for (k = [0 : n - 1], s = [0, 1]) let (top = from[2] + (to[2] - from[2]) * (k + 0.5) / n + (s == 0 ? left : right) + r[k + s * n] * 0.05)
+      material(k % 4 == 1 ? CORE : "stained-grey-stone") translate([k * long / n, s == 0 ? 0.38 : -0.88, top - 1.1]) cube([long / n - 0.02, 0.5, 1.1]);
+    material("still-water") rotate([90, 0, 0]) linear_extrude(0.8, center = true) polygon([[0, from[2] - 0.3], [long, to[2] - 0.3], [long, to[2]], [0, from[2]]]);
+  }
 }

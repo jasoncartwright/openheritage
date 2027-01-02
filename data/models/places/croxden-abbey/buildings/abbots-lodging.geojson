@@ -16,7 +16,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "Which room was which comes from OpenStreetMap and the lie of the walls, and may be wrong. The lowest foundations are drawn from a few points of the survey, so some are left out. [The drain](commons-156138498) is a line of stones here, without its water"
+        "note": "Which room was which comes from OpenStreetMap and the lie of the walls, and may be wrong. The lowest foundations are drawn from a few points of the survey, so some are left out. [The drain](commons-156138498) is where the survey dips, but its water is drawn just above the grass, because the ground here can't be cut so narrowly. Only two lengths of it are drawn"
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
