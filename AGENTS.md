@@ -13,6 +13,7 @@ Read [Work with the person who sent you](#work-with-the-person-who-sent-you) and
 | Make a 3D model of a place that has none, or add a whole place | [Before you start](#before-you-start) and [Set up](#set-up), then follow [docs/recipe.md](docs/recipe.md) from step 1 |
 | Correct a fact, a name or a position | [Set up](#set-up), then [Correct a fact](#correct-a-fact) |
 | Add one building to a place | [Set up](#set-up), then [Add or improve a building](#add-or-improve-a-building) |
+| Make something move on the map, such as a bridge that opens | [Set up](#set-up), then [When something moves](docs/recipe.md#when-something-moves) |
 | Carry on with work that was begun | Your notes in `build/notes.md`, `git status` and `git log`, then the part that you had reached |
 | Answer the comments on a pull request | [After you send it](#after-you-send-it) |
 | Find laser surveys, or see whether one covers a place | [docs/laser-surveys.md](docs/laser-surveys.md), for all of the UK, with licences and gaps |

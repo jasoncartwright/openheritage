@@ -170,6 +170,11 @@ class Building:
         return {part["id"]: part for part in self.model.get("parts", [])}
 
     @property
+    def moving(self):
+        """The parts that a button on the map moves. Each is drawn by itself, so that nothing is missing where it was."""
+        return [move["part"] for movement in self.model.get("movements", []) for move in movement["moves"]]
+
+    @property
     def shown(self):
         """The parts to draw: those outside, and for a standing building only those still there. None means everything."""
         if not self.parts:
