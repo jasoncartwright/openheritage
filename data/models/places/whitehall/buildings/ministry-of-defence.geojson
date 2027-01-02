@@ -1,0 +1,44 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ministry-of-defence",
+  "geometry": {"type": "Point", "coordinates": [-0.12485519, 51.50401762]},
+  "properties": {
+    "name": "Ministry of Defence",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w30656117;w1172130354;w1172130355;w1172130356;w1172130357;w1172130358;w1172130359;w1172130360;w1172130370;w1172130371;w1172130373;w1172130374;w1172130376;w547280172;w547280173;w547280175;w547280174;w1172130361;w1172130362;w1172130363;w1172130364;w1172130365;w1172130366;w1172130367;w1172130368;w1172130369;w1172130372;w1172130375",
+    "wikidata": "Q1143261",
+    "listing": ["NHLE 1278223"],
+    "start_date": "1959",
+    "architect": "Vincent Harris",
+    "description": "Vincent Harris designed this block of offices. Work began just before the Second World War and ended in 1959. Parts of much older buildings are kept inside, including a vaulted cellar from the 16th century that was part of the Palace of Whitehall. The two stone giants by the north door are Earth and Water, by Charles Wheeler.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the heights are from the [laser survey](environment-agency-lidar). The windows, the corner blocks and the north doorway are read from photographs of [the north end](commons-28232332), [the side to Whitehall](commons-80810500) and [the side to Richmond Terrace](commons-168527238).",
+    "photos": ["commons-28232332", "commons-80810500", "commons-193475696", "commons-159707710", "commons-168527238", "commons-116944564"],
+    "ele": 4.6,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Windows are spaced evenly along each wall, so their number can be wrong. Earth and Water are plain shapes. The side to the river is drawn like the side to Whitehall."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "view": {"center": [-0.124856, 51.504341], "zoom": 17.1, "pitch": 58, "bearing": 140}
+  },
+  "model": {
+    "file": "ministry-of-defence.scad",
+    "turn": 0,
+    "parts": [
+      {"id": "lower-floors", "name": "Lower floors"},
+      {"id": "entrances", "name": "Entrances"},
+      {"id": "lower-blocks", "name": "Lower blocks"},
+      {"id": "tall-blocks", "name": "Tall blocks"}
+    ]
+  }
+}

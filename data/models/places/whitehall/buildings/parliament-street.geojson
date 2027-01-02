@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "parliament-street",
+  "geometry": {"type": "Point", "coordinates": [-0.12584136, 51.50204467]},
+  "properties": {
+    "name": "Parliament Street fronts",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w547238371;w547238373;w547238386;w547238387;w547238388;w547238370",
+    "listing": ["NHLE 1224206", "NHLE 1265852", "NHLE 1226468", "NHLE 1265869", "NHLE 1226437"],
+    "description": "Five buildings stand in a row where Whitehall turns into Parliament Street. From the north they are 85 Whitehall, a brick house; number 54, which Alfred Williams designed for Grindlay's Bank in 1898; number 53, in brick and baked clay, by H. Huntly-Gordon in 1896; numbers 49 and 50, all in white; and the Red Lion, a pub with a red lion in its gable.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the heights are from the [laser survey](environment-agency-lidar). The fronts are read from photographs of [85 Whitehall and number 54](commons-60878573), [number 53](commons-163510641) and [the Red Lion and its neighbours](commons-69356909).",
+    "photos": ["commons-60878573", "commons-69356909", "commons-163510641", "commons-14161142", "commons-136584815"],
+    "ele": 4.7,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The sides and backs are a guess. The baked clay of number 53 is by Leach, and the rest of the carving here is left out or plain."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "view": {"center": [-0.125748, 51.502287], "zoom": 18.2, "pitch": 42, "bearing": 65}
+  },
+  "model": {
+    "file": "parliament-street.scad",
+    "turn": -1.5,
+    "parts": [
+      {"id": "red-lion", "name": "The Red Lion"},
+      {"id": "white-front", "name": "49–50 Parliament Street"},
+      {"id": "number-53", "name": "53 Parliament Street"},
+      {"id": "number-54", "name": "54 Parliament Street"},
+      {"id": "number-85", "name": "85 Whitehall"}
+    ]
+  }
+}

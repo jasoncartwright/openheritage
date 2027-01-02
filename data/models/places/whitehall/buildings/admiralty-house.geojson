@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "admiralty-house",
+  "geometry": {"type": "Point", "coordinates": [-0.12724152, 51.50467499]},
+  "properties": {
+    "name": "Admiralty House",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w140467283;w1392377003;w1392377004",
+    "wikidata": "Q779754",
+    "listing": ["NHLE 1267114"],
+    "start_date": "1788",
+    "architect": "Samuel Pepys Cockerell",
+    "description": "The First Lord of the Admiralty, the minister in charge of the Navy, had this house. It was designed by Samuel Pepys Cockerell and opened in 1788. First Lords lived here until 1964, and Winston Churchill was one of them, twice.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the heights are from the [laser survey](environment-agency-lidar). Few photographs show more than a corner of it, so the rows of windows follow those on the side to Horse Guards Parade.",
+    "photos": ["commons-28379197"],
+    "ele": 3.9,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Most of the walls are hidden by other buildings, and their windows are a guess."},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.127373, 51.505524], "zoom": 18.2, "pitch": 55, "bearing": 75}
+  },
+  "model": {"file": "admiralty-house.scad", "turn": 16, "parts": [{"id": "house", "name": "The house"}]}
+}

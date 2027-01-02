@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "royal-united-services-institute",
+  "geometry": {"type": "Point", "coordinates": [-0.12594922, 51.5040441]},
+  "properties": {
+    "name": "Royal United Services Institute",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w31117836",
+    "wikidata": "Q1464767",
+    "listing": ["NHLE 1266924"],
+    "start_date": "1895",
+    "architect": "Aston Webb and Ingress Bell",
+    "description": "The Duke of Wellington started this institute in 1831, so that officers could study war as a science. Aston Webb and Ingress Bell designed its building, which was put up between 1893 and 1895. It is faced in the same stone as the Banqueting House next door, to go with it.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the heights are from the [laser survey](environment-agency-lidar). The levels are read from the edges of two photographs of the Banqueting House, [one from the north](commons-62764981) and [one from further off](commons-63371275).",
+    "photos": ["commons-62764981", "commons-63371275"],
+    "ele": 4.4,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Trees hide most of the front in the photographs, so how the windows are spaced is a guess. The carved frieze is a row of plain scrolls, and the back is a guess."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "view": {"center": [-0.125895, 51.504313], "zoom": 18.7, "pitch": 58, "bearing": 60}
+  },
+  "model": {"file": "royal-united-services-institute.scad", "turn": 13, "parts": [{"id": "building", "name": "The building"}]}
+}

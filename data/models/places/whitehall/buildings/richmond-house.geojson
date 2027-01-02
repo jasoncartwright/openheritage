@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "richmond-house",
+  "geometry": {"type": "Point", "coordinates": [-0.12573869, 51.50215226]},
+  "properties": {
+    "name": "Richmond House",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w31117518;w838933547;w1490173173;w1490173174;w1490173175;w1490173193;w1490173180;w1490173179;w1490173181;w1490173183;w1490173184;w1490173187;w1490173188;w1490173190;w1490173192;w1490173182",
+    "wikidata": "Q7330894",
+    "listing": ["NHLE 1235174"],
+    "architect": "William Whitfield",
+    "description": "Two buildings are joined here. Richmond Terrace is a row of eight houses, designed by Thomas Chawner in 1819 and built by 1824. In the 1980s only its front part was kept, and William Whitfield designed new offices behind, with striped brick towers to Whitehall. Parliament has looked at using the site while the House of Commons is repaired.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the heights are from the [laser survey](environment-agency-lidar). The towers and bay windows are read from photographs of [the front to Whitehall](commons-136541121) and [the same front from further south](commons-130998866). The terrace is from [its middle](commons-171603138) and [its west end](commons-64110068).",
+    "photos": ["commons-136541121", "commons-130998866", "commons-12409953", "commons-139009273", "commons-171603138", "commons-64110068", "commons-33872093"],
+    "ele": 4.6,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Windows are spaced evenly along each wall, so their number can be wrong. The backs and the courts, which the public can't see, are a guess above the heights that the laser survey gives."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "twentieth-century-society-richmond-house"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "view": {"center": [-0.125184, 51.502683], "zoom": 17.7, "pitch": 58, "bearing": 125}
+  },
+  "model": {
+    "file": "richmond-house.scad",
+    "turn": 2,
+    "parts": [{"id": "whitehall-front", "name": "Front to Whitehall"}, {"id": "richmond-terrace", "name": "Richmond Terrace"}, {"id": "back", "name": "Back"}]
+  }
+}

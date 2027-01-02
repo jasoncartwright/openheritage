@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "gwydyr-house",
+  "geometry": {"type": "Point", "coordinates": [-0.12592798, 51.50405706]},
+  "properties": {
+    "name": "Gwydyr House",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w31119923",
+    "wikidata": "Q281113",
+    "listing": ["NHLE 1066107"],
+    "start_date": "1772",
+    "description": "Peter Burrell had this brick house built in 1772. It is the Wales Office now, and takes its name from their son, who became Lord Gwydyr.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the heights are from the [laser survey](environment-agency-lidar). The front is read from photographs of [the whole of it](commons-70522279) and [the door](commons-36628938).",
+    "photos": ["commons-70522279", "commons-36628938"],
+    "ele": 4.5,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back and the sides are a guess."},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.125902, 51.504133], "zoom": 18.7, "pitch": 58, "bearing": 95}
+  },
+  "model": {"file": "gwydyr-house.scad", "turn": 5.8, "parts": [{"id": "house", "name": "The house"}]}
+}
