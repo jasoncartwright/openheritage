@@ -32,6 +32,10 @@
       "default": 1,
       "description": "How strongly rushes and heather colour the grass when crags are drawn. Zero keeps the underlying grass colour."
     },
+    "contours": {
+      "type": "boolean",
+      "description": "Makes the hills that no laser survey covers from Ordnance Survey's contours, every 10 metres of height, instead of its heights every 50 metres. In Great Britain only."
+    },
     "sheer_coast": {
       "type": "number",
       "minimum": 10,
