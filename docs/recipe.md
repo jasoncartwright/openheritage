@@ -134,6 +134,8 @@ If you need a material, a part or a format that doesn't exist, make it in a pull
 
 Put everything that a visitor would look for in `guide.geojson` or in its building file, with a `group`. Write a sentence or two about each in your own words, from sources that you name. Set `view` so that the thing fills the picture and is seen from its best side. Then put the names in order in `guide` in `place.json`, as somebody would walk round. Start with what people come for, because the page lists the group of the first entry first: Landscape at the Giant's Causeway, Gardens at Clumber Park.
 
+**The map opens on the broad place, and not on one thing in it.** Set the `view` in `place.json` so that somebody can tell at once what kind of place it is: a cove with its cliffs and the sea, a house in its park, a castle on its rock. That goes for a place where only one or two things are drawn too. Sennen to Penberth first opened on a capstan, and nobody could tell that it was a stretch of coast. The close view goes in the thing's own `view`. Where the place is one object, such as Merkland Cross, that object is what to open on.
+
 ### Choosing viewpoints
 
 A viewpoint puts the visitor on a spot where people stop to look, as the symbol on an Ordnance Survey map does. It goes in `guide.geojson` with the group `Viewpoints`, after everything else in the guide, and [its `view` says where somebody stands and what they look at](formats.md#inside-the-files).
