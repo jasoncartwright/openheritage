@@ -1,0 +1,14 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "septaria-and-brick",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.5271, 0.314, 0.162, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {
+        "description": "Rough lumps of brown septaria with broken courses of thin red Roman brick, as in Colchester Castle",
+        "paint": "septaria",
+        "metres_per_repeat": [4, 4]
+      }
+    }
+  ]
+}
