@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [170000, 51400],
+  "extent": [169300, 50700, 170700, 52100],
+  "core": [169600, 51000, 170400, 51800],
+  "laser": {"survey": 2022},
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"}
+}
