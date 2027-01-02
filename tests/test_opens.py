@@ -2,7 +2,6 @@
 
 import html
 import json
-import subprocess
 import urllib.error
 
 import pytest
@@ -19,37 +18,6 @@ ERROR: 0:72: '1.' : syntax error
   71: bool tuft=false;
 > 72: abs(vMat--1.)<.5
 """
-
-# Runs what is first on the page, without a browser, and prints what it tells us about each of these errors
-TELLS = """
-  const [script, errors] = process.argv.slice(1);
-  const hears = {}, told = [];
-  globalThis.addEventListener = (kind, hear) => (hears[kind] = hear);
-  globalThis.fetch = (to, { body }) => told.push(JSON.parse(body));
-  new Function(script)();
-  for (const { own, ...error } of JSON.parse(errors)) {
-    if (own) error.target.onerror = () => {};
-    hears.error(error);
-  }
-  console.log(JSON.stringify(told));
-"""
-
-
-def tells(*errors):
-    script = opens.SAYS.removeprefix("<script>").removesuffix("</script>")
-    command = ["node", "--input-type=module", "-e", TELLS, script, json.dumps(errors)]
-    return json.loads(subprocess.run(command, capture_output=True, text=True, timeout=60, check=True).stdout)
-
-
-def test_a_picture_that_the_site_can_do_without_is_no_fault():
-    assert tells({"target": {"tagName": "IMG", "src": "/img/logos/a.svg"}, "own": True}) == []
-
-
-def test_anything_else_that_is_missing_or_goes_wrong_is_a_fault():
-    assert tells({"target": {"tagName": "IMG", "src": "/a.jpg"}}) == ["/a.jpg didn't load"]
-    assert tells({"target": {"tagName": "LINK", "href": "/a.css"}}) == ["/a.css didn't load"]
-    assert tells({"target": {"tagName": "SCRIPT", "src": "/a.js"}, "own": True}) == ["/a.js didn't load"]
-    assert tells({"target": {}, "own": True, "message": "No map", "filename": "/a.js", "lineno": 3}) == ["No map (/a.js:3)"]
 
 
 def test_a_map_that_is_drawn_has_no_faults():

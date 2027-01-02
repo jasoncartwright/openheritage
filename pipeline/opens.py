@@ -27,9 +27,7 @@ THIN = 0.02  # less than that is enough for a long hedge or wall: this times its
 SAYS = """<script>
   // First on the page, so that nothing goes wrong before it listens
   const TELL = (what, about) => fetch(`/tell/${what}`, { method: 'POST', body: JSON.stringify(about) });
-  // A picture that has an `onerror` may be missing, because the site says itself what happens then. An organisation without an icon is one
-  const expected = ({ target }) => target?.tagName === 'IMG' && target.onerror;
-  addEventListener('error', (e) => expected(e) || TELL('wrong', e.message ? `${e.message} (${e.filename}:${e.lineno})` : `${e.target?.src || e.target?.href} didn't load`), true);
+  addEventListener('error', (e) => TELL('wrong', e.message ? `${e.message} (${e.filename}:${e.lineno})` : `${e.target?.src || e.target?.href} didn't load`), true);
   addEventListener('unhandledrejection', (e) => TELL('wrong', String(e.reason?.stack || e.reason)));
   const { error } = console;
   console.error = (...words) => {
