@@ -1,0 +1,39 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "japanese-gateway",
+  "geometry": {"type": "Point", "coordinates": [-0.29745697, 51.47187798]},
+  "properties": {
+    "name": "Japanese Gateway (Chokushi-Mon)",
+    "group": "Buildings",
+    "osm": "w118650969",
+    "wikidata": "Q27082382",
+    "listing": ["NHLE 1251790"],
+    "building": "yes",
+    "building:material": "wood",
+    "roof:material": "copper",
+    "start_date": "1910",
+    "description": "A copy, at four-fifths of the size, of a gate of the temple of Nishi Hongan-ji in Kyoto. It was made for an exhibition in London in 1910 and moved here a year later.",
+    "how": "The curves of both roofs, the ridge and the top of the railing follow the laser survey. Posts, beams, doors and the steps inside the railing are measured from photographs. The carvings are simple shapes that only hint at the real ones.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "OpenStreetMap has the outline of the railing. The roof is a little smaller"
+      },
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "Heights under the roof are from photographs"},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The carvings are simplified: pierced rings stand for flowers, clouds and figures"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-27956734", "commons-166300911", "commons-147135301", "commons-164563244", "commons-147135347", "commons-71617567", "commons-71617578"],
+    "ele": 9.7,
+    "events": [{"date": "1911", "what": "moved", "note": "To Kew, from the Japan-British Exhibition in London", "sources": ["wikipedia"]}]
+  },
+  "model": {"file": "japanese-gateway.scad", "turn": -32.25}
+}

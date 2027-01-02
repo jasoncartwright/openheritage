@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "queens-beasts",
+  "geometry": {"type": "Point", "coordinates": [-0.29238923, 51.47913711]},
+  "properties": {
+    "name": "Queen's Beasts",
+    "group": "Buildings",
+    "start_date": "1958",
+    "artist": "James Woodford",
+    "description": "Ten heraldic animals in Portland stone that sit in a line in front of the Palm House, each behind a shield. They are copies of the ones made for the Queen's coronation in 1953.",
+    "how": "Their places and sizes are judged from [a photograph](commons-71647754) and the plan of the terrace. Each animal is our own simple likeness of its kind, and not a copy of the statue. They stand in the order that [Wikipedia](wikipedia-queens-beasts) gives for 1953, and the order here may be different.",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "outline": {"basis": "guess"},
+      "heights": {"basis": "recorded", "sources": ["wikipedia-queens-beasts"], "note": "About 1.8 metres. The plinths are judged from photographs"},
+      "details": {"basis": "guess", "note": "The animals are our own shapes, without the arms on their shields. Their order along the terrace is a guess"},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"], "note": "The year they were put here"},
+      "artist": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-71647754", "commons-166010478"],
+    "ele": 5.7,
+    "view": {"center": [-0.292314, 51.479093], "zoom": 20.6, "pitch": 74, "bearing": 318}
+  },
+  "model": {"file": "queens-beasts.glb", "turn": 20.25}
+}

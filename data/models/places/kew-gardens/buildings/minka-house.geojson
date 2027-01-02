@@ -1,0 +1,36 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "minka-house",
+  "geometry": {"type": "Point", "coordinates": [-0.30065765, 51.47861815]},
+  "properties": {
+    "name": "Minka House",
+    "group": "Buildings",
+    "osm": "w119082921",
+    "building": "house",
+    "description": "A Japanese farmhouse of about 1900, taken apart near Okazaki and put together again at Kew in 2001.",
+    "how": "Every roof is fitted to the laser survey. The entrance side is drawn from [one photograph](commons-134118148), whose viewpoint was worked out from the measured roofs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The edges of the roofs are measured. The walls are set back under them by a guess."
+      },
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The photograph shows most of the entrance side, on the east. The other three sides, the gables and the part of the east side behind trees are a guess, and are kept plain. The [timbers inside](commons-134118145) are not drawn."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "ele": 4.9,
+    "photos": ["commons-134118148", "commons-134118145"],
+    "start_date": "1900~",
+    "events": [{"date": "2001", "what": "moved", "note": "From near Okazaki in Japan, where it was a farmhouse", "sources": ["wikipedia"]}],
+    "view": {"center": [-0.300656, 51.478621], "zoom": 19.5, "pitch": 64, "bearing": 290}
+  },
+  "model": {"file": "minka-house.scad", "turn": 1.35}
+}
