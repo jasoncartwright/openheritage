@@ -2123,6 +2123,20 @@ const P = {
   baresarsen: [3.6, 3.6, (g, n) => crusted(g, n, ['#c2beb3', '#a39e92'], '#7d776a', '#d8d6cc', 0.05)],
   lichenedsarsen: [3.6, 3.6, (g, n) => crusted(g, n, ['#b9b29f', '#9c9582'], '#5f5743', '#cccab6', 0.62)],
   weatheredlog: [1.8, 1.8, (g, n) => crusted(g, n, ['#b39c7c', '#8f7a60'], '#5f4f3e', '#c4b496', 0.1)],
+  brownrender: [
+    3,
+    3,
+    (g, n) => {
+      rock(g, n, '#a58c73', [
+        ['#9a7e68', 60, 0.08, 0.1],
+        ['#b59a84', 60, 0.07, 0.1],
+        ['#7a6250', 1300, 0.0042, 0.6],
+        ['#574536', 420, 0.006, 0.6],
+        ['#cdb9a5', 260, 0.003, 0.5],
+      ]);
+      speckle(g, n, 0, 0.12);
+    },
+  ],
   stainedconcrete: [2.4, 2.4, (g, n) => crusted(g, n, ['#a48d77', '#8f7a67'], '#7a6552', '#c08a4a', 0.2)],
   louvre: [
     'bay',
