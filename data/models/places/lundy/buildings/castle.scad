@@ -4,7 +4,7 @@ use <openheritage-1.scad>
 // Measured on the 2024 laser survey. The openings towards the sea are from commons-73047599 and commons-124938207.
 W = "granite-rubble";
 T = "pale-granite";
-R = "weathered-lead";  // corrugated iron
+R = "lead";  // corrugated iron
 BRICK = "old-red-brick";
 COURT = 2.75;  // the height of the courtyard
 
@@ -103,6 +103,6 @@ openings() {
   }
   translate([-1.6, 10.45, 2.95]) rotate(180) opening("flat", 1.1, 2.1, fill = "dark-timber", sides = T, depth = 0.5);
 }
-tilt() material("weathered-lead") linear_extrude(0.1) offset(delta = 0.12) polygon(CP);
+tilt() material("lead") linear_extrude(0.1) offset(delta = 0.12) polygon(CP);
 tilt() material("glass") for (p = [[-4, 7.2], [-3.2, 8.7], [-1.2, 7.4]]) translate([p[0], p[1], 0.1]) cube([0.6, 1, 0.03]);
 material("aluminium") translate([4.2, 7, 7]) cylinder(d = 0.18, h = 1.1, $fn = 8);
