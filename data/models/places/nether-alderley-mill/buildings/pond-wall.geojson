@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "pond-wall",
+  "geometry": {"type": "Point", "coordinates": [-2.23619461, 53.28280753]},
+  "properties": {
+    "name": "Dam path and pond wall",
+    "barrier": "wall",
+    "ele": 96.16,
+    "description": "The path along the top of the dam, and the stone wall between it and the mill pond.",
+    "how": "The path, and the line and height of the wall, are from the [laser survey](environment-agency-lidar), which measured its top all the way along. Its stones, its flat top and its buttresses are from [a photograph of 2003](commons-107538050).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The places and sizes of the two buttresses are judged by eye from [the photograph](commons-107538050)"}
+    },
+    "photos": ["commons-107538050"]
+  },
+  "model": {"file": "pond-wall.scad", "turn": 54.75}
+}

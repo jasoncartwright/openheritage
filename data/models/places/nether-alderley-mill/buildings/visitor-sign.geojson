@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "visitor-sign",
+  "geometry": {"type": "Point", "coordinates": [-2.23650779, 53.28269657]},
+  "properties": {
+    "name": "Visitors' sign",
+    "ele": 96.85,
+    "description": "A brown sign for visitors at the edge of the lay-by.",
+    "how": "Its place and size are worked out from where its posts meet the grass in [a photograph of 2019](commons-148340771).",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "note": "Which way it is turned is judged by eye"}
+    },
+    "photos": ["commons-148340771"]
+  },
+  "model": {"file": "visitor-sign.scad", "turn": -15}
+}
