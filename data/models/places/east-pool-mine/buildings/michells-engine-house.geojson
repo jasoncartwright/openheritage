@@ -45,7 +45,7 @@
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
     "how": "The [side view](commons-172653681) shows the flywheel beside the six windows. In the [view from the other end](commons-193572810) the chimney stands against the back gable above a low slate roof. The shapes of the drums and crank follow this [closer photograph](commons-11568162) and the rail and raised lettering follow the [view along the beam](commons-114779770).",
-    "view": {"center": [-5.2647223, 50.22801174], "bearing": 224, "pitch": 62, "zoom": 19.5}
+    "view": {"center": [-5.2647223, 50.22801174], "bearing": 224, "pitch": 62, "zoom": 18.79}
   },
   "model": {"file": "michells-engine-house.scad", "turn": 27.882}
 }
