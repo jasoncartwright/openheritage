@@ -146,12 +146,12 @@ const TOP_ORGANISATIONS = 8; // on the front page, in two columns
 const TOP_TAGS = 15; // on the front page
 const mostUsed = (tags) => [...tags].sort((a, b) => b.places - a.places);
 
-// Organisations in a list, with how many places each one looks after.
-const bodies = (some) =>
+// Organisations in a list, with how many places each one looks after, or whatever else `fact` says about it.
+const bodies = (some, fact = (o) => count(o.places)) =>
   some
     .map(
       (o) =>
-        `<li>${icon(o.id)}<a href="/organisation/${o.id}">${escaped(o.name)}</a><span class="muted">${count(o.places)}</span></li>`,
+        `<li>${icon(o.id)}<a href="/organisation/${o.id}">${escaped(o.name)}</a><span class="muted">${fact(o)}</span></li>`,
     )
     .join('\n    ');
 
@@ -366,23 +366,55 @@ const KINDS = {
   company: 'Companies and estates',
 };
 
-// Every organisation, under what kind it is, in order of name.
-export function organisations(all, bar) {
+// The ways to sort the organisations. They are in order of name first, and stay so among equals. Those with no known year go last
+// whichever way round the years are.
+const year = (o) => parseInt(o.founded, 10); // "1895", or "1096~" for about 1096
+const byYear = (way) => (a, b) => !a.founded - !b.founded || (a.founded ? way * (year(a) - year(b)) : 0);
+const founded = (o) => (o.founded ? o.founded.replace(/(.*)~/, 'about $1') : 'Year not certain');
+// What each is called, how it compares two organisations, and what it says about each one if not how many places it has.
+const ORGANISATION_SORTS = {
+  type: ['Type'], // under a heading for each
+  name: ['Name', () => 0],
+  places: ['Most places', (a, b) => b.places - a.places],
+  oldest: ['Oldest first', byYear(1), founded],
+  newest: ['Newest first', byYear(-1), founded],
+};
+
+// The menu that sorts a list, which site/public/js/sort.js makes work as soon as something is chosen. `offered` has
+// the keys of those to choose from, the usual one first, and `kept` is the rest of what is in the address.
+const sortMenu = (path, sorts, offered, sort, kept = '') => `<form class="sort" action="${path}">
+${kept}
+<label for="sort">Sort by</label>
+<select id="sort" name="sort" autocomplete="off">${offered.map((key, i) => `<option value="${i ? key : ''}"${key === sort ? ' selected' : ''}>${sorts[key][0]}</option>`).join('')}</select>
+<noscript><button type="submit">Sort</button></noscript>
+</form>
+<script type="module" src="${versioned('/js/sort.js')}"></script>`;
+
+// Every organisation, under what kind it is, or in one list in the order that the address asks for.
+export function organisations(all, bar, url) {
   const title = 'Organisations';
   const description = `The ${count(all.organisations.length)} organisations that look after the UK's heritage places in the list, and how many each one has.`;
-  const lists = Object.entries(KINDS)
-    .map(([type, name]) => [name, all.organisations.filter((o) => o.type === type).sort((a, b) => byName(a.name, b.name))])
-    .filter(([, some]) => some.length)
-    .map(
-      ([name, some]) => `<h2>${name}</h2>
-  <ul class="organisations">
-    ${bodies(some)}
-  </ul>`,
-    );
+  const asked = url.searchParams.get('sort');
+  const sort = Object.hasOwn(ORGANISATION_SORTS, asked) ? asked : 'type';
+  const [, compare, fact] = ORGANISATION_SORTS[sort];
+  const named = [...all.organisations].sort((a, b) => byName(a.name, b.name));
+  const list = (some) => `<ul class="organisations">
+    ${bodies(some, fact)}
+  </ul>`;
+  const lists = compare
+    ? [list([...named].sort(compare))]
+    : Object.entries(KINDS)
+        .map(([type, name]) => [name, named.filter((o) => o.type === type)])
+        .filter(([, some]) => some.length)
+        .map(([name, some]) => `<h2>${name}</h2>\n  ${list(some)}`);
   const main = `<h1>${title}</h1>
+<div class="count">
+<p>${count(named.length)} ${named.length === 1 ? 'organisation' : 'organisations'}</p>
+${sortMenu('/organisations', ORGANISATION_SORTS, Object.keys(ORGANISATION_SORTS), sort)}
+</div>
 ${lists.join('\n')}
 ${jsonLink('/organisations.json')}`;
-  const items = [...all.organisations].sort((a, b) => byName(a.name, b.name)).map((o) => [`/organisation/${o.id}`, o.name]);
+  const items = named.map((o) => [`/organisation/${o.id}`, o.name]);
   const head =
     about('/organisations', title, description, '/organisations.json') + listPage({ path: '/organisations', name: title, description, items });
   return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
@@ -518,13 +550,8 @@ export function group(all, bar, url, kind, id, shown) {
       }),
   ].filter(Boolean);
   const seen = new URLSearchParams({ ...(it.nation && { nation: it.nation.id }), [kind]: it.id, ...(part && { [other]: part.id }) });
-  const sortForm = `<form class="sort" action="${path}">
-${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
-<label for="sort">Sort by</label>
-<select id="sort" name="sort" autocomplete="off">${sorts.map((key) => `<option value="${key === 'name' ? '' : key}"${key === sort ? ' selected' : ''}>${SORTS[key][0]}</option>`).join('')}</select>
-<noscript><button type="submit">Sort</button></noscript>
-</form>
-<script type="module" src="${versioned('/js/sort.js')}"></script>`;
+  const kept = part ? `<input type="hidden" name="${other}" value="${part.id}" />` : '';
+  const sortForm = sortMenu(path, SORTS, sorts, sort, kept);
   const trail = {
     nation: [NATIONS],
     county: [NATIONS, [`/nation/${it.nation?.id}`, it.nation?.name]],
