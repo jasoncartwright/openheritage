@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "gravestones",
+  "geometry": {"type": "Point", "coordinates": [-1.14022277, 52.63822825]},
+  "properties": {
+    "name": "Gravestones and tomb",
+    "ele": 58.0,
+    "how": "Of the 48 stones, 41 were placed from photographs of [the east end](commons-39898984), [the south-east](commons-136094653), [the tomb](commons-139485572) and [the chancel](commons-136094695), by following a line from each camera to the ground of the laser survey. Three more were found in the survey, and four by the south aisle are placed by eye. The survey has the top of the tomb too.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "How far each stone leans forwards or back, and the tops of those that are far off. Where a bush hides its foot, a stone's place can be a metre or two out. More stones stand against the walls than are drawn. That the railed tomb is Newton's is worked out from it being the only table tomb in the photographs."
+      }
+    },
+    "photos": ["commons-136094695", "commons-139485572", "commons-39898984", "commons-57855772", "commons-141967138", "commons-139906881"],
+    "view": {"center": [-1.1395858, 52.6383457], "zoom": 19, "pitch": 50, "bearing": 175}
+  },
+  "model": {"file": "gravestones.scad", "turn": 15, "parts": [{"id": "gravestones", "name": "Gravestones"}, {"id": "tomb", "name": "Tomb of Gabriel Newton"}]}
+}

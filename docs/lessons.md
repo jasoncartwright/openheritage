@@ -72,6 +72,9 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **A cave mouth needs black behind it, and the ground kept out.** At Painshill green turf filled the openings at first. `holds_ground`, with a lining of `shadow` about 2 metres behind the face, made them dark.
 - **Get the photos of every listed place inside the area, and not only those of the place itself.** Each has its own list, at `openheritage.uk/place/<id>.json`. The Radio Room on Lundy was first drawn with guessed windows, and its own page had four clear photographs of it.
 - **Look for the Landmark Trust's history albums.** Each is a PDF on its website about one of its places, often with a date and a builder for every building. They are under copyright, so take facts from them and not words or pictures. The album for Lundy covers almost every building on the island.
+- **Choose a stone by trying four of them in one photograph.** At All Saints, Leicester, stones chosen by their names in the list were too grey and too regular, and three readers in turn said so first. Running `stood` for the same photograph once with each stone, and setting the pictures in a row beside it, showed the right one at once.
+- **If a flat sheet looks too dark, see which way its faces are wound.** The flags of the paths there came out nearly black in a pale stone, because their tops faced down. Nothing in the check says so.
+- **Fill the hollow behind a wall that `holds_ground` with turf that follows the survey.** The map keeps its ground low for a few metres round such a wall. At All Saints, a sheet in `short-grass` that was 3 cm above the survey in the hollow, and dipped under the map's own ground at its edge, left no seam. In the `grass` material, and with an edge that stood up, it showed from everywhere.
 
 ## Ground, trees and water
 
