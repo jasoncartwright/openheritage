@@ -578,9 +578,9 @@ async function dusk() {
     console.log(e); // it is only paler
   }
 }
-// The videos of the place that is open and the places around it, which are under everything else in its panel. The Worker puts them in the
+// Who made the model of the place that is open, its videos and the places around it. The Worker puts them in the
 // page of each place, so for a place that was opened from another one's page they come from there. The page of a building or a photo has none.
-const PANELS = ['videos', 'nearby'].map($);
+const PANELS = ['videos', 'nearby', 'maker'].map($);
 let around = null; // the place whose they are to be
 async function under(id) {
   around = id;

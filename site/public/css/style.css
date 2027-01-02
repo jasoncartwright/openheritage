@@ -157,6 +157,17 @@ h1 {
 #websites a {
   white-space: nowrap;
 }
+#maker {
+  margin-top: 10px;
+  color: var(--color-muted);
+}
+#maker img {
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: -7px;
+}
 .site-icon {
   width: 18px;
   height: 18px;
