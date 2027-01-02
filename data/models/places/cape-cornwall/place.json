@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [135300, 31800],
+  "extent": [134600, 31100, 136000, 32500],
+  "core": [134900, 31400, 135700, 32200],
+  "laser": {"survey": 2022},
+  "sentinel": {
+    "spring": "S2B_29UQR_20250518_0_L2A",
+    "summer": "S2C_29UQR_20260710_0_L2A",
+    "autumn": "S2B_29UQR_20261013_0_L2A",
+    "winter": "S2B_29UQR_20240107_0_L2A"
+  },
+  "sun": {"azimuth": 146, "altitude": 35},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "sea": -0.3,
+  "guide": ["cape-cornwall-chimney", "st-helens-oratory"],
+  "view": {"center": [-5.7070523, 50.12715949], "zoom": 16.65, "pitch": 54, "bearing": -39}
+}

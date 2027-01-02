@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ticket-hut",
+  "geometry": {"type": "Point", "coordinates": [-1.09551722, 50.68338511]},
+  "properties": {
+    "name": "Ticket hut",
+    "group": "Buildings",
+    "osm": "w542969114",
+    "building": "kiosk",
+    "ele": 36.6,
+    "description": "A small hut of black boards under a mossy roof, where visitors buy tickets for the windmill.",
+    "how": "The laser survey measured both slopes of the roof and how far they reach. The walls, hatches and notices are drawn from photographs of [the end by the track](commons-144927394) and [the front](commons-144927449).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "People and shade hide much of the front in the photographs, so the sizes of its door and hatch are estimates. The notices are drawn without their words."
+      }
+    },
+    "photos": ["commons-144927394", "commons-144927449", "commons-150116668"],
+    "view": {"center": [-1.09551722, 50.68338511], "zoom": 20.3, "bearing": 20, "pitch": 68}
+  },
+  "model": {"file": "ticket-hut.scad", "turn": -39}
+}

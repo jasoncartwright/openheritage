@@ -14,7 +14,7 @@
     "autumn": "S2C_30UXC_20251024_0_L2A",
     "winter": "S2A_30UXC_20251225_0_L2A"
   },
-  "water_colour": "#6e6044",
+  "water_colour": "#46555d",
   "water": ["r70347", "w130305344", "w256560703", "w256564630", "w256565163"],
   "guide": [
     "white-tower",

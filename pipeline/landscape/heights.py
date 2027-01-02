@@ -19,6 +19,7 @@ from rasterio.transform import from_origin
 from rasterio.warp import Resampling, reproject, transform_bounds
 from scipy import ndimage
 
+from .contours import sharpened
 from .grids import EMPTY, filled, mosaic, shape_of
 from .osm import Osm
 from .shelves import levelled, sheer, shelved
@@ -176,6 +177,7 @@ def britain(job):
     """Ordnance Survey's Terrain 50, which has a height every 50 metres, as a function like the one `coarse` returns.
 
     It comes as one zip of a small zip for every 10 km square, so only the squares that are needed are downloaded.
+    With `contours` in place.json, the hills are made from the contours of the same product, which are sharper.
     """
     west, south, east, north = (round(edge) for edge in job.extent)
     squares = {square(x, y).lower() for x in (west - 200, east + 200) for y in (south - 200, north + 200)}
@@ -184,12 +186,12 @@ def britain(job):
         if name.rsplit("/")[-1].split("_")[0].lower() in squares:
             with zipfile.ZipFile(io.BytesIO(country.read(name))) as tile:
                 pieces += [spots(*ascii_grid(tile.read(each))) for each in tile.namelist() if each.lower().endswith(".asc")]
-    smooth = coarse(pieces, 50, job.extent)
+    found = coarse(pieces, 50, job.extent)
     try:
-        return craggy(smooth, radar(job), job.extent)
+        found = craggy(found, radar(job), job.extent)
     except rasterio.errors.RasterioIOError as error:
         print(f"  no radar heights, so the hills are smoother than they could be: {error}", flush=True)
-        return smooth
+    return sharpened(found, job.extent, squares) if job.settings.get("contours") else found
 
 
 def radar(job):

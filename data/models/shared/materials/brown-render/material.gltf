@@ -1,0 +1,14 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "brown-render",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.32, 0.225, 0.15, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {
+        "description": "Cement render in an even pinkish brown with fine dark specks, such as on Bembridge Windmill",
+        "paint": "brownrender",
+        "metres_per_repeat": [3, 3]
+      }
+    }
+  ]
+}

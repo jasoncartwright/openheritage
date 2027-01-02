@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "old-lifeboat-station",
+  "geometry": {"type": "Point", "coordinates": [-5.20713561, 49.95931087]},
+  "properties": {
+    "name": "Old lifeboat station",
+    "osm": "w111345029",
+    "ele": 8.58,
+    "group": "Buildings",
+    "description": "Three tall openings face a narrow gallery along the side of the boathouse. Below it, the rails run down the slope to a row of cross-braced supports over the rocks.",
+    "how": "The [view from above](commons-131003514) shows the landward doors and long rails. The [view from the beach](commons-148036217) shows the gallery. Look for the braces beneath the slipway in the [view from the other side](commons-166534573). The [low view under the slip](commons-148036513) shows the dark stone shelf beside the bracing. Two recessed windows sit over a perforated screen on the seaward gable. The [rock platform at low water](commons-167216419) extends between the [stone footings](commons-148036425).",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The laser returns locate the centre of the main roof. The map identifies the building."
+      },
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The roof is about 15.8 m long. Its centre in the laser flights lies about 3.6 m south-west of the mapped footprint centre. The ramp follows the strip of raised returns out to sea. Support spacing is estimated."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The ridge is 15.9 m above sea level. The yard reaches about 8.6 m. The slipway falls about 12 cm per metre towards the sea. The lowest faces below the deck are estimated."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The roof sheets, rail sections, doors, grille, gallery, weathering and number and size of the braces are estimates. The notices have no lettering. Submerged foundations and interior machinery are omitted. Two flights constrain the deck level and the rocks beside the foundations. The apron, parapets, steps, strata and the depth of the three side reveals are estimates from the oblique views. The ridges on the sheet roof and the dark tide line are approximate. The spacing of the perforations in the screen, the window reveals and the limits of the low rock shelf are estimated from the low view. The extent of runoff, salt staining and growth along the edge of the sheet roof is estimated. The shelf beneath the deck is interpolated from either side. The pier courses are approximate."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-131003514", "commons-166534573", "commons-148036217", "commons-167216419", "commons-148036513", "commons-148036425"],
+    "view": {"center": [-5.20713561, 49.95931087], "zoom": 18.5, "pitch": 64, "bearing": 147}
+  },
+  "model": {"file": "old-lifeboat-station.scad", "turn": 31.88}
+}

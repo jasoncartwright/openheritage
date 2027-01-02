@@ -115,7 +115,7 @@ def send(folder):
 # Reading
 
 
-def read(box, downloads):
+def read(box, downloads, only_water=False):
     """What Overpass would answer for a box, or None if our copy doesn't cover it. Squares are kept in `downloads`."""
     try:
         index = json.loads(ask(OURS + "index.json", tries=1))
@@ -130,7 +130,7 @@ def read(box, downloads):
             path.parent.mkdir(parents=True, exist_ok=True)
             save(f"{OURS}{name}?v={index['date']}", path)
     print(f"  OpenStreetMap as it was on {datetime.fromisoformat(index['date']):%-d %B %Y}")
-    return {"date": index["date"], "elements": elements(paths, box)}
+    return {"date": index["date"], "elements": (water if only_water else elements)(paths, box)}
 
 
 def elements(paths, box):
@@ -160,6 +160,39 @@ def elements(paths, box):
                 members = [{"type": kinds[each.type], "ref": each.ref, "role": each.role} for each in thing.members]
                 relations[thing.id] = {"type": "relation", "id": thing.id, "members": members, "tags": dict(thing.tags)}
     return [*nodes.values(), *ways.values(), *relations.values()]
+
+
+def water(paths, box):
+    """Only the lakes and rivers that reach into a box, whole. A box of this size would have millions of other nodes."""
+    try:
+        import osmium
+    except ImportError:
+        raise Problem("osmium can't be found. Run: pip install -r requirements-landscape.txt") from None
+    west, south, east, north = box
+    nodes, ways, relations = {}, {}, {}
+    for path in paths:
+        for thing in osmium.FileProcessor(path, osmium.osm.RELATION).with_filter(osmium.filter.TagFilter(("natural", "water"))):
+            if thing.is_relation():
+                members = [{"type": "way", "ref": each.ref, "role": each.role} for each in thing.members if each.type == "w"]
+                relations[thing.id] = {"type": "relation", "id": thing.id, "members": members, "tags": dict(thing.tags)}
+    edges = {each["ref"] for relation in relations.values() for each in relation["members"]}
+    for path in paths:
+        for only in (osmium.filter.TagFilter(("natural", "water"), ("waterway", "river")), osmium.filter.IdFilter(edges)):
+            for way in osmium.FileProcessor(path, osmium.osm.WAY).with_filter(only):
+                if way.is_way():
+                    ways[way.id] = {"type": "way", "id": way.id, "nodes": [each.ref for each in way.nodes], "tags": dict(way.tags)}
+    wanted = {ref for way in ways.values() for ref in way["nodes"]}
+    for path in paths:
+        for node in osmium.FileProcessor(path, osmium.osm.NODE).with_filter(osmium.filter.IdFilter(wanted)):
+            if node.is_node():
+                nodes[node.id] = {"type": "node", "id": node.id, "lon": node.lon, "lat": node.lat}
+    near = {ref for ref, node in nodes.items() if west <= node["lon"] <= east and south <= node["lat"] <= north}
+    close = {ref for ref, way in ways.items() if not near.isdisjoint(way["nodes"])}
+    relations = {ref: each for ref, each in relations.items() if not close.isdisjoint(m["ref"] for m in each["members"])}
+    close |= {each["ref"] for relation in relations.values() for each in relation["members"]}
+    ways = {ref: way for ref, way in ways.items() if ref in close}
+    used = {ref for way in ways.values() for ref in way["nodes"]}
+    return [*(node for ref, node in nodes.items() if ref in used), *ways.values(), *relations.values()]
 
 
 def _node(node):

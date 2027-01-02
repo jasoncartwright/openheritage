@@ -32,6 +32,10 @@
       "default": 1,
       "description": "How strongly rushes and heather colour the grass when crags are drawn. Zero keeps the underlying grass colour."
     },
+    "contours": {
+      "type": "boolean",
+      "description": "Makes the hills that no laser survey covers from Ordnance Survey's contours, every 10 metres of height, instead of its heights every 50 metres. In Great Britain only."
+    },
     "sheer_coast": {
       "type": "number",
       "minimum": 10,
@@ -201,7 +205,7 @@
     "water_colour": {
       "type": "string",
       "pattern": "^#[0-9a-f]{6}$",
-      "description": "The colour of the rivers and lakes where they don't reflect the sky, such as #42351f for a brown river. From photographs. If left out, they are a dark blue green."
+      "description": "The colour of the rivers and lakes where they don't reflect the sky, such as #42351f for a brown river. From photographs, but for the Thames, which is #46555d everywhere. If left out, they are a dark blue green."
     },
     "infer_pavements": {
       "type": "boolean",

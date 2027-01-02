@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [234300, 67400],
+  "extent": [233900, 67000, 234700, 67800],
+  "core": [234100, 67200, 234500, 67600],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "view": {"center": [-4.33669761, 50.48245439], "zoom": 16.48, "pitch": 42, "bearing": -16},
+  "laser": {"survey": 2022, "flights": [2020]},
+  "sentinel": {
+    "spring": "S2B_30UUA_20260526_0_L2A",
+    "summer": "S2B_30UVA_20260811_0_L2A",
+    "autumn": "S2A_30UUA_20261017_0_L2A",
+    "winter": "S2B_30UVB_20260103_0_L2A"
+  },
+  "guide": ["hillfort", "west-entrance", "east-entrance", "outer-ditch"]
+}

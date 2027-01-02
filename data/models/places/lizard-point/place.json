@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [170100, 11500],
+  "extent": [169400, 10800, 170800, 12200],
+  "core": [169700, 11100, 170500, 11900],
+  "laser": {"survey": 2022, "flights": [2021]},
+  "sentinel": {
+    "spring": "S2B_29UQR_20260526_0_L2A",
+    "summer": "S2C_29UQR_20260710_0_L2A",
+    "autumn": "S2A_30UUA_20261017_0_L2A",
+    "winter": "S2B_29UQR_20240107_0_L2A"
+  },
+  "guide": ["old-lifeboat-station"],
+  "materials": {"walls": "stone", "roof": "slate"},
+  "sun": {"azimuth": 262, "altitude": 39},
+  "view": {"center": [-5.20728, 49.959264], "zoom": 19.03, "pitch": 55, "bearing": -168},
+  "sea": 0.5
+}

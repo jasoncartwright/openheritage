@@ -23,6 +23,7 @@
           "name": {"type": "string"},
           "type": {"enum": ["charity", "public-body", "government", "council", "church", "university", "company"]},
           "description": {"type": "string", "description": "What it is and does, in one or two short sentences. Left out if nobody has written one."},
+          "founded": {"type": "string", "pattern": "^[0-9]{4}~?$", "description": "The year that it was founded, such as 1895, or 1096~ for about 1096, which may be before it took its name or became a charity or a company. One that was made by joining or splitting others counts from then, and a council from the reorganisation that set it up, such as 1974 in most of England. Left out if nobody knows, or if good sources disagree."},
           "website": {"type": "string", "format": "uri"},
           "identifiers": {
             "type": "array",
