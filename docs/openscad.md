@@ -426,6 +426,7 @@ One plain hand for `clock_hands()`, pointing at twelve. `length` is from the mid
 | `black-clock-face` | Black clock dial with a white ring for the hours and gilt hands |
 | `black-iron` | Black painted iron, for railings |
 | `blackened-stone` | Sandstone blocks that soot and weather have turned nearly black |
+| `bleached-oak` | Oak bleached pale grey by the sun, for fences of split pales, field gates and posts |
 | `blue-glass` | Blue tinted glass that nobody can see into |
 | `blue-green-paint` | Pale blue-green painted boards |
 | `blue-grey-paint` | Blue-grey painted iron |
@@ -441,6 +442,7 @@ One plain hand for `clock_hands()`, pointing at twelve. `length` is from the mid
 | `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
 | `brown-concrete` | Brown-grey concrete, stained by the weather |
 | `brown-granite` | Pinkish brown granite, dressed smooth, for monuments |
+| `brown-render` | Cement render in an even pinkish brown with fine dark specks, such as on Bembridge Windmill |
 | `brown-rubble` | Rough reddish brown stones in thin courses with pale joints, as in the old jail at Stirling |
 | `brown-sandstone` | Warm brown sandstone in narrow, even courses |
 | `brown-setts` | Small square setts of brown and grey stone |
@@ -557,6 +559,7 @@ One plain hand for `clock_hands()`, pointing at twelve. `length` is from the mid
 | `old-red-brick` | Small old bricks in faded orange-red, sooty and uneven, with pale mortar |
 | `old-rubble` | Rough old stones of many colours, pink, grey and buff, laid in no even rows, as in St Margaret's Chapel at Edinburgh |
 | `orange-brick` | Orange-red brick in thin courses with pale mortar |
+| `orange-lichen` | Bright orange lichen, for patches on a wall or roof |
 | `pale-blue-paint` | Pale blue painted iron |
 | `pale-blue-render` | Render painted a pale blue-grey |
 | `pale-golden-stone` | Smooth golden sandstone, for the frames of windows and doors |
@@ -578,6 +581,7 @@ One plain hand for `clock_hands()`, pointing at twelve. `length` is from the mid
 | `pink-rubble` | Weathered pinkish buff stone in thin courses, as in the barracks at Edinburgh Castle |
 | `pink-sandstone` | Smooth brownish pink sandstone blocks, as round the gate of Edinburgh Castle |
 | `pink-stone` | Blocks of pinkish brown and grey sandstone |
+| `polished-metal` | Bare metal with a shine, such as an engraved plate. On the map it reflects the sky, and trees near the horizon |
 | `portland-stone` | Portland stone or another pale grey limestone, in smooth blocks stained by rain |
 | `ragstone` | Rough grey and buff stones of all sizes with wide joints, as in a medieval wall |
 | `rail` | Steel rails, brown with rust |

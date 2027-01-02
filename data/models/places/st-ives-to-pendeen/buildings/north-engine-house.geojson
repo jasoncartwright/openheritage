@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "north-engine-house",
+  "geometry": {"type": "Point", "coordinates": [-5.61277543, 50.17186523]},
+  "properties": {
+    "name": "Carn Galver north engine house",
+    "osm": "w390207431",
+    "ele": 137.3,
+    "group": "Buildings",
+    "description": "Three tall openings pierce the gable. The side walls fall in steps to a thick, square-ended wall at the back.",
+    "how": "The [front view](commons-143473667) shows the proportions of the gable and two small square sockets. The [rear view](commons-172070856) shows the deep opening in the back wall and another in the side. The 2020 and 2023 surveys show the difference in height between the walls.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The survey sets the wall lines. Wall thickness and the ends of the low returns are estimated."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Both wall tops and the gable are measured. The broken edges between laser returns are estimated. The raised surface inside is drawn at about 138.75 m above sea level from the two flights. The one-metre grid runs higher close to the tall walls."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The sockets, broken coping, corner blocks and sizes of the lintels and reveals follow the photos. Their exact dimensions and the less visible side are estimated."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-143473667", "commons-172070856", "commons-165865286", "commons-105097686"],
+    "view": {"center": [-5.61277543, 50.17186523], "zoom": 19.85, "pitch": 64, "bearing": 15},
+    "wikidata": "Q26430697"
+  },
+  "model": {"file": "north-engine-house.scad", "turn": -39}
+}
