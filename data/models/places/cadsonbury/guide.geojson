@@ -1,0 +1,64 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "hillfort",
+      "geometry": {"type": "Point", "coordinates": [-4.3365763, 50.4828526]},
+      "properties": {
+        "name": "The hillfort",
+        "group": "Landscape",
+        "photos": ["commons-171689887", "commons-171690007", "commons-13384619", "commons-176358401"],
+        "description": "A single bank and ditch follow the edge of the summit. The oval inside the bank measures about 275 metres by 170 metres.",
+        "how": "The bank and ditch are part of the [surveyed ground](environment-agency-lidar). The dimensions come from [Historic England’s record of Cadson Bury](https://historicengland.org.uk/listing/the-list/list-entry/1004494). The [open summit](commons-171689887) and [ditch](commons-13384619) are visible in the photographs. The heights of the banks vary. Trees and scrub are approximate and no prehistoric structures have been reconstructed.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["historic-england-list"]}
+        },
+        "view": {"center": [-4.33669761, 50.48245439], "zoom": 16.48, "pitch": 42, "bearing": -16},
+        "osm": "w42279735",
+        "wikidata": "Q17642050",
+        "listing": ["NHLE 1004494"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "west-entrance",
+      "geometry": {"type": "Point", "coordinates": [-4.3375195, 50.4831125]},
+      "properties": {
+        "name": "West entrance",
+        "group": "Landscape",
+        "photos": ["commons-13384614"],
+        "description": "On the west side the bank turns in towards the summit on either side of the entrance. A second entrance faces east.",
+        "how": "The [ground survey](environment-agency-lidar) shows a break in the bank where the path crosses it. Its ends are less distinct than those at the east entrance. The [view towards Cadson](commons-13384614) looks out from this slope. It does not show the shape of the opening.",
+        "evidence": {
+          "position": {
+            "basis": "measured",
+            "sources": ["environment-agency-lidar"],
+            "note": "The marker lies near the crossing of the path and the bank. Its precise position under the trees is uncertain."
+          },
+          "description": {"basis": "recorded", "sources": ["historic-england-list"]}
+        },
+        "view": {"center": [-4.3375195, 50.4831125], "zoom": 19.1, "pitch": 50, "bearing": 73}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "east-entrance",
+      "geometry": {"type": "Point", "coordinates": [-4.3357118, 50.4824742]},
+      "properties": {
+        "name": "East entrance",
+        "group": "Landscape",
+        "photos": ["commons-125322160", "commons-125322135", "commons-171689695"],
+        "description": "The east entrance cuts through the bank above the steep side of the hill. Further round to the south, another gap may have been a third way in.",
+        "how": "The path crosses a clear break in the [surveyed bank](environment-agency-lidar). The [view out through the gap](commons-125322160) and the [rampart beside it](commons-125322135) help identify the crossing. The [southern gap](https://historicengland.org.uk/listing/the-list/list-entry/1004494) is left as surveyed. Its original purpose is uncertain.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["historic-england-list"]}
+        },
+        "view": {"center": [-4.3357118, 50.4824742], "zoom": 19, "pitch": 53, "bearing": -110}
+      }
+    }
+  ]
+}

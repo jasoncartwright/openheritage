@@ -1,0 +1,223 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-4.33793296, 50.48576903], [-4.33777122, 50.48577534], [-4.33777745, 50.48584039], [-4.33793919, 50.48583409], [-4.33793296, 50.48576903]]]
+      },
+      "properties": {
+        "osm": "w86060086",
+        "building:part": "yes",
+        "ele": 80.14,
+        "height": 7.4,
+        "roof:shape": "hipped",
+        "roof:height": 5.53,
+        "building:material": "stone",
+        "windows": "yes",
+        "roof:material": "slate",
+        "door": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-4.33778488, 50.48580498]},
+      "properties": {"osm": "w86060086", "building:part": "chimney", "ele": 80.14, "min_height": 1.37, "height": 8.15}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-4.33790373, 50.48577783]},
+      "properties": {"osm": "w86060086", "building:part": "chimney", "ele": 80.14, "min_height": 1.37, "height": 8.15}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-4.33785643, 50.48578161]},
+      "properties": {"osm": "w86060086", "building:part": "chimney", "ele": 80.14, "min_height": 1.37, "height": 8.15}
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-4.34122682, 50.4860842], [-4.34111435, 50.48608907], [-4.34113249, 50.48625949], [-4.34124496, 50.48625462], [-4.34122682, 50.4860842]]]
+      },
+      "properties": {
+        "osm": "w936792089",
+        "building:part": "yes",
+        "ele": 72.97,
+        "height": 7.58,
+        "roof:shape": "gabled",
+        "roof:height": 2.3,
+        "building:material": "stone",
+        "windows": "yes",
+        "roof:material": "slate",
+        "door": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-4.34132523, 50.48607994], [-4.34122682, 50.4860842], [-4.34123422, 50.48615371], [-4.34133263, 50.48614945], [-4.34132523, 50.48607994]]]
+      },
+      "properties": {
+        "osm": "w936792089",
+        "building:part": "yes",
+        "ele": 72.83,
+        "height": 8.04,
+        "roof:shape": "gabled",
+        "roof:height": 2.75,
+        "roof:orientation": "across",
+        "building:material": "stone",
+        "windows": "yes",
+        "roof:material": "slate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-4.34132523, 50.48607994], [-4.34128657, 50.48608161], [-4.34130423, 50.48624755], [-4.34134289, 50.48624587], [-4.34132523, 50.48607994]]]
+      },
+      "properties": {
+        "osm": "w936792089",
+        "building:part": "yes",
+        "ele": 72.92,
+        "height": 6.22,
+        "roof:shape": "gabled",
+        "roof:height": 0.88,
+        "source:height": "assumed",
+        "building:material": "stone",
+        "windows": "yes",
+        "roof:material": "slate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-4.34121938, 50.4861102]},
+      "properties": {"osm": "w936792089", "building:part": "chimney", "ele": 72.97, "min_height": 4.78, "height": 8.33}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-4.34113275, 50.48613343]},
+      "properties": {"osm": "w936792089", "building:part": "chimney", "ele": 72.97, "min_height": 4.78, "height": 8.33}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-4.34113223, 50.48617741]},
+      "properties": {"osm": "w936792089", "building:part": "chimney", "ele": 72.97, "min_height": 4.78, "height": 8.33}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-4.34112766, 50.48611143]},
+      "properties": {"osm": "w936792089", "building:part": "chimney", "ele": 72.97, "min_height": 4.78, "height": 8.33}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-4.3413132, 50.48614481]},
+      "properties": {"osm": "w936792089", "building:part": "chimney", "ele": 72.83, "min_height": 4.79, "height": 8.79}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-4.34124163, 50.48614378]},
+      "properties": {"osm": "w936792089", "building:part": "chimney", "ele": 72.83, "min_height": 4.79, "height": 8.79}
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-4.34036326, 50.48564627], [-4.34037179, 50.48583049], [-4.34056194, 50.4858269], [-4.3405534, 50.48564269], [-4.34036326, 50.48564627]]]
+      },
+      "properties": {
+        "osm": "w936792090",
+        "building:part": "yes",
+        "ele": 71.03,
+        "height": 5.53,
+        "roof:shape": "skillion",
+        "roof:height": 3.5,
+        "roof:direction": 180.1,
+        "building:material": "stone",
+        "windows": "yes",
+        "roof:material": "slate",
+        "door": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-4.34036638, 50.48571367], [-4.34037179, 50.48583049], [-4.3406394, 50.48582544], [-4.34063399, 50.48570862], [-4.34036638, 50.48571367]]]
+      },
+      "properties": {
+        "osm": "w936792090",
+        "building:part": "yes",
+        "ele": 71.18,
+        "height": 5.53,
+        "roof:shape": "gabled",
+        "roof:height": 2.62,
+        "building:material": "stone",
+        "windows": "yes",
+        "roof:material": "slate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-4.33921541, 50.48538534], [-4.33909177, 50.48541166], [-4.33914194, 50.4855076], [-4.33926558, 50.48548128], [-4.33921541, 50.48538534]]]
+      },
+      "properties": {
+        "osm": "w936792091",
+        "building:part": "yes",
+        "ele": 71.8,
+        "height": 2.91,
+        "roof:shape": "flat",
+        "building:material": "stone",
+        "windows": "yes",
+        "roof:material": "lead",
+        "door": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-4.33958839, 50.48594522], [-4.3397673, 50.48597932], [-4.3398012, 50.48590722], [-4.33969479, 50.48588692], [-4.33968179, 50.48591452],
+            [-4.3396093, 50.48590072], [-4.33958839, 50.48594522]
+          ]
+        ]
+      },
+      "properties": {
+        "osm": "w936792098",
+        "building:part": "yes",
+        "ele": 73.71,
+        "height": 3.39,
+        "roof:shape": "flat",
+        "building:material": "stone",
+        "windows": "yes",
+        "roof:material": "lead"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-4.3367242, 50.48590486], [-4.33672711, 50.48599024], [-4.33682572, 50.48598888], [-4.33682282, 50.48590349], [-4.3367242, 50.48590486]]]
+      },
+      "properties": {
+        "osm": "w936792109",
+        "building:part": "yes",
+        "ele": 83.06,
+        "height": 2.97,
+        "roof:shape": "flat",
+        "building:material": "stone",
+        "windows": "yes",
+        "roof:material": "lead",
+        "door": "yes"
+      }
+    }
+  ]
+}
