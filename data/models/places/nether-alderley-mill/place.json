@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [384300, 376200],
+  "extent": [384100, 376000, 384500, 376400],
+  "core": [384100, 376000, 384500, 376400],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "view": {"center": [-2.23628, 53.28289], "zoom": 19, "pitch": 62, "bearing": 28},
+  "laser": {"survey": 2022, "flights": [2020]},
+  "sentinel": {
+    "spring": "S2A_30UWE_20260430_1_L2A",
+    "summer": "S2C_30UWE_20260525_0_L2A",
+    "autumn": "S2B_30UWE_20241010_0_L2A",
+    "winter": "S2C_30UWE_20260128_0_L2A"
+  },
+  "water": ["w143398472"],
+  "planting": [
+    {"at": [[-2.23613582, 53.28301891]], "plant": "weeping-willow", "every": true},
+    {"at": [[-2.23610386, 53.28290224]], "plant": "scots-pine", "every": true},
+    {"at": [[-2.23651035, 53.28301829]], "plant": "sycamore", "every": true},
+    {"at": [[-2.23653986, 53.28294615]], "plant": "yew", "every": true}
+  ],
+  "guide": ["mill", "dam-and-yard", "green-before-the-mill", "mill-pond"]
+}

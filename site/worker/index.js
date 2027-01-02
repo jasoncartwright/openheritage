@@ -2,7 +2,7 @@ import { BUILT } from '../../build/site-version.js';
 import { building } from './building.js';
 import { csv } from './csv.js';
 import { contribute } from './contribute.js';
-import { agents, contributors } from './contributors.js';
+import { agents, contributors, maker } from './contributors.js';
 import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
 import { keptFile, siteFile, versioned } from './files.js';
@@ -352,12 +352,17 @@ async function page(request, env, all, slug, latest, id, own) {
   }
   if (tags)
     answer.on('#tags', { element: (e) => void e.removeAttribute('hidden').setInnerContent(pages.tagsOnMap(tags), { html: true }) });
-  const here = own || (!thing && !id && all?.byId.get(slug)); // its videos and the places around it are only on a place's own page
+  const here = own || (!thing && !id && all?.byId.get(slug)); // these are only on a place's own page
   if (here) {
-    const close = pages.nearbyOnMap(all, here, await thumbnails(env, request.url, all, around(all, here)));
+    const [shown, people] = await Promise.all([
+      thumbnails(env, request.url, all, around(all, here)),
+      read(env, 'contributors.json'),
+    ]);
+    const close = pages.nearbyOnMap(all, here, shown);
     for (const [box, says] of [
       ['#videos', pages.videosOnMap(here, env.FILES)],
       ['#nearby', close],
+      ['#maker', maker(people, here.id)],
     ])
       answer.on(box, {
         element: (e) => {

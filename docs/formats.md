@@ -62,7 +62,7 @@ OpenSCAD files say which version of our library they use in their first line, `u
 | --- | --- |
 | `page.json` | The guide, photographs, credits and position, with dates written in words |
 | `pages.json` | The name, description and [schema.org](https://schema.org) data of each page, which `site/worker/index.js` puts in it. `site/worker/schema-org.js` adds what the list says about the place |
-| `buildings.glb`, `former-buildings.glb` | The models, as glTF. [Clocks can be set](#clocks) |
+| `buildings.glb`, `former-buildings.glb` | The models, as glTF. [Clocks can be set](#clocks), and [what moves](#what-moves) is an animation |
 | `scans.glb`, `scan-*.jpg` | [Scans by other people](scans.md), each under its own licence, and the pictures wrapped round them |
 | `place.json`, `credits.json`, `*.geojson` | The [data files](data.md) that anyone can download |
 | `map-model.json`, `map-model.bin` | The models again, as small as they go, for the map. The first has the names, what to say about each building and what the numbers mean. The second has [the triangles](#the-maps-own-copy-of-the-models) |
@@ -96,6 +96,42 @@ The map turns the hands of clocks to the time in the United Kingdom, once a minu
 
 - **In `buildings.glb`** each hand is a node of its own, such as `elizabeth-tower/hour-hand-1`. Its zero point is the middle of the dial, and its `extras` have a `clock` with the `hand` (`hour` or `minute`), the time that it `shows` in the file, and the `axis` that it turns about, which points out of the dial. To move it on, turn it clockwise as seen from in front, which is a negative angle about that axis: 30 degrees an hour for the hour hand, and 6 a minute for the minute hand.
 - **In `map-model.json`**, `clocks` has one entry for each dial: the features that are its `hour` and `minute` hands, the time that the hands are drawn at (`shows`), where its middle is (`at`, in metres from `origin`) and the way to its three o'clock (`three`, east and north). A place with no clock leaves it out.
+
+### What moves
+
+Something that moves in life, such as a bridge that opens, can move on the map too. It gets a button there, and nothing moves until somebody presses it. The building file says how, in `movements` in its `model`, beside `parts`:
+
+```json
+"movements": [
+  {
+    "id": "rotate",
+    "button": "Rotate the wheel",
+    "kind": "onwards",
+    "seconds": 16,
+    "real_seconds": 240,
+    "moves": [
+      {"part": "arms", "turn": {"at": [0, 0, 20], "axis": [0, 1, 0], "degrees": 180}},
+      {"part": "gondola", "turn": {"at": [0, 0, 20], "axis": [0, 1, 0], "degrees": 180}, "itself": {"at": [0, 0, 32], "degrees": 0}}
+    ]
+  }
+]
+```
+
+- **`kind`** is `there-and-back` for something with two ends, such as a bridge, a lift or a gate. It also needs `back`, the words on the button for the way back, such as "Lower the bridge". `onwards` is for something that goes on round, such as a wheel: each press takes it on by the same amount again. For several turns from one press, as of a windmill, give more than 360 `degrees`.
+- **`seconds`** is how long it takes on the map, and `real_seconds` how long it takes in life. The map says how much faster it shows it.
+- **`moves`** has one entry for each part that moves, and they all move together. A part is in one entry only, in all the movements of the building.
+- **`turn`** is a turn about an axis: a point that the axis goes `at`, the way that it runs, and how many `degrees`. They go the same way round as `rotate(degrees, axis)` in OpenSCAD, so try it there first.
+- **`itself`**, beside `turn`, is for a part that is carried round but doesn't turn with the rest. `at` is the part's own middle, and `degrees` is how far the part itself turns meanwhile, as seen from the ground. With 0 it stays level, like the gondola of a big wheel. A cog that rolls round one that stands still turns by the `degrees` of the `turn`, times 1 plus the teeth of the still one divided by its own.
+- **`slide`**, instead of `turn`, is how far a part goes in a straight line, such as `[0, 0, 12]`.
+- **Positions** are metres in the shape file, before the model's own `turn`.
+- **How we know** what moves, which way and how far goes in the building's `evidence`, as `movement`.
+
+[The recipe](recipe.md#when-something-moves) says when to add one and how to draw it. The build draws each of these parts by itself, and the rest of the building without them:
+
+- **In `buildings.glb`** each is a node of its own, such as `tower-bridge/east-leaf`, whose zero point is what it turns about. Each movement is a [glTF animation](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#animations), such as `tower-bridge/open`, from rest to its other end. Its `extras` have the words on the button, the `kind` and the `real_seconds`.
+- **In `map-model.json`**, `movements` has the same as the building file, with the building's id, the `feature` that each part is, and places in metres from `origin`. A place where nothing moves leaves it out.
+
+[site/public/js/movements.js](../site/public/js/movements.js) moves them on the map and [pipeline/movements.py](../pipeline/movements.py) in the download, and a test sees that both do the same.
 
 ## Why shapes are in OpenSCAD
 

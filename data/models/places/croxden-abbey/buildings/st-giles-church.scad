@@ -6,7 +6,7 @@
 
 use <openheritage-1.scad>
 
-WALL = "pink-stone";
+WALL = "brown-rubble";
 DRESSED = "brown-sandstone";      // the smoother stone of copings, windows and arches
 ROOF = "dark-slate";
 
@@ -90,7 +90,7 @@ translate([0.3, MID, 13]) rotate(90) cross(0.7);
 translate([2.6, -4.1, 0]) {
   openings() {
     material(WALL) end(2.05, 2.5, 4.35, 4.2);
-    opening("pointed", 1.9, 3, depth = 0.8, fill = "black-boards", ring = "pink-stone", ring_width = 0.35, proud = 0.06);
+    opening("pointed", 1.9, 3, depth = 0.8, fill = "black-boards", ring = "worn-red-sandstone", ring_width = 0.35, proud = 0.06);
   }
   translate([0, 0.35, 0]) rotate(90) slates(3.8, 2.05, 2.5, 4.35);
   rotate(90) coping(2.05, 2.5, 4.35);

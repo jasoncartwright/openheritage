@@ -85,8 +85,15 @@ module lump(p, size, seed) translate(p) material(CORE) rough_stone(size, seed, t
 translate([-14, -12, -1.9]) {   // zero is in the middle of this end, on the grass
 
   // ---- Beyond the lane: the pier of the north-east chapels ----
-  wall([16, 17.3], [19.6, 20.9], 1.7, [[0, 5], [0.5, 7.4], [1.1, 8.4], [2.6, 8.5], [4, 8.2], [4.7, 7.7], [5.1, 5.5]], foot = 1, seed = 29, rough = 0.22);
-  for (p = [[15.7, 17.9], [16.5, 17]]) shaft(p, 0.2, 1.9, 6.4);
+  wall([16, 17.3], [19.6, 20.9], 1.7, [[0, 5], [0.5, 7.4], [1.1, 8.4], [2.6, 8.5], [4, 8.2], [4.7, 7.7], [5.1, 5.5]], foot = 1, seed = 29, rough = 0.22,
+    blind = [[2.1, 3.9, 2.5, 4, 2.1]], s = -1);                                         // the blind arch faces the coffins
+  for (p = [[15.7, 17.9], [16.5, 17], [16.85, 16.95], [17.1, 17.2]]) shaft(p, 0.17, 1.9, 6.1);
+  translate([16, 17.3]) rotate(45) material(TRIM) {
+    translate([0.9, -0.98, 3.72]) cube([4.1, 0.2, 0.18]);                                 // a string of stone under it
+    translate([0, -1, 6.05]) cube([0.85, 0.3, 0.16]);                                     // the capital on its left, and the corbel on its right
+    translate([3.72, -0.85, 5.6]) cylinder(r1 = 0.06, r2 = 0.24, h = 0.5, $fn = 10);
+    translate([3.45, -1.05, 6.1]) cube([0.55, 0.3, 0.14]);
+  }
 
   // ---- Foundations in the grass ----
   footing([[-15, 19, 2.2], [-6, 19.1, 2.15]], 1, 31);                                 // the north side of the nave
@@ -98,12 +105,14 @@ translate([-14, -12, -1.9]) {   // zero is in the middle of this end, on the gra
   footing([[17.4, 4, 1.8], [20, 4.8, 1.78], [21.6, 7.7, 1.84], [20.8, 10.9, 1.9], [19.2, 12.4, 1.95], [16.9, 12.9, 1.97]], 1, 53);
   material("worn-grey-stone") translate([14.6, 7.3, 1]) { cube([1.2, 2.6, 1.15]); translate([-0.3, -0.25, 0]) cube([1.8, 3.1, 0.9]); }  // the high altar
 
-  // The stone coffins
-  for (c = [[27, 9, 195, 2.15], [24, 9.9, 200, 1.9], [26.2, 10.9, 205, 1.95], [27, 12.6, 285, 1.8]])
-    translate([c[0], c[1], 1.85]) rotate(c[2]) material("worn-grey-stone") difference() {
-      linear_extrude(0.52) polygon([[-c[3] / 2, -0.4], [c[3] / 2, -0.29], [c[3] / 2, 0.29], [-c[3] / 2, 0.4]]);
-      translate([0, 0, 0.17]) linear_extrude(1) polygon([[-c[3] / 2 + 0.12, -0.28], [c[3] / 2 - 0.12, -0.18], [c[3] / 2 - 0.12, 0.18], [-c[3] / 2 + 0.12, 0.28]]);
+  // The stone coffins lie side by side, all pointing along the church: [x, y, angle, length, height of the grass]
+  for (c = [[27, 7.5, 175, 2.15, 1.74], [26.3, 8.8, 175, 1.95, 1.82], [24.1, 8.2, 168, 1.9, 1.83], [26.4, 10.7, 175, 1.9, 1.86]])
+    translate([c[0], c[1], c[4] - 0.12]) rotate(c[2]) material("lichened-sandstone") difference() {
+      linear_extrude(c[1] == 7.5 ? 0.6 : 0.44) polygon([[-c[3] / 2, -0.4], [c[3] / 2, -0.31], [c[3] / 2, 0.31], [-c[3] / 2, 0.4]]);
+      translate([0, 0, 0.17]) linear_extrude(1) polygon([[-c[3] / 2 + 0.12, -0.28], [c[3] / 2 - 0.12, -0.2], [c[3] / 2 - 0.12, 0.2], [-c[3] / 2 + 0.12, 0.28]]);
+      if (c[1] == 10.7) translate([-c[3] / 2 - 0.1, -0.25, 0.28]) rotate([0, 12, 0]) cube([0.5, 1, 1]);        // the broken end of the last one
     }
+  translate([25.35, 7.95, 1.8]) rotate(172) material("lichened-sandstone") rough_stone([0.95, 0.3, 0.24], 59, taper = 0.1, slope = 0.05);
 
   // ---- The fence that keeps the field off the lane, and the board about the high altar ----
   fence([[-23, 26, 2.4], [-9, 14.6, 1.8], [0, 9, 1.75], [15, -0.3, 1.25], [29.5, -8.7, 0.95]]);

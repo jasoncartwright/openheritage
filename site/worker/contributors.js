@@ -57,6 +57,14 @@ function row(person) {
 </tr>`;
 }
 
+// Who sent the 3D model of a place, for its panel on the map. Nothing if the list doesn't say.
+export function maker(people, slug) {
+  const who = people?.contributors.find(({ places_added: places }) => places.some(({ id }) => id === slug));
+  if (!who) return '';
+  const face = who.picture ? `<img src="${escaped(who.picture)}" alt="" width="24" height="24" />` : '';
+  return `${face}3D model by ${link(who.url, who.name)}`;
+}
+
 const agentName = ({ agent, by_hand: byHand }) => (byHand ? HAND : agent || 'Agent not named');
 const agentIcon = (agent, size) => (agent.by_hand ? image('by-hand', size) : icon(agent.agent || '', size));
 

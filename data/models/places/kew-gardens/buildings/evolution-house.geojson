@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "evolution-house",
+  "geometry": {"type": "Point", "coordinates": [-0.29616334, 51.4746779]},
+  "properties": {
+    "name": "Evolution House",
+    "alt_name": "Davies Exploration House",
+    "osm": "w4804967",
+    "listing": ["NHLE 1401475"],
+    "wikidata": "Q27087532",
+    "building": "greenhouse",
+    "how": "The line of the roof is from the highest of the laser points, because the rest went through the glass. The bars, the ends and the doors are a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The bars, the ends and the doors"}
+    },
+    "ele": 6.87
+  },
+  "model": {"file": "evolution-house.scad", "turn": 78.99}
+}

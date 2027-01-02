@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from . import houses, scad, shapes, survey_shapes
+from . import houses, movements, scad, shapes, survey_shapes
 from .geo import compass
 from .gltf import read_glb, read_scan
 from .markdown import as_html
@@ -74,7 +74,12 @@ class Scene:
         """Draw a building from its own files: the named parts, or those a visitor would see, with its rooms apart."""
         every = [*building.parts]
         wanted = building.shown if parts is None else [p for p in parts if p not in building.rooms]
-        self._draw(building, f"{building.id}/details" if building.on_top else building.id, wanted)
+        moving = [p for p in building.moving if p in (wanted or [])]
+        still = [p for p in wanted if p not in moving] if moving else wanted
+        self._draw(building, f"{building.id}/details" if building.on_top else building.id, still)
+        for part in moving:
+            self._draw(building, f"{building.id}/{part}", [part])
+        self._movements(building, moving)
         if rooms := [p for p in every if p in building.rooms and (parts is None or p in parts)]:
             self._draw(building, INSIDE + building.id, rooms, turned_out=True)
             self.info[INSIDE + building.id] = {"name": f"{building.tags['name']}, inside"}
@@ -90,7 +95,8 @@ class Scene:
             mesh.scan(*read_scan(building.shape))
             return
         if building.shape and building.shape.suffix == ".scad":
-            drawn = scad.draw(building.shape, self.place.library, building.parts, wanted, clocks=not turned_out)
+            clocks = not turned_out and "/" not in name.removesuffix("/details")  # the hands of one that moves stay as they are
+            drawn = scad.draw(building.shape, self.place.library, building.parts, wanted, clocks)
             points, uvs = drawn.points, drawn.uvs(self.place.library)
             if turned_out:
                 points, uvs = points[:, ::-1], [None if uv is None else uv[::-1] for uv in uvs]
@@ -105,6 +111,13 @@ class Scene:
                 points, uv = points[::-1], None if uv is None else uv[::-1]
                 normals = None if normals is None else -normals[::-1]
             mesh.face(points, material, uv, normals)
+
+    def _movements(self, building, drawn):
+        """Each part that moves is a feature of its own, which belongs to the building."""
+        for movement in building.model.get("movements", []):
+            if all(move["part"] in drawn for move in movement["moves"]):
+                called = lambda part: f"{building.id}/{part}"
+                self.mesh.movements.append(movements.onto(self.mesh, movement, building.id, called))
 
     def _clock(self, name, number, clock):
         """Each hand of a clock is a feature of its own, which belongs to the building."""

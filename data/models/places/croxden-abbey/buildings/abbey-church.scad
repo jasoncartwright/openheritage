@@ -95,7 +95,7 @@ translate([10, -5, 0]) {   // zero is in the middle of the church
   // ---- The west front, from north to south ----
   wall([WEST, 16.3], [WEST, 4.9], 1.6,
     [[0, 14.5], [0.8, 15.5], [1.8, 16.1], [2.8, 16.6], [4.3, 17], [5.8, 17.1], [7.1, 17], [8.3, 16.6], [9.5, 15.9], [10.7, 15.3], [11.4, 14.2]],
-    [[16.3 - DOOR, 0.95, 2, 4.05, 1.55, 1.45],                       // the door
+    [[16.3 - DOOR, 0.95, 2, 4.05, 1.55, 1.45],                       // the door, whose sill covers its foot
      [16.3 - DOOR, 7.6, 0.95, 8.7, 0.9], [16.3 - DOOR - 3.1, 4, 0.95, 11.4, 0.9], [16.3 - DOOR + 3.1, 4, 0.95, 11.4, 0.9]],
     seed = 5, rough = 0.16);
   // Its buttresses, and the jambs inside that carried the arcades of the nave
@@ -112,10 +112,14 @@ translate([10, -5, 0]) {   // zero is in the middle of the church
   material(TRIM) for (y = [[6.9, 8.5], [13.3, 14.5]]) translate([WEST - 0.9, y[0], 3.72]) cube([1.8, y[1] - y[0], 0.2]);
   material(TRIM) translate([WEST - 0.88, DOOR - 2.5, 7.3]) cube([0.4, 5, 0.16]);
   material(TRIM) for (s = [-1, 1]) for (i = [0 : 3]) translate([WEST - 0.78 + i * 0.16, DOOR + s * (2.32 - i * 0.3), 0]) {
-    translate([0, 0, 1]) cylinder(r = 0.11, h = 2.35, $fn = 8);        // the shafts of the door, and their capitals
+    translate([0, 0, 1.55]) cylinder(r = 0.11, h = 1.8, $fn = 8);       // the shafts of the door, and their capitals
     translate([0, 0, 3.15]) cylinder(r1 = 0.11, r2 = 0.2, h = 0.3, $fn = 8);
   }
-  material("worn-grey-stone") translate([WEST - 1.1, DOOR - 2.6, 0.4]) cube([2.4, 5.2, 0.55]);  // the step
+  material("worn-grey-stone") {                                     // the sill across the door, in two courses, and a loose step
+    translate([WEST - 1.02, DOOR - 2.65, 0.4]) cube([1.95, 5.3, 1.2]);
+    translate([WEST - 1.14, DOOR - 2.8, 0.4]) cube([0.5, 5.6, 0.98]);
+    translate([WEST - 1.55, DOOR - 0.45, 0.8]) cube([0.5, 1, 0.52]);
+  }
 
   // ---- The aisle south of the front, with its own door ----
   wall([WEST, 5.2], [WEST, -1.5], 1.3, [[0, 7.4], [0.5, 5.7], [1.3, 4.7], [6.7, 4.5]], [[1.75, 0.5, 1.5, 3.3, 1.2, 0.4]], seed = 8);

@@ -112,6 +112,8 @@ def write_map_model(folder, scene):
     model["info"] = scene.info
     if scene.mesh.clocks:
         model["clocks"] = scene.mesh.clocks
+    if scene.mesh.movements:
+        model["movements"] = scene.mesh.movements
     if scene.mesh.pictures:  # materials with a number after those in `mats`
         model["pictures"] = [f"scan-{i}{PICTURES[kind_of(picture)]}" for i, picture in enumerate(scene.mesh.pictures)]
     return _write_model(folder, "map-model", model, lists)

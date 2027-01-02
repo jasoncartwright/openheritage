@@ -41,6 +41,7 @@ class Mesh:
         self.pictures = []  # the photographs wrapped round scans. Their triangles have the material numbers after all the others
         self.ids = []
         self.clocks = []  # the dials whose hands the map turns, and which features those are
+        self.movements = []  # what moves at the press of a button, and which features that is
         self.blocks = None  # the blocks of a joined building, see `hidden`
         self.block = 0
         self.door = None  # the material of a door that the next long wall with windows gets

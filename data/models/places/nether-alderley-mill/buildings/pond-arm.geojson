@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "pond-arm",
+  "geometry": {"type": "Point", "coordinates": [-2.2363723, 53.28304698]},
+  "properties": {
+    "name": "Arm of the mill pond",
+    "natural": "water",
+    "ele": 102.14,
+    "description": "The part of the mill pond that runs along the dam north of the mill.",
+    "how": "OpenStreetMap leaves this part of the pond out. [A photograph of 2003](commons-107538050) shows the water against the wall of the dam, and the [laser survey](environment-agency-lidar) found almost no ground there, because water sends nothing back.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "guess", "note": "Trees hide the far shore from the survey, so its line is rough"},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The colour of the water"}
+    },
+    "photos": ["commons-107538050"]
+  },
+  "model": {"file": "pond-arm.scad", "turn": 54.75, "holds_ground": true, "lies_on_ground": true}
+}
