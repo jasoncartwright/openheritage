@@ -9,7 +9,7 @@
     "ele": 8.58,
     "group": "Buildings",
     "description": "Three tall openings face a narrow gallery along the side of the boathouse. Below it, the rails run down the slope to a row of cross-braced supports over the rocks.",
-    "how": "The [view from above](commons-131003514) shows the landward doors and long rails. The [view from the beach](commons-148036217) shows the gallery. Look for the braces beneath the slipway in the [view from the other side](commons-166534573).",
+    "how": "The [view from above](commons-131003514) shows the landward doors and long rails. The [view from the beach](commons-148036217) shows the gallery. Look for the braces beneath the slipway in the [view from the other side](commons-166534573). The [low view under the slip](commons-148036513) shows the dark stone shelf beside the bracing. Two recessed windows sit over a perforated screen on the seaward gable.",
     "evidence": {
       "position": {
         "basis": "measured",
@@ -28,12 +28,12 @@
       },
       "details": {
         "basis": "guess",
-        "sources": ["wikimedia-commons"],
-        "note": "The roof sheets, rail sections, doors, grille, gallery, weathering and number and size of the braces are estimates. The notices have no lettering. Submerged foundations and interior machinery are omitted."
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The roof sheets, rail sections, doors, grille, gallery, weathering and number and size of the braces are estimates. The notices have no lettering. Submerged foundations and interior machinery are omitted. Two flights constrain the deck level and the rocks beside the foundations. The apron, parapets, steps, strata and the depth of the three side reveals are estimates from the oblique views. The ridges on the sheet roof and the dark tide line are approximate. The spacing of the perforations in the screen, the window reveals and the limits of the low rock shelf are estimated from the low view."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
-    "photos": ["commons-131003514", "commons-166534573", "commons-148036217", "commons-167216419", "commons-148040413", "commons-148036513"],
+    "photos": ["commons-131003514", "commons-166534573", "commons-148036217", "commons-167216419", "commons-148036513"],
     "view": {"center": [-5.20713561, 49.95931087], "zoom": 18.5, "pitch": 64, "bearing": 147}
   },
   "model": {"file": "old-lifeboat-station.scad", "turn": 31.88}
