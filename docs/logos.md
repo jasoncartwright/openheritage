@@ -1,6 +1,6 @@
 # The organisations' logos
 
-[site/public/img/logos/](../site/public/img/logos) has a small square icon for 236 of the 239 organisations in [data/organisations.json](../data/organisations.json). The site puts one beside an organisation's name in lists and on its own page, and beside a link to its website, to show whose site it is.
+[site/public/img/logos/](../site/public/img/logos) has a small square icon for 251 of the 259 organisations in [data/organisations.json](../data/organisations.json). The site puts one beside an organisation's name in lists and on its own page, and beside a link to its website, to show whose site it is.
 
 **They aren't open.** Each is the symbol from the organisation's own logo, and belongs to the organisation. The MIT licence and the Open Database License don't cover them.
 
@@ -23,7 +23,9 @@ Avoncroft Museum's and Whittington Castle Preservation Trust's were added later 
 
 Six more came with the parliament buildings on 1 January 2027. Tynwald's is its own vector drawing, cut down to the crest. Those of Scottish Courts and Tribunals Service, Scottish Parliament, Senedd Cymru, States Assembly and States of Guernsey are traced from the websites' icons, through Google's favicon service. The Scottish Parliament's and the Senedd's were white on a coloured square, so they have that colour instead.
 
-These 3 have no icon, because we found no logo of theirs that we could get: Happisburgh Lighthouse Trust, Italian Chapel Preservation Committee and The Withernsea Lighthouse CIO.
+Fifteen more came with the piers, bridges and gardens on 2 January 2027. Those of London St. Pancras Highspeed and the Royal Horticultural Society are their own vector drawings, the first without the blue square behind it, so it has that blue instead. The other 13 are traced: Bradford Council's from the coat of arms on its website, Brighton Palace Pier's, Lost Gardens of Heligan's and Trebah Garden Trust's from their websites' icons, and the rest through Google's favicon service. The ones that were white on a coloured square have that colour instead. Llandudno Pier's is the drawing of the pier, without the words, and the Humber Bridge Board's was traced from a picture only 32 pixels wide, so it is rough.
+
+These 8 have no icon. We found no logo that we could get for Happisburgh Lighthouse Trust, Italian Chapel Preservation Committee and The Withernsea Lighthouse CIO, and haven't made one yet for Cabinet Office, Environment Agency, Household Cavalry Museum Trust, Ministry of Defence and Westminster City Council.
 
 To add one, save it as `<id>.svg`, with the organisation's `id` from `data/organisations.json` and a square `viewBox`. Leave the space round it transparent. Add its `id` to [site/worker/logos.js](../site/worker/logos.js) too, in alphabetical order. A link without an icon is shown without one.
 

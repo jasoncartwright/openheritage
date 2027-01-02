@@ -125,6 +125,13 @@
       "website": "https://www.bloomberg.com/"
     },
     {
+      "id": "bradford-council",
+      "name": "Bradford Council",
+      "type": "council",
+      "description": "Council for the city of Bradford and the towns around it in West Yorkshire. It is responsible for the plan that protects Saltaire.",
+      "website": "https://www.bradford.gov.uk/"
+    },
+    {
       "id": "braemar-community",
       "name": "Braemar Community",
       "type": "charity",
@@ -146,6 +153,13 @@
       "description": "Charity that runs the Royal Pavilion and four museums in Brighton and Hove.",
       "website": "https://brightonmuseums.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1186986"}]
+    },
+    {
+      "id": "brighton-palace-pier",
+      "name": "Brighton Palace Pier",
+      "type": "company",
+      "description": "Runs Brighton's Victorian pier, with its rides, arcades and places to eat. It belongs to the Brighton Pier Group.",
+      "website": "https://www.brightonpier.co.uk/"
     },
     {
       "id": "cabinet-office",
@@ -487,6 +501,20 @@
       "identifiers": [{"scheme": "GB-CHC", "id": "1140351"}, {"scheme": "GB-COH", "id": "07447221"}, {"scheme": "wikidata", "id": "Q936287"}]
     },
     {
+      "id": "environment-agency",
+      "name": "Environment Agency",
+      "type": "public-body",
+      "description": "Public body that protects the environment in England. It runs flood defences, including the Thames Barrier.",
+      "website": "https://www.gov.uk/government/organisations/environment-agency"
+    },
+    {
+      "id": "forestry-england",
+      "name": "Forestry England",
+      "type": "public-body",
+      "description": "Public body that looks after the nation's forests in England, including the arboretum at Westonbirt.",
+      "website": "https://www.forestryengland.uk/"
+    },
+    {
       "id": "freud-museum-london",
       "name": "Freud Museum London",
       "type": "charity",
@@ -531,6 +559,13 @@
       "type": "charity",
       "description": "Charity that runs a museum and gallery in Sudbury, Suffolk, at the birthplace of the painter Thomas Gainsborough.",
       "website": "https://gainsborough.org/"
+    },
+    {
+      "id": "gateshead-council",
+      "name": "Gateshead Council",
+      "type": "council",
+      "description": "Council for Gateshead, on the south bank of the Tyne. It commissioned the Angel of the North.",
+      "website": "https://www.gateshead.gov.uk/"
     },
     {
       "id": "glasgow-city-council",
@@ -707,6 +742,13 @@
       "identifiers": [{"scheme": "GB-CHC", "id": "1108039"}]
     },
     {
+      "id": "humber-bridge-board",
+      "name": "Humber Bridge Board",
+      "type": "public-body",
+      "description": "Public body that runs and maintains the Humber Bridge, between Yorkshire and Lincolnshire, and collects its tolls.",
+      "website": "https://www.humberbridge.co.uk/"
+    },
+    {
       "id": "imperial-war-museums",
       "name": "Imperial War Museums",
       "type": "public-body",
@@ -853,6 +895,20 @@
       "website": "https://liverpool.gov.uk/"
     },
     {
+      "id": "llandudno-pier",
+      "name": "Llandudno Pier",
+      "type": "company",
+      "description": "Runs the Victorian pier at Llandudno in north Wales. Tir Prince Leisure Group has owned it since 2015.",
+      "website": "https://www.llandudnopier.com/"
+    },
+    {
+      "id": "london-st-pancras-highspeed",
+      "name": "London St. Pancras Highspeed",
+      "type": "company",
+      "description": "Company with a 30-year concession to run the high-speed railway from London to the Channel Tunnel and its stations. It used to be called High Speed 1.",
+      "website": "https://stpancras-highspeed.com/"
+    },
+    {
       "id": "lord-brock-trust",
       "name": "Lord Brock Trust",
       "type": "charity",
@@ -867,6 +923,13 @@
       "description": "Charity that has housed former servicemen in a group of medieval buildings in Warwick since 1571.",
       "website": "https://www.lordleycester.com/",
       "identifiers": [{"scheme": "GB-CHC", "id": "216831"}]
+    },
+    {
+      "id": "lost-gardens-of-heligan",
+      "name": "Lost Gardens of Heligan",
+      "type": "company",
+      "description": "Company that restored the gardens of the Heligan estate in Cornwall in the 1990s, and opens them to visitors.",
+      "website": "https://www.heligan.com/"
     },
     {
       "id": "lulworth-estate",
@@ -1019,6 +1082,13 @@
       "website": "https://www.newark-sherwooddc.gov.uk/"
     },
     {
+      "id": "newcastle-city-council",
+      "name": "Newcastle City Council",
+      "type": "council",
+      "description": "Council for the city of Newcastle upon Tyne.",
+      "website": "https://www.newcastle.gov.uk/"
+    },
+    {
       "id": "norfolk-museums-service",
       "name": "Norfolk Museums Service",
       "type": "council",
@@ -1031,6 +1101,13 @@
       "type": "council",
       "description": "Museums service that several councils and Newcastle University share, with sites in Tyne and Wear and Northumberland.",
       "website": "https://www.northeastmuseums.org.uk/"
+    },
+    {
+      "id": "north-norfolk-district-council",
+      "name": "North Norfolk District Council",
+      "type": "council",
+      "description": "District council for the coast and countryside of north Norfolk, formed in 1974. It has owned Cromer Pier ever since.",
+      "website": "https://www.north-norfolk.gov.uk/"
     },
     {
       "id": "north-ronaldsay-trust",
@@ -1245,6 +1322,13 @@
       "website": "https://www.rosslynchapel.com/"
     },
     {
+      "id": "royal-albert-dock-liverpool",
+      "name": "Royal Albert Dock Liverpool",
+      "type": "company",
+      "description": "Runs the Royal Albert Dock on Liverpool's waterfront. General Projects and Neo Capital have owned it since 2023.",
+      "website": "https://albertdock.com/"
+    },
+    {
       "id": "royal-albert-hall",
       "name": "Royal Albert Hall",
       "type": "charity",
@@ -1271,6 +1355,14 @@
       "type": "charity",
       "description": "Charity that looks after the Royal Collection of art, and puts it on show in galleries and royal palaces.",
       "website": "https://www.rct.uk/"
+    },
+    {
+      "id": "royal-horticultural-society",
+      "name": "Royal Horticultural Society",
+      "type": "charity",
+      "description": "Gardening charity founded in 1804, with five gardens in England that open to visitors. It also runs the Chelsea Flower Show.",
+      "website": "https://www.rhs.org.uk/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "222879"}, {"scheme": "GB-SC", "id": "SC038262"}]
     },
     {
       "id": "royal-hospital-chelsea",
@@ -1336,6 +1428,13 @@
       "type": "company",
       "description": "The Royal Family's private estate in Norfolk, bought in 1862 for the future Edward VII. The house is one of King Charles III's homes.",
       "website": "https://sandringhamestate.co.uk/"
+    },
+    {
+      "id": "scottish-canals",
+      "name": "Scottish Canals",
+      "type": "public-body",
+      "description": "Public body that looks after Scotland's canals for the Scottish Government, among them the Caledonian, the Union, and the Forth & Clyde.",
+      "website": "https://scottishcanals.co.uk/"
     },
     {
       "id": "scottish-courts-and-tribunals-service",
@@ -1436,6 +1535,13 @@
       "description": "Charity that has run Somerset House, the 18th-century government building beside the Thames in London, as an arts centre since 1997.",
       "website": "https://www.somersethouse.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1063640"}]
+    },
+    {
+      "id": "southend-on-sea-city-council",
+      "name": "Southend-on-Sea City Council",
+      "type": "council",
+      "description": "Council for the seaside city of Southend-on-Sea in Essex, which owns its pier.",
+      "website": "https://www.southend.gov.uk/"
     },
     {
       "id": "spitalfields-historic-buildings-trust",
@@ -1643,6 +1749,14 @@
       "type": "company",
       "description": "Visitor attraction that opened in 2012 beside the Belfast slipways where RMS Titanic was built. Maritime Belfast Trust, a charity, owns it.",
       "website": "https://www.titanicbelfast.com/"
+    },
+    {
+      "id": "trebah-garden-trust",
+      "name": "Trebah Garden Trust",
+      "type": "charity",
+      "description": "Charity that has owned Trebah Garden in Cornwall since 1990, when the Hibbert family gave it to them.",
+      "website": "https://www.trebahgarden.co.uk/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "1000067"}, {"scheme": "GB-COH", "id": "02461558"}]
     },
     {
       "id": "trinity-buoy-wharf-trust",
