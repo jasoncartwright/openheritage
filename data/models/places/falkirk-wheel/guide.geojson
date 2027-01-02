@@ -1,0 +1,34 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "across-the-basin",
+      "geometry": {"type": "Point", "coordinates": [-3.842384, 56.001012]},
+      "properties": {
+        "name": "Across the basin",
+        "group": "Viewpoints",
+        "description": "From here the wheel is side on, with its two arms, the axle between them and the aqueduct behind. Press “Rotate the wheel” to see the boat come down.",
+        "how": "[This photograph](commons-2677705) was taken from a jetty a little to the left. We chose the path behind it, where no boats are in the way.",
+        "evidence": {"position": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "photos": ["commons-2677705"],
+        "view": {"from": [-3.842384, 56.001012], "to": [-3.84167, 56.00033], "to_height": 12}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "behind-the-visitor-centre",
+      "geometry": {"type": "Point", "coordinates": [-3.840687, 55.999734]},
+      "properties": {
+        "name": "From the hill",
+        "group": "Viewpoints",
+        "description": "This side of the wheel has the gears. The big one on the tower never turns. As the arms go round, the small gears roll round it and turn the gears on the tanks, which keeps both tanks level.",
+        "how": "[This photograph](commons-46559266) was taken a little nearer, with the wheel part of the way round. We went back up the hill until all of it shows.",
+        "evidence": {"position": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "photos": ["commons-46559266"],
+        "view": {"from": [-3.840687, 55.999734], "to": [-3.84165, 56.00025], "to_height": 13}
+      }
+    }
+  ]
+}

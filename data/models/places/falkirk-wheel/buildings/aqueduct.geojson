@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "aqueduct",
+  "geometry": {"type": "Point", "coordinates": [-3.84167861, 56.00034812]},
+  "properties": {
+    "name": "Aqueduct",
+    "group": "Buildings",
+    "osm": "w32466473;w453717606;w453717605;w453717604;w453717603",
+    "building": "bridge",
+    "bridge:structure": "beam",
+    "start_date": "2002",
+    "description": "A concrete trough that carries the Union Canal out from the hillside to the top of the wheel. Each pier opens into a ring that the canal passes through.",
+    "how": "The piers, their rings, the walkways and the water are where the laser survey has them, 26 metres from one pier to the next. The underside and the railings are from photographs of [the side](commons-169025707) and [the canal on top](commons-109388997).",
+    "photos": ["commons-169025707", "commons-109388997", "commons-152051661", "commons-142743576", "commons-109976979"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"], "note": "How deep the trough is was judged from a photograph"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-3.84158685, 55.99970338], "zoom": 17.9, "pitch": 70, "bearing": 60},
+    "ele": 42.3
+  },
+  "model": {
+    "file": "aqueduct.scad",
+    "turn": 3.03,
+    "parts": [{"id": "piers", "name": "Piers and rings"}, {"id": "trough", "name": "Canal and walkways"}, {"id": "railings", "name": "Railings"}]
+  }
+}

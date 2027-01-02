@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [285200, 680100],
+  "extent": [284900, 679800, 285500, 680400],
+  "core": [285000, 679900, 285400, 680300],
+  "contours": true,
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "plaster", "roof": "slate"},
+  "view": {"center": [-3.841725, 56.000356], "zoom": 17.7, "pitch": 60, "bearing": -20},
+  "sentinel": {
+    "spring": "S2C_30VVH_20250516_0_L2A",
+    "summer": "S2B_30VVH_20260715_0_L2A",
+    "autumn": "S2C_30VVH_20261018_0_L2A",
+    "winter": "S2B_30VVH_20261222_0_L2A"
+  },
+  "water": ["w32466483", "w133613087", "w133658175", "w1200664285", "w32467123"],
+  "guide": ["falkirk-wheel", "aqueduct", "visitor-centre", "jetties", "across-the-basin", "behind-the-visitor-centre"]
+}

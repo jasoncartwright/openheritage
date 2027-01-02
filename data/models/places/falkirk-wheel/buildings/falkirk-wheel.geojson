@@ -1,0 +1,85 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "falkirk-wheel",
+  "geometry": {"type": "Point", "coordinates": [-3.84167861, 56.00034812]},
+  "properties": {
+    "name": "Falkirk Wheel",
+    "group": "Buildings",
+    "osm": "w32466476;w116570399;w453717608;w453717609;w453717602",
+    "wikidata": "Q99327",
+    "building": "yes",
+    "start_date": "2002",
+    "architect": "RMJM",
+    "description": "Two steel arms turn on one axle and carry a tank of water at each end. Boats float into the tanks, and half a turn takes them 24 metres up or down. A floating boat pushes out its own weight of water, so the two sides always balance, and turning them takes little power. Gears beside the aqueduct keep both tanks level.",
+    "how": "The laser survey of 2021 caught the wheel part of the way round, which shows nearly the whole outline of its arms. We measured that to a few centimetres and turned it back to where the wheel rests. The tower, the pylon and the floor of the dock follow the survey too. The gears have [the sizes published while it was being built](falkirk-wheel-2000), which fit the survey, and look as they do in [a photograph from below](commons-2840054). The ends of the tanks are from [a photograph of the front](commons-66756302), and their sides and ribs from [one from underneath](commons-102461154).",
+    "photos": [
+      "commons-2677705",
+      "commons-66756302",
+      "commons-64182367",
+      "commons-2840054",
+      "commons-142743576",
+      "commons-102461154",
+      "commons-129590569",
+      "commons-109976835",
+      "commons-192167914",
+      "commons-46559266"
+    ],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["scottish-lidar"],
+        "note": "The depth of the tanks and the height of the arch in the pylon are judged from photographs"
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "falkirk-wheel-2000"],
+        "note": "The number of teeth on the gears was counted roughly. The machinery under the tanks is simpler than it is, and the west side of the dock is drawn like the east side, which the survey saw"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "movement": {
+        "basis": "recorded",
+        "sources": ["ktr-falkirk-wheel", "wikipedia"],
+        "note": "KTR gives about four minutes for half a turn, and others about five and a half. The wheel turns both ways in life, but we have guessed which way it goes first"
+      }
+    },
+    "view": {"center": [-3.84167861, 56.00034812], "zoom": 18.2, "pitch": 70, "bearing": 140},
+    "ele": 42.3
+  },
+  "model": {
+    "file": "falkirk-wheel.scad",
+    "turn": 3.03,
+    "holds_ground": true,
+    "parts": [
+      {"id": "arms", "name": "Arms and axle"},
+      {"id": "gondola-a", "name": "Upper tank"},
+      {"id": "gondola-b", "name": "Lower tank"},
+      {"id": "cog-a", "name": "Upper small gear"},
+      {"id": "cog-b", "name": "Lower small gear"},
+      {"id": "tower", "name": "Tower and fixed gear"},
+      {"id": "pylon", "name": "Pylon"},
+      {"id": "dock", "name": "Dock"}
+    ],
+    "movements": [
+      {
+        "id": "rotate",
+        "button": "Rotate the wheel",
+        "back": "Rotate it back",
+        "kind": "there-and-back",
+        "seconds": 16,
+        "real_seconds": 240,
+        "moves": [
+          {"part": "arms", "turn": {"at": [0, 0, 11.77], "axis": [0, 1, 0], "degrees": 180}},
+          {"part": "gondola-a", "turn": {"at": [0, 0, 11.77], "axis": [0, 1, 0], "degrees": 180}, "itself": {"at": [0, 0, 23.6], "degrees": 0}},
+          {"part": "gondola-b", "turn": {"at": [0, 0, 11.77], "axis": [0, 1, 0], "degrees": 180}, "itself": {"at": [0, 0, -0.06], "degrees": 0}},
+          {"part": "cog-a", "turn": {"at": [0, 0, 11.77], "axis": [0, 1, 0], "degrees": 180}, "itself": {"at": [0, 0, 17.685], "degrees": 930}},
+          {"part": "cog-b", "turn": {"at": [0, 0, 11.77], "axis": [0, 1, 0], "degrees": 180}, "itself": {"at": [0, 0, 5.855], "degrees": 930}}
+        ]
+      }
+    ]
+  }
+}

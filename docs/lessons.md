@@ -43,6 +43,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Rows of anything show their direction and spacing in the laser points.** At Painshill 258 points on the tops of vine posts were tried against every angle and gap. One pair, 13.2 degrees and 2.12 metres, stood out at once, and put 73 rows in their places.
 - **Look at when the survey flew before you take a water level from it.** The flight of 2023 caught the River Mole over its banks at Painshill, so the meadow by the waterwheel is flat water in the points.
 - **Cut a photographed skyline into the model along a line on the plan.** At Painshill's grotto the tall spikes that the laser had hit gave the scale of a photograph. Every other spike then went in at its own place and height the first time.
+- **A survey can catch a machine part of the way round.** The one of 2021 has the Falkirk Wheel tilted by 20 degrees, so `compare` calls a wheel at rest metres out. That was luck: an upright wheel would have shown only its top edge, but a tilted one showed nearly all of its outline. Turn the points back by the angle that fits best, and measure from them.
 
 ## Photographs and colours
 

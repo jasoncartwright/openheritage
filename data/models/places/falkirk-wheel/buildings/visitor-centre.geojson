@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "visitor-centre",
+  "geometry": {"type": "Point", "coordinates": [-3.84131107, 56.00036454]},
+  "properties": {
+    "name": "Falkirk Wheel Visitor Centre",
+    "group": "Buildings",
+    "osm": "w32467604",
+    "building": "retail",
+    "description": "A hall with a sloping front of glass that faces the wheel, and a curved wall of timber behind. It has the ticket office, a café and a shop.",
+    "how": "The slope of the roof, the curve along its top and the offices behind follow the laser survey. The glass and the timber are from photographs of [the end beside the wheel](commons-129590554) and [the roof from the air](commons-192167914).",
+    "photos": ["commons-129590554", "commons-192167914", "commons-192167911", "commons-129590242", "commons-46559266"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The windows of the offices and the two porches are partly a guess"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "view": {"center": [-3.84120617, 56.00053144], "zoom": 18.4, "pitch": 66, "bearing": 110},
+    "ele": 42.3
+  },
+  "model": {"file": "visitor-centre.scad", "turn": 3.03, "parts": [{"id": "hall", "name": "Hall"}, {"id": "offices", "name": "Offices"}]}
+}
