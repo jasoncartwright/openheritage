@@ -45,7 +45,7 @@ translate([CENTRE,FRONT,4.326]) {
       polygon([[-0.106,1.199],[0.106,1.199],[0.127,1.474],[-0.127,1.474]]);
 }
 lintel(8.245,1.723,0.224);
-lintel(11.407,1.984,0.182,"warm-granite");
+lintel(11.407,1.984,0.182,"pale-granite");
 lintel(6.491,1.41,0.13,"granite");
 for (j=[0:16])
   material(j%3 == 1 ? STONE : "dark-rubble")
@@ -83,3 +83,19 @@ material("old-rubble")
 for (j=[0:6])
   material(j%2 ? "granite" : STONE)
     translate([-2.898+0.503*j,1.259,-1.68]) cube([0.484,0.356,2.917-j*0.025]);
+
+// The photograph looking up through the arch shows rough projecting jambs
+// and a more broken profile to the edge of the low wall on its right.
+for (side=[-1,1], row=[0:5]) {
+  width=0.267+0.095*((row+1)%2);
+  material(row%2 ? "old-rubble" : "lichened-sarsen")
+    translate([CENTRE+(0.902+width/2)*side,FRONT-0.091,2.13+0.481*row])
+      translate([-width/2,0,0]) cube([width,0.561,0.465]);
+}
+for (k=[0:7]) {
+  pos=[0.72,1.01,1.61,2.39,2.832,3.99,4.71,5.18];
+  translate([1.694,-8.04+k*0.503,pos[k]-0.14])
+    rotate([7-k,4-k,6*(k%3-1)])
+      material(k%2 ? "dark-rubble" : "granite-rubble")
+        translate([-0.389,-0.235,0]) cube([0.804,0.483,0.288]);
+}

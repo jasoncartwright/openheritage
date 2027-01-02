@@ -99,3 +99,16 @@ stand([RIGHT,REAR],[LEFT,REAR])
   reveal(W/2,1.526,1.235,2.482,1.635);
 stand([LEFT,FRONT],[RIGHT,FRONT])
   for (r=OPENINGS) reveal(W/2,r[0],r[1],r[2],1.044);
+
+// Uneven top of the deep end wall and exposed courses beside its opening.
+for (i=[0:9]) {
+  x=LEFT+0.289+0.555*i;
+  translate([x,REAR-0.68,7.77]) rotate([1,i%3-1,0])
+    material(i%3 ? "dark-rubble" : "old-rubble")
+      translate([-0.276,-0.793,0]) cube([0.548,1.55,0.089+0.028*(i%4)]);
+}
+for (side=[-1,1], row=[0:4])
+  material(row%2 ? STONE : "old-rubble")
+    translate([CENTRE+0.847*side,REAR,1.548+0.491*row])
+      translate([-0.201,-0.48,0]) cube([0.402,0.524,0.476]);
+material("granite") translate([CENTRE-0.923,REAR-0.557,3.99]) cube([1.846,0.621,0.241]);
