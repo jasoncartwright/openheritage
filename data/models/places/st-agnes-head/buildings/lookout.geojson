@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lookout",
+  "geometry": {"type": "Point", "coordinates": [-5.23242294, 50.31752076]},
+  "properties": {
+    "name": "Coastwatch lookout",
+    "osm": "w231513261",
+    "ele": 98,
+    "group": "Buildings",
+    "description": "Four large windows face the sea. The glass continues round both corners. A short wall shelters the door on the landward side.",
+    "how": "The [photograph from the cliff path](commons-172186569) shows the windows, flat roof and small wind turbine in 2025. The [view from the gate](commons-130084951) shows the entrance ten years earlier. The [laser survey](environment-agency-lidar) gives a roof about three metres above the ground. The [map](openstreetmap) outline extends beyond the roof. The paving, aerials and spacing of the fence posts are estimates.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The roof centre lies about a metre southwest of the centre of the mapped outline."
+      },
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap", "wikimedia-commons"],
+        "note": "The roof edges fit a rectangle about 5.2 by 5.6 metres. The projection of the eaves and entrance screen is estimated."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The surface grid puts the roof near 101 metres above Ordnance Datum and the ground near 98 metres. The heights of the aerials and vents are estimates."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The windows, boarding, notices and turbine follow the photographs. Their sizes and the extent of the paving are estimates. The signs are plain. The posts and gate follow the photographs. Their spacing is estimated."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-172186569", "commons-130084951", "commons-171403909"],
+    "view": {"center": [-5.23242294, 50.31752076], "zoom": 21.1, "pitch": 68, "bearing": 139}
+  },
+  "model": {"file": "lookout.scad", "turn": 38.1}
+}
