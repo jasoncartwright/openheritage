@@ -1,0 +1,38 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "abbots-lodging",
+  "geometry": {"type": "Point", "coordinates": [-1.90303615, 52.95452239]},
+  "properties": {
+    "name": "Abbot's house, infirmary and latrine",
+    "osm": "w419045929;w419045936;w419045938",
+    "listing": ["NHLE 1011448"],
+    "ele": 125.0,
+    "how": "The low walls stand where the [laser survey](environment-agency-lidar) found them, and are as high. [The tall window](commons-156138516) was scaled from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Which room was which comes from OpenStreetMap and the lie of the walls, and may be wrong. The lowest foundations are drawn from a few points of the survey, so some are left out. [The drain](commons-156138498) is a line of stones here, without its water"
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "group": "Buildings",
+    "description": "South of the cloister are the low walls of smaller buildings. A piece of wall with one tall window is the highest thing left. A narrow drain lined with stone carried water under the buildings, and part of it is open.",
+    "photos": [
+      "commons-156138516",
+      "commons-156138498",
+      "commons-144898284",
+      "commons-156138506",
+      "commons-156138594",
+      "commons-156138487",
+      "commons-156138493",
+      "commons-163120177"
+    ],
+    "view": {"center": [-1.90305, 52.95455], "zoom": 18.9, "pitch": 60, "bearing": -25}
+  },
+  "model": {"file": "abbots-lodging.scad", "turn": 10.4}
+}

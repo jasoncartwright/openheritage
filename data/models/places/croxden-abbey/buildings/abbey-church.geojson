@@ -1,0 +1,43 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "abbey-church",
+  "geometry": {"type": "Point", "coordinates": [-1.90384059, 52.95508263]},
+  "properties": {
+    "name": "Abbey church",
+    "osm": "w419274444;w419045933",
+    "listing": ["NHLE 1230576", "NHLE 1011448"],
+    "ele": 127.0,
+    "how": "The walls stand where the [laser survey](environment-agency-lidar) found them, and are as high. Windows, doors and arches were scaled between those heights from photographs of [the west front](commons-19965945), [its door](commons-19965866), [the south transept](commons-156138450) and [the view across the lane](commons-144898334).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Sizes of openings are read from photographs, and can be a few tenths of a metre out. A tree hides the middle of [the south wall of the nave](commons-156138987) from the survey, so its height there is a guess. The carved capitals are plain here"
+      },
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikimedia-commons"], "note": "From [the information board](commons-113527924) at the abbey"}
+    },
+    "group": "Buildings",
+    "start_date": "1179/1250",
+    "events": [{"date": "1538-09", "what": "closed", "sources": ["wikimedia-commons"]}],
+    "description": "The church was begun when the Cistercian monks moved to Croxden in 1179, and it was finished and consecrated in 1250. Three pieces still stand high: the west front with its deep doorway and three tall windows, the south wall of the nave, and the south transept. The abbey is on private land, and visitors are welcome. A lane now runs through the middle of it. The east end is on the other side of it.",
+    "photos": [
+      "commons-19965945",
+      "commons-19965866",
+      "commons-156138450",
+      "commons-156138987",
+      "commons-163120173",
+      "commons-156139015",
+      "commons-142342127",
+      "commons-144898334",
+      "commons-156139060",
+      "commons-134464887"
+    ],
+    "view": {"center": [-1.9039, 52.95505], "zoom": 18.5, "pitch": 60, "bearing": 28}
+  },
+  "model": {"file": "abbey-church.scad", "turn": 10.4}
+}

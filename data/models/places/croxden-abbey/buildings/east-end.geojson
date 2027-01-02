@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "east-end",
+  "geometry": {"type": "Point", "coordinates": [-1.9035078, 52.9551832]},
+  "properties": {
+    "name": "East end of the church",
+    "osm": "w419045934;w419045941",
+    "listing": ["NHLE 1230576", "NHLE 1011448"],
+    "ele": 128.9,
+    "how": "The tall piece of wall and the foundations stand where the [laser survey](environment-agency-lidar) found them, and the curves are from [the map](openstreetmap). The coffins are drawn from [two](commons-154221885) [photographs](commons-163120200).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The places of [the stone coffins](commons-154221885) are worked out from photographs, and can be 2 metres out. The size and place of [the high altar](commons-144898316) are a guess, and the foundations of the chapels are simpler than the real ones"
+      },
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikimedia-commons"], "note": "From [the information board](commons-113527924) at the abbey"}
+    },
+    "group": "Buildings",
+    "start_date": "1179/1250",
+    "description": "The lane cuts this end of the church off from the rest. The low stones in the grass are the foundations of its rounded end, with chapels round it, and of the north side of the church. One tall piece of wall still stands, and near it are the base of the high altar and four stone coffins.",
+    "photos": ["commons-163120200", "commons-154221885", "commons-144898316", "commons-141156632"],
+    "view": {"center": [-1.90347, 52.95517], "zoom": 19, "pitch": 60, "bearing": -35}
+  },
+  "model": {"file": "east-end.scad", "turn": 10.4}
+}

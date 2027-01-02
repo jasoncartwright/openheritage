@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "abbey-farm",
+  "geometry": {"type": "Point", "coordinates": [-1.90454471, 52.95461886]},
+  "properties": {
+    "name": "Abbey farm",
+    "osm": "w419045942",
+    "building": "farm",
+    "ele": 126.67,
+    "how": "The outlines and the roofs are from the [laser survey](environment-agency-lidar). Windows, doors and the outside steps are from [one photograph](commons-163120168), taken from the north-east.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "No photograph shows the south and west sides, so they are left nearly bare. The name is ours, because no map that we used gives one"
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "group": "Buildings",
+    "description": "A brick farmhouse beside the cloister, with a stone barn. The barn has steps outside to its upper floor.",
+    "photos": ["commons-163120168", "commons-156138711"],
+    "view": {"center": [-1.9043, 52.9547], "zoom": 19, "pitch": 60, "bearing": -130}
+  },
+  "model": {"file": "abbey-farm.scad", "turn": 9.76}
+}
