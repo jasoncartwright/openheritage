@@ -223,12 +223,13 @@ const BODIES = {
   council: 'GovernmentOrganization',
   university: 'CollegeOrUniversity',
 };
-const aboutOrganisation = ({ id, name, type, description, website, identifiers = [] }) =>
+const aboutOrganisation = ({ id, name, type, description, founded, website, identifiers = [] }) =>
   tidy({
     '@type': BODIES[type] || 'Organization',
     '@id': `${SITE}/organisation/${id}#organisation`,
     name,
     description,
+    foundingDate: /^\d+$/.test(founded) && founded, // it has no way to say about when
     url: website,
     logo: LOGOS.has(id) && `${SITE}/img/logos/${id}.svg`,
     mainEntityOfPage: `${SITE}/organisation/${id}`,

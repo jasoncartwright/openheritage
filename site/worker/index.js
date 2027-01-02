@@ -216,7 +216,7 @@ async function listed(request, env, url) {
   if (path === '/sources') return words(listSources(links));
   if (path === '/tags') return words(pages.tags(all, links));
   if (path === '/nations') return words(pages.nations(all, links));
-  if (path === '/organisations') return words(pages.organisations(all, links));
+  if (path === '/organisations') return words(pages.organisations(all, links, url));
   const page = pages.group(all, links, url, kind, id, await thumbnails(env, url, all));
   return page ? words(page) : missing(env, url);
 }

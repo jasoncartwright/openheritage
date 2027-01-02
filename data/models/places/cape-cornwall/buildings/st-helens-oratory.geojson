@@ -1,0 +1,36 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-helens-oratory",
+  "geometry": {"type": "Point", "coordinates": [-5.70586547, 50.12760256]},
+  "properties": {
+    "name": "St Helen’s Oratory",
+    "osm": "w50589917;w390426623;w390426624",
+    "ele": 29.4,
+    "group": "Buildings",
+    "description": "A little stone cross stands on the near gable. Tall upright stones frame the gap in the east wall and an arc of low stones curves away from the entrance.",
+    "how": "Both gables and the side walls can be traced in the 2020 and 2023 flights. The [south gable](commons-196643198) carries a cross above large upright blocks. An [earlier view](commons-138288009) shows the east entrance. The [inland view](commons-151233408) shows how the far gable closes the roofless shell. The [view across the grass](commons-169965910) shows the low wall continuing west. The [mapped enclosure](https://www.openstreetmap.org/way/390426623) and its [short return](https://www.openstreetmap.org/way/390426624) give its extent.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The gables follow the survey, just west of the mapped rectangle. The enclosure follows the two mapped walls with adjustments at the entrance and the junction on the hillside. Thicknesses and gaps are estimated."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Both gables are measured. Their ragged tops and the height of the small cross are estimates."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The cross, doorway stones, marker and capstones are estimated. A low return to the west follows the raised strip in the two flights. Its route through the grass, its height and the breaks in the wall are estimates. The irregular coping stones, slab spacing and width of the doorway follow the two gable photographs. Individual rubble joints are approximate. The threshold surface and low turf beside the arc are illustrative."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-196643198", "commons-138288009", "commons-169965910", "commons-151233408"],
+    "view": {"center": [-5.70586547, 50.12760256], "zoom": 20.39, "pitch": 59, "bearing": -49}
+  },
+  "model": {"file": "st-helens-oratory.scad", "turn": 2}
+}

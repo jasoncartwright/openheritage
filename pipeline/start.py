@@ -66,6 +66,8 @@ def start_place(slug, across=None):
     }
     if across:
         settings["core"] = _square(x, y, min(across, max(LEAST_CORE, across / 2)))
+    if country == "Scotland":  # the rest of Great Britain has laser surveys nearly everywhere
+        settings["contours"] = True
     package = {
         "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
         "format": newest("datapackage"),

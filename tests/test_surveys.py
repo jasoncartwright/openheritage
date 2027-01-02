@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from pipeline.geo import BRITISH, IRISH
-from pipeline.landscape import fetch, heights, laser, openstreetmap, rivers, scotland, web
+from pipeline.landscape import contours, fetch, heights, laser, openstreetmap, rivers, scotland, web
 from pipeline.landscape.grids import shape_of
 from pipeline.landscape.heights import Survey, write_tif
 from pipeline.place import ROOT
@@ -172,6 +172,46 @@ def test_radar_adds_knolls_only_where_a_hill_is_steep():
     more = heights.craggy(smooth, radar, (-600, 0, 600, 400))((-600, 0, 600, 400), 10) - smooth((-600, 0, 600, 400), 10)
     assert np.abs(more[:, :50]).max() < 0.1  # the noise of radar is left out where it is level
     assert 1 < np.abs(more[:, 70:]).max() <= heights.KNOLL
+
+
+def contour(kind, where, height):
+    """One contour or spot height, as Ordnance Survey writes it."""
+    return (
+        f'<os:member><os:X><os:geometry><gml:{kind} srsName="x">{where}</gml:{kind}></os:geometry>\n'
+        f'<os:propertyValue uom="m">{height}</os:propertyValue></os:X></os:member>'
+    )
+
+
+def test_contours_bring_back_a_ridge_that_the_map_of_heights_rounds_off(tmp_path, monkeypatch, on_the_web, zipped):
+    place = job(tmp_path, extent=(325000, 572000, 326000, 573000), settings={"contours": True})
+    flat = zipped({"NY27.asc": sheet((320000, 570000), 50, np.full((200, 200), 100))})
+    monkeypatch.setattr(heights, "TERRAIN", on_the_web("all.zip", zipped({"data/ny/ny27_X.zip": flat})))
+    # A ridge from south to north that rises a metre in every two, to 200 metres with a summit a little higher
+    lines = [
+        contour("posList", f"{325500 + side * (400 - 2 * up)} 571000 {325500 + side * (400 - 2 * up)} 574000", up)
+        for up in range(0, 200, 10)
+        for side in (-1, 1)
+    ]
+    gml = zipped({"NY27.gml": "".join([*lines, contour("pos", "325500 572500", 203)])})
+    monkeypatch.setattr(contours, "ADDRESS", on_the_web("lines.zip", zipped({"data/ny/ny27_OST50CONT_1.zip": gml})))
+    steep = lambda box, size: np.tile(  # the other map has the ridge too, blurred and 60 metres too low
+        140 - 0.3 * np.abs(box[0] + (np.arange(shape_of(box, size)[1]) + 0.5) * size - 325500), (shape_of(box, size)[0], 1)
+    )
+    monkeypatch.setattr(heights, "craggy", lambda *_: steep)
+    monkeypatch.setattr(heights, "radar", lambda job: None)
+    found = heights.britain(place)((325200, 572300, 325800, 572700), 2)
+    across = 325200 + (np.arange(300) + 0.5) * 2
+    side = np.abs(across - 325500) > 30
+    assert found[100, side] == pytest.approx(200 - np.abs(across[side] - 325500) / 2, abs=3)
+    assert found.max() == pytest.approx(203, abs=1.5)
+
+
+def test_contours_leave_gentle_ground_as_the_other_map_has_it():
+    other = np.full((60, 60), 105.0)  # between two contours, which say nothing about it
+    edge = np.column_stack([np.arange(5, 595, 4), np.full(148, 300), np.full(148, 110)])
+    found = contours.surface(edge, other, (0, 0, 600, 600))
+    assert found[30, 5:55] == pytest.approx(110, abs=1.5)
+    assert np.abs(found[:15] - 105).max() < 0.5
 
 
 def test_part_of_a_zip_is_read_without_the_rest(on_the_web, zipped):

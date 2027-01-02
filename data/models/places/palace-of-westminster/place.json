@@ -13,7 +13,7 @@
   "sun": {"azimuth": 218, "altitude": 40},
   "materials": {"walls": "stone", "roof": "slate"},
   "water": ["r28934"],
-  "water_colour": "#6e6044",
+  "water_colour": "#46555d",
   "view": {"center": [-0.12462653, 51.49942789], "zoom": 16.65, "pitch": 58, "bearing": -72},
   "laser": {"survey": 2022, "fine": 2012, "flights": [2020, 2018]},
   "photos": {
@@ -38,6 +38,7 @@
     "westminster-hall",
     "victoria-tower",
     "river-front",
+    "westminster-bridge",
     "central-tower",
     "westminster-abbey",
     "abbey-west-towers",

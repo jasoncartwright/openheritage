@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from ..geo import IRISH
 from ..shapes import Problem
-from . import DOWNLOADS, canopy, heights, northern_ireland, openstreetmap, rivers, scotland, wales
+from . import DOWNLOADS, beyond, canopy, heights, northern_ireland, openstreetmap, rivers, scotland, wales
 from .grids import grown
 from .web import AGENT, CUT_OFF, ask
 
@@ -55,7 +55,7 @@ ISLANDS = (
 
 
 def run(job):
-    for name, get in {"osm.json": _osm, "listed.json": _listed, **dict.fromkeys(WOODS, _woods)}.items():
+    for name, get in {"osm.json": _osm, "rivers.json": _rivers, "listed.json": _listed, **dict.fromkeys(WOODS, _woods)}.items():
         path = job.downloads / name
         if path.exists():
             print(f"  {name} is already here")
@@ -104,6 +104,20 @@ def _osm(job, _):
         f"[out:json][timeout:170];{boundary}->.p;relation{box}->.r;(way{box};way(r.p);)->.w;"
         "(node" + box + ";node(w.w););out body;.w out body;(.r;.p;);out body;"
     )
+    return _overpass(query)
+
+
+def _rivers(job, _):
+    """The lakes and rivers for some way round the place, which its map goes on with past the edge."""
+    west, south, east, north = around = lonlat_box(job.grid, grown(job.extent, beyond.REACH))
+    if found := openstreetmap.read(around, DOWNLOADS / "openstreetmap", only_water=True):
+        return found
+    box = f"({south},{west},{north},{east})"
+    wanted = f"way{box}[natural=water];way{box}[waterway=river];relation{box}[natural=water]"
+    return _overpass(f"[out:json][timeout:170];({wanted};);(._;way(r);node(w););out body;")
+
+
+def _overpass(query):
     data = urllib.parse.urlencode({"data": query}).encode()
     for wait in (60, 180, 0):  # they are free and often busy, so give them time between rounds
         for server in OVERPASS:

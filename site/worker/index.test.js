@@ -178,6 +178,30 @@ test('the front page names the eight organisations with the most places, and the
   assert.doesNotMatch(all, /site-icon/); // neither has one
 });
 
+test('the organisations can be sorted by type, name, number of places and age', async () => {
+  const files = structuredClone(listed);
+  const [a, b] = files['organisations.json'].organisations;
+  Object.assign(a, { name: 'A Trust', places: 1, type: 'council', founded: '1974' });
+  Object.assign(b, { name: 'B Trust', places: 5, type: 'charity', founded: '1096~' });
+  files['organisations.json'].organisations.push({ id: 'c-trust', name: 'C Trust', places: 2, type: 'charity' });
+  const text = async (query) => (await ask(`/organisations${query}`, files)).text();
+  const order = async (query) => [...(await text(query)).matchAll(/<li>.*?\/organisation\/(\w)-trust"/g)].map(([, id]) => id).join('');
+  assert.equal(await order(''), 'bca');
+  assert.equal(await order('?sort=constructor'), 'bca');
+  assert.equal(await order('?sort=name'), 'abc');
+  assert.equal(await order('?sort=places'), 'bca');
+  assert.equal(await order('?sort=oldest'), 'bac'); // the one with no year is last both ways
+  assert.equal(await order('?sort=newest'), 'abc');
+  const type = await text('');
+  assert.match(type, /<option value="" selected>Type<\/option>/);
+  assert.match(type, /<h2>Charities/);
+  const oldest = await text('?sort=oldest');
+  assert.match(oldest, /<option value="oldest" selected>Oldest first<\/option>/);
+  assert.match(oldest, /B Trust<\/a><span class="muted">about 1096<[^]*C Trust<\/a><span class="muted">Year not certain</);
+  assert.doesNotMatch(oldest, /<h2>Charities/);
+  assert.match(oldest, /rel="canonical" href="https:\/\/openheritage.uk\/organisations"/);
+});
+
 test('the front page has a few of the places with a model, at random, and a link to them all', async () => {
   const many = structuredClone(listed);
   const [one] = many['places.geojson'].features;
@@ -493,7 +517,7 @@ test('each county has a page and a file, and every list of places links to it', 
   const newry = '/nation/northern-ireland/newry-mourne-down';
   const tyrone = await text('/nation/northern-ireland/tyrone');
   assert.match(tyrone, /<a href="\/nations">Nations<\/a>[^]*<a href="\/nation\/northern-ireland">Northern Ireland<\/a>[^]*<h1>Tyrone<\/h1>/);
-  assert.match(tyrone, /1 place\. <a href="\/places\?nation=northern-ireland&#38;county=tyrone">See it on the map</);
+  assert.match(tyrone, /<a class="small-map" href="\/places\?nation=northern-ireland&#38;county=tyrone">[^]*<span>See it on the map<[^]*<p>1 place<\/p>/);
   assert.match(tyrone, /\/place\/c-place/);
   assert.doesNotMatch(tyrone, /\/place\/[ab]-place|undefined/);
   const castles = await text(`${newry}?organisation=b-trust`);
@@ -501,7 +525,7 @@ test('each county has a page and a file, and every list of places links to it', 
   assert.match(castles, new RegExp(`<a href="${newry}" ?>All`));
   assert.doesNotMatch(castles, /value="county"/); // they are all in the same one
   const nation = await text('/nation/northern-ireland');
-  assert.match(nation, /<summary>2 counties and council areas<\/summary>/);
+  assert.match(nation, /<aside class="beside">\s*<a class="small-map" href="\/places\?nation=northern-ireland">[^]*<summary>2 counties and council areas<\/summary>[^]*<\/aside>/);
   assert.ok(nation.includes(`<li><a href="${newry}">Newry, Mourne &#38; Down</a> <span class="muted">1</span></li>`));
   assert.match(nation, /<span><a href="\/nation\/northern-ireland\/tyrone">Tyrone<\/a><\/span><span><a href="\/organisation\/b-trust">b-trust</); // not the nation again
   assert.match(await text('/search?q=mill'), /<span><a href="\/nation\/northern-ireland\/tyrone">Tyrone<\/a>, <a href="\/nation\/northern-ireland">Northern Ireland<\/a><\/span><span><a href="\/organisation\/b-trust">/);

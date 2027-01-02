@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "orange-lichen",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.46, 0.2, 0.035, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {"description": "Bright orange lichen, for patches on a wall or roof"}
+    }
+  ]
+}

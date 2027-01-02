@@ -22,7 +22,8 @@ const FS = `precision highp float; precision highp sampler2DArray;
 ${GLSL}
 ${SHADE}
 ${WEATHER}
-uniform sampler2DArray uMap; uniform float uHot,uInside; in vec3 vP; in vec2 vUv; flat in float vMat; in vec3 vN; out vec4 o;
+uniform sampler2DArray uMap; uniform float uHot,uInside,uS0,uS1,uMix; in vec3 vP; in vec2 vUv; flat in float vMat; in vec3 vN; out vec4 o;
+float roads(float s){ return s<.5?1.02:s<1.5?1.:s<2.5?.95:.72; } // how light they are in each season
 float h1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float n1(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
 void main(){
@@ -35,10 +36,17 @@ void main(){
   float d=max(dot(n,uSun),0.); float s=.5+.5*n.z, sh=shade();
   bool tuft=abs(vMat-LONG)<.5||abs(vMat-DRY)<.5; if(tuft) sh=.35+.65*sh;
   vec3 c=pow(t.rgb,vec3(1.05)); if(tuft) c*=mix(.5,1.12,smoothstep(0.,.7,vUv.y));   // dark down among the stems
-  if(!pane&&isG<.5){ float w=n1(vec2(vP.x+vP.y,vP.z)*.55)*.6+n1(vec2(vP.x-vP.y,vP.z*.35)*2.3)*.4; c*=.88+.22*w; }   // weathering
+  if(!pane&&isG<.5){ float w=n1(vec2(vP.x+vP.y,vP.z)*.55)*.6+n1(vec2(vP.x-vP.y,vP.z*.35)*2.3)*.4; c*=.88+.22*mix(w,n1(vP.xy*.55)*.6+n1(vP.xy*2.3)*.4,step(.8,n.z)); }   // weathering, without streaks on what is flat
   if(vAge.x>0.&&uInside<.5) c=weather(c,normalize(vN),vP,l,dist);
   if(abs(vMat-GRASS)<.5){ float w=n1(vP.xy*.09)*.5+n1(vP.xy*.4+7.)*.3+n1(vP.xy*1.9+3.)*.2; c*=mix(vec3(.80,.92,.70),vec3(1.12,1.04,.88),w); }   // no lawn is one green
   vec3 L=uSunCol*d*.86*sh+uSky*(.42+.38*s)+uSunCol*.24*l*l*(1.-abs(n.z)); c*=L; float a=1.;
+  if((abs(vMat-TARMAC)<.5||abs(vMat-WORNTAR)<.5)&&n.z>.8&&uInside<.5){                         // a bridge is as light as the roads that are painted on the ground
+    float w=n1(vP.xy*.13)*.5+n1(vP.xy*.45+3.)*.3+n1(vP.xy*1.7)*.2, usual=dot(textureLod(uMap,vec3(.5,.5,vMat),12.).rgb,vec3(.333));
+    c=vec3(.457,.462,.466)*(.86+.28*w)*mix(1.,l/max(.05,usual),.6)*mix(.54,1.,sh)*mix(roads(uS0),roads(uS1),uMix); }
+  if(abs(vMat-METAL)<.5){                                                                     // a mirror of the sky, a little dull, with a line of trees low down
+    vec3 r=reflect(-v,normalize(normalize(vN)*(gl_FrontFacing?1.:-1.)+vec3(n1(vP.xy*23.)-.5,n1(vP.yx*23.+9.)-.5,0.)*.03)); float way=atan(r.y,r.x);
+    float trees=.07+.13*n1(vec2(way*3.,1.))+.05*n1(vec2(way*11.,5.)); vec3 sky=mix(vec3(.72,.81,.88),vec3(.20,.40,.72),smoothstep(.02,.85,r.z));
+    sky=mix(mix(vec3(.17,.23,.13),vec3(.33,.38,.24),n1(vec2(way*9.,r.z*14.))),sky,smoothstep(trees-.05,trees+.05,r.z)); c=mix(c,sky*(.72+.28*uSunCol),.82)+pow(max(dot(r,uSun),0.),120.)*.8*sh; }
   float snow=isG>.5||pane||abs(vMat-WATER)<.5||abs(vMat-POND)<.5?0.:tuft?uSnow*(.6+.2*uDeepSnow)*smoothstep(.1,.8,vUv.y):abs(vMat-GRASS)<.5?uSnow*.9:snowOn(normalize(mix(vN*(gl_FrontFacing?1.:-1.),n,.35)+vec3(0.,0.,(l-.45)*.25)),vP);
   if(snow>0.){ float w=snowDrift(vP.xy*.7+vP.z)*.6+snowDrift(vP.xy*3.1-vP.z)*.4; c=mix(c,snowLit(n,sh)*(.93+.08*w)*mix(1.,.86+.3*l,.7-.4*uDeepSnow),snow); }   // the tiles show faintly through it
   if(uInside>.5) c=pow(t.rgb,vec3(1.05))*vec3(1.02,1.,.97)*(.98+.16*n.z+.16*dot(n.xy,vec2(.8,.6)));   // lamps, not the sun
