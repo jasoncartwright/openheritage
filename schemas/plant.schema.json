@@ -101,7 +101,11 @@
         "redwood",
         "monkey-puzzle",
         "pleached",
-        "palm"
+        "palm",
+        "bamboo",
+        "magnolia",
+        "coast-redwood",
+        "swamp-cypress"
       ],
       "description": "Its overall shape."
     },
@@ -111,7 +115,7 @@
       "description": "Metres high when it is grown in a garden and looked after. Needed for plants in a garden file, unless that says how high they are."
     },
     "leaf": {
-      "enum": ["broad", "fine", "tuft", "spray", "twig", "bark", "blossom", "big", "daisy", "spire", "blade", "veg", "sward", "ropes"],
+      "enum": ["broad", "fine", "tuft", "spray", "twig", "bark", "blossom", "big", "daisy", "spire", "blade", "veg", "sward", "ropes", "bamboo"],
       "description": "The kind of foliage."
     },
     "colours": {
@@ -176,9 +180,18 @@
         "colour": {
           "$ref": "common.json#/$defs/colour"
         },
+        "also": {
+          "type": "array",
+          "items": {
+            "$ref": "common.json#/$defs/colour"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Other colours that it comes in. The map gives each plant one of them, or `colour`. Leave it out for a plant whose colour matters, such as a red rose."
+        },
         "season": {
           "enum": ["spring", "summer", "autumn", "winter"],
-          "description": "When it flowers."
+          "description": "When it flowers. A tree that has no leaf colour in that season flowers on its bare branches, as a magnolia does."
         },
         "amount": {
           "type": "number",

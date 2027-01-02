@@ -54,7 +54,7 @@ MAPS = {"osm": "OpenStreetMap", "openmap_local": "Ordnance Survey's OpenMap Loca
 # How sure we are of a plant, by its number in landscape/plants.json
 KNOWN = (
     ("recorded", "Its kind is recorded in OpenStreetMap, a list of trees or a photograph. Its place and size are measured."),
-    ("recorded for the wood", "Its kind is the main one recorded for this block of wood. Its place and size are measured."),
+    ("recorded for the wood", "Its kind is the main one recorded for this block of wood, or this part of a garden. Its place and size are measured."),
     ("not recorded", "Its place and size are measured. Its kind isn't known beyond broadleaved or conifer."),
     ("recorded for the garden", "The garden is known to grow it. Its place is a guess."),
     ("guessed", "Its kind and place are both a guess at typical planting."),

@@ -10,7 +10,7 @@ from collections import Counter
 import numpy as np
 from scipy import ndimage
 from scipy.spatial import cKDTree
-from shapely.geometry import LineString, Point, shape
+from shapely.geometry import LineString, Point, Polygon, shape
 
 from ..scene import Scene
 from . import gardens, ground, woods
@@ -29,7 +29,7 @@ USUAL = 8.5  # metres that any tree may reach. Only a tree that could grow broad
 BROAD = 0.6  # of its height: how far a tree that goes past it reaches at most
 # These never go past it.
 NARROW = ("conifer", "spruce", "douglas-fir", "larch", "scots-pine", "corsican-pine", "cypress", "irish-yew",
-          "giant-redwood", "monkey-puzzle", "lombardy-poplar")
+          "giant-redwood", "coast-redwood", "dawn-redwood", "monkey-puzzle", "lombardy-poplar")
 SLIM = 0.27  # of its height: how far a birch reaches from its trunk. A birch that stands alone doesn't grow broad
 # How close together trees can stand: (from this height, to this height), in metres.
 BANDS = ((SHORTEST, 6), (6, 12), (12, 20), (20, 60))
@@ -76,7 +76,15 @@ GENERA = {
     "Sequoiadendron": "giant-redwood",
     "Araucaria": "monkey-puzzle",
     "Cedrus": "cedar",
+    "Rhododendron": "rhododendron",
+    "Magnolia": "magnolia",
+    "Sequoia": "coast-redwood",
+    "Metasequoia": "dawn-redwood",
+    "Taxodium": "swamp-cypress",
+    "Ginkgo": "ginkgo",
+    "Styphnolobium": "pagoda-tree",
 }
+UNLIKE = ("Magnolia grandiflora",)  # the rest of their genus looks nothing like them. This one is a tall evergreen
 # Names that aren't written as they are in data/models/shared/plants, and genera with nothing after them.
 ALSO = {
     "Betula pendula": "silver-birch",
@@ -94,6 +102,9 @@ ALSO = {
     "Fraxinus": "ash",
     "Larix": "larch",
     "Picea": "spruce",
+    "Rhododendron luteum": "azalea",
+    "Rhododendron molle": "azalea",
+    "Sophora japonica": "pagoda-tree",  # its old name
 }
 LISTED = 5  # metres from where trees.csv has a tree to the top of its crown
 COPPER = re.compile("Fagus sylvatica.*purpurea", re.IGNORECASE)  # written many ways, such as 'Atropurpurea'
@@ -159,13 +170,17 @@ def run(job):
         print(f"  {found:,} of the {len(job.place.trees):,} trees in trees.csv have their kind")
     for rule in job.settings.get("planting", []):
         pick(rule, job.grid, trunks, number, kind, known)
-        if "osm" not in rule:
+        if "at" in rule:
             continue
-        shapes = [LineString(osm.line(way)).buffer(rule["within"]) if "within" in rule else osm.area(way) for way in rule["osm"]]
+        if "inside" in rule:
+            shapes, how = [Polygon(job.grid.to_grid(outline)).buffer(0) for outline in rule["inside"]], WOOD
+        else:
+            shapes = [LineString(osm.line(way)).buffer(rule["within"]) if "within" in rule else osm.area(way) for way in rule["osm"]]
+            how = RECORDED
         chosen = (burn(shapes, box, 1)[row, column] > 0) & _tall(rule, height)
-        if rule["plant"] in PLAIN:
+        if rule["plant"] in PLAIN or "inside" in rule:
             chosen &= ~_named(kind, known, number)
-        name(rule["plant"], chosen, RECORDED, rule.get("every", False))
+        name(rule["plant"], chosen, how, rule.get("every", False))
     stands_there = ~_mistaken(job.settings.get("no_tree", []), job.grid, trunks, len(x))
     x, y, height, spread, kind, known = (each[stands_there] for each in (x, y, height, spread, kind, known))
     spread = _believable(spread, height, np.isin(kind, [number[name] for name in NARROW]))
@@ -372,6 +387,8 @@ def _plant_of(species, latin, genus=None):
         return "copper-beech"
     species = species.strip()
     plain = species.split(" '")[0]  # without the name of a variety
+    if plain in UNLIKE:
+        return None
     return latin.get(species) or latin.get(plain) or ALSO.get(plain) or GENERA.get(genus or species.split(" ")[0])
 
 

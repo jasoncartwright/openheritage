@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "vernacularName": "Crocus",
+  "scientificName": "Crocus",
+  "identifiers": [{"scheme": "col", "id": "8VWK3"}],
+  "group": "bulb",
+  "form": "mat",
+  "height": 0.11,
+  "leaf": "blade",
+  "colours": {"spring": "#7f9c58", "summer": null, "autumn": null, "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#9a7fd0", "also": ["#c3aee4", "#f3f0f4"], "season": "spring", "amount": 1}
+}
