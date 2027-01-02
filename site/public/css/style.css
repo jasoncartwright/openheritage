@@ -875,9 +875,23 @@ dd {
   width: 34px;
   height: 34px;
   border-radius: 6px;
-  font-size: 20px;
-  line-height: 1;
+  font-size: 0;
   color: var(--color-muted);
+}
+/* The X is two lines, because where the letter × sits in its button depends on the font. */
+.maplibregl-popup-close-button::before,
+.maplibregl-popup-close-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 14px;
+  height: 0;
+  margin: auto;
+  border-top: 1.5px solid;
+  rotate: 45deg;
+}
+.maplibregl-popup-close-button::after {
+  rotate: -45deg;
 }
 .maplibregl-popup-close-button:hover {
   background: none;
