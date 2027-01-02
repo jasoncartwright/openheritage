@@ -28,8 +28,8 @@
       },
       "details": {
         "basis": "guess",
-        "sources": ["wikimedia-commons"],
-        "note": "The turf returns and worn ends of the timbers follow the views from the path. The board widths, sloping straps, two latches, short chain and the extent of the turf are estimates."
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The turf returns and worn ends of the timbers follow the views from the path. The board widths, sloping straps, two latches, short chain and the extent of the turf are estimates. The shape of the grassy bank and the worn landing are estimated around the survey heights."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
