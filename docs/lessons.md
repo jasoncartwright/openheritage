@@ -40,6 +40,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **On a very large building, count what repeats.** The river front of Somerset House came to 150,000 triangles at first. Wedge stones round the windows, balusters, cornice brackets and real sashes were most of them. Pictures of windows, three-sided balusters and only the wedge stones that stand out brought it to 57,000, and from the ground it looks the same.
 - **Judge a material on the map, not in the preview.** In the map's sun, pale ragstone goes nearly white and brown stone goes orange. `dark-rubble` turned yellow at Blaenavon, and `brown-rubble` suited it better. Look at it on a whole wall, not a test panel: a granite that matched on a panel looked like slate on St Michael's Mount.
 - **Choose `sun` in `place.json` early**, because it changes how every colour looks.
+- **A picture of leaded glass reads as church tracery from a distance.** On the round-headed Norman windows of Colchester Castle, `fill = "leaded-window"` looked Gothic to two fresh readers. `casement_window()` with `kind = "round"`, `panes = [1, 4]` and a grey frame looked like the plain 1930s glazing in the photographs.
 - **Look at the opening view in a small window and a large one.** The same `view` puts the camera further back in a taller window. At Town Walls Tower in Shrewsbury, one near street level showed the whole tower in `cover`'s window and cut off its top in that of `screenshots`, and a tree hid it in others. One from higher up, with a `pitch` of 63, was right in both.
 - **Low hedges need dark sides and light tops.** In one light green, the box at Pitmedden could not be told from the grass from above. With `hedge` for the sides and a thin layer of `clipped-top` over them, the patterns can be read from far away.
 - **A flat carved stone can be made from two photographs of each face.** At Aberlemno, photographs taken from different places were squared up to the stone's known size and laid over each other. Light and dark that both agree on is carving, and the rest is shadow. That was enough for knotwork, but the worn battle scene came out as noise until its figures were traced by hand.
@@ -99,6 +100,8 @@ Fresh readers named these again and again, so look for them before you ask one:
 - a churchyard without its graves
 - walls that are too clean, too pale or all one colour
 - a camera that opens inside the building opposite. In a narrow street, look at each `view` in a low window and in a tall one, because the camera stands further back in a tall one
+
+**Check a reader's fault against photographs of more than one side before you undo work.** At Colchester Castle, one reader judged from a single sunny photograph that the keep's grey flint foot should be the same stone as the wall, and it was taken out. New photographs taken walking round the whole keep showed it on every side, and it went back.
 
 Give a reader only pictures that were made after your last change. After about three rounds they mostly name the finish, and begin to contradict each other. Then put right what a photograph clearly shows, and [show the person you work for](recipe.md#6-set-it-beside-its-photographs) what is left.
 
