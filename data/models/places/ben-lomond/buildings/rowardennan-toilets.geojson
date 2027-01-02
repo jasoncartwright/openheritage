@@ -15,7 +15,7 @@
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
       "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Judged against a person in a photograph"},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "No photograph shows the back"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Only the back. The rest is from photographs"},
       "description": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"]}
     },
     "photos": ["commons-157088129", "commons-114373113"],

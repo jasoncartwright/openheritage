@@ -17,11 +17,7 @@
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "heights": {"basis": "recorded", "sources": ["national-trust-for-scotland"]},
-      "details": {
-        "basis": "photographs",
-        "sources": ["wikimedia-commons"],
-        "note": "It faces the way the far shore shows in the photographs, and its back is a guess"
-      },
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Only the back, and exactly which way it faces. The front is from photographs"},
       "artist_name": {"basis": "recorded", "sources": ["national-trust-for-scotland"]},
       "start_date": {"basis": "recorded", "sources": ["national-trust-for-scotland"]},
       "description": {"basis": "recorded", "sources": ["national-trust-for-scotland"]}

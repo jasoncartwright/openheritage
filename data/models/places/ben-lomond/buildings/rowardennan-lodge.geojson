@@ -17,7 +17,7 @@
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
       "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Measured against the length of the front"},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "No photograph shows the back"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Only the north side and the east side of the wing. The rest is from photographs"},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
       "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
     },
