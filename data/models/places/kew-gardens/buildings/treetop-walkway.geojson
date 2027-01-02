@@ -12,7 +12,7 @@
     "start_date": "2008",
     "architect": "Marks Barfield Architects",
     "description": "A ring of steel walkway 200 metres long, which takes you 18 metres up among the tops of the trees. Stairs and a lift go up to it.",
-    "how": "The line, the deck and the rail are fitted to the laser survey, and agree with it to a few centimetres. The [pylons](commons-168828780), [stairs](commons-172698020) and [lattice](commons-172698021) are from photographs.",
+    "how": "The line, the deck and the rail are fitted to the laser survey, and agree with it to a few centimetres. The [pylons](commons-168828780), [stairs](commons-172698020) and [lattice](commons-172698021) are from photographs. The glass tower of the lift is newer than the walkway, and the two pointed steel fins beside it are from [the lift before](commons-198168458).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -26,7 +26,7 @@
       "architect": {"basis": "recorded", "sources": ["wikipedia"], "note": "David Marks is named as its designer"},
       "description": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "photos": ["commons-147135441", "commons-168828780", "commons-172698021", "commons-172698020", "commons-13890227"],
+    "photos": ["commons-147135441", "commons-198168458", "commons-168828780", "commons-172698021", "commons-172698020", "commons-13890227"],
     "ele": 7.0,
     "view": {"center": [-0.297394, 51.475723], "zoom": 18.7, "pitch": 62, "bearing": 20}
   },
