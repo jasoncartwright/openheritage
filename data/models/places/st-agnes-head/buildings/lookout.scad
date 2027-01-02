@@ -143,12 +143,24 @@ module fence() {
         strut([-a,-b,z],[.52,-b,z],.009,edge);
         strut([2.07,-b,z],[a,-b,z],.009,edge);
     }
-    for(i=[0:4]) strut([.67,-b,.18+i*.224],[1.927,-b,.18+i*.224],.023,metal);
+    // Five galvanised rails between two uprights, with the latch on the left.
+    for(i=[0:4]) {
+        z = .185 + i*.233;
+        strut([.67,-b-.025,z],[1.927,-b-.025,z],i==0||i==4 ? .034 : .026,"fresh-white-paint");
+        strut([.67,-b-.025,z-.024],[1.927,-b-.025,z-.024],.014,"grey-paint");
+    }
+    box([.524,-b-.121,.84],[.223,.075,.054],"iron");
+    box([.6,-b-.098,.803],[.046,.044,.18],"grey-paint");
+
     for(x=[.67,1.927]) {
-        strut([x,-b,.18],[x,-b,1.094],.026,metal);
+        strut([x,-b-.025,.176],[x,-b-.025,1.154],.035,"fresh-white-paint");
+        for(z=[.296,.972]) strut([x,-b-.025,z-.04],[x,-b-.025,z+.04],.042,"iron");
         for(z=[.28,.97]) strut([x,-b,z],[x+(x<1 ? -.141 : .142),-b,z],.022,"iron");
     }
     strut([.52,-b,.817],[-.32,-b,.022],.067,"silvered-timber");
-    box([-3.033,-b-.025,.39],[.487,.05,.444],navy);
+    box([2.928,-b-.025,.39],[.487,.05,.444],navy);
+    box([2.96,-b-.053,.484],[.419,.024,.027],"gold-paint");
+    // Landing and the narrow hard surface at the gate.
+    box([.57,-4.58,-.34],[1.47,1.77,.483],"weathered-concrete");
 }
 fence();
