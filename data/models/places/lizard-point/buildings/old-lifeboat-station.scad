@@ -213,12 +213,29 @@ module slipway() {
       // Robert Lamb’s view between the piers shows a broad concrete
       // cap over horizontal courses of dressed stone. At ordinary
       // tides most of these courses are below the water.
-      t=min(-5.864, deck(x)-.992);
-      block(x-.49,s*1.81-.484,-11.62,1.357,.968,t+11.6,"wet-rock");
-      for (k=[-6:7])
-        block(x-.511,s*1.81-.505,t-2.082+.179*k,1.401,1.01,.167,
-              k%4?"blackened-stone":"wet-rock");
-      block(x-.492,s*1.81-.497,t-.627,1.382,.994,.638,"wet-rock");
+      cap = min(-6.51, deck(x)-1.04);
+      bed = cap-1.42;
+      block(x-.48,s*1.81-.465,-11.62,1.34,.93,bed+11.64,"wet-rock");
+      // Short dressed blocks laid in staggered courses below the
+      // concrete. Their joints are only estimates from the low view.
+      for (k=[0:12]) {
+        split = .474+.082*sin(127*k+41*i);
+        ends = k%2 ? [0,.38,1.02,1.4] : [0,.743,1.4];
+        for (u=[0:len(ends)-2], v=[0,1]) {
+          r = 43*i+117*k+53*u+21*v;
+          y0 = v==0 ? 0 : split;
+          y1 = v==0 ? split : 1;
+          translate([x-.51+ends[u]+.009*cos(r),s*1.81-.5+y0+.008*sin(r),bed-.187*(k+1)])
+            rotate([.52*sin(2*r),.55*cos(3*r),.59*cos(r)])
+              block(0,0,0,ends[u+1]-ends[u]-.012,y1-y0-.012,.178+.005*sin(r),
+                    r%5==1?"blackened-stone":"wet-rock");
+        }
+      }
+      translate([x+.19,s*1.81,bed-.018]) material("wet-rock")
+        hull() {
+          translate([-.684,-.492,0]) cube([1.368,.984,1.312]);
+          translate([-.606,-.424,1.427]) cube([1.212,.848,.01]);
+        }
       // Braces between neighbouring bents.
       translate([x+.15,s*1.81,deck(x)-.62]) rotate([0,41,0])
         block(0,-.12,-.15,5.15,.24,.29,WOOD);
