@@ -180,7 +180,7 @@ async function makeMap() {
     // The middle of the map stays over these islands. maxBounds would keep the whole screen there, and so a wide one too
     // far in to show all of the country.
     transformConstrain: ({ lng, lat }, zoom) => ({
-      center: new ml.LngLat(clamp(lng, -11, 4), clamp(lat, 49, 61.5)),
+      center: new ml.LngLat(clamp(lng, -11, 4), clamp(lat, 48, 61.5)), // with room under Cornwall for a pop-up on a phone
       zoom: clamp(zoom, FURTHEST, CLOSEST),
     }),
     clickTolerance: 8, // pixels. With the usual 3, a click that slips a little is taken as a drag and nothing opens
@@ -296,7 +296,7 @@ async function makeMap() {
     $('loadtext').textContent = 'The graphics card ran out of room. Reload the page to carry on.';
   });
   await new Promise((r) => map.once('load', r));
-  addPlaces(map, enter, pad);
+  addPlaces(map, enter, pad, async () => small.matches && $('panel').classList.contains('up') && sheetTo(''));
   upTo();
   pace();
 }
@@ -2476,7 +2476,7 @@ $('stop').onclick = () => stop();
 function sheetTo(c) {
   $('panel').className = c;
   $('grip').setAttribute('aria-expanded', c === 'up');
-  setTimeout(fit, 270);
+  return new Promise((done) => setTimeout(() => done(fit()), 270));
 }
 $('grip').onclick = () => {
   const c = $('panel').className;

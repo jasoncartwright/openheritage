@@ -813,6 +813,33 @@ test('the map of every place has its menus filled in, and there is a small pictu
   assert.equal(await drawn('organisation=nobody'), whole);
 });
 
+test('the map of every place offers kinds and periods, and gets its pictures with their credits', async () => {
+  const text = await (await ask('/places?tag=church&period=medieval', listed)).text();
+  assert.match(text, /<select name="tag"[^>]*>.*<option value="church" selected>Church<\/option>/);
+  assert.match(text, /<select name="period"[^>]*>.*<option value="medieval" selected>Medieval<\/option>/);
+  forget();
+  const photo = { id: 'commons-1', creator: 'A "B" C', license: 'CC-BY-4.0' };
+  const pictures = await (await ask('/places/pictures.json', { ...listed, 'photos.json': { 'b-place': [photo] } })).json();
+  assert.deepEqual(pictures['b-place'], [
+    'https://files.openheritage.uk/place/b-place/photo/commons-1-small.webp',
+    'Photo: A "B" C, CC BY 4.0',
+  ]);
+  assert.deepEqual(pictures['a-place'], ['/img/places/small/a-place.webp']); // of its model
+  assert.ok(!('c-place' in pictures));
+  forget();
+});
+
+test('search boxes suggest places by their names, in any language, and nothing else', async () => {
+  const names = async (q) => (await (await ask(`/suggestions.json?q=${encodeURIComponent(q)}`, listed)).json()).map(({ id }) => id);
+  assert.deepEqual(await names('mill'), ['c-place']);
+  assert.deepEqual(await names('bry'), ['b-place']);
+  assert.deepEqual(await names('wales'), []); // where a place is isn't its name
+  assert.deepEqual(await names(''), []);
+  const [one] = await (await ask('/suggestions.json?q=mill', listed)).json();
+  assert.deepEqual(Object.keys(one), ['id', 'name', 'where', 'has_model']);
+  for (const path of ['/', '/contribute']) assert.match(await (await ask(path, listed)).text(), /js\/suggest\.js/, path);
+});
+
 test('the dots of places with a model never overlap on the small picture', () => {
   const spots = [
     [-0.076, 51.508],
