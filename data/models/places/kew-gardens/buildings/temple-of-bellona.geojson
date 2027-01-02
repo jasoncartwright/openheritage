@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "temple-of-bellona",
+  "geometry": {"type": "Point", "coordinates": [-0.29135734, 51.47718889]},
+  "properties": {
+    "name": "Temple of Bellona",
+    "osm": "w781544335",
+    "wikidata": "Q27082930",
+    "listing": ["NHLE 1262581"],
+    "group": "Buildings",
+    "building": "yes",
+    "historic": "folly",
+    "start_date": "1760",
+    "architect": "William Chambers",
+    "description": "A small white temple named after the Roman goddess of war, designed by William Chambers in 1760. Carved panels run along the front above its columns, and a low dome stands behind.",
+    "ele": 8.3,
+    "how": "The roof, the dome and the way it faces are from laser points. The porch, the carving and the door were scaled from photographs against those heights. OpenStreetMap has it about 3 metres too far north-west.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "wikimedia-commons", "openstreetmap"],
+        "note": "Trees hide the back from the laser, so its far wall is a guess that fits the dome and the length on OpenStreetMap."
+      },
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The front and the eastern side follow photographs. No photograph shows the back or the western side, which are drawn plain, and the carved panels are simplified."
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikimedia-commons"]}
+    },
+    "photos": ["commons-150076760", "commons-141955018", "commons-19500336"],
+    "view": {"center": [-0.291363, 51.477191], "zoom": 19.9, "pitch": 68, "bearing": 155}
+  },
+  "model": {"file": "temple-of-bellona.scad", "turn": -155.2}
+}

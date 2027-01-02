@@ -1,0 +1,49 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ruined-arch",
+  "geometry": {"type": "Point", "coordinates": [-0.29294826, 51.47386661]},
+  "properties": {
+    "name": "Ruined Arch",
+    "osm": "n30442330",
+    "openmap_local": "os-518653-176370",
+    "wikidata": "Q17530962",
+    "listing": ["NHLE 1251956"],
+    "group": "Buildings",
+    "building": "yes",
+    "historic": "folly",
+    "start_date": "1759",
+    "architect": "William Chambers",
+    "description": "A ruin that was built as one. William Chambers designed this broken arch of brick and rough stone in 1759 to look like a Roman ruin. It was useful too, because it carried a carriageway over the path.",
+    "ele": 6.55,
+    "how": "The width, the depth, the broken tops and the banks are from laser points that got in under the trees. The stones, the arches and the brick court on the south are from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The far end of the brick court, and how deep its arches go, are less certain, because leaves hide them."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The tops, the cornices and the banks are measured. The heights of the arches were scaled from photographs."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The fronts follow photographs, but which stone is which colour, the exact broken edges, the rockwork on the north and the insides of the two side passages are guesses. The ivy of older photographs isn't drawn."
+      },
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["wikimedia-commons"],
+        "note": "A sign beside the arch, in a photograph, says that it was built in 1759 to 1760."
+      },
+      "architect": {"basis": "recorded", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons"], "note": "From the sign in the photograph"}
+    },
+    "photos": ["commons-175195892", "commons-175202649", "commons-154771319", "commons-175202638", "commons-71585933"],
+    "view": {"center": [-0.292956, 51.47386], "zoom": 20, "pitch": 50, "bearing": 30}
+  },
+  "model": {"file": "ruined-arch.scad", "turn": -9.5, "holds_ground": true}
+}

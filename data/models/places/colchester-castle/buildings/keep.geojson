@@ -15,7 +15,7 @@
     "ele": 25.51,
     "building:material": "stone",
     "description": "The great tower of the Norman castle, about 46 m long and 34 m wide, the largest Norman keep in Europe. It stands on the stone base of the Roman Temple of Claudius. Its walls are of septaria, a local stone, with Roman bricks taken from the ruins of the town. It once had three storeys or more, but in 1683 an ironmonger began pulling it down for its stone, and gave up when it no longer paid. Charles Gray added the domed top of the south-west turret in the 18th century, and the keep was roofed over in the 1930s for the museum inside.",
-    "how": "The plan and heights are from the [laser survey](environment-agency-lidar) of 2022, read off in the keep's own axes, and the bridge is where the laser points of 2018 and 2022 put it. How many bays and windows each side has, and what the walls are made of, follow [the Royal Commission's inventory](rchme-essex-3). The [south front and doorway](commons-163502150), the [chapel end with its apse](commons-906072), the [north and east sides](commons-150405523) and the [south-west turret](commons-178892878) are drawn from photographs.",
+    "how": "The plan and heights are from the [laser survey](environment-agency-lidar) of 2022, read off in the keep's own axes, and the bridge is where the laser points of 2018 and 2022 put it. How many bays and windows each side has, and what the walls are made of, follow [the Royal Commission's inventory](rchme-essex-3). The [south front and doorway](commons-163502150), the [chapel end with its apse](commons-906072), the [north and west sides](commons-150405523) and the [south-west turret](commons-178892878) are drawn from photographs, and so are the details that the contributor beenzie photographed while walking round the keep on 2 January 2027. Where the narrow windows and the buttresses stand on the other three sides is worked out from [one photograph of the north and west](commons-150405523) and [one of the east](commons-112707240), set against corners in the survey.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "rchme-essex-3"]},
@@ -23,7 +23,7 @@
       "details": {
         "basis": "photographs",
         "sources": ["wikimedia-commons", "rchme-essex-3"],
-        "note": "The windows on the north and west sides are placed by the numbers in the inventory, not measured from photographs, and the positions of the pilaster buttresses there are a guess. The broken tops of the north-west turret are simplified"
+        "note": "The narrow windows and the buttresses on the north, west and east were placed by eye from two photographs, so they can be about a metre out. The northernmost upper window and both of the lower ones on the east are a guess, because trees hide them. So is the height of the flagpole. The broken tops of the north-west turret are simplified"
       },
       "start_date": {
         "basis": "recorded",
@@ -45,6 +45,7 @@
       "commons-150405523",
       "commons-178892878",
       "commons-178892915",
+      "commons-112707240",
       "commons-31876377",
       "commons-88873884",
       "commons-28352432",
@@ -75,7 +76,11 @@
         "start_date": "17XX",
         "evidence": {
           "start_date": {"basis": "recorded", "sources": ["rchme-essex-3"], "note": "About the middle of the 18th century"},
-          "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Only seen from far away, so its windows are left out"}
+          "details": {
+            "basis": "photographs",
+            "sources": ["wikimedia-commons"],
+            "note": "Only seen from far away, so its windows are left out and the tiled skirts round it are simplified"
+          }
         }
       },
       {

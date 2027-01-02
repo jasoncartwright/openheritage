@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "palm-house-pond",
+  "geometry": {"type": "Point", "coordinates": [-0.29200678, 51.47921533]},
+  "properties": {
+    "name": "Palm House Pond",
+    "group": "Landscape",
+    "listing": ["NHLE 1262671"],
+    "description": "The pond that mirrors the Palm House, with a stone wall and vases along its edge.",
+    "how": "The line of the wall is from [OpenStreetMap](openstreetmap), and the laser survey agrees. The wall and [the vases](commons-175203446) are from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How far apart the vases along the wall stand, and their size, are guesses"},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-204717321", "commons-175203446", "commons-142200451"],
+    "ele": 5.7,
+    "view": {"center": [-0.291714, 51.479372], "zoom": 17.9, "pitch": 62, "bearing": 245}
+  },
+  "model": {"file": "palm-house-pond.scad", "turn": 20.25}
+}

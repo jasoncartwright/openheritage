@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "hercules-and-achelous",
+  "geometry": {"type": "Point", "coordinates": [-0.29076381, 51.47948794]},
+  "properties": {
+    "name": "Hercules and Achelous",
+    "group": "Buildings",
+    "listing": ["NHLE 1262672"],
+    "start_date": "1963",
+    "end_date": "2025-10-22",
+    "end": "moved",
+    "drawn_as_in": "2025",
+    "artist": "François Joseph Bosio",
+    "description": "A bronze Hercules wrestling a river god in the shape of a snake. George IV bought it in 1829. It was the fountain in the middle of this pond from 1963, until it went back to Windsor.",
+    "today": "The pond, without its statue. It was taken to Windsor Castle in October 2025.",
+    "how": "The statue is a simple likeness, drawn from [a photograph taken across the pond](commons-51283210), with its height from what was published.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "guess"},
+      "heights": {"basis": "recorded", "sources": ["prospect"], "note": "About 3 metres. The height of the base is judged from photographs"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The figures are simple shapes of our own, without the detail of the bronze"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-image", "prospect"], "note": "The year it was put here"},
+      "end_date": {"basis": "recorded", "sources": ["prospect"]},
+      "artist": {"basis": "recorded", "sources": ["historic-england-image", "prospect"]},
+      "description": {"basis": "recorded", "sources": ["prospect", "historic-england-image"]},
+      "today": {"basis": "recorded", "sources": ["prospect", "wikimedia-commons"]}
+    },
+    "photos": ["commons-51283210", "commons-175194279", "commons-166010459"],
+    "ele": 4.4
+  },
+  "model": {"file": "hercules-and-achelous.glb", "turn": -159.75}
+}

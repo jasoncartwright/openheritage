@@ -1,0 +1,52 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "campanile",
+  "geometry": {"type": "Point", "coordinates": [-0.29080001, 51.47840111]},
+  "properties": {
+    "name": "Campanile",
+    "group": "Buildings",
+    "osm": "w118583562",
+    "wikidata": "Q27082366",
+    "listing": ["NHLE 1251642"],
+    "building": "tower",
+    "historic": "building",
+    "start_date": "1847~",
+    "architect": "Decimus Burton",
+    "description": "A brick tower that looks like the bell tower of an Italian church, but was the chimney of the Palm House. An open belfry with eight arches hides the top of the flue.",
+    "how": "The roof is fitted to the laser survey. The heights below it were worked out from [a photograph looking up](commons-145930509), and the brickwork and belfry follow [a view from the south](commons-43097995).",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Found from the belfry roof, which stands about half a metre north-east of the outline on OpenStreetMap."
+      },
+      "outline": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "openstreetmap"],
+        "note": "The width was worked out from a photograph, and is about 20 cm more than on OpenStreetMap."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The roof and its edge are measured. The cornice, arches and windows are worked out from a photograph, and may be a few tens of centimetres out."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The south and west sides follow photographs. The north and east sides are a guess, drawn the same. The foot comes from [an old print](commons-75744006), and no door is drawn, because no picture shows one."
+      },
+      "start_date": {"basis": "recorded", "sources": ["getty-cona", "historic-england-list"], "note": "The Getty has 1847, and the official list has 1850"},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "description": {
+        "basis": "recorded",
+        "sources": ["wikimedia-commons"],
+        "note": "The titles of [an old print](commons-75744006) and [a photograph](commons-75743894) call it the chimney of the Palm House."
+      }
+    },
+    "ele": 6.75,
+    "photos": ["commons-43097995", "commons-145930509", "commons-75743894", "commons-75744006"],
+    "view": {"center": [-0.290843, 51.478398], "zoom": 18.9, "pitch": 66, "bearing": 60}
+  },
+  "model": {"file": "campanile.scad", "turn": 17.2}
+}

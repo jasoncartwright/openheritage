@@ -1,0 +1,171 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "palm-house-parterre",
+      "geometry": {"type": "Point", "coordinates": [-0.29219, 51.4791]},
+      "properties": {
+        "name": "Palm House Parterre",
+        "group": "Gardens",
+        "description": "Flower beds in a formal pattern between the Palm House and its pond, planted afresh for spring and for summer. William Andrews Nesfield laid out the first design in the 1840s.",
+        "how": "The pattern is traced from [a photograph from above](environment-agency-aerial-photo) of 2008. The colours follow [a photograph of 2024](commons-169428783), and which flowers grow where is a guess.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-aerial-photo", "openstreetmap"]},
+          "outline": {"basis": "measured", "sources": ["environment-agency-aerial-photo"]},
+          "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "What grows in each bed"},
+          "description": {"basis": "recorded", "sources": ["wikimedia-commons"], "note": "The title of [a photograph](commons-71647754) names Nesfield"}
+        },
+        "view": {"center": [-0.29225, 51.47905], "zoom": 18.2, "pitch": 60, "bearing": -70},
+        "photos": ["commons-169428783", "commons-71647754"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mediterranean-garden",
+      "geometry": {"type": "Point", "coordinates": [-0.2951, 51.47672]},
+      "properties": {
+        "name": "Mediterranean Garden",
+        "group": "Gardens",
+        "description": "Lavender, tall cypresses and other plants of dry southern hillsides, on both sides of a flagstone path that climbs to King William's Temple.",
+        "how": "The path, the beds and the cypresses are placed by eye from [a photograph of 2024](commons-158422053) and [one of 2023](commons-131672517). Which plants grow where is a guess.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How far the beds reach on both sides is a guess"},
+          "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Which plants grow where"},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"center": [-0.29505, 51.47673], "zoom": 19.6, "pitch": 64, "bearing": 85},
+        "photos": ["commons-158422053", "commons-131672517", "commons-131672527"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "queen-charlottes-cottage-path",
+      "geometry": {"type": "Point", "coordinates": [-0.303353, 51.47292]},
+      "properties": {
+        "name": "Lawn of Queen Charlotte's Cottage",
+        "group": "Gardens",
+        "description": "A clearing in the woods in front of the cottage, with a gravel path to its doors.",
+        "how": "The path is placed by eye from [a photograph of 2019](commons-82325803).",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"center": [-0.3033, 51.47292], "zoom": 19.0, "pitch": 64, "bearing": 262},
+        "photos": ["commons-82325803"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "japanese-landscape",
+      "geometry": {"type": "Point", "coordinates": [-0.29776, 51.4717]},
+      "properties": {
+        "name": "Japanese Landscape",
+        "group": "Gardens",
+        "description": "A garden round the Japanese Gateway, with rocks set in raked gravel and a walk that climbs through clipped shrubs to the gate.",
+        "how": "The walk is from [OpenStreetMap](openstreetmap), and the edge of the gravel is traced from [a photograph from above](environment-agency-aerial-photo) of 2008. The rocks and shrubs are like those in [a photograph](commons-27956734), and where each one stands is a guess.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-aerial-photo", "openstreetmap"]},
+          "outline": {"basis": "measured", "sources": ["environment-agency-aerial-photo", "openstreetmap"]},
+          "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where each rock and shrub stands"},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"center": [-0.297497, 51.471795], "zoom": 19.3, "pitch": 66, "bearing": 345},
+        "photos": ["commons-27956734", "commons-164563244"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pagoda-vista",
+      "geometry": {"type": "Point", "coordinates": [-0.29465, 51.4743]},
+      "properties": {
+        "name": "Pagoda Vista",
+        "group": "Landscape",
+        "description": "A broad grass walk between rows of trees, which leads the eye from the Palm House to the Pagoda.",
+        "how": "The trees stand where the [laser survey](environment-agency-lidar) found them, at their measured heights.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "details": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"center": [-0.2946, 51.4745], "zoom": 16.6, "pitch": 70, "bearing": 193},
+        "photos": ["commons-172688901"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lake",
+      "geometry": {"type": "Point", "coordinates": [-0.300115, 51.476712]},
+      "properties": {
+        "name": "The Lake",
+        "group": "Landscape",
+        "osm": "r819",
+        "wikidata": "Q124791030",
+        "description": "A long lake with wooded islands, in the quiet western half of the gardens. A low bridge crosses it.",
+        "how": "Its outline is from [OpenStreetMap](openstreetmap), and the height of the water is from the [laser survey](environment-agency-lidar).",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"]}
+        },
+        "view": {"center": [-0.2998, 51.4767], "zoom": 16.9, "pitch": 62, "bearing": 60},
+        "photos": ["commons-172698764", "commons-195984883"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-gateway-across-the-dry-garden",
+      "geometry": {"type": "Point", "coordinates": [-0.297738, 51.471511]},
+      "properties": {
+        "name": "The gateway across the dry garden",
+        "group": "Viewpoints",
+        "photos": ["commons-27956734"],
+        "description": "Rocks in raked gravel, with the Japanese Gateway above them on its hill.",
+        "how": "[A photograph](commons-27956734) was taken near here.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.297738, 51.471511], "to": [-0.297465, 51.471875]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-palm-house-across-its-pond",
+      "geometry": {"type": "Point", "coordinates": [-0.290278, 51.479511]},
+      "properties": {
+        "name": "The Palm House across its pond",
+        "group": "Viewpoints",
+        "photos": ["commons-204717321"],
+        "description": "The whole length of the Palm House, with the water in front.",
+        "how": "[A photograph](commons-204717321) was taken here.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.290278, 51.479511], "to": [-0.29274, 51.47906]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-bridge-from-the-lake-shore",
+      "geometry": {"type": "Point", "coordinates": [-0.299783, 51.477378]},
+      "properties": {
+        "name": "The bridge from the lake shore",
+        "group": "Viewpoints",
+        "photos": ["commons-172698762"],
+        "description": "The Lake Crossing from its northern end, curving away over the water.",
+        "how": "[A photograph](commons-172698762) was taken here.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.299783, 51.477378], "to": [-0.29965, 51.47701]}
+      }
+    }
+  ]
+}

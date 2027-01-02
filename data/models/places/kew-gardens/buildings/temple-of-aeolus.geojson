@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "temple-of-aeolus",
+  "geometry": {"type": "Point", "coordinates": [-0.28999061, 51.48027322]},
+  "properties": {
+    "name": "Temple of Aeolus",
+    "osm": "w555456346",
+    "wikidata": "Q27082937",
+    "listing": ["NHLE 1262669"],
+    "group": "Buildings",
+    "building": "yes",
+    "historic": "folly",
+    "start_date": "1845",
+    "architect": "Decimus Burton",
+    "description": "A small round temple on a mound, open on all sides. Decimus Burton built it in 1845 in place of one that William Chambers had put here in 1763.",
+    "ele": 13.1,
+    "how": "The laser survey measured the ground but missed the temple, and left a round gap where it stands. Its width is from OpenStreetMap, which fits that gap, and everything else was scaled from two photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "heights": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The ground is measured. The temple's own height was scaled from photographs and could be 30 cm out."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The dome is drawn without joints, and its underside is simplified."},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"], "note": "The official list has 1763, the year of Chambers's first temple here"},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-154771321", "commons-19393907"]
+  },
+  "model": {"file": "temple-of-aeolus.scad", "turn": 0}
+}

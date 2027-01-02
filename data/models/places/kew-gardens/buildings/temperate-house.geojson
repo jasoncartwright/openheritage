@@ -1,0 +1,36 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "temperate-house",
+  "geometry": {"type": "Point", "coordinates": [-0.29545802, 51.47464564]},
+  "properties": {
+    "name": "Temperate House",
+    "group": "Buildings",
+    "osm": "w4804904",
+    "listing": ["NHLE 1262590"],
+    "wikidata": "Q7698324",
+    "building": "greenhouse",
+    "start_date": "1859/1898",
+    "architect": "Decimus Burton",
+    "description": "Five linked glasshouses for plants from mild climates. Building began in 1859, and the last of them was not finished until about forty years later.",
+    "events": [{"date": "2014/2018", "what": "restored", "sources": ["wikipedia"]}],
+    "how": "Every wall, roof and ridge is fitted to the laser survey. The [windows, urns and ironwork](commons-175202748) are from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The statues and urns are simplified, and the sides that no photograph shows are drawn like the others. The plants inside are simple shapes, and a guess"
+      },
+      "start_date": {"basis": "recorded", "sources": ["apollo"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia", "apollo"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "apollo"]}
+    },
+    "photos": ["commons-147135043", "commons-175202729", "commons-175202748", "commons-175202788", "commons-175202818", "commons-175202834"],
+    "ele": 8.0,
+    "view": {"center": [-0.295419, 51.474615], "zoom": 17.6, "pitch": 62, "bearing": 60}
+  },
+  "model": {"file": "temperate-house.scad", "turn": -10.63}
+}

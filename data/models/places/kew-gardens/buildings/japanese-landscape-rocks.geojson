@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "japanese-landscape-rocks",
+  "geometry": {"type": "Point", "coordinates": [-0.29745701, 51.47187802]},
+  "properties": {
+    "name": "Rocks of the Japanese Landscape",
+    "ele": 7.0,
+    "how": "The rocks are like those in [a photograph from the south](commons-27956734), set along the edge of the gravel in [the photograph from above](environment-agency-aerial-photo). Where each one stands is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-aerial-photo"]},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "japanese-landscape-rocks.scad"}
+}
