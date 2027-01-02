@@ -90,6 +90,16 @@ module lift() translate([LIFT[0], LIFT[1], 0]) {
   for (r = [0 : 90 : 270]) rotate(r) material("glass") translate([-w, -w - 0.16, 0.1]) cube([2 * w, 0.03, top]);
 }
 lift();
+// The two tall fins that held the lift of 2008. The glass tower was built beside them later, and they still stand between it and the
+// walkway. One laser point lies near the top of each. How far apart they are, and the bars between them, are from photographs
+module fins() translate([-25.73, -9.85, 0]) material(RUST) {
+  for (s = [-1, 1]) scale([1, s, 1]) hull() {
+    translate([-0.28, 1.25, -0.5]) cube([0.56, 0.6, 21.5]);
+    translate([-0.05, 1.25, 22]) cube([0.1, 0.06, 0.15]);
+  }
+  for (z = [2.4, 3.8, 5.4, 7.4, 11, 17.2]) translate([-0.1, -1.3, z]) cube([0.2, 2.6, 0.3]);
+}
+fins();
 // The stairs, 108 steps in six flights that run back and forth between round landings, in the same steel as the walkway.
 // Where they stand is measured. How many flights there are is a guess from the length that the survey shows
 module stairs() translate([STAIRS[0], STAIRS[1], 0]) rotate(-10) {
@@ -125,7 +135,7 @@ module link(a, b) let (d = b - a) translate([a[0], a[1], DECK]) rotate(atan2(d[1
   material("cladding") translate([0, -0.8, -0.1]) cube([norm(d), 1.6, 0.1]);
   material(RUST) for (s = [-1, 1]) { translate([0, s * 0.8 - 0.04, RAIL - 0.08]) cube([norm(d), 0.08, 0.08]); for (k = [0 : 4]) translate([k * norm(d) / 4 - 0.02, s * 0.8 - 0.03, 0]) cube([0.05, 0.05, RAIL]); translate([0, s * 0.8 - 0.05, -0.3]) cube([norm(d), 0.1, 0.25]); }
 }
-link([-27.3, -11.2], [-25.1, -10.9]);
+link([-27, -10], [-25.3, -10]);      // between the fins
 // from the round landing at the top of the stairs, where the sixth flight ends
 translate([-32.7, -13.75, DECK]) {
   material("cladding") translate([0, 0, -0.06]) cylinder(r = 1.15, h = 0.07, $fn = 20);
